@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__is__ngez.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga4299f6d8bf5e48900d92af1371735d2f" id="r_ga4299f6d8bf5e48900d92af1371735d2f"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga4299f6d8bf5e48900d92af1371735d2f">plf::is_ngez</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;is_ngez_t&gt;</td></tr>
+<tr class="memitem:ga4299f6d8bf5e48900d92af1371735d2f" id="r_ga4299f6d8bf5e48900d92af1371735d2f"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga4299f6d8bf5e48900d92af1371735d2f">plf::is_ngez</a> = eve::functor&lt;is_ngez_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>test the parameter for not greater or equal to zero. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::is_ngez = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;is_ngez_t&gt;</td>
+          <td class="memname">auto plf::is_ngez = eve::functor&lt;is_ngez_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -206,11 +206,11 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 2&gt;</a>;</div>
 <div class="line">  <span class="keyword">auto</span> m = -b;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;m  &quot;</span> &lt;&lt; m &lt;&lt; std::endl;</div>
-<div class="line">  <span class="keyword">auto</span> z = plf::zero(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>());</div>
+<div class="line">  <span class="keyword">auto</span> z = plf::zero(eve::as&lt;d2_t&gt;());</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;z  &quot;</span> &lt;&lt; z &lt;&lt; std::endl;</div>
-<div class="line">  <span class="keyword">auto</span> mz = <a class="code hl_variable" href="group__plf__mzero.html#ga889a98f4b2269954d9c5326e07ffdd9f">plf::mzero</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>());</div>
+<div class="line">  <span class="keyword">auto</span> mz = <a class="code hl_variable" href="group__plf__mzero.html#ga889a98f4b2269954d9c5326e07ffdd9f">plf::mzero</a>(eve::as&lt;d2_t&gt;());</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;mz  &quot;</span> &lt;&lt; mz &lt;&lt; std::endl;</div>
-<div class="line">  <span class="keyword">auto</span> n = <a class="code hl_variable" href="group__plf__nan.html#gab815a9e20ea8d0c215108a23413f0347">plf::nan</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>());</div>
+<div class="line">  <span class="keyword">auto</span> n = <a class="code hl_variable" href="group__plf__nan.html#gab815a9e20ea8d0c215108a23413f0347">plf::nan</a>(eve::as&lt;d2_t&gt;());</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;n  &quot;</span> &lt;&lt; n &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ngez(f) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4299f6d8bf5e48900d92af1371735d2f">is_ngez</a>(f) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ngez(a) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4299f6d8bf5e48900d92af1371735d2f">is_ngez</a>(a) &lt;&lt; std::endl;</div>
@@ -221,8 +221,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ngez(mz) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4299f6d8bf5e48900d92af1371735d2f">is_ngez</a>(mz) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ngez(n) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4299f6d8bf5e48900d92af1371735d2f">is_ngez</a>(n) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>pf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt;;</div>
-<div class="line">  <span class="keyword">using </span>pf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 2&gt;</a>&gt;;</div>
+<div class="line">  <span class="keyword">using </span>pf3_t = eve::wide&lt;plf::polyfloat&lt;double, 3&gt;&gt;;</div>
+<div class="line">  <span class="keyword">using </span>pf2_t = eve::wide&lt;plf::polyfloat&lt;double, 2&gt;&gt;;</div>
 <div class="line">  pf2_t wb(b);</div>
 <div class="line">  pf3_t wc(c);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb          &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
@@ -232,8 +232,6 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__mzero_html_ga889a98f4b2269954d9c5326e07ffdd9f"><div class="ttname"><a href="group__plf__mzero.html#ga889a98f4b2269954d9c5326e07ffdd9f">plf::mzero</a></div><div class="ttdeci">constexpr auto mzero</div><div class="ttdef"><b>Definition</b> wrapped.hpp:622</div></div>
 <div class="ttc" id="agroup__plf__nan_html_gab815a9e20ea8d0c215108a23413f0347"><div class="ttname"><a href="group__plf__nan.html#gab815a9e20ea8d0c215108a23413f0347">plf::nan</a></div><div class="ttdeci">constexpr auto nan</div><div class="ttdef"><b>Definition</b> nan.hpp:67</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 <div class="ttc" id="astructplf_1_1polyfloat_html"><div class="ttname"><a href="structplf_1_1polyfloat.html">plf::polyfloat</a></div><div class="ttdoc">Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap.</div><div class="ttdef"><b>Definition</b> polyfloat.hpp:32</div></div>
 <div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces limbs count 2 from one value.</div></div>
 </div><!-- fragment --> 

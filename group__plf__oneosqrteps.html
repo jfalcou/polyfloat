@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__oneosqrteps.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gaf37d435e94d94585ba4b0848c520316b" id="r_gaf37d435e94d94585ba4b0848c520316b"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;oneosqrteps_t&gt;</td></tr>
+<tr class="memitem:gaf37d435e94d94585ba4b0848c520316b" id="r_gaf37d435e94d94585ba4b0848c520316b"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a> = eve::functor&lt;oneosqrteps_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>return the inverse of sqrteps value. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::oneosqrteps = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;oneosqrteps_t&gt;</td>
+          <td class="memname">auto plf::oneosqrteps = eve::functor&lt;oneosqrteps_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -174,14 +174,13 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
-<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">oneosqrteps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;T&gt;</a> z) <span class="keyword">noexcept</span>;</div>
+<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">oneosqrteps</a>(eve::as&lt;T&gt; z) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__oneosqrteps_html_gaf37d435e94d94585ba4b0848c520316b"><div class="ttname"><a href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a></div><div class="ttdeci">constexpr auto oneosqrteps</div><div class="ttdef"><b>Definition</b> oneosqrteps.hpp:84</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">z</span>: <a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html" title="eve::as">Type wrapper</a> of the type of the constant.</li>
+<li><span class="tt">z</span>: Type wrapper of the type of the constant.</li>
 </ul>
 <p><b>Return value</b></p>
 <p>Returns the inverse of sqrteps value.</p>
@@ -202,11 +201,11 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">    std::cout &lt;&lt; std::hexfloat &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected    0x1p+26&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;t1_t&gt;</a>()) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(eve::as&lt;t1_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected    0x1p+52&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;t2_t&gt;</a>()) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(eve::as&lt;t2_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected    0x1p+78&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;t3_t&gt;</a>()) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(eve::as&lt;t3_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">  }</div>
 <div class="line">  {</div>
 <div class="line">    <span class="keyword">using </span>t1_t = float;</div>
@@ -215,11 +214,11 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">    std::cout &lt;&lt; std::hexfloat &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected    0x1.6a09e6p+11&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;t1_t&gt;</a>()) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(eve::as&lt;t1_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected    0x1p+23&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;t2_t&gt;</a>()) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(eve::as&lt;t2_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected    0x1.6a09e667f3bcc908b3p+34&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;t3_t&gt;</a>()) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;oneosqrteps &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf37d435e94d94585ba4b0848c520316b">plf::oneosqrteps</a>(eve::as&lt;t3_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
 <div class="ttc" id="astructplf_1_1polyfloat_html"><div class="ttname"><a href="structplf_1_1polyfloat.html">plf::polyfloat</a></div><div class="ttdoc">Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap.</div><div class="ttdef"><b>Definition</b> polyfloat.hpp:32</div></div>

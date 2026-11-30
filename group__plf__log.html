@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__log.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga39d37d0f777a93ba32640c56565e2710" id="r_ga39d37d0f777a93ba32640c56565e2710"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga39d37d0f777a93ba32640c56565e2710">plf::log</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;log_t&gt;</td></tr>
+<tr class="memitem:ga39d37d0f777a93ba32640c56565e2710" id="r_ga39d37d0f777a93ba32640c56565e2710"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga39d37d0f777a93ba32640c56565e2710">plf::log</a> = eve::functor&lt;log_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>return the natural logarithm value. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::log = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;log_t&gt;</td>
+          <td class="memname">auto plf::log = eve::functor&lt;log_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -217,37 +217,35 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(f2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(f2_t(xf)) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(f3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(f3_t(xf)) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>wd1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d1_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wd2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wd3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d3_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f1_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f2_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f3_t, 4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>wd1_t = eve::wide&lt;d1_t, 4&gt;;</div>
+<div class="line">  <span class="keyword">using </span>wd2_t = eve::wide&lt;d2_t, 4&gt;;</div>
+<div class="line">  <span class="keyword">using </span>wd3_t = eve::wide&lt;d3_t, 4&gt;;</div>
+<div class="line">  <span class="keyword">using </span>wf1_t = eve::wide&lt;f1_t, 4&gt;;</div>
+<div class="line">  <span class="keyword">using </span>wf2_t = eve::wide&lt;f2_t, 4&gt;;</div>
+<div class="line">  <span class="keyword">using </span>wf3_t = eve::wide&lt;f3_t, 4&gt;;</div>
 <div class="line"> </div>
 <div class="line">  wf1_t wxf([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -0.5f + i; });</div>
 <div class="line">  wd1_t wxd([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -0.5 + i; });</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf &quot;</span> &lt;&lt; wxf &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd &quot;</span> &lt;&lt; wxd &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxf) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wxf) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxd) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wxd) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxf) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wxf) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxd) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wxd) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">  wf2_t wxf2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(-0.5f + i); });</div>
 <div class="line">  wd2_t wxd2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d1_t(-0.5 + i); });</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf2 = &quot;</span> &lt;&lt; wxf2 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd2 = &quot;</span> &lt;&lt; wxd2 &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxf2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wxf2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxd2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wxd2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wd3_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wd3_t(wxd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wf1_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wf1_t(wxf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wf2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wf2_t(wxf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wf3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">log</a>(wf3_t(wxf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxf2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wxf2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wxd2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wxd2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wd3_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wd3_t(wxd)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wf1_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wf1_t(wxf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wf2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wf2_t(wxf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(wf3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga39d37d0f777a93ba32640c56565e2710">log</a>(wf3_t(wxf)) &lt;&lt; std::endl;</div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__eve__math__log_html_ga9b4217fd31e1641227ea37686686d31d"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__math__log.html#ga9b4217fd31e1641227ea37686686d31d">eve::log</a></div><div class="ttdeci">constexpr auto log</div></div>
 <div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
 <div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 </div><!-- fragment --> 
 </div>
 </div>

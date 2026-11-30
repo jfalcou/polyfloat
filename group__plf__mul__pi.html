@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__mul__pi.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gab8f950f821aa3dda14dc737d30564599" id="r_gab8f950f821aa3dda14dc737d30564599"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gab8f950f821aa3dda14dc737d30564599">plf::mul_pi</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;mul_pi_t&gt;</td></tr>
+<tr class="memitem:gab8f950f821aa3dda14dc737d30564599" id="r_gab8f950f821aa3dda14dc737d30564599"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gab8f950f821aa3dda14dc737d30564599">plf::mul_pi</a> = eve::functor&lt;mul_pi_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing accurately the product of the input by \(\pi\). </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::mul_pi = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;mul_pi_t&gt;</td>
+          <td class="memname">auto plf::mul_pi = eve::functor&lt;mul_pi_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -178,22 +178,21 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gab8f950f821aa3dda14dc737d30564599">mul_pi</a>(<span class="keyword">auto</span> x)                                   <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
 <div class="line"> </div>
 <div class="line">   <span class="comment">// Lanes masking</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gab8f950f821aa3dda14dc737d30564599">mul_pi</a>[<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html">eve::conditional_expr</a> <span class="keyword">auto</span> c](<span class="keyword">auto</span> x)          <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gab8f950f821aa3dda14dc737d30564599">mul_pi</a>[eve::conditional_expr <span class="keyword">auto</span> c](<span class="keyword">auto</span> x)          <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
 <div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gab8f950f821aa3dda14dc737d30564599">mul_pi</a>[logical_floating_value <span class="keyword">auto</span> m](<span class="keyword">auto</span> x)    <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
 <div class="line">}</div>
-<div class="ttc" id="aconcepteve_1_1conditional__expr_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html">eve::conditional_expr</a></div></div>
 <div class="ttc" id="agroup__plf__mul__pi_html_gab8f950f821aa3dda14dc737d30564599"><div class="ttname"><a href="#gab8f950f821aa3dda14dc737d30564599">plf::mul_pi</a></div><div class="ttdeci">constexpr auto mul_pi</div><div class="ttdef"><b>Definition</b> mul_pi.hpp:68</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html" title="eve::value">floating_value</a>.</li>
-<li><span class="tt">c</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html" title="eve::conditional_expr">Conditional expression</a> masking the operation.</li>
-<li><span class="tt">m</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1logical__value.html" title="eve::logical_value">Logical value</a> masking the operation.</li>
+<li><span class="tt">x</span>: floating_value.</li>
+<li><span class="tt">c</span>: Conditional expression masking the operation.</li>
+<li><span class="tt">m</span>: Logical value masking the operation.</li>
 </ul>
 <p><b>Return value</b></p>
 <ol type="1">
-<li>Returns the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> the input divided by 180.</li>
-<li><a class="elRef" href="https://jfalcou.github.io/eve/conditional.html" title="Conditional operations">The operation is performed conditionally</a>.</li>
+<li>Returns the elementwise the input divided by 180.</li>
+<li>The operation is performed conditionally.</li>
 </ol>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="comment">//======================================================================================================================</span></div>

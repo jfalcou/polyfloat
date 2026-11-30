@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__clamp.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gaf3b6e14fd2890b610b24438a70b5ba87" id="r_gaf3b6e14fd2890b610b24438a70b5ba87"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;clamp_t&gt;</td></tr>
+<tr class="memitem:gaf3b6e14fd2890b610b24438a70b5ba87" id="r_gaf3b6e14fd2890b610b24438a70b5ba87"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a> = eve::functor&lt;clamp_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>clamp the value between two bounds. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::clamp = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;clamp_t&gt;</td>
+          <td class="memname">auto plf::clamp = eve::functor&lt;clamp_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -174,9 +174,8 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">clamp</a>(<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> x, <a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a>,  <a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a>)  <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">clamp</a>(eve::value <span class="keyword">auto</span> x, eve::value <span class="keyword">auto</span> <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a>,  eve::value <span class="keyword">auto</span> <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a>)  <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
 <div class="line">}</div>
-<div class="ttc" id="aconcepteve_1_1value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a></div></div>
 <div class="ttc" id="agroup__plf__clamp_html_gaf3b6e14fd2890b610b24438a70b5ba87"><div class="ttname"><a href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a></div><div class="ttdeci">constexpr auto clamp</div><div class="ttdef"><b>Definition</b> clamp.hpp:72</div></div>
 <div class="ttc" id="agroup__plf__hi_html_ga85fa850c93bf943fe9e434de3552293d"><div class="ttname"><a href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">plf::hi</a></div><div class="ttdeci">constexpr auto hi</div><div class="ttdef"><b>Definition</b> parts.hpp:70</div></div>
 <div class="ttc" id="agroup__plf__lo_html_ga986719f5a39d352e01286ab52b9a54ff"><div class="ttname"><a href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">plf::lo</a></div><div class="ttdeci">constexpr auto lo</div><div class="ttdef"><b>Definition</b> parts.hpp:164</div></div>
@@ -184,10 +183,10 @@ Variables</h2></td></tr>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">x</span>: value to clamp.</li>
-<li><span class="tt"><a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a></span>, <span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html" title="eve::value">the boundary values</a> of the interval.</li>
+<li><span class="tt"><a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a></span>, <span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span>: the boundary values of the interval.</li>
 </ul>
 <p><b>Return value</b></p><ol type="1">
-<li>Each <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">element</a> of the result contains:<ul>
+<li>Each element of the result contains:<ul>
 <li><span class="tt"><a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a></span>, if <span class="tt">x</span> is less than <span class="tt"><a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a></span>.</li>
 <li><span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span>, if <span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span> is less than <span class="tt">x</span>.</li>
 <li>otherwise <span class="tt">x</span>.</li>
@@ -206,24 +205,21 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; std::setprecision(32);</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a>;</div>
 <div class="line">  <span class="keyword">using </span>dd = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wdd = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;dd, 4&gt;</a>;</div>
-<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a> <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a> = {2.0, 4.0, -10.0, 0.0};</div>
-<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a> hi = {4.0, 8.0, 0.0, 5.0};</div>
+<div class="line">  <span class="keyword">using </span>wdd = eve::wide&lt;dd, 4&gt;;</div>
+<div class="line">  eve::wide <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a> = {2.0, 4.0, -10.0, 0.0};</div>
+<div class="line">  eve::wide hi = {4.0, 8.0, 0.0, 5.0};</div>
 <div class="line">  dd x(2.0, 2.0e-25);</div>
 <div class="line">  wdd wlo(lo);</div>
 <div class="line">  wdd whi(hi);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; &lt;- x                       = &quot;</span> &lt;&lt; x &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; &lt;- lo                      = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__bitops.html#ga61fa2a64540198462d0aed12e93967a1">lo</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; &lt;- hi                      = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__bitops.html#gac36375f33a27d2122d4ca0f3a006f7b2">hi</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; &lt;- lo                      = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; &lt;- hi                      = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; &lt;- lo                      = &quot;</span> &lt;&lt; wlo &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; &lt;- hi                      = &quot;</span> &lt;&lt; whi &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; -&gt; clamp(x, wlo, whi)      = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a>(x, wlo, whi) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot; -&gt; clamp(x, lo, hi)        = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a>(x, lo, hi) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__eve__core__bitops_html_ga61fa2a64540198462d0aed12e93967a1"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__bitops.html#ga61fa2a64540198462d0aed12e93967a1">eve::lo</a></div><div class="ttdeci">constexpr auto lo</div></div>
-<div class="ttc" id="agroup__eve__core__bitops_html_gac36375f33a27d2122d4ca0f3a006f7b2"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__bitops.html#gac36375f33a27d2122d4ca0f3a006f7b2">eve::hi</a></div><div class="ttdeci">constexpr auto hi</div></div>
 <div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 </div><!-- fragment --> 
 </div>
 </div>

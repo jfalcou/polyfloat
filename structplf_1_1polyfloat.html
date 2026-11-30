@@ -144,7 +144,7 @@ $(function(){initNavTree('structplf_1_1polyfloat.html','','structplf_1_1polyfloa
 
 <p><code>#include &lt;polyfloat/types/polyfloat.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__scalar__value.html">eve::floating_scalar_value</a> Type, unsigned int N&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;eve::floating_scalar_value Type, unsigned int N&gt;<br />
 requires (N &gt; 1 &amp;&amp; N &lt;= polyfloat_implementation_defined)<br />
 class plf::polyfloat&lt; Type, N &gt;</div><p>Floating-point expansion of <span class="tt">N</span> values of type <span class="tt">Type</span>, of decreasing magnitude and without overlap. </p>
 </div><table class="memberdecls">
@@ -227,15 +227,15 @@ template&lt;concepts::polyfloat Z&gt; </td></tr>
 <tr class="memdesc:a3032325260646fe3f0832b076a2b146a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the opposite of a given poly float value. <br /></td></tr>
 <tr id="related-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Binary Operators + - == !=</div></td></tr>
 <tr class="memitem:a8dc21090f71e4797c23d3d4239557026" id="r_a8dc21090f71e4797c23d3d4239557026"><td class="memTemplParams" colspan="2"><a id="a8dc21090f71e4797c23d3d4239557026" name="a8dc21090f71e4797c23d3d4239557026"></a>
-template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
+template&lt;eve::value T1, eve::value T2&gt; </td></tr>
 <tr class="memitem:a8dc21090f71e4797c23d3d4239557026 template"><td class="memItemLeft"><a class="el" href="group__traits.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator+</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:a8dc21090f71e4797c23d3d4239557026"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sum of two poly float values. <br /></td></tr>
 <tr class="memitem:a665bbd4d727132496baa7e4a19e00ba5" id="r_a665bbd4d727132496baa7e4a19e00ba5"><td class="memTemplParams" colspan="2"><a id="a665bbd4d727132496baa7e4a19e00ba5" name="a665bbd4d727132496baa7e4a19e00ba5"></a>
-template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
+template&lt;eve::value T1, eve::value T2&gt; </td></tr>
 <tr class="memitem:a665bbd4d727132496baa7e4a19e00ba5 template"><td class="memItemLeft"><a class="el" href="group__traits.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator-</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:a665bbd4d727132496baa7e4a19e00ba5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the difference of two poly float values. <br /></td></tr>
 <tr class="memitem:ac8720871310050866ed9dbef62bc4908" id="r_ac8720871310050866ed9dbef62bc4908"><td class="memTemplParams" colspan="2"><a id="ac8720871310050866ed9dbef62bc4908" name="ac8720871310050866ed9dbef62bc4908"></a>
-template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
+template&lt;eve::value T1, eve::value T2&gt; </td></tr>
 <tr class="memitem:ac8720871310050866ed9dbef62bc4908 template"><td class="memItemLeft"><a class="el" href="group__traits.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator*</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:ac8720871310050866ed9dbef62bc4908"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the product of two poly float values. <br /></td></tr>
 <tr class="memitem:a561363de989d2101775d8b85655ea08e" id="r_a561363de989d2101775d8b85655ea08e"><td class="memTemplParams" colspan="2"><a id="a561363de989d2101775d8b85655ea08e" name="a561363de989d2101775d8b85655ea08e"></a>
@@ -248,7 +248,7 @@ template&lt;concepts::polyfloat_like T1, concepts::polyfloat_like T2&gt; </td></
 <tr class="memdesc:ac345e6a953c0ec69ee85d43be131c6c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two polyfloat_like for inequality. <br /></td></tr>
 <tr id="related-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Binary Operator /</div></td></tr>
 <tr class="memitem:a99e34a798da1443432b03f9e5e6f9b6e" id="r_a99e34a798da1443432b03f9e5e6f9b6e"><td class="memTemplParams" colspan="2"><a id="a99e34a798da1443432b03f9e5e6f9b6e" name="a99e34a798da1443432b03f9e5e6f9b6e"></a>
-template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
+template&lt;eve::value T1, eve::value T2&gt; </td></tr>
 <tr class="memitem:a99e34a798da1443432b03f9e5e6f9b6e template"><td class="memItemLeft"><a class="el" href="group__traits.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator/</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:a99e34a798da1443432b03f9e5e6f9b6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the ratio of two poly float values. <br /></td></tr>
 <tr id="related-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Deduction Guides</div></td></tr>

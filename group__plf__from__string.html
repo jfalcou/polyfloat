@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__from__string.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gacc79fcee7ef221fd2d596192be90f0f3" id="r_gacc79fcee7ef221fd2d596192be90f0f3"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;from_string_t&gt;</td></tr>
+<tr class="memitem:gacc79fcee7ef221fd2d596192be90f0f3" id="r_gacc79fcee7ef221fd2d596192be90f0f3"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> = eve::functor&lt;from_string_t&gt;</td></tr>
 <tr class="memitem:ga9a96b98b82224fbc30934b00faca9876" id="r_ga9a96b98b82224fbc30934b00faca9876"><td class="memItemLeft"><a id="ga9a96b98b82224fbc30934b00faca9876" name="ga9a96b98b82224fbc30934b00faca9876"></a>
 constexpr auto&#160;</td><td class="memItemRight"><b>plf::separator</b></td></tr>
 <tr class="memdesc:ga9a96b98b82224fbc30934b00faca9876"><td class="mdescLeft">&#160;</td><td class="mdescRight">Option of <a class="el" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> that names the character allowed between two digits, <span class="tt">'</span> by default and <span class="tt">'\0'</span> for none. <br /></td></tr>
@@ -161,7 +161,7 @@ constexpr auto&#160;</td><td class="memItemRight"><b>plf::separator</b></td></tr
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::from_string = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;from_string_t&gt;</td>
+          <td class="memname">auto plf::from_string = eve::functor&lt;from_string_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -185,11 +185,10 @@ constexpr auto&#160;</td><td class="memItemRight"><b>plf::separator</b></td></tr
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
 <div class="line">   <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, std::convertible_to&lt;std::<span class="keywordtype">string</span>_view&gt;... S&gt;</div>
-<div class="line">   T <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;T&gt;</a> target, S <span class="keyword">const</span>&amp;... s);</div>
+<div class="line">   T <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">from_string</a>(eve::as&lt;T&gt; target, S <span class="keyword">const</span>&amp;... s);</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__from__string_html_gacc79fcee7ef221fd2d596192be90f0f3"><div class="ttname"><a href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a></div><div class="ttdeci">constexpr auto from_string</div><div class="ttdef"><b>Definition</b> from_string.hpp:128</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
 </div><!-- fragment --><p>Each option is given in its own brackets, and the two combine in either order, <span class="tt"><a class="el" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[<a class="el" href="#ga9a96b98b82224fbc30934b00faca9876" title="Option of plf::from_string that names the character allowed between two digits, &#39; by default and &#39;\0&#39;...">plf::separator</a> = ' '][plf::pedantic](target, s...)</span>:</p>
 <ul>
 <li><span class="tt"><a class="el" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[<a class="el" href="#ga9a96b98b82224fbc30934b00faca9876" title="Option of plf::from_string that names the character allowed between two digits, &#39; by default and &#39;\0&#39;...">plf::separator</a> = c](target, s...)</span> reads the strings with the character <span class="tt">c</span> as their separator.</li>
@@ -197,8 +196,8 @@ constexpr auto&#160;</td><td class="memItemRight"><b>plf::separator</b></td></tr
 </ul>
 <p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">target</span>: <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;T&gt;()</span> for a result of type <span class="tt">T</span>, which is a scalar or SIMD polyfloat or real.</li>
-<li><span class="tt">s</span>: the strings to read, of types convertible to <span class="tt">std::string_view</span>. Their count is 1 or the number of lanes of <span class="tt">T</span>, N for <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T, N&gt;</span>, and another count does not compile.</li>
+<li><span class="tt">target</span>: <span class="tt">eve::as&lt;T&gt;()</span> for a result of type <span class="tt">T</span>, which is a scalar or SIMD polyfloat or real.</li>
+<li><span class="tt">s</span>: the strings to read, of types convertible to <span class="tt">std::string_view</span>. Their count is 1 or the number of lanes of <span class="tt">T</span>, N for <span class="tt">eve::wide&lt;T, N&gt;</span>, and another count does not compile.</li>
 </ul>
 <p><b>Return value</b></p>
 <p>The result is the value the string denotes. The high part is that value rounded to nearest, ties to even, and each next part is the exact rest that the previous parts leave, rounded in the same way. The parts are then normalized as by the constructor of <a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap.">plf::polyfloat</a>, which changes them at a tie of a next part and gives an infinity when their sum rounds past the largest finite value.</p>
@@ -214,12 +213,12 @@ constexpr auto&#160;</td><td class="memItemRight"><b>plf::separator</b></td></tr
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Strings read exactly into double_real_t&lt;double&gt;, printed at 32 digits.</span></div>
 <div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <span class="keyword">auto</span> tenth = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>(), <span class="stringliteral">&quot;0.1&quot;</span>);</div>
-<div class="line">  <span class="keyword">auto</span> grouped = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>(), <span class="stringliteral">&quot;3&#39;125&#39;569.000&#39;000&#39;000&#39;000&#39;1&quot;</span>);</div>
-<div class="line">  <span class="keyword">auto</span> spaced = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[<a class="code hl_variable" href="#ga9a96b98b82224fbc30934b00faca9876">plf::separator</a> = <span class="charliteral">&#39; &#39;</span>](<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>(), <span class="stringliteral">&quot;3 125 569&quot;</span>);</div>
-<div class="line">  <span class="keyword">auto</span> bad = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>(), <span class="stringliteral">&quot;0.1x&quot;</span>);</div>
-<div class="line">  <span class="keyword">auto</span> checked = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[plf::pedantic](<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;d2_t&gt;</a>(), <span class="stringliteral">&quot;0.1x&quot;</span>);</div>
-<div class="line">  <span class="keyword">auto</span> lanes = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t, 2&gt;</a>&gt;(), <span class="stringliteral">&quot;12345678901234567890123456789012&quot;</span>,</div>
+<div class="line">  <span class="keyword">auto</span> tenth = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(eve::as&lt;d2_t&gt;(), <span class="stringliteral">&quot;0.1&quot;</span>);</div>
+<div class="line">  <span class="keyword">auto</span> grouped = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(eve::as&lt;d2_t&gt;(), <span class="stringliteral">&quot;3&#39;125&#39;569.000&#39;000&#39;000&#39;000&#39;1&quot;</span>);</div>
+<div class="line">  <span class="keyword">auto</span> spaced = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[<a class="code hl_variable" href="#ga9a96b98b82224fbc30934b00faca9876">plf::separator</a> = <span class="charliteral">&#39; &#39;</span>](eve::as&lt;d2_t&gt;(), <span class="stringliteral">&quot;3 125 569&quot;</span>);</div>
+<div class="line">  <span class="keyword">auto</span> bad = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(eve::as&lt;d2_t&gt;(), <span class="stringliteral">&quot;0.1x&quot;</span>);</div>
+<div class="line">  <span class="keyword">auto</span> checked = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[plf::pedantic](eve::as&lt;d2_t&gt;(), <span class="stringliteral">&quot;0.1x&quot;</span>);</div>
+<div class="line">  <span class="keyword">auto</span> lanes = <a class="code hl_variable" href="#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(eve::as&lt;eve::wide&lt;d2_t, 2&gt;&gt;(), <span class="stringliteral">&quot;12345678901234567890123456789012&quot;</span>,</div>
 <div class="line">                                <span class="stringliteral">&quot;3.1415926535897932384626433832795&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(32);</div>
@@ -232,7 +231,6 @@ constexpr auto&#160;</td><td class="memItemRight"><b>plf::separator</b></td></tr
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__from__string_html_ga9a96b98b82224fbc30934b00faca9876"><div class="ttname"><a href="#ga9a96b98b82224fbc30934b00faca9876">plf::separator</a></div><div class="ttdeci">constexpr auto separator</div><div class="ttdoc">Option of plf::from_string that names the character allowed between two digits, &#39; by default and &#39;\0&#39;...</div><div class="ttdef"><b>Definition</b> decorators.hpp:103</div></div>
 <div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 </div><!-- fragment --> 
 </div>
 </div>

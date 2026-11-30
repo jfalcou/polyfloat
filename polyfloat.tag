@@ -4,7 +4,6 @@
     <name>plf::as_component</name>
     <filename>structplf_1_1as__component.html</filename>
     <templarg>typename T</templarg>
-    <base>eve::as&lt; typename T &gt;</base>
   </compound>
   <compound kind="struct">
     <name>plf::as_polyfloat_like</name>
@@ -5859,24 +5858,6 @@
     <filename>group__plf__zero.html</filename>
   </compound>
   <compound kind="page">
-    <name>changelog</name>
-    <title>Changelog</title>
-    <filename>changelog.html</filename>
-    <docanchor file="changelog.html" title="/__w/polyfloat/polyfloat/doc/changelog.md">md__2____w_2polyfloat_2polyfloat_2doc_2changelog</docanchor>
-  </compound>
-  <compound kind="page">
-    <name>licence</name>
-    <title>Licence</title>
-    <filename>licence.html</filename>
-    <docanchor file="licence.html" title="/__w/polyfloat/polyfloat/doc/licence.md">md__2____w_2polyfloat_2polyfloat_2doc_2licence</docanchor>
-  </compound>
-  <compound kind="page">
-    <name>setup</name>
-    <title>Installation</title>
-    <filename>setup.html</filename>
-    <docanchor file="setup.html" title="/__w/polyfloat/polyfloat/doc/setup.md">md__2____w_2polyfloat_2polyfloat_2doc_2setup</docanchor>
-  </compound>
-  <compound kind="page">
     <name>tutorial-basics</name>
     <title>Polyfloat numbers</title>
     <filename>tutorial-basics.html</filename>
@@ -5899,10 +5880,28 @@
     <docanchor file="building.html" title="/__w/polyfloat/polyfloat/doc/building.md">md__2____w_2polyfloat_2polyfloat_2doc_2building</docanchor>
   </compound>
   <compound kind="page">
+    <name>changelog</name>
+    <title>Changelog</title>
+    <filename>changelog.html</filename>
+    <docanchor file="changelog.html" title="/__w/polyfloat/polyfloat/doc/changelog.md">md__2____w_2polyfloat_2polyfloat_2doc_2changelog</docanchor>
+  </compound>
+  <compound kind="page">
     <name>implementation_precisions</name>
     <title>Precision</title>
     <filename>implementation_precisions.html</filename>
     <docanchor file="implementation_precisions.html" title="/__w/polyfloat/polyfloat/doc/implementation_precisions.md">md__2____w_2polyfloat_2polyfloat_2doc_2implementation__precisions</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>licence</name>
+    <title>Licence</title>
+    <filename>licence.html</filename>
+    <docanchor file="licence.html" title="/__w/polyfloat/polyfloat/doc/licence.md">md__2____w_2polyfloat_2polyfloat_2doc_2licence</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>setup</name>
+    <title>Installation</title>
+    <filename>setup.html</filename>
+    <docanchor file="setup.html" title="/__w/polyfloat/polyfloat/doc/setup.md">md__2____w_2polyfloat_2polyfloat_2doc_2setup</docanchor>
   </compound>
   <compound kind="page">
     <name>index</name>

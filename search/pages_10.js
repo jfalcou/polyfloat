@@ -1,8 +1,10 @@
 var searchData=
 [
-  ['setup_2',['CMake setup',['../building.html#autotoc_md19',1,'']]],
-  ['simd_20aware_20extended_20precision_20floating_20point_4',['SIMD-Aware Extended Precision Floating-Point',['../index.html',1,'']]],
-  ['simd_20registers_5',['SIMD registers',['../index.html#autotoc_md11',1,'']]],
-  ['simd_20support_6',['SIMD support',['../tutorial-simd.html',1,'']]],
-  ['support_9',['SIMD support',['../tutorial-simd.html',1,'']]]
+  ['testing_0',['Testing',['../building.html',1,'Building for Testing'],['../implementation_precisions.html#autotoc_md26',1,'Testing']]],
+  ['tests_1',['tests',['../building.html#autotoc_md20',1,'Compiling the tests'],['../building.html#autotoc_md21',1,'Running the tests']]],
+  ['the_20documentation_2',['Building the documentation',['../building.html#autotoc_md22',1,'']]],
+  ['the_20tests_3',['the tests',['../building.html#autotoc_md20',1,'Compiling the tests'],['../building.html#autotoc_md21',1,'Running the tests']]],
+  ['turns_4',['Half-turns',['../index.html#autotoc_md13',1,'']]],
+  ['tutorials_5',['Tutorials',['../setup.html#autotoc_md33',1,'']]],
+  ['types_6',['Types',['../index.html#autotoc_md14',1,'']]]
 ];

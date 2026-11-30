@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__roundscale.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga7e269986153d615f074a5497e163999a" id="r_ga7e269986153d615f074a5497e163999a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga7e269986153d615f074a5497e163999a">plf::roundscale</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;roundscale_t&gt;</td></tr>
+<tr class="memitem:ga7e269986153d615f074a5497e163999a" id="r_ga7e269986153d615f074a5497e163999a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga7e269986153d615f074a5497e163999a">plf::roundscale</a> = eve::functor&lt;roundscale_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>return the value rounded to \(n\) binary digits after the point, \(2^{-n}\mathrm{round}(2^n x)\). </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::roundscale = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;roundscale_t&gt;</td>
+          <td class="memname">auto plf::roundscale = eve::functor&lt;roundscale_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -174,7 +174,7 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">   <span class="comment">// Regular overload</span></div>
-<div class="line">   template&lt;auto S&gt; constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>(<a class="code hl_namespaceRef" href="https://jfalcou.github.io/eve/namespaceeve.html">eve</a>::floating_value auto x, eve::index_t&lt;S&gt; s)       noexcept; <span class="comment">// 1</span></div>
+<div class="line">   template&lt;auto S&gt; constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>(eve::floating_value auto x, eve::index_t&lt;S&gt; s)       noexcept; <span class="comment">// 1</span></div>
 <div class="line">   constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>(eve::floating_value auto x, eve::integral_value auto scale) noexcept; <span class="comment">// 1</span></div>
 <div class="line"> </div>
 <div class="line">   <span class="comment">// Semantic option</span></div>
@@ -184,17 +184,16 @@ Variables</h2></td></tr>
 <div class="line">   constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>[toward_zero](<span class="comment">/*any of the above overloads*/</span>) noexcept; <span class="comment">// 2</span></div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__roundscale_html_ga7e269986153d615f074a5497e163999a"><div class="ttname"><a href="#ga7e269986153d615f074a5497e163999a">plf::roundscale</a></div><div class="ttdeci">constexpr auto roundscale</div><div class="ttdef"><b>Definition</b> roundscale.hpp:83</div></div>
-<div class="ttc" id="anamespaceeve_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/namespaceeve.html">eve</a></div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html" title="eve::floating_value">real floating value</a>.</li>
+<li><span class="tt">x</span>: real floating value.</li>
 <li><span class="tt">scale</span> : int or std::integral_constant of int type limited to the range [0, 15].</li>
 </ul>
 <p><b>Return value</b></p>
 <ol type="1">
-<li>Returns the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> input rounded to <span class="tt">scale</span> binary digits after the point. By default the rounding after scaling is to the nearest integer. The call <span class="tt"><a class="el" href="#ga7e269986153d615f074a5497e163999a">roundscale(x, scale)</a></span> is equivalent to <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp</a>(<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga9494e74cb1634270c09e2b12d1ca6eb2">eve::nearest</a>(<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp(x,scale)</a>, -scale))</span></li>
-<li>with <span class="tt">o</span> denoting one of these options the call is equivalent to <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp</a>(<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga4bdec07dc764fd7a0f883f93ff293bde">eve::round</a>[o](<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp(x,scale)</a>, -scale))</span></li>
+<li>Returns the elementwise input rounded to <span class="tt">scale</span> binary digits after the point. By default the rounding after scaling is to the nearest integer. The call <span class="tt"><a class="el" href="#ga7e269986153d615f074a5497e163999a">roundscale(x, scale)</a></span> is equivalent to <span class="tt">eve::ldexp(eve::nearest(eve::ldexp(x,scale), -scale))</span></li>
+<li>with <span class="tt">o</span> denoting one of these options the call is equivalent to <span class="tt">eve::ldexp(eve::round[o](eve::ldexp(x,scale), -scale))</span></li>
 </ol>
 <h2 class="groupheader">Example </h2>
 <dl class="section attention"><dt>Attention</dt><dd>An example for this function is still to be written, as <span class="tt">doc/core/roundscale.cpp</span>. </dd></dl>

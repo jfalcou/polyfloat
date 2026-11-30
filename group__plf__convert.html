@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__convert.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga3596810b24bfc8fb774e184cf3c2787e" id="r_ga3596810b24bfc8fb774e184cf3c2787e"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga3596810b24bfc8fb774e184cf3c2787e">plf::convert</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;convert_t&gt;</td></tr>
+<tr class="memitem:ga3596810b24bfc8fb774e184cf3c2787e" id="r_ga3596810b24bfc8fb774e184cf3c2787e"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga3596810b24bfc8fb774e184cf3c2787e">plf::convert</a> = eve::functor&lt;convert_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>convert to a target type </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::convert = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;convert_t&gt;</td>
+          <td class="memname">auto plf::convert = eve::functor&lt;convert_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -174,11 +174,10 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;eve::scalar_value U&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga3596810b24bfc8fb774e184cf3c2787e">convert</a>(<span class="keyword">auto</span> x, <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;U&gt;</a> ) <span class="keyword">noexcept</span>;</div>
+<div class="line">  <span class="keyword">template</span>&lt;eve::scalar_value U&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga3596810b24bfc8fb774e184cf3c2787e">convert</a>(<span class="keyword">auto</span> x, eve::as&lt;U&gt; ) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__convert_html_ga3596810b24bfc8fb774e184cf3c2787e"><div class="ttname"><a href="#ga3596810b24bfc8fb774e184cf3c2787e">plf::convert</a></div><div class="ttdeci">constexpr auto convert</div><div class="ttdef"><b>Definition</b> convert.hpp:79</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
 </div><!-- fragment --><p><b>Parameter</b></p><ul>
 <li><span class="tt">x</span>: polyfloat like value to process.</li>
 </ul>
@@ -202,8 +201,8 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">constexpr</span> eve::width_type f4 = 4;</div>
 <div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
 <div class="line">  <span class="keyword">using </span>d3_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>w1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double, f4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>w2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t, f4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>w1_t = eve::wide&lt;double, f4&gt;;</div>
+<div class="line">  <span class="keyword">using </span>w2_t = eve::wide&lt;d2_t, f4&gt;;</div>
 <div class="line">  <span class="comment">//  using w3_t = eve::wide&lt;d3_t, f4&gt;;</span></div>
 <div class="line">  <span class="keywordtype">double</span> a1(1.0);</div>
 <div class="line">  d2_t a2(a1);</div>
@@ -221,7 +220,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keywordtype">int</span> n = 3;</div>
 <div class="line">  std::cout &lt;&lt; plf::convert(n, eve::as&lt;d2_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; plf::convert(n, eve::as&lt;d3_t&gt;()) &lt;&lt; std::endl;</div>
-<div class="line">  <span class="keyword">using </span>wint_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;int, f4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>wint_t = eve::wide&lt;int, f4&gt;;</div>
 <div class="line">  wint_t wn(1, 2, 3, 4);</div>
 <div class="line">  std::cout &lt;&lt; plf::convert(wn, eve::as&lt;d2_t&gt;()) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; plf::convert(wn, eve::as&lt;d3_t&gt;()) &lt;&lt; std::endl;</div>
@@ -231,7 +230,6 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
 <div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 </div><!-- fragment --> 
 </div>
 </div>

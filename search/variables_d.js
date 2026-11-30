@@ -1,17 +1,7 @@
 var searchData=
 [
-  ['nan_1',['nan',['../group__plf__nan.html#gab815a9e20ea8d0c215108a23413f0347',1,'plf::nan']]],
-  ['nbmantissabits_3',['nbmantissabits',['../group__plf__nbmantissabits.html#ga353f26b1179c82267a8066987951a553',1,'plf::nbmantissabits']]],
-  ['nearest_4',['nearest',['../group__plf__nearest.html#ga1c1e5e03fa7f21ea1a74311813762197',1,'plf::nearest']]],
-  ['negabsmax_5',['negabsmax',['../group__plf__negabsmax.html#ga54e69f527759113beefec446c9c8f7de',1,'plf::negabsmax']]],
-  ['negabsmin_6',['negabsmin',['../group__plf__negabsmin.html#ga519b13d3f054b319b6ef5e59eb029a47',1,'plf::negabsmin']]],
-  ['negate_7',['negate',['../group__plf__negate.html#ga0b77fce5aa260a3629bed972eee3ba39',1,'plf::negate']]],
-  ['negatenz_8',['negatenz',['../group__plf__negatenz.html#gacb0784fa93d2122cec99faf7a9760daa',1,'plf::negatenz']]],
-  ['negmaxabs_9',['negmaxabs',['../group__plf__negmaxabs.html#ga0ddb4ae3b0954209eca0c7257d166dbc',1,'plf::negmaxabs']]],
-  ['negminabs_10',['negminabs',['../group__plf__negminabs.html#gace9b23e8f34fdc09478d8901078f1bb6',1,'plf::negminabs']]],
-  ['neville_11',['neville',['../group__plf__neville.html#gada98330f63111f37aa310dcb450fb2aa',1,'plf::neville']]],
-  ['next_13',['next',['../group__plf__next.html#ga60c7f280243a468485f42421a2c06739',1,'plf::next']]],
-  ['nextafter_14',['nextafter',['../group__plf__nextafter.html#ga09f396a43b0cf65385e8a586a2b410e9',1,'plf::nextafter']]],
-  ['nextint_15',['nextint',['../group__plf__nextint.html#gaf1c232d7bc7f81fc1a42edb3c7b7cd88',1,'plf::nextint']]],
-  ['nthroot_22',['nthroot',['../group__plf__nthroot.html#ga51f47a92f62d391bf10c55c304a691da',1,'plf::nthroot']]],
+  ['one_0',['one',['../group__plf__one.html#gaf4a21d2a045aedd47efa31fcc8be1fcf',1,'plf']]],
+  ['oneminus_1',['oneminus',['../group__plf__oneminus.html#gaffe46da86ea6a171bb1de5203b24334a',1,'plf']]],
+  ['oneo_5f180_2',['oneo_180',['../group__plf__oneo__180.html#gaa48483e2def333b32d0921c7622caa11',1,'plf']]],
+  ['oneosqrteps_3',['oneosqrteps',['../group__plf__oneosqrteps.html#gaf37d435e94d94585ba4b0848c520316b',1,'plf']]]
 ];
