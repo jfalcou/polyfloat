@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-11-27 08:37:35</td>
+      <td>2026-11-30 21:15:51</td>
     </tr>
   </table>
 </div>
@@ -510,7 +510,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief Obtains the dimension of a type, the number of its parts.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief Obtains the limbs count of a type, the number of its limbs.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l60" href="#l60">60</a></td>
@@ -524,14 +524,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! If `T` satisfies plf::concepts::polyfloat, evaluates to the number of parts of a</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! If `T` satisfies plf::concepts::polyfloat, evaluates to the number of limbs of a</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l62" href="#l62">62</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! poly-float. If `T` is another product type, evaluates to the largest dimension of its elements.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! poly-float. If `T` is another product type, evaluates to the largest limbs count of its elements.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l63" href="#l63">63</a></td>
@@ -573,7 +573,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">dimension_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">limbs_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l69" href="#l69">69</a></td>
@@ -587,7 +587,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">dimension_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">implementation</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">defined</span><span class="o">*</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">limbs_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">implementation</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">defined</span><span class="o">*</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l71" href="#l71">71</a></td>
@@ -615,7 +615,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">element_type_t</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_cvref_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;::</span><span class="n">static_dimension</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eve</span><span class="o">::</span><span class="n">element_type_t</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">remove_cvref_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;::</span><span class="n">static_dimension</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l75" href="#l75">75</a></td>
@@ -629,7 +629,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">eve</span><span class="o">::</span><span class="n">as</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">eve</span><span class="o">::</span><span class="n">as</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l77" href="#l77">77</a></td>
@@ -664,14 +664,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">...</span><span class="w"> </span><span class="n">I</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">index_sequence</span><span class="o">&lt;</span><span class="n">I</span><span class="p">...</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+      <td class="src "><span class="w">  </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">...</span><span class="w"> </span><span class="n">I</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">index_sequence</span><span class="o">&lt;</span><span class="n">I</span><span class="p">...</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l82" href="#l82">82</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">kumi</span><span class="o">::</span><span class="n">element_t</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">...});</span></td>
+      <td class="src "><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">kumi</span><span class="o">::</span><span class="n">element_t</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">...});</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l83" href="#l83">83</a></td>
@@ -1098,7 +1098,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief Computes a Poly-Float type of a given dimension</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief Computes a Poly-Float type of a given limbs_v</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l144" href="#l144">144</a></td>
@@ -1112,7 +1112,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @tparam Dim Dimension of the Poly-Float to use.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @tparam Dim limbs count of the Poly-Float to use.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l146" href="#l146">146</a></td>
@@ -1154,14 +1154,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">requires</span><span class="p">(</span><span class="k">requires</span><span class="p">(</span><span class="n">Ts</span><span class="p">...</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">as_polyfloat_n</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;</span><span class="p">...}),</span><span class="w"> </span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;::</span><span class="n">type</span><span class="p">;</span><span class="w"> </span><span class="p">})</span></td>
+      <td class="src "><span class="w">  </span><span class="k">requires</span><span class="p">(</span><span class="k">requires</span><span class="p">(</span><span class="n">Ts</span><span class="p">...</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">as_polyfloat_n</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;</span><span class="p">...}),</span><span class="w"> </span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;::</span><span class="n">type</span><span class="p">;</span><span class="w"> </span><span class="p">})</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l152" href="#l152">152</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">as_polyfloat</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">as_polyfloat_n</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;</span><span class="p">...}),</span><span class="w"> </span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;</span></td>
+      <td class="src "><span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">as_polyfloat</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">as_polyfloat_n</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;</span><span class="p">...}),</span><span class="w"> </span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l153" href="#l153">153</a></td>
@@ -1308,7 +1308,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">    </span><span class="n">as_polyfloat_n_t</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="n">dimension_v</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;</span><span class="p">...}),</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Callable</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">as_component_type_t</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;&gt;</span><span class="p">()...))</span><span class="o">&gt;</span><span class="p">;</span></td>
+      <td class="src "><span class="w">    </span><span class="n">as_polyfloat_n_t</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">({</span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;</span><span class="p">...}),</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">Callable</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">as_component_type_t</span><span class="o">&lt;</span><span class="n">Ts</span><span class="o">&gt;&gt;</span><span class="p">()...))</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l174" href="#l174">174</a></td>

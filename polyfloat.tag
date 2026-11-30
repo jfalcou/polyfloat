@@ -761,13 +761,6 @@
       <arglist></arglist>
     </member>
     <member kind="variable">
-      <type>constexpr unsigned int</type>
-      <name>dimension_v</name>
-      <anchorfile>group__traits.html</anchorfile>
-      <anchor>ga846021636ff96cc73a58d2f664e7ce1f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
       <type>constexpr auto</type>
       <name>dist</name>
       <anchorfile>group__plf__dist.html</anchorfile>
@@ -1435,7 +1428,7 @@
     <member kind="variable">
       <type>constexpr auto</type>
       <name>ldexp</name>
-      <anchorfile>group__core.html</anchorfile>
+      <anchorfile>group__plf__ldexp.html</anchorfile>
       <anchor>gaaafb5f51797ebd81c0fdc1011e0275a3</anchor>
       <arglist></arglist>
     </member>
@@ -1444,6 +1437,13 @@
       <name>lerp</name>
       <anchorfile>group__plf__lerp.html</anchorfile>
       <anchor>ga8875d0b61cf3fbeeaa6ed18b29e5ca9f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr unsigned int</type>
+      <name>limbs_v</name>
+      <anchorfile>group__traits.html</anchorfile>
+      <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -1995,7 +1995,7 @@
     <member kind="variable">
       <type>constexpr auto</type>
       <name>roundscale</name>
-      <anchorfile>group__core.html</anchorfile>
+      <anchorfile>group__plf__roundscale.html</anchorfile>
       <anchor>ga7e269986153d615f074a5497e163999a</anchor>
       <arglist></arglist>
     </member>
@@ -2233,14 +2233,14 @@
     <member kind="variable">
       <type>constexpr auto</type>
       <name>ulp</name>
-      <anchorfile>group__core.html</anchorfile>
+      <anchorfile>group__plf__ulp.html</anchorfile>
       <anchor>ga74d8d2b14e149dc9b687e324a7392700</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>ulpdist</name>
-      <anchorfile>group__core.html</anchorfile>
+      <anchorfile>group__plf__ulpdist.html</anchorfile>
       <anchor>ga5bd18a9ff38290ea3898b40b5a212395</anchor>
       <arglist></arglist>
     </member>
@@ -2537,6 +2537,7 @@
     <subgroup>plf_is_pow2</subgroup>
     <subgroup>plf_is_unit</subgroup>
     <subgroup>plf_is_unordered</subgroup>
+    <subgroup>plf_ldexp</subgroup>
     <subgroup>plf_lerp</subgroup>
     <subgroup>plf_lo</subgroup>
     <subgroup>plf_mantissa</subgroup>
@@ -2572,6 +2573,7 @@
     <subgroup>plf_rem</subgroup>
     <subgroup>plf_remainder</subgroup>
     <subgroup>plf_round</subgroup>
+    <subgroup>plf_roundscale</subgroup>
     <subgroup>plf_rsqrt</subgroup>
     <subgroup>plf_sign</subgroup>
     <subgroup>plf_sign_alternate</subgroup>
@@ -2582,35 +2584,9 @@
     <subgroup>plf_sum_of_prod</subgroup>
     <subgroup>plf_sum_of_squares</subgroup>
     <subgroup>plf_trunc</subgroup>
+    <subgroup>plf_ulp</subgroup>
+    <subgroup>plf_ulpdist</subgroup>
     <subgroup>plf_variance</subgroup>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::ldexp</name>
-      <anchorfile>group__core.html</anchorfile>
-      <anchor>gaaafb5f51797ebd81c0fdc1011e0275a3</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::roundscale</name>
-      <anchorfile>group__core.html</anchorfile>
-      <anchor>ga7e269986153d615f074a5497e163999a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::ulp</name>
-      <anchorfile>group__core.html</anchorfile>
-      <anchor>ga74d8d2b14e149dc9b687e324a7392700</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::ulpdist</name>
-      <anchorfile>group__core.html</anchorfile>
-      <anchor>ga5bd18a9ff38290ea3898b40b5a212395</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>core_internal</name>
@@ -2738,9 +2714,9 @@
     </member>
     <member kind="variable">
       <type>constexpr unsigned int</type>
-      <name>plf::dimension_v</name>
+      <name>plf::limbs_v</name>
       <anchorfile>group__traits.html</anchorfile>
-      <anchor>ga846021636ff96cc73a58d2f664e7ce1f</anchor>
+      <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4457,6 +4433,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>plf_ldexp</name>
+    <title>plf::ldexp</title>
+    <filename>group__plf__ldexp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::ldexp</name>
+      <anchorfile>group__plf__ldexp.html</anchorfile>
+      <anchor>gaaafb5f51797ebd81c0fdc1011e0275a3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>plf_lerp</name>
     <title>plf::lerp</title>
     <filename>group__plf__lerp.html</filename>
@@ -5405,6 +5393,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>plf_roundscale</name>
+    <title>plf::roundscale</title>
+    <filename>group__plf__roundscale.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::roundscale</name>
+      <anchorfile>group__plf__roundscale.html</anchorfile>
+      <anchor>ga7e269986153d615f074a5497e163999a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>plf_rsqrt</name>
     <title>plf::rsqrt</title>
     <filename>group__plf__rsqrt.html</filename>
@@ -5790,6 +5790,30 @@
       <name>plf::two_split</name>
       <anchorfile>group__plf__two__split.html</anchorfile>
       <anchor>ga9086f4afc7e04d20a2a3bf8212dc677a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_ulp</name>
+    <title>plf::ulp</title>
+    <filename>group__plf__ulp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::ulp</name>
+      <anchorfile>group__plf__ulp.html</anchorfile>
+      <anchor>ga74d8d2b14e149dc9b687e324a7392700</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_ulpdist</name>
+    <title>plf::ulpdist</title>
+    <filename>group__plf__ulpdist.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::ulpdist</name>
+      <anchorfile>group__plf__ulpdist.html</anchorfile>
+      <anchor>ga5bd18a9ff38290ea3898b40b5a212395</anchor>
       <arglist></arglist>
     </member>
   </compound>

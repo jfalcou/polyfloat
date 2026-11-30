@@ -20,10 +20,11 @@ var searchData=
   ['minmag_53',['minmag',['../group__plf__minmag.html#ga3edebc887d62d202367258c76f7a1a7f',1,'plf::minmag']]],
   ['minmax_54',['minmax',['../group__plf__minmax.html#ga830c684d59f4722059bef14bb7f92da2',1,'plf::minmax']]],
   ['minus_56',['minus',['../group__plf__minus.html#gae33d4d1bd5488f7aed156cd106f4ce74',1,'plf::minus']]],
-  ['mixed_20dimensions_58',['Mixed dimensions',['../tutorial-basics.html#autotoc_md2',1,'Mixed dimensions'],['../index.html#autotoc_md10',1,'Mixed dimensions']]],
-  ['modf_59',['modf',['../group__plf__modf.html#gaf07ed2a608fc290c474c9baaa296fc76',1,'plf::modf']]],
-  ['mone_60',['mone',['../group__plf__mone.html#gafd51d660d060685287a61ceb9a0619c5',1,'plf::mone']]],
-  ['mul_61',['mul',['../group__plf__mul.html#ga856a221cd309873711b978ce55df4635',1,'plf::mul']]],
-  ['mul_5fpi_62',['mul_pi',['../group__plf__mul__pi.html#gab8f950f821aa3dda14dc737d30564599',1,'plf']]],
-  ['mzero_65',['mzero',['../group__plf__mzero.html#ga889a98f4b2269954d9c5326e07ffdd9f',1,'plf::mzero']]]
+  ['mixed_20limb_20counts_58',['Mixed limb counts',['../index.html#autotoc_md10',1,'']]],
+  ['mixed_20limbs_20count_59',['Mixed limbs count',['../tutorial-basics.html#autotoc_md2',1,'']]],
+  ['modf_60',['modf',['../group__plf__modf.html#gaf07ed2a608fc290c474c9baaa296fc76',1,'plf::modf']]],
+  ['mone_61',['mone',['../group__plf__mone.html#gafd51d660d060685287a61ceb9a0619c5',1,'plf::mone']]],
+  ['mul_62',['mul',['../group__plf__mul.html#ga856a221cd309873711b978ce55df4635',1,'plf::mul']]],
+  ['mul_5fpi_63',['mul_pi',['../group__plf__mul__pi.html#gab8f950f821aa3dda14dc737d30564599',1,'plf']]],
+  ['mzero_66',['mzero',['../group__plf__mzero.html#ga889a98f4b2269954d9c5326e07ffdd9f',1,'plf::mzero']]]
 ];

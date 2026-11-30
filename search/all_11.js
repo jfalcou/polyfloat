@@ -17,7 +17,7 @@ var searchData=
   ['representation_40',['Representation',['../implementation_precisions.html#autotoc_md23',1,'']]],
   ['reverse_5fhorner_47',['reverse_horner',['../group__plf__reverse__horner.html#gaec0903d03ecaa41fc2f06bd4d9598fbe',1,'plf::reverse_horner']]],
   ['round_56',['round',['../group__plf__round.html#ga94fa0cf071f9760d3b0ba4d9c3b86170',1,'plf::round']]],
-  ['roundscale_57',['roundscale',['../group__core.html#ga7e269986153d615f074a5497e163999a',1,'plf::roundscale']]],
+  ['roundscale_57',['roundscale',['../group__plf__roundscale.html#ga7e269986153d615f074a5497e163999a',1,'plf::roundscale']]],
   ['rsqrt_60',['rsqrt',['../group__plf__rsqrt.html#ga6b68af3438bb67d5a0ac3634a01fd610',1,'plf::rsqrt']]],
   ['running_20the_20tests_65',['Running the tests',['../building.html#autotoc_md21',1,'']]]
 ];

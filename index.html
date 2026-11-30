@@ -173,8 +173,8 @@ Precision</h2>
 <div class="ttc" id="astructplf_1_1polyfloat_html_a37f27b72ec915d2e82b346cd8ab5afb9"><div class="ttname"><a href="structplf_1_1polyfloat.html#a37f27b72ec915d2e82b346cd8ab5afb9">plf::polyfloat::noshowparts</a></div><div class="ttdeci">std::ios_base &amp; noshowparts(std::ios_base &amp;s)</div><div class="ttdoc">Makes the stream show a polyfloat as one number, the default.</div><div class="ttdef"><b>Definition</b> io.hpp:92</div></div>
 <div class="ttc" id="astructplf_1_1polyfloat_html_a5e7a983471b17e48d43ae491213b5db3"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5e7a983471b17e48d43ae491213b5db3">plf::polyfloat::showparts</a></div><div class="ttdeci">std::ios_base &amp; showparts(std::ios_base &amp;s)</div><div class="ttdoc">Makes the stream show the parts of a polyfloat, the largest first, each with the precision of the str...</div><div class="ttdef"><b>Definition</b> io.hpp:85</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
-Mixed dimensions</h2>
-<p>An operation accepts a <span class="tt">float</span> or a <span class="tt">double</span> and polyfloat values of different dimensions over the same base type. The result has the largest dimension of its operands, the missing parts being zero.</p>
+Mixed limb counts</h2>
+<p>An operation accepts a <span class="tt">float</span> or a <span class="tt">double</span> and polyfloat values of different limbs counts over the same base type. The result has the largest limbs count of its operands, the missing parts being zero.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -187,10 +187,10 @@ Mixed dimensions</h2>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> r = x + y * z;</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x + y * z = &quot;</span> &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;dimension = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__traits.html#ga846021636ff96cc73a58d2f664e7ce1f">plf::dimension_v</a>&lt;<span class="keyword">decltype</span>(r)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x + y * z   = &quot;</span> &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;limbs count = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__traits.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a>&lt;<span class="keyword">decltype</span>(r)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__traits_html_ga846021636ff96cc73a58d2f664e7ce1f"><div class="ttname"><a href="group__traits.html#ga846021636ff96cc73a58d2f664e7ce1f">plf::dimension_v</a></div><div class="ttdeci">constexpr unsigned int dimension_v</div><div class="ttdoc">Obtains the dimension of a type, the number of its parts.</div><div class="ttdef"><b>Definition</b> traits.hpp:70</div></div>
+<div class="ttc" id="agroup__traits_html_gab3b2cf411221199f5e5260e91384e515"><div class="ttname"><a href="group__traits.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a></div><div class="ttdeci">constexpr unsigned int limbs_v</div><div class="ttdoc">Obtains the limbs count of a type, the number of its limbs.</div><div class="ttdef"><b>Definition</b> traits.hpp:70</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 SIMD registers</h2>
 <p>A function takes one value or an <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></span> of values under the same name.</p>
@@ -221,7 +221,7 @@ Types</h1>
 <p><b>POLYFLOAT</b> defines two types over a base type <span class="tt">T</span>, <span class="tt">float</span> or <span class="tt">double</span>:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Dimension  </th><th class="markdownTableHeadNone">Alias of  </th></tr>
+<th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">limbs  </th><th class="markdownTableHeadNone">Alias of  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;T&gt;</span>  </td><td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap.">plf::polyfloat</a>&lt;T,2&gt;</span>  </td></tr>
 <tr class="markdownTableRowEven">
@@ -235,9 +235,9 @@ Types</h1>
 <dl class="section warning"><dt>Warning</dt><dd>A register of polyfloat values is <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap.">plf::polyfloat</a>&lt;T,N&gt;&gt;</span>. The type <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap.">plf::polyfloat</a>&lt;<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;,N&gt;</span> is not supported.</dd></dl>
 <p>Three concepts classify the operands:</p>
 <ul>
-<li><a class="el" href="conceptplf_1_1concepts_1_1polyfloat__like.html" title="Any value a POLYFLOAT function accepts: a scalar integer, a floating-point scalar or register,...">plf::concepts::polyfloat_like</a> holds for <span class="tt">float</span>, <span class="tt">double</span>, their EVE registers, and the polyfloat values, which the functions accept, except a few restricted to some dimensions,</li>
-<li><a class="el" href="conceptplf_1_1concepts_1_1polyfloat.html" title="A polyfloat_like of dimension 2 or more, which excludes the reals.">plf::concepts::polyfloat</a> holds for the values of dimension 2 or more,</li>
-<li><a class="el" href="conceptplf_1_1concepts_1_1real.html" title="A polyfloat_like of dimension one, a scalar integer or a floating-point scalar or register.">plf::concepts::real</a> holds for <span class="tt">float</span>, <span class="tt">double</span>, and their registers, of dimension 1.</li>
+<li><a class="el" href="conceptplf_1_1concepts_1_1polyfloat__like.html" title="Any value a POLYFLOAT function accepts: a scalar integer, a floating-point scalar or register,...">plf::concepts::polyfloat_like</a> holds for <span class="tt">float</span>, <span class="tt">double</span>, their EVE registers, and the polyfloat values, which the functions accept, except a few restricted to some limbs counts,</li>
+<li><a class="el" href="conceptplf_1_1concepts_1_1polyfloat.html" title="A polyfloat_like of limbs count 2 or more, which excludes the reals.">plf::concepts::polyfloat</a> holds for the values of limbs counts 2 or more,</li>
+<li><a class="el" href="conceptplf_1_1concepts_1_1real.html" title="A polyfloat_like of limbs count one, a scalar integer or a floating-point scalar or register.">plf::concepts::real</a> holds for <span class="tt">float</span>, <span class="tt">double</span>, and their registers, of limbs count 1.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 References</h1>

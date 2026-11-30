@@ -133,8 +133,7 @@ $(function(){initNavTree('group__core.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Topics</a> &#124;
-<a href="#var-members">Variables</a>  </div>
+<a href="#groups">Topics</a>  </div>
   <div class="headertitle"><div class="title">Core functions </div></div>
 </div><!--header-->
 <div class="contents">
@@ -316,6 +315,8 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__is__unit"><td class="mdescLeft">&#160;</td><td class="mdescRight">test the parameter for equality to \(\pm1\). <br /></td></tr>
 <tr class="memitem:plf_5Fis_5Funordered" id="r_plf_5Fis_5Funordered"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__is__unordered.html">plf::is_unordered</a></td></tr>
 <tr class="memdesc:group__plf__is__unordered"><td class="mdescLeft">&#160;</td><td class="mdescRight">return a logical true if and only if at least one parameter is NaN. <br /></td></tr>
+<tr class="memitem:plf_5Fldexp" id="r_plf_5Fldexp"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__ldexp.html">plf::ldexp</a></td></tr>
+<tr class="memdesc:group__plf__ldexp"><td class="mdescLeft">&#160;</td><td class="mdescRight">computes \(\textstyle x 2^n\). <br /></td></tr>
 <tr class="memitem:plf_5Flerp" id="r_plf_5Flerp"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__lerp.html">plf::lerp</a></td></tr>
 <tr class="memdesc:group__plf__lerp"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the linear interpolation \(x + t(y - x)\). <br /></td></tr>
 <tr class="memitem:plf_5Flo" id="r_plf_5Flo"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__lo.html">plf::lo</a></td></tr>
@@ -329,7 +330,7 @@ Topics</h2></td></tr>
 <tr class="memitem:plf_5Fmaxmag" id="r_plf_5Fmaxmag"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__maxmag.html">plf::maxmag</a></td></tr>
 <tr class="memdesc:group__plf__maxmag"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the value having the maximum of the absolute values. <br /></td></tr>
 <tr class="memitem:plf_5Fmd" id="r_plf_5Fmd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__md.html">plf::md</a></td></tr>
-<tr class="memdesc:group__plf__md"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the second part of a value, the low part in dimension 2 and the middle one in dimension 3. <br /></td></tr>
+<tr class="memdesc:group__plf__md"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the second part of a value, the low part in limbs count 2 and the middle one in limbs count 3. <br /></td></tr>
 <tr class="memitem:plf_5Fmin" id="r_plf_5Fmin"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__min.html">plf::min</a></td></tr>
 <tr class="memdesc:group__plf__min"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the minimum value. <br /></td></tr>
 <tr class="memitem:plf_5Fminabs" id="r_plf_5Fminabs"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__minabs.html">plf::minabs</a></td></tr>
@@ -386,6 +387,8 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__remainder"><td class="mdescLeft">&#160;</td><td class="mdescRight">return \(x - n y\), where \(n\) is \(x/y\) rounded to the nearest integer, as <span class="tt">std::remainder</span>. <br /></td></tr>
 <tr class="memitem:plf_5Fround" id="r_plf_5Fround"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__round.html">plf::round</a></td></tr>
 <tr class="memdesc:group__plf__round"><td class="mdescLeft">&#160;</td><td class="mdescRight">rounds a value, to nearest unless an option says otherwise. <br /></td></tr>
+<tr class="memitem:plf_5Froundscale" id="r_plf_5Froundscale"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__roundscale.html">plf::roundscale</a></td></tr>
+<tr class="memdesc:group__plf__roundscale"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the value rounded to \(n\) binary digits after the point, \(2^{-n}\mathrm{round}(2^n x)\). <br /></td></tr>
 <tr class="memitem:plf_5Frsqrt" id="r_plf_5Frsqrt"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__rsqrt.html">plf::rsqrt</a></td></tr>
 <tr class="memdesc:group__plf__rsqrt"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the inverse square root value. <br /></td></tr>
 <tr class="memitem:plf_5Fsign" id="r_plf_5Fsign"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__sign.html">plf::sign</a></td></tr>
@@ -406,278 +409,18 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__sum__of__squares"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the sum of squares of the vector components. <br /></td></tr>
 <tr class="memitem:plf_5Ftrunc" id="r_plf_5Ftrunc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__trunc.html">plf::trunc</a></td></tr>
 <tr class="memdesc:group__plf__trunc"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the truncated toward zero value. <br /></td></tr>
+<tr class="memitem:plf_5Fulp" id="r_plf_5Fulp"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__ulp.html">plf::ulp</a></td></tr>
+<tr class="memdesc:group__plf__ulp"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the effective unit in the last place of the value. <br /></td></tr>
+<tr class="memitem:plf_5Fulpdist" id="r_plf_5Fulpdist"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__ulpdist.html">plf::ulpdist</a></td></tr>
+<tr class="memdesc:group__plf__ulpdist"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the distance between the values in effective units in the last place. <br /></td></tr>
 <tr class="memitem:plf_5Fvariance" id="r_plf_5Fvariance"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__variance.html">plf::variance</a></td></tr>
 <tr class="memdesc:group__plf__variance"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the variance of the parameters. <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:gaaafb5f51797ebd81c0fdc1011e0275a3" id="r_gaaafb5f51797ebd81c0fdc1011e0275a3"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaaafb5f51797ebd81c0fdc1011e0275a3">plf::ldexp</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;ldexp_t&gt;</td></tr>
-<tr class="memdesc:gaaafb5f51797ebd81c0fdc1011e0275a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">computes \(\textstyle x 2^n\).  <br /></td></tr>
-<tr class="memitem:ga7e269986153d615f074a5497e163999a" id="r_ga7e269986153d615f074a5497e163999a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga7e269986153d615f074a5497e163999a">plf::roundscale</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;roundscale_t&gt;</td></tr>
-<tr class="memdesc:ga7e269986153d615f074a5497e163999a"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the value rounded to \(n\) binary digits after the point, \(2^{-n}\mathrm{round}(2^n x)\).  <br /></td></tr>
-<tr class="memitem:ga74d8d2b14e149dc9b687e324a7392700" id="r_ga74d8d2b14e149dc9b687e324a7392700"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga74d8d2b14e149dc9b687e324a7392700">plf::ulp</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;ulp_t&gt;</td></tr>
-<tr class="memdesc:ga74d8d2b14e149dc9b687e324a7392700"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the unit in the last place of the value.  <br /></td></tr>
-<tr class="memitem:ga5bd18a9ff38290ea3898b40b5a212395" id="r_ga5bd18a9ff38290ea3898b40b5a212395"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga5bd18a9ff38290ea3898b40b5a212395">plf::ulpdist</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;ulpdist_t&gt;</td></tr>
-<tr class="memdesc:ga5bd18a9ff38290ea3898b40b5a212395"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the distance between the values in units in the last place.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Arithmetic, rounding, comparison, and classification of polyfloat values. </p>
-<p>The core functions involve no transcendental computation, except <a class="el" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a> and <a class="el" href="group__plf__rsqrt.html#ga6b68af3438bb67d5a0ac3634a01fd610">plf::rsqrt</a>.</p>
-<dl class="section note"><dt>Note</dt><dd>The predicates of one argument and the comparisons to zero, except <a class="el" href="group__plf__is__even.html#gabfa4b5248f0e3f16859f471e7445a0ec">plf::is_even</a>, <a class="el" href="group__plf__is__odd.html#ga455e06a0df2a0068637f251becfbb944">plf::is_odd</a>, and <a class="el" href="group__plf__is__flint.html#ga72a296047ea9f24dc1438e3a1161e58b">plf::is_flint</a>, test the high part alone, and are faster than the predicates of two arguments.</dd></dl>
-</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="gaaafb5f51797ebd81c0fdc1011e0275a3" name="gaaafb5f51797ebd81c0fdc1011e0275a3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaaafb5f51797ebd81c0fdc1011e0275a3">&#9670;&#160;</a></span>ldexp</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto plf::ldexp = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;ldexp_t&gt;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/module/core/ldexp.hpp&gt;</code></p>
-
-<p>computes \(\textstyle x 2^n\). </p>
-<h2 class="groupheader">Header file </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/module/module/core.hpp&gt;</span></div>
-</div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
-<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespaceRef" href="https://jfalcou.github.io/eve/namespaceeve.html">eve</a></div>
-<div class="line">{</div>
-<div class="line">   <span class="comment">// Regular overload</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaaafb5f51797ebd81c0fdc1011e0275a3">ldexp</a>(floating_value <span class="keyword">auto</span> x, integral_value N)                           <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
-<div class="line"> </div>
-<div class="line">   <span class="comment">// Lanes masking</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaaafb5f51797ebd81c0fdc1011e0275a3">ldexp</a>[conditional_expr <span class="keyword">auto</span> c](floating_value <span class="keyword">auto</span> x), integral_value N) <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaaafb5f51797ebd81c0fdc1011e0275a3">ldexp</a>[logical_value <span class="keyword">auto</span> m](floating_value <span class="keyword">auto</span> x, integral_value N)     <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
-<div class="line"> </div>
-<div class="line">   <span class="comment">// Semantic options</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaaafb5f51797ebd81c0fdc1011e0275a3">ldexp</a>[pedantic](floating_value <span class="keyword">auto</span> x, integral_value N)                   <span class="keyword">noexcept</span>; <span class="comment">// 3</span></div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__core_html_gaaafb5f51797ebd81c0fdc1011e0275a3"><div class="ttname"><a href="#gaaafb5f51797ebd81c0fdc1011e0275a3">plf::ldexp</a></div><div class="ttdeci">constexpr auto ldexp</div><div class="ttdoc">computes .</div><div class="ttdef"><b>Definition</b> ldexp.hpp:89</div></div>
-<div class="ttc" id="anamespaceeve_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/namespaceeve.html">eve</a></div></div>
-</div><!-- fragment --><p><b>Parameters</b></p>
-<ul>
-<li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html" title="eve::value">value</a>.</li>
-<li><span class="tt">c</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html" title="eve::conditional_expr">Conditional expression</a> masking the operation.</li>
-<li><span class="tt">n</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1integral__value.html" title="eve::integral_value">integral value argument</a>.</li>
-<li><span class="tt">m</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1logical__value.html" title="eve::logical_value">Logical value</a> masking the operation.</li>
-</ul>
-<p><b>Return value</b></p>
-<ol type="1">
-<li>The value of \(\textstyle x 2^n\) is returned.</li>
-<li><a class="elRef" href="https://jfalcou.github.io/eve/conditional.html" title="Conditional operations">The operation is performed conditionnaly</a>.</li>
-<li>Takes extra care to handling limit values.<ul>
-<li>If <span class="tt">x</span> is \(\pm0\), it is returned, unmodified.</li>
-<li>If <span class="tt">x</span> is \(\pm\infty\), it is returned, unmodified.</li>
-<li>If <span class="tt">n</span> is 0, then <span class="tt">x</span> is returned, unmodified.</li>
-<li>If <span class="tt">x</span> is NaN, NaN is returned.</li>
-</ul>
-</li>
-</ol>
-<h2 class="groupheader">External references </h2>
-<ul>
-<li><a href="https://en.cppreference.com/w/cpp/numeric/math/ldexp">C++ standard reference</a></li>
-</ul>
-<h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/wide.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;eve/module/math.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">auto</span> myldexp(<span class="keyword">auto</span> a, <span class="keywordtype">int</span> n)</div>
-<div class="line">{</div>
-<div class="line">  <span class="keywordflow">return</span> a * <a class="code hl_variable" href="group__plf__exp2n.html#ga9c7c797f076bcdb2062d2bd3205bb325">plf::exp2n</a>(n, <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(a));</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
-<div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaaafb5f51797ebd81c0fdc1011e0275a3">plf::ldexp</a>;</div>
-<div class="line">  <span class="keyword">auto</span> f = -1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(-1.3);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.0, -1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(-1.0, 1.0e-10, -1.0e-300);</div>
-<div class="line">  std::setprecision(48);</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c  &quot;</span> &lt;&lt; c &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ldexp(f, 2) &quot;</span> &lt;&lt; ldexp(f, 2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ldexp(a, 2) &quot;</span> &lt;&lt; ldexp(a, 2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ldexp(b, 2) &quot;</span> &lt;&lt; ldexp(b, 2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ldexp(c, 2) &quot;</span> &lt;&lt; ldexp(c, 2) &lt;&lt; std::endl;</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;myldexp(f, 2) &quot;</span> &lt;&lt; myldexp(f, 2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;myldexp(a, 2) &quot;</span> &lt;&lt; myldexp(a, 2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;myldexp(b, 2) &quot;</span> &lt;&lt; myldexp(b, 2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;myldexp(c, 2) &quot;</span> &lt;&lt; myldexp(c, 2) &lt;&lt; std::endl;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>pf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt;;</div>
-<div class="line">  <span class="keyword">using </span>pf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 2&gt;</a>&gt;;</div>
-<div class="line">  pf2_t wb(b);</div>
-<div class="line">  pf3_t wc(c);</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb      &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wc      &quot;</span> &lt;&lt; wc &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ldexp(wb) &quot;</span> &lt;&lt; ldexp(wb, 2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ldexp(wc) &quot;</span> &lt;&lt; ldexp(wc, 2) &lt;&lt; std::endl;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__plf__exp2n_html_ga9c7c797f076bcdb2062d2bd3205bb325"><div class="ttname"><a href="group__plf__exp2n.html#ga9c7c797f076bcdb2062d2bd3205bb325">plf::exp2n</a></div><div class="ttdeci">constexpr auto exp2n</div><div class="ttdef"><b>Definition</b> exp2n.hpp:85</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces dimension 2 from one value.</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ga7e269986153d615f074a5497e163999a" name="ga7e269986153d615f074a5497e163999a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga7e269986153d615f074a5497e163999a">&#9670;&#160;</a></span>roundscale</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto plf::roundscale = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;roundscale_t&gt;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/module/core/roundscale.hpp&gt;</code></p>
-
-<p>return the value rounded to \(n\) binary digits after the point, \(2^{-n}\mathrm{round}(2^n x)\). </p>
-<h2 class="groupheader">Header file </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;polyfloat/module/core/roundscale.hpp&gt;</span></div>
-</div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
-<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
-<div class="line">   <span class="comment">// Regular overload</span></div>
-<div class="line">   template&lt;auto S&gt; constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>(<a class="code hl_namespaceRef" href="https://jfalcou.github.io/eve/namespaceeve.html">eve</a>::floating_value auto x, eve::index_t&lt;S&gt; s)       noexcept; <span class="comment">// 1</span></div>
-<div class="line">   constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>(eve::floating_value auto x, eve::integral_value auto scale) noexcept; <span class="comment">// 1</span></div>
-<div class="line"> </div>
-<div class="line">   <span class="comment">// Semantic option</span></div>
-<div class="line">   constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>[downward](<span class="comment">/*any of the above overloads*/</span>)    noexcept; <span class="comment">// 2</span></div>
-<div class="line">   constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>[upward](<span class="comment">/*any of the above overloads*/</span>)      noexcept; <span class="comment">// 2</span></div>
-<div class="line">   constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>[to_nearest](<span class="comment">/*any of the above overloads*/</span>)  noexcept; <span class="comment">// 2</span></div>
-<div class="line">   constexpr auto <a class="code hl_variable" href="#ga7e269986153d615f074a5497e163999a">roundscale</a>[toward_zero](<span class="comment">/*any of the above overloads*/</span>) noexcept; <span class="comment">// 2</span></div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__core_html_ga7e269986153d615f074a5497e163999a"><div class="ttname"><a href="#ga7e269986153d615f074a5497e163999a">plf::roundscale</a></div><div class="ttdeci">constexpr auto roundscale</div><div class="ttdoc">return the value rounded to  binary digits after the point, .</div><div class="ttdef"><b>Definition</b> roundscale.hpp:82</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
-</div><!-- fragment --><p><b>Parameters</b></p>
-<ul>
-<li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html" title="eve::floating_value">real floating value</a>.</li>
-<li><span class="tt">scale</span> : int or std::integral_constant of int type limited to the range [0, 15].</li>
-</ul>
-<p><b>Return value</b></p>
-<ol type="1">
-<li>Returns the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> input rounded to <span class="tt">scale</span> binary digits after the point. By default the rounding after scaling is to the nearest integer. The call <span class="tt"><a class="el" href="#ga7e269986153d615f074a5497e163999a" title="return the value rounded to  binary digits after the point, .">roundscale(x, scale)</a></span> is equivalent to <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp</a>(<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga9494e74cb1634270c09e2b12d1ca6eb2">eve::nearest</a>(<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp(x,scale)</a>, -scale))</span></li>
-<li>with <span class="tt">o</span> denoting one of these options the call is equivalent to <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp</a>(<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga4bdec07dc764fd7a0f883f93ff293bde">eve::round</a>[o](<a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga9d262f5be47d761c18d548c04cda7c8f">eve::ldexp(x,scale)</a>, -scale))</span></li>
-</ol>
-<h2 class="groupheader">Example </h2>
-<dl class="section attention"><dt>Attention</dt><dd>An example for this function is still to be written, as <span class="tt">doc/core/roundscale.cpp</span>. </dd></dl>
-
-</div>
-</div>
-<a id="ga74d8d2b14e149dc9b687e324a7392700" name="ga74d8d2b14e149dc9b687e324a7392700"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga74d8d2b14e149dc9b687e324a7392700">&#9670;&#160;</a></span>ulp</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto plf::ulp = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;ulp_t&gt;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/module/core/ulp.hpp&gt;</code></p>
-
-<p>return the unit in the last place of the value. </p>
-<h2 class="groupheader">Header file </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;polyfloat/module/core/ulp.hpp&gt;</span></div>
-</div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
-<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
-<div class="line">{</div>
-<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga74d8d2b14e149dc9b687e324a7392700">ulp</a>(T z) <span class="keyword">noexcept</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__core_html_ga74d8d2b14e149dc9b687e324a7392700"><div class="ttname"><a href="#ga74d8d2b14e149dc9b687e324a7392700">plf::ulp</a></div><div class="ttdeci">constexpr auto ulp</div><div class="ttdoc">return the unit in the last place of the value.</div><div class="ttdef"><b>Definition</b> ulp.hpp:64</div></div>
-</div><!-- fragment --><p><b>Parameters</b></p>
-<ul>
-<li><span class="tt">z</span>: Value to process.</li>
-</ul>
-<p><b>Return value</b></p>
-<p>Returns the unit in the last place of <span class="tt">z</span>.</p>
-<h2 class="groupheader">Example </h2>
-<dl class="section attention"><dt>Attention</dt><dd>An example for this function is still to be written, as <span class="tt">doc/core/ulp.cpp</span>. </dd></dl>
-
-</div>
-</div>
-<a id="ga5bd18a9ff38290ea3898b40b5a212395" name="ga5bd18a9ff38290ea3898b40b5a212395"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga5bd18a9ff38290ea3898b40b5a212395">&#9670;&#160;</a></span>ulpdist</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">auto plf::ulpdist = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;ulpdist_t&gt;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/module/core/ulpdist.hpp&gt;</code></p>
-
-<p>return the distance between the values in units in the last place. </p>
-<h2 class="groupheader">Header file </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;polyfloat/module/core/ulpdist.hpp&gt;</span></div>
-</div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
-<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
-<div class="line">{</div>
-<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T1, concepts::poly<span class="keywordtype">float</span>_like T2&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga5bd18a9ff38290ea3898b40b5a212395">ulpdist</a>(T1 z1, T2 z2) <span class="keyword">noexcept</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__core_html_ga5bd18a9ff38290ea3898b40b5a212395"><div class="ttname"><a href="#ga5bd18a9ff38290ea3898b40b5a212395">plf::ulpdist</a></div><div class="ttdeci">constexpr auto ulpdist</div><div class="ttdoc">return the distance between the values in units in the last place.</div><div class="ttdef"><b>Definition</b> ulpdist.hpp:66</div></div>
-</div><!-- fragment --><p><b>Parameters</b></p>
-<ul>
-<li><span class="tt">z1</span>, <span class="tt">z2</span>: values to compare.</li>
-</ul>
-<p><b>Return value</b></p>
-<p>Returns the distance between <span class="tt">z1</span> and <span class="tt">z2</span> in units in the last place.</p>
-<h2 class="groupheader">Example </h2>
-<dl class="section attention"><dt>Attention</dt><dd>An example for this function is still to be written, as <span class="tt">doc/core/ulpdist.cpp</span>. </dd></dl>
-
-</div>
-</div>
-</div><!-- contents -->
+<p>The core functions involve only arithmetic computations. <a class="el" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a> and <a class="el" href="group__plf__rsqrt.html#ga6b68af3438bb67d5a0ac3634a01fd610">plf::rsqrt</a> are computed using newton-Raphson iterations.</p>
+<dl class="section note"><dt>Note</dt><dd>The predicates of one argument, except <a class="el" href="group__plf__is__even.html#gabfa4b5248f0e3f16859f471e7445a0ec">plf::is_even</a>, <a class="el" href="group__plf__is__odd.html#ga455e06a0df2a0068637f251becfbb944">plf::is_odd</a>, and <a class="el" href="group__plf__is__flint.html#ga72a296047ea9f24dc1438e3a1161e58b">plf::is_flint</a>, only test the high part, and are faster than the predicates of two arguments. </dd></dl>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->
