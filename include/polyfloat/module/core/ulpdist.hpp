@@ -78,7 +78,6 @@ namespace plf::_
   template<typename Z0, typename Z1, eve::callable_options O>
   constexpr auto ulpdist_(POLYFLOAT_DELAY(), O const&, Z0 const& z0, Z1 const& z1) noexcept
   {
-    using r_t = as_polyfloat_like_t<Z0, Z1>;
     auto diff = plf::if_else(plf::is_equal[eve::numeric](z0, z1), plf::zero, plf::abs(z0 - z1));
     auto [mi, ma] = plf::minmax(plf::abs(z0), plf::abs(z1));
     auto ref = plf::if_else(plf::is_eqz(diff), plf::one(eve::as(ma)), plf::if_else(plf::is_eqz(mi), ma, mi));
