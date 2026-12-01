@@ -79,16 +79,10 @@ namespace plf::_
   constexpr auto ulpdist_(POLYFLOAT_DELAY(), O const&, Z0 const& z0, Z1 const& z1) noexcept
   {
     using r_t = as_polyfloat_like_t<Z0, Z1>;
-    auto diff = plf::abs(z0 - z1);
+    auto diff = plf::if_else(plf::is_equal[eve::numeric](z0, z1), plf::zero, plf::abs(z0 - z1));
     auto [mi, ma] = plf::minmax(plf::abs(z0), plf::abs(z1));
     auto ref = plf::if_else(plf::is_eqz(diff), plf::one(eve::as(ma)), plf::if_else(plf::is_eqz(mi), ma, mi));
     auto pu = diff / plf::ulp(ref);
     return hi(pu);
-    //     using u_t = eve::underlying_type_t<as_component_type_t<r_t>>;
-    //     auto [m1, e1] = frexp(z0);
-    //     auto [m2, e2] = frexp(z1);
-    //     auto expo = -max(e1, e2);
-    //     auto e = abs(if_else(e1 == e2, m1 - m2, ldexp(z0, expo) - ldexp(z1, expo)));
-    //     return if_else((is_nan(z0) && is_nan(z1)) || (z0 == z1), eve::zero, e * inveps(eve::as<u_t>()));
   }
 }

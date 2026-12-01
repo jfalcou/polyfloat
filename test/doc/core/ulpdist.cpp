@@ -32,6 +32,9 @@ int main()
   std::cout << "ulpdist(as<f3_t>(1), 1+plf::eps(eve::as<f3_t>())) = " << ulpdist(f3_t(1), 1 + plf::eps(eve::as<f3_t>()))
             << std::endl;
 
-  //   eve::wide <d2_t, 4> a(1, 2, 3, 4);
-  //   std::cout << "ulpdist(a) = " << ulpdist(a) << std::endl;
+  eve::wide<d2_t, 4> a(1, 2, 3, 4);
+  eve::wide<d2_t, 4> b(a + plf::eps(eve::as(a)));
+  std::cout << "ulpdist(a, b) = " << ulpdist(a, b) << std::endl;
+
+  std::cout << "ulpdist(inf, inf) = " << ulpdist(plf::inf(eve::as(a)), plf::inf(eve::as(a))) << std::endl;
 }
