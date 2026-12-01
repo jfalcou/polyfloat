@@ -176,4 +176,5 @@
 #include <polyfloat/module/core/two_fma_approx.hpp>
 #include <polyfloat/module/core/two_prod.hpp>
 #include <polyfloat/module/core/two_split.hpp>
+#include <polyfloat/module/core/ulp.hpp>
 #include <polyfloat/module/core/variance.hpp>
