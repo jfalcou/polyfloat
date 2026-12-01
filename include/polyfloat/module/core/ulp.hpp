@@ -12,7 +12,6 @@
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
 #include <polyfloat/module/core/is_nez.hpp>
-#include <polyfloat/types/decorators.hpp>
 
 namespace plf
 {

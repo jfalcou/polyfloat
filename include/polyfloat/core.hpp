@@ -177,4 +177,5 @@
 #include <polyfloat/module/core/two_prod.hpp>
 #include <polyfloat/module/core/two_split.hpp>
 #include <polyfloat/module/core/ulp.hpp>
+#include <polyfloat/module/core/ulpdist.hpp>
 #include <polyfloat/module/core/variance.hpp>
