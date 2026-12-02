@@ -23,12 +23,12 @@ namespace plf
       if constexpr (limbs_v<T> == 2)
       {
         auto mnbts = -plf::effective_mantissa_bits(eve::as<u_t>());
-        return plf::_::from_pair(vlm, eve::ldexp(vlm, mnbts));
+        return plf::_::from_pair(vlm, eve::ldexp(vlm, mnbts - 1));
       }
       else if constexpr (limbs_v<T> == 3)
       {
         auto mnbts = -plf::effective_mantissa_bits(eve::as<u_t>());
-        return plf::_::from_triple(vlm, eve::ldexp(vlm, mnbts), eve::ldexp(vlm, 2 * mnbts - 1));
+        return plf::_::from_triple(vlm, eve::ldexp(vlm, mnbts - 1), eve::ldexp(vlm, 2 * mnbts - 2));
       }
     }
 
