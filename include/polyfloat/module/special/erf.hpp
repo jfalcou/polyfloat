@@ -10,14 +10,13 @@
 #include <polyfloat/details/callable.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
+#include <polyfloat/details/hz_device.hpp>
 #include <type_traits>
-#include <polyfloat/module/math/atan2.hpp>
 
 namespace plf
 {
 
-  template<typename Options>
-  struct erf_t : plf::elementwise_callable<erf_t, eve::erf_t, Options, raw_option, pedantic_option>
+  template<typename Options> struct erf_t : eve::elementwise_callable<erf_t, Options, raw_option, pedantic_option>
   {
     template<concepts::polyfloat_like Z> POLYFLOAT_ABI constexpr Z operator()(Z z) const noexcept
     {
@@ -82,7 +81,7 @@ namespace plf
   //!   @groupheader{Example}
   //!   @godbolt{doc/special/erf.cpp}
   //================================================================================================
-  inline constexpr auto erf = functor<erf_t>;
+  inline constexpr auto erf = eve::functor<erf_t>;
   //================================================================================================
   //! @}
   //================================================================================================
@@ -90,20 +89,55 @@ namespace plf
 
 namespace plf::_
 {
-  template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const& o, T a0) noexcept
+  template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
-    using elt_t = element_type_t<T>;
-    if constexpr (O::contains(raw))
+    auto xneg = plf::is_negative(xx);
+    auto x = plf::abs(xx);
+    std::cout << "x " << x << std::endl;
+    auto r = plf::if_else(plf::is_nan(x), plf::nan, plf::zero(plf::as(x)));
+    auto less_26_6 = x < 26.6;
+    r = plf::if_else(less_26_6, r, one(as(r)));
+    auto notdone = less_26_6;
+    auto emx2 = plf::exp(-plf::sqr(x));
+    auto const one_over_sqrt_pi = plf::rsqrt(pi(eve::as(x)));
+
+    auto br_small = [one_over_sqrt_pi, emx2](auto x) {
+      int n = 1;
+      auto x2 = plf::sqr(x);
+      auto term = x;
+      auto sum = term;
+      auto const epsi = plf::eps(eve::as(x));
+      while (true)
+      {
+        n += n + 1;
+        term *= (2 * x2) / T(n);
+        sum += term;
+        if (eve::all(term < sum * epsi)) break;
+      }
+      return 2 * one_over_sqrt_pi * emx2 * sum;
+    };
+
+    auto br_great = [one_over_sqrt_pi, emx2](auto a) {
+      using u_t = eve::underlying_type_t<T>;
+      auto cf = a;
+      for (int k = 45; k >= 1; --k)
+      {
+        auto a_k = k * eve::half(eve::as<u_t>());
+        cf = a + a_k / cf;
+      }
+
+      auto r = (one_over_sqrt_pi * emx2) / cf;
+      return plf::oneminus(r);
+    };
+
+    if (eve::any(notdone))
     {
-      return eve::tanh[o](a0 * elt_t(1.282549830161864));
-    }
-    else if constexpr (O::contains(fast))
-    {
-      return tanh[o](elt_t(1.128379167095513) * eve::fam(a0, a0, elt_t(9.107984824505425e-02) * sqr(a0)));
-    }
-    else
-    {
+      notdone = plf::next_interval(br_small, notdone, hi(x) <= 4.5, r, x);
+      if (eve::any(notdone))
+      {
+        plf::last_interval(br_great, notdone, r, x);
+      }
+      return plf::if_else(xneg, -r, r);
     }
   }
-
 }
