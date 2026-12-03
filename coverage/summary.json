@@ -20,9 +20,9 @@
             "branch_percent": 100.0,
             "branch_total": 4,
             "filename": "include/polyfloat/details/callable.hpp",
-            "function_covered": 1818,
+            "function_covered": 1820,
             "function_percent": 96.4,
-            "function_total": 1886,
+            "function_total": 1888,
             "line_covered": 6,
             "line_percent": 100.0,
             "line_total": 6
@@ -416,9 +416,9 @@
             "branch_percent": 100.0,
             "branch_total": 3,
             "filename": "include/polyfloat/module/core/constants/valmax.hpp",
-            "function_covered": 4,
+            "function_covered": 8,
             "function_percent": 100.0,
-            "function_total": 4,
+            "function_total": 8,
             "line_covered": 8,
             "line_percent": 100.0,
             "line_total": 8
@@ -1700,9 +1700,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/parts.hpp",
-            "function_covered": 118,
+            "function_covered": 122,
             "function_percent": 100.0,
-            "function_total": 118,
+            "function_total": 122,
             "line_covered": 8,
             "line_percent": 100.0,
             "line_total": 8
@@ -3232,9 +3232,9 @@
             "line_total": 5
         }
     ],
-    "function_covered": 13534,
+    "function_covered": 13544,
     "function_percent": 97.6,
-    "function_total": 13865,
+    "function_total": 13875,
     "gcovr/summary_format_version": "0.6",
     "line_covered": 3040,
     "line_percent": 98.9,

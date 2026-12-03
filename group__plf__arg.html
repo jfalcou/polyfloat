@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__arg.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga071efd467f1094e602acecb0896fd63c" id="r_ga071efd467f1094e602acecb0896fd63c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga071efd467f1094e602acecb0896fd63c">plf::arg</a> = eve::functor&lt;arg_t&gt;</td></tr>
+<tr class="memitem:ga071efd467f1094e602acecb0896fd63c" id="r_ga071efd467f1094e602acecb0896fd63c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga071efd467f1094e602acecb0896fd63c">plf::arg</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;arg_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>return the phase angle, in radians. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::arg = eve::functor&lt;arg_t&gt;</td>
+          <td class="memname">auto plf::arg = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;arg_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -175,18 +175,22 @@ Variables</h2></td></tr>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
 <div class="line">   <span class="comment">// Regular overload</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(eve::floating_value <span class="keyword">auto</span> x)                  <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> <span class="keyword">auto</span> x)                  <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
 <div class="line"> </div>
 <div class="line">   <span class="comment">// Lanes masking</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[eve::conditional_expr <span class="keyword">auto</span> c](eve::value <span class="keyword">auto</span> x)  <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[eve::logical_value <span class="keyword">auto</span> m](eve::value <span class="keyword">auto</span> x)     <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html">eve::conditional_expr</a> <span class="keyword">auto</span> c](<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> x)  <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1logical__value.html">eve::logical_value</a> <span class="keyword">auto</span> m](<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> x)     <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
 <div class="line"> </div>
 <div class="line">   <span class="comment">// Semantic option</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[pedantic](eve::floating_value <span class="keyword">auto</span> x)        <span class="keyword">noexcept</span>; <span class="comment">// 3</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[rad](eve::floating_value <span class="keyword">auto</span> x)             <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[deg](eve::floating_value <span class="keyword">auto</span> x)             <span class="keyword">noexcept</span>; <span class="comment">// 4</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[radpi](eve::floating_value <span class="keyword">auto</span> x)           <span class="keyword">noexcept</span>; <span class="comment">// 5</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[pedantic](<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> <span class="keyword">auto</span> x)        <span class="keyword">noexcept</span>; <span class="comment">// 3</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[rad](<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> <span class="keyword">auto</span> x)             <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[deg](<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> <span class="keyword">auto</span> x)             <span class="keyword">noexcept</span>; <span class="comment">// 4</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>[radpi](<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> <span class="keyword">auto</span> x)           <span class="keyword">noexcept</span>; <span class="comment">// 5</span></div>
 <div class="line">}</div>
+<div class="ttc" id="aconcepteve_1_1conditional__expr_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html">eve::conditional_expr</a></div></div>
+<div class="ttc" id="aconcepteve_1_1floating__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a></div></div>
+<div class="ttc" id="aconcepteve_1_1logical__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1logical__value.html">eve::logical_value</a></div></div>
+<div class="ttc" id="aconcepteve_1_1value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a></div></div>
 <div class="ttc" id="agroup__plf__arg_html_ga071efd467f1094e602acecb0896fd63c"><div class="ttname"><a href="#ga071efd467f1094e602acecb0896fd63c">plf::arg</a></div><div class="ttdeci">constexpr auto arg</div><div class="ttdef"><b>Definition</b> arg.hpp:92</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
@@ -195,8 +199,8 @@ Variables</h2></td></tr>
 </ul>
 <p><b>Return value</b></p>
 <ol type="1">
-<li>Returns elementwise the phase angle (in radians) of the input (0 or \(\pi\)) depending of the bit of sign of the input</li>
-<li>The operation is performed conditionally.</li>
+<li>Returns <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> the phase angle (in radians) of the input (0 or \(\pi\)) depending of the bit of sign of the input</li>
+<li><a class="elRef" href="https://jfalcou.github.io/eve/conditional.html" title="Conditional operations">The operation is performed conditionally</a>.</li>
 <li>If the entry is <span class="tt">NaN</span> the result is <span class="tt">NaN</span>.</li>
 <li>Result in degrees</li>
 <li>Result in \(\pi\) multiples</li>
@@ -239,35 +243,37 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(f2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(f2_t(xf)) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(f3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(f3_t(xf)) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>wd1_t = eve::wide&lt;d1_t, 4&gt;;</div>
-<div class="line">  <span class="keyword">using </span>wd2_t = eve::wide&lt;d2_t, 4&gt;;</div>
-<div class="line">  <span class="keyword">using </span>wd3_t = eve::wide&lt;d3_t, 4&gt;;</div>
-<div class="line">  <span class="keyword">using </span>wf1_t = eve::wide&lt;f1_t, 4&gt;;</div>
-<div class="line">  <span class="keyword">using </span>wf2_t = eve::wide&lt;f2_t, 4&gt;;</div>
-<div class="line">  <span class="keyword">using </span>wf3_t = eve::wide&lt;f3_t, 4&gt;;</div>
+<div class="line">  <span class="keyword">using </span>wd1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d1_t, 4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>wd2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t, 4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>wd3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d3_t, 4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>wf1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f1_t, 4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>wf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f2_t, 4&gt;</a>;</div>
+<div class="line">  <span class="keyword">using </span>wf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f3_t, 4&gt;</a>;</div>
 <div class="line"> </div>
 <div class="line">  wf1_t wxf([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -0.5f + i; });</div>
 <div class="line">  wd1_t wxd([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -0.5 + i; });</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf &quot;</span> &lt;&lt; wxf &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd &quot;</span> &lt;&lt; wxd &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxf) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wxf) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxd) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wxd) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxf) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wxf) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxd) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wxd) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">  wf2_t wxf2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(-0.5f + i); });</div>
 <div class="line">  wd2_t wxd2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d1_t(-0.5 + i); });</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf2 = &quot;</span> &lt;&lt; wxf2 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd2 = &quot;</span> &lt;&lt; wxd2 &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxf2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wxf2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxd2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wxd2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wd3_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wd3_t(wxd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wf1_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wf1_t(wxf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wf2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wf2_t(wxf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wf3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga071efd467f1094e602acecb0896fd63c">arg</a>(wf3_t(wxf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxf2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wxf2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wxd2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wxd2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wd3_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wd3_t(wxd)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wf1_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wf1_t(wxf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wf2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wf2_t(wxf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;arg(wf3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">arg</a>(wf3_t(wxf)) &lt;&lt; std::endl;</div>
 <div class="line">};</div>
+<div class="ttc" id="agroup__eve__math__trig_html_ga8d23db8b1e967b99e1425ac6dac47a25"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__math__trig.html#ga8d23db8b1e967b99e1425ac6dac47a25">eve::arg</a></div><div class="ttdeci">constexpr auto arg</div></div>
 <div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
 <div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
+<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 </div><!-- fragment --> 
 </div>
 </div>

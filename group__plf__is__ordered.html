@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__is__ordered.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga7c90ae517c18bab6325f49cce61f4edf" id="r_ga7c90ae517c18bab6325f49cce61f4edf"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga7c90ae517c18bab6325f49cce61f4edf">plf::is_ordered</a> = eve::functor&lt;is_ordered_t&gt;</td></tr>
+<tr class="memitem:ga7c90ae517c18bab6325f49cce61f4edf" id="r_ga7c90ae517c18bab6325f49cce61f4edf"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga7c90ae517c18bab6325f49cce61f4edf">plf::is_ordered</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;is_ordered_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>return a logical true if and only if no parameter is NaN. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::is_ordered = eve::functor&lt;is_ordered_t&gt;</td>
+          <td class="memname">auto plf::is_ordered = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;is_ordered_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -193,7 +193,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga7c90ae517c18bab6325f49cce61f4edf">plf::is_ordered</a>;</div>
-<div class="line">  <span class="keyword">auto</span> f = eve::nan(eve::as&lt;double&gt;());</div>
+<div class="line">  <span class="keyword">auto</span> f = <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga34b67924fa53bec83dfc96b51bd8fe56">eve::nan</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>());</div>
 <div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.3);</div>
 <div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(f, 1.0e-300);</div>
 <div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.0, 1.0e-300, 0.0);</div>
@@ -213,8 +213,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ordered(a, b) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga7c90ae517c18bab6325f49cce61f4edf">is_ordered</a>(a, b) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ordered(b, c) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga7c90ae517c18bab6325f49cce61f4edf">is_ordered</a>(b, c) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>pf3_t = eve::wide&lt;plf::polyfloat&lt;double, 3&gt;&gt;;</div>
-<div class="line">  <span class="keyword">using </span>pf2_t = eve::wide&lt;plf::polyfloat&lt;double, 2&gt;&gt;;</div>
+<div class="line">  <span class="keyword">using </span>pf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt;;</div>
+<div class="line">  <span class="keyword">using </span>pf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 2&gt;</a>&gt;;</div>
 <div class="line">  pf2_t wb(b);</div>
 <div class="line">  pf3_t wc(c);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb          &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
@@ -224,6 +224,9 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ordered(wc, wb) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga7c90ae517c18bab6325f49cce61f4edf">is_ordered</a>(wc, wb) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_ordered(wc, wb) &quot;</span> &lt;&lt; (wc &lt; wb) &lt;&lt; std::endl;</div>
 <div class="line">}</div>
+<div class="ttc" id="agroup__eve__core__constants_html_ga34b67924fa53bec83dfc96b51bd8fe56"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga34b67924fa53bec83dfc96b51bd8fe56">eve::nan</a></div><div class="ttdeci">constexpr auto nan</div></div>
+<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
+<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 <div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces limbs count 2 from one value.</div></div>
 </div><!-- fragment --> 
 </div>

@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__heaviside.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gaacc157e51d44695e50b1e1af7643abc0" id="r_gaacc157e51d44695e50b1e1af7643abc0"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaacc157e51d44695e50b1e1af7643abc0">plf::heaviside</a> = eve::functor&lt;heaviside_t&gt;</td></tr>
+<tr class="memitem:gaacc157e51d44695e50b1e1af7643abc0" id="r_gaacc157e51d44695e50b1e1af7643abc0"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaacc157e51d44695e50b1e1af7643abc0">plf::heaviside</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;heaviside_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>return 1 or 0 according to strict positiveness of the input value. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::heaviside = eve::functor&lt;heaviside_t&gt;</td>
+          <td class="memname">auto plf::heaviside = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;heaviside_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -175,9 +175,10 @@ Variables</h2></td></tr>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
 <div class="line">   <span class="comment">// Regular overload</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(eve::value <span class="keyword">auto</span> x)                                            <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(eve::value <span class="keyword">auto</span> x, <span class="keyword">auto</span> s)                                    <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> x)                                            <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> x, <span class="keyword">auto</span> s)                                    <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
 <div class="line">}</div>
+<div class="ttc" id="aconcepteve_1_1value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a></div></div>
 <div class="ttc" id="agroup__plf__heaviside_html_gaacc157e51d44695e50b1e1af7643abc0"><div class="ttname"><a href="#gaacc157e51d44695e50b1e1af7643abc0">plf::heaviside</a></div><div class="ttdeci">constexpr auto heaviside</div><div class="ttdef"><b>Definition</b> heaviside.hpp:77</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
@@ -186,12 +187,12 @@ Variables</h2></td></tr>
 <li><span class="tt">s</span>: shift.</li>
 </ul>
 <p><b>Return value</b></p><ol type="1">
-<li>Each element of the result contains:<ul>
+<li>Each <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">element</a> of the result contains:<ul>
 <li><span class="tt">0</span>, if <span class="tt">x</span> is less or equal to zero.</li>
 <li><span class="tt">1</span> otherwise.</li>
 </ul>
 </li>
-<li>Each element of the result contains:<ul>
+<li>Each <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">element</a> of the result contains:<ul>
 <li><span class="tt">0</span>, if <span class="tt">x</span> is less or equal to <span class="tt">s</span> (default to zero).</li>
 <li><span class="tt">1</span> otherwise.</li>
 </ul>
@@ -222,8 +223,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;heaviside(b) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(b) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;heaviside(c) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(c) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>pf3_t = eve::wide&lt;plf::polyfloat&lt;double, 3&gt;&gt;;</div>
-<div class="line">  <span class="keyword">using </span>pf2_t = eve::wide&lt;plf::polyfloat&lt;double, 2&gt;&gt;;</div>
+<div class="line">  <span class="keyword">using </span>pf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt;;</div>
+<div class="line">  <span class="keyword">using </span>pf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 2&gt;</a>&gt;;</div>
 <div class="line">  pf2_t wb(b);</div>
 <div class="line">  pf3_t wc(c);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb      &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
@@ -233,6 +234,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;heaviside(wb, wc) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(wb, wc) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;heaviside(wc, wb) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaacc157e51d44695e50b1e1af7643abc0">heaviside</a>(wc, wb) &lt;&lt; std::endl;</div>
 <div class="line">}</div>
+<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 <div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces limbs count 2 from one value.</div></div>
 </div><!-- fragment --> 
 </div>

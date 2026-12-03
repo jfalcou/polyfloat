@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__sqrt__2.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga4242d1daac24e1aa6e29ce62d230d171" id="r_ga4242d1daac24e1aa6e29ce62d230d171"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a> = eve::functor&lt;sqrt_2_t&gt;</td></tr>
+<tr class="memitem:ga4242d1daac24e1aa6e29ce62d230d171" id="r_ga4242d1daac24e1aa6e29ce62d230d171"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;sqrt_2_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>return the sqrt of 2. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::sqrt_2 = eve::functor&lt;sqrt_2_t&gt;</td>
+          <td class="memname">auto plf::sqrt_2 = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;sqrt_2_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -174,13 +174,14 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
-<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">sqrt_2</a>(eve::as&lt;T&gt; z) <span class="keyword">noexcept</span>;</div>
+<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;T&gt;</a> z) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__sqrt__2_html_ga4242d1daac24e1aa6e29ce62d230d171"><div class="ttname"><a href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a></div><div class="ttdeci">constexpr auto sqrt_2</div><div class="ttdef"><b>Definition</b> sqrt_2.hpp:79</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
+<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">z</span>: Type wrapper of the type of the constant.</li>
+<li><span class="tt">z</span>: <a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html" title="eve::as">Type wrapper</a> of the type of the constant.</li>
 </ul>
 <p><b>Return value</b></p>
 <p>Returns the sqrt of 2.</p>
@@ -201,14 +202,14 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">    std::cout &lt;&lt; std::hexfloat &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected 0x1.6a09e667f3bcdp+0&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t1_t())) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t1_t())) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected 0x1.6a09e667f3bcc908b2fb1366ea8p+0&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t2_t())) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t2_t())) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected 0x1.6a09e667f3bcc908b2fb1366ea957d3e3adec175p+0&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t3_t())) &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t1_t()))) &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t2_t()))) &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t3_t()))) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t3_t())) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t1_t()))) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t2_t()))) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t3_t()))) &lt;&lt; std::endl;</div>
 <div class="line">  }</div>
 <div class="line"> </div>
 <div class="line">  {</div>
@@ -218,14 +219,14 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">    std::cout &lt;&lt; std::hexfloat &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected 0x1.6a09e6p+0&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t1_t())) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t1_t())) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected 0x1.6a09e667f3bdp+0&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t2_t())) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t2_t())) &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;expected 0x1.6a09e667f3bcc908b3p+0&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t3_t())) &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t1_t()))) &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t2_t()))) &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(eve::as(t3_t()))) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt_2   &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t3_t())) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t1_t()))) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t2_t()))) &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(<a class="code hl_variable" href="#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(t3_t()))) &lt;&lt; std::endl;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__sqr_html_gac72a278d06c43be14dce2cfbd8e67bdf"><div class="ttname"><a href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a></div><div class="ttdeci">constexpr auto sqr</div><div class="ttdef"><b>Definition</b> sqr.hpp:66</div></div>

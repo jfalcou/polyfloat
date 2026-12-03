@@ -138,15 +138,15 @@ $(function(){initNavTree('group__plf__two__prod.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Computes the elementwise pair of the rounded product of two values and its rounding error, with an fma.  
+<p>Computes the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> pair of the rounded product of two values and its rounding error, with an fma.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gae8d597dabc4dc057e3110c0a89afe8f3" id="r_gae8d597dabc4dc057e3110c0a89afe8f3"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gae8d597dabc4dc057e3110c0a89afe8f3">plf::two_prod</a> = eve::functor&lt;two_prod_t&gt;</td></tr>
+<tr class="memitem:gae8d597dabc4dc057e3110c0a89afe8f3" id="r_gae8d597dabc4dc057e3110c0a89afe8f3"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gae8d597dabc4dc057e3110c0a89afe8f3">plf::two_prod</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;two_prod_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Computes the elementwise pair of the rounded product of two values and its rounding error, with an fma. </p>
+<div class="textblock"><p>Computes the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> pair of the rounded product of two values and its rounding error, with an fma. </p>
 </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gae8d597dabc4dc057e3110c0a89afe8f3" name="gae8d597dabc4dc057e3110c0a89afe8f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gae8d597dabc4dc057e3110c0a89afe8f3">&#9670;&#160;</a></span>two_prod</h2>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::two_prod = eve::functor&lt;two_prod_t&gt;</td>
+          <td class="memname">auto plf::two_prod = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;two_prod_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -210,13 +210,14 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;s  &quot;</span> &lt;&lt; s &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;e  &quot;</span> &lt;&lt; e &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  eve::wide&lt;double&gt; wx([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 1.0 / (3.0 + i); });</div>
-<div class="line">  eve::wide&lt;double&gt; wz(z);</div>
+<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a> wx([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 1.0 / (3.0 + i); });</div>
+<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a> wz(z);</div>
 <div class="line">  <span class="keyword">auto</span> [ws, we] = two_prod(wx, wz);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wx  &quot;</span> &lt;&lt; wx &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ws  &quot;</span> &lt;&lt; ws &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;we  &quot;</span> &lt;&lt; we &lt;&lt; std::endl;</div>
 <div class="line">}</div>
+<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 </div><!-- fragment --> 
 </div>
 </div>

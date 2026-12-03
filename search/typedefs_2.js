@@ -1,4 +1,3 @@
 var searchData=
 [
-  ['triple_5freal_5ft_0',['triple_real_t',['../group__types.html#ga3150408863a87ad5a78978ea1eebf102',1,'plf']]]
 ];

@@ -143,7 +143,7 @@ $(function(){initNavTree('group__plf__valmin.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:gafce94c0fcb7990527f77886c832f2d7b" id="r_gafce94c0fcb7990527f77886c832f2d7b"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a> = eve::functor&lt;valmin_t&gt;</td></tr>
+<tr class="memitem:gafce94c0fcb7990527f77886c832f2d7b" id="r_gafce94c0fcb7990527f77886c832f2d7b"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;valmin_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>the lowest finite value of the type, the opposite of <a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>. </p>
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::valmin = eve::functor&lt;valmin_t&gt;</td>
+          <td class="memname">auto plf::valmin = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;valmin_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -174,13 +174,14 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
-<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">valmin</a>(eve::as&lt;T&gt; z) <span class="keyword">noexcept</span>;</div>
+<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">valmin</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;T&gt;</a> z) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__valmin_html_gafce94c0fcb7990527f77886c832f2d7b"><div class="ttname"><a href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a></div><div class="ttdeci">constexpr auto valmin</div><div class="ttdef"><b>Definition</b> valmin.hpp:78</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
+<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">z</span> : Type wrapper instance embedding the type of the constant.</li>
+<li><span class="tt">z</span> : <a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html" title="eve::as">Type wrapper</a> instance embedding the type of the constant.</li>
 </ul>
 <p><b>Return value</b></p>
 <p>Returns the lowest finite value of the type of the constant.</p>
@@ -197,9 +198,9 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">plf::lo</a>;</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="group__plf__md.html#ga0745f202e4af71621d3f5e84e37c6abe">plf::md</a>;</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(16);</div>
-<div class="line">  <span class="keyword">auto</span> mxfl1 = <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a>(eve::as&lt;double&gt;());</div>
-<div class="line">  <span class="keyword">auto</span> mxfl2 = <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a>(eve::as&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 2&gt;</a>&gt;());</div>
-<div class="line">  <span class="keyword">auto</span> mxfl3 = <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a>(eve::as&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 3&gt;</a>&gt;());</div>
+<div class="line">  <span class="keyword">auto</span> mxfl1 = <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>());</div>
+<div class="line">  <span class="keyword">auto</span> mxfl2 = <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 2&gt;</a>&gt;());</div>
+<div class="line">  <span class="keyword">auto</span> mxfl3 = <a class="code hl_variable" href="#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 3&gt;</a>&gt;());</div>
 <div class="line">  std::cout &lt;&lt; std::hexfloat &lt;&lt; <span class="stringliteral">&quot;mxfl1 &quot;</span> &lt;&lt; mxfl1 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;mxfl2 &quot;</span> &lt;&lt; mxfl2 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;mxfl3 &quot;</span> &lt;&lt; mxfl3 &lt;&lt; std::endl;</div>
