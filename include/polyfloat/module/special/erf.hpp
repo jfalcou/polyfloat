@@ -47,11 +47,8 @@ namespace plf
   //!      constexpr auto erf(floating_value auto x)                          noexcept; // 1
   //!
   //!      // Lanes masking
-  //!      // Lanes masking
-  //!      constexpr auto erf[raw](floating_value auto x)                     noexcept; // 2
-  //!      constexpr auto erf[fast](floating_value auto x)                    noexcept; // 2
-  //!      constexpr auto erf[conditional_expr auto c](floating_value auto x) noexcept; // 3
-  //!      constexpr auto erf[logical_value auto m](floating_value auto x)    noexcept; // 3
+  //!      constexpr auto erf[conditional_expr auto c](floating_value auto x) noexcept; // 2
+  //!      constexpr auto erf[logical_value auto m](floating_value auto x)    noexcept; // 2
   //!   }
   //!   @endcode
   //!
@@ -69,8 +66,7 @@ namespace plf
   //!          * If the argument is \f$\pm0\f$, \f$\pm0\f$ is returned.
   //!          * If the argument is \f$\pm\infty\f$, \f$\pm1\f$ is returned.
   //!          * If the argument is Nan, nan returned.
-  //!     2. faster computations at accuracy price, based on `atanh(erf(x))` expansion.
-  //!     3. [The operation is performed conditionally](@ref conditional).
+  //!     2. [The operation is performed conditionally](@ref conditional).
   //!
   //!  @groupheader{External references}
   //!   *  [C++ standard reference: erf](https://en.cppreference.com/w/cpp/numeric/math/erf)
@@ -89,15 +85,55 @@ namespace plf
 
 namespace plf::_
 {
+  template<typename T> struct crossover_erf
+  {
+    using u_t = eve::underlying_type_t<T>;
+    static int const lnb = plf::limbs_v<T>;
+    static bool const is_float = sizeof(u_t) == 4;
+    static int const nas =
+      (lnb == 1 ? (is_float ? 16 : 34) : (lnb == 2 ? (is_float ? 31 : 68) : ((is_float ? 47 : 103))));
+    static int const cf =
+      (lnb == 1 ? (is_float ? 15 : 34) : (lnb == 2 ? (is_float ? 45 : 68) : ((is_float ? 46 : 102))));
+    static u_t const thresh =
+      (lnb == 1 ? (is_float ? 1.65 : 2.30) : (lnb == 2 ? (is_float ? 2.15 : 3.25) : ((is_float ? 2.65 : 3.86))));
+    static u_t const ovf =
+      (lnb == 1 ? (is_float ? 3.92 : 5.96) : (lnb == 2 ? (is_float ? 5.66 : 8.53) : ((is_float ? 6.93 : 10.40))));
+  };
+
+  //   template<typename T > struct crossover_erfc
+  //   {
+  //     using u_t = eve::underlying_type_t<T>;
+  //     static const int lnb = plf::limbs_v<T>;
+  //     static const bool is_float = sizeof(u_t) == 4;
+  //     static const int nas =
+  //       lnb == 1 ? (is_float ? 18 :39) :
+  //         (lnb == 2 ? is_float ? 36 : 76) :
+  //          lnb == 3 ? is_float ? 52 : 103));
+  //     static const int cf =
+  //       lnb == 1 ? (is_float ? 18 : 39) :
+  //         (lnb == 2 ? is_float ? 35 : 76) :
+  //          lnb == 3 ? is_float ? 52 : 136));
+  //     static const u_t thresh =
+  //       lnb == 1 ? (is_float ? 1.85 : 2.65 ) :
+  //         (lnb == 2 ? is_float ? 2.5 : 3.65) :
+  //          lnb == 3 ? is_float ? 3.0 : 4.33));
+  //     static const u_t ovf =
+  //       lnb == 1 ? (is_float ? 3.92 : 5.96) :
+  //         (lnb == 2 ? is_float ? 5.66 : 8.53) :
+  //          lnb == 3 ? is_float ? 6.83 : 10.40));
+  //   };
+
   template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
+    using u_t = eve::underlying_type_t<T>;
+    constexpr int lnb = plf::limbs_v<T>;
     auto xneg = plf::is_negative(xx);
     auto x = plf::abs(xx);
-    std::cout << "x " << x << std::endl;
-    auto r = plf::if_else(plf::is_nan(x), plf::nan, plf::zero(plf::as(x)));
-    auto less_26_6 = x < 26.6;
-    r = plf::if_else(less_26_6, r, one(as(r)));
-    auto notdone = less_26_6;
+    //    std::cout << "x " << x << std::endl;
+    auto r = plf::one[plf::is_not_nan(x)](eve::as(x));
+    auto less_ovf = is_not_greater(x, crossover_erf<T>::ovf);
+    r = plf::if_else(less_ovf, r, one(as(r)));
+    auto notdone = less_ovf;
     auto emx2 = plf::exp(-plf::sqr(x));
     auto const one_over_sqrt_pi = plf::rsqrt(pi(eve::as(x)));
 
@@ -118,9 +154,8 @@ namespace plf::_
     };
 
     auto br_great = [one_over_sqrt_pi, emx2](auto a) {
-      using u_t = eve::underlying_type_t<T>;
       auto cf = a;
-      for (int k = 45; k >= 1; --k)
+      for (int k = crossover_erf<u_t>::cf; k >= 1; --k)
       {
         auto a_k = k * eve::half(eve::as<u_t>());
         cf = a + a_k / cf;
