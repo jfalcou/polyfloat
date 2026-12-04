@@ -362,5 +362,33 @@
   "peak_kib": 685480,
   "sha": "394f72c91cdbd60640312e7f482c62cdf93f0e2f",
   "units": 184
+ },
+ {
+  "branch": "main",
+  "cpu_us": 634993423,
+  "date": "2026-12-04T19:29:13Z",
+  "link_cpu_us": 10239531,
+  "link_peak_kib": 77744,
+  "links": 184,
+  "modules": {
+   "unit/api": {
+    "cpu_us": 35272685,
+    "peak_kib": 685472,
+    "units": 12
+   },
+   "unit/core": {
+    "cpu_us": 285100546,
+    "peak_kib": 685964,
+    "units": 90
+   },
+   "unit/math": {
+    "cpu_us": 314620192,
+    "peak_kib": 630172,
+    "units": 82
+   }
+  },
+  "peak_kib": 685964,
+  "sha": "8d4d84b12b0abe82a12051f184f109ea0551f8b1",
+  "units": 184
  }
 ]
