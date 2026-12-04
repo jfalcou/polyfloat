@@ -138,43 +138,38 @@ namespace plf::_
     constexpr int lnb = plf::limbs_v<T>;
     auto xneg = plf::is_negative(xx);
     auto x = plf::abs(xx);
-    //    std::cout << "x " << x << std::endl;
     auto r = plf::one[plf::is_not_nan(x)](eve::as(x));
-    auto less_ovf = is_not_greater(x, crossover_erf<T>::ovf());
+    auto less_ovf = plf::is_not_greater(x, crossover_erf<T>::ovf());
     r = plf::if_else(less_ovf, r, one(as(r)));
     auto notdone = less_ovf;
     auto emx2 = plf::exp(-plf::sqr(x));
     auto const one_over_sqrt_pi = plf::rsqrtpi(eve::as(x));
 
     auto br_small = [emx2, one_over_sqrt_pi](auto x) {
-      //      std::cout << "icitte" << std::endl;
       int n = 1;
       auto x2 = plf::sqr(x);
       auto u = 2 * x2;
       auto term = plf::one(eve::as(x));
       auto sum = term;
       auto const epsi = plf::eps(eve::as(x)) / 100;
-      std::cout << "epsi" << epsi << std::endl;
-      std::cout << " crossover_erf<T>::nas() " << crossover_erf<T>::nas() << std::endl;
       for (int n = 1; n < crossover_erf<T>::nas(); ++n)
       {
-        term = term * u / u_t(2 * n + 1);
+        term = (term * u) / u_t(2 * n + 1);
         sum += term;
         if (eve::all(term < sum * epsi)) break;
       }
-      return 2 * x * plf::rsqrtpi(eve::as(x)) * emx2 * sum;
+      return 2 * x * one_over_sqrt_pi * emx2 * sum;
     };
 
     auto br_great = [emx2, one_over_sqrt_pi](auto a) {
-      std::cout << "latte" << std::endl;
       auto cf = a;
-      for (int k = crossover_erf<u_t>::cf(); k >= 1; --k)
+      for (int k = crossover_erf<T>::cf(); k >= 1; --k)
       {
         auto a_k = k * eve::half(eve::as<u_t>());
         cf = a + a_k / cf;
       }
 
-      auto r = (plf::rsqrtpi(eve::as(a)) * emx2) / cf;
+      auto r = (one_over_sqrt_pi * emx2) / cf;
       return plf::oneminus(r);
     };
 
@@ -185,7 +180,7 @@ namespace plf::_
       {
         plf::last_interval(br_great, notdone, r, x);
       }
-      return plf::if_else(xneg, -r, r);
     }
+    return plf::if_else(xneg, -r, r);
   }
 }
