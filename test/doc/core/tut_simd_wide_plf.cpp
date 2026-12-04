@@ -3,7 +3,7 @@
 
 int main()
 {
-  // A register of double_real_t<double>, lane i holding -1 + i.
+  // Lane i of x is -1 + i.
   using d2_t = plf::double_real_t<double>;
   eve::wide<d2_t> x = [](auto i, auto) { return d2_t(-1.0 + i); };
 
@@ -11,4 +11,5 @@ int main()
   std::cout << "x       = " << x << "\n";
   std::cout << "x * x   = " << x * x << "\n";
   std::cout << "sqrt(x) = " << plf::sqrt(x) << "\n";
+  std::cout << "sum     = " << eve::reduce(x, plf::add) << "\n";
 }
