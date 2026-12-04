@@ -88,16 +88,25 @@ namespace plf::_
   template<typename T> struct crossover_erf
   {
     using u_t = eve::underlying_type_t<T>;
-    static int const lnb = plf::limbs_v<T>;
-    static bool const is_float = sizeof(u_t) == 4;
-    static int const nas =
-      (lnb == 1 ? (is_float ? 16 : 34) : (lnb == 2 ? (is_float ? 31 : 68) : ((is_float ? 47 : 103))));
-    static int const cf =
-      (lnb == 1 ? (is_float ? 15 : 34) : (lnb == 2 ? (is_float ? 45 : 68) : ((is_float ? 46 : 102))));
-    static u_t const thresh =
-      (lnb == 1 ? (is_float ? 1.65 : 2.30) : (lnb == 2 ? (is_float ? 2.15 : 3.25) : ((is_float ? 2.65 : 3.86))));
-    static u_t const ovf =
-      (lnb == 1 ? (is_float ? 3.92 : 5.96) : (lnb == 2 ? (is_float ? 5.66 : 8.53) : ((is_float ? 6.93 : 10.40))));
+    static constexpr int const lnb = plf::limbs_v<T>;
+    static constexpr bool const is_float = sizeof(u_t) == 4;
+    static int constexpr nas() noexcept
+    {
+      return (lnb == 1 ? (is_float ? 16 : 34) : (lnb == 2 ? (is_float ? 31 : 68) : ((is_float ? 47 : 103))));
+    };
+    static int constexpr cf() noexcept
+    {
+      return (lnb == 1 ? (is_float ? 15 : 34) : (lnb == 2 ? (is_float ? 45 : 68) : ((is_float ? 46 : 102))));
+    };
+    static u_t constexpr thresh() noexcept
+    {
+      return (lnb == 1 ? (is_float ? 1.65 : 2.30) : (lnb == 2 ? (is_float ? 2.15 : 3.25) : ((is_float ? 2.65 : 3.86))));
+    };
+    static u_t constexpr ovf() noexcept
+    {
+      return (lnb == 1 ? (is_float ? 3.92 : 5.96)
+                       : (lnb == 2 ? (is_float ? 5.66 : 8.53) : ((is_float ? 6.93 : 10.40))));
+    };
   };
 
   //   template<typename T > struct crossover_erfc
@@ -131,43 +140,47 @@ namespace plf::_
     auto x = plf::abs(xx);
     //    std::cout << "x " << x << std::endl;
     auto r = plf::one[plf::is_not_nan(x)](eve::as(x));
-    auto less_ovf = is_not_greater(x, crossover_erf<T>::ovf);
+    auto less_ovf = is_not_greater(x, crossover_erf<T>::ovf());
     r = plf::if_else(less_ovf, r, one(as(r)));
     auto notdone = less_ovf;
     auto emx2 = plf::exp(-plf::sqr(x));
-    auto const one_over_sqrt_pi = plf::rsqrt(pi(eve::as(x)));
+    auto const one_over_sqrt_pi = plf::rsqrtpi(eve::as(x));
 
-    auto br_small = [one_over_sqrt_pi, emx2](auto x) {
+    auto br_small = [emx2, one_over_sqrt_pi](auto x) {
+      //      std::cout << "icitte" << std::endl;
       int n = 1;
       auto x2 = plf::sqr(x);
-      auto term = x;
+      auto u = 2 * x2;
+      auto term = plf::one(eve::as(x));
       auto sum = term;
-      auto const epsi = plf::eps(eve::as(x));
-      while (true)
+      auto const epsi = plf::eps(eve::as(x)) / 100;
+      std::cout << "epsi" << epsi << std::endl;
+      std::cout << " crossover_erf<T>::nas() " << crossover_erf<T>::nas() << std::endl;
+      for (int n = 1; n < crossover_erf<T>::nas(); ++n)
       {
-        n += n + 1;
-        term *= (2 * x2) / T(n);
+        term = term * u / u_t(2 * n + 1);
         sum += term;
         if (eve::all(term < sum * epsi)) break;
       }
-      return 2 * one_over_sqrt_pi * emx2 * sum;
+      return 2 * x * plf::rsqrtpi(eve::as(x)) * emx2 * sum;
     };
 
-    auto br_great = [one_over_sqrt_pi, emx2](auto a) {
+    auto br_great = [emx2, one_over_sqrt_pi](auto a) {
+      std::cout << "latte" << std::endl;
       auto cf = a;
-      for (int k = crossover_erf<u_t>::cf; k >= 1; --k)
+      for (int k = crossover_erf<u_t>::cf(); k >= 1; --k)
       {
         auto a_k = k * eve::half(eve::as<u_t>());
         cf = a + a_k / cf;
       }
 
-      auto r = (one_over_sqrt_pi * emx2) / cf;
+      auto r = (plf::rsqrtpi(eve::as(a)) * emx2) / cf;
       return plf::oneminus(r);
     };
 
     if (eve::any(notdone))
     {
-      notdone = plf::next_interval(br_small, notdone, hi(x) <= 4.5, r, x);
+      notdone = plf::next_interval(br_small, notdone, hi(x) <= crossover_erf<T>::thresh(), r, x);
       if (eve::any(notdone))
       {
         plf::last_interval(br_great, notdone, r, x);
