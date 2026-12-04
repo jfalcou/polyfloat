@@ -29,13 +29,13 @@
 //!
 //! The constructors from values @ref tutorial-normalization "normalize" their arguments. When the
 //! arguments are not normalized, the parts of the value differ from the arguments.
+//! plf::is_normalized tests whether a value is normalized.
 //!
 //! The constructor from two values keeps their exact sum, split into two parts by the algorithm
 //! [2Sum](https://en.wikipedia.org/wiki/2Sum). The constructor from three values builds their
 //! normalized sum.
 //!
-//! plf::is_normalized tests whether a value is normalized. Below, plf::showparts makes the stream
-//! print the parts of the value:
+//! Below, plf::showparts makes the stream print the parts of the value:
 //!
 //! @godbolt{doc/core/tut_polyfloat_normalization.cpp}
 //!
