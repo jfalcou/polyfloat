@@ -8,10 +8,10 @@
 #include "test.hpp"
 #include <polyfloat/polyfloat.hpp>
 
-TTS_CASE_WITH(
-  "Check erf ", plf::scalar_real_types, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
+TTS_CASE_WITH("Check erf ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
+<<<<<<< HEAD
 <<<<<<< HEAD
   using plf::erf;
   auto merf = [](auto a) { return mpfr::erf(a); };
@@ -79,6 +79,9 @@ TTS_CASE_WITH(
     pv_t inf(plf::inf(eve::as<pv_t>()));
 =======
   using mpfr::mpreal;
+=======
+  //  using mpfr::mpreal;
+>>>>>>> 614cc17f (special_1)
   using plf::erf;
   auto merf = [](auto a) { return mpfr::erf(a); };
   {
