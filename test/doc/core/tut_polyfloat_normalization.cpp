@@ -3,7 +3,7 @@
 
 int main()
 {
-  // The second part is larger than the first: the constructor reorders and renormalizes them.
+  // The second argument is larger than the first, and the constructor normalizes the pair.
   auto z = plf::double_real_t<double>(2.123456e49, 2.4527e51);
 
   std::cout << plf::showparts;
