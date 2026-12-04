@@ -20,7 +20,9 @@ namespace plf
 
   template<typename Options> struct exp2n_t : eve::callable<exp2n_t, Options, raw_option, pedantic_option>
   {
-    template<concepts::polyfloat_like Z> POLYFLOAT_ABI constexpr Z operator()(Z n) const noexcept
+    template<concepts::polyfloat_like Z>
+    POLYFLOAT_ABI constexpr Z operator()(Z n) const noexcept
+    requires(!eve::integral_value<Z>)
     {
       return POLYFLOAT_CALL(n);
     }

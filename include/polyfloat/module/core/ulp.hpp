@@ -16,12 +16,7 @@
 namespace plf
 {
 
-  template<typename Options>
-  struct ulp_t : plf::elementwise_callable<ulp_t,
-                                           eve::ulp_t,
-                                           Options,
-                                           raw_option,
-                                           pedantic_option> //, effective_option, structural_option>
+  template<typename Options> struct ulp_t : eve::elementwise_callable<ulp_t, Options, raw_option, pedantic_option>
   {
     template<concepts::polyfloat_like Z> POLYFLOAT_ABI constexpr Z operator()(Z z) const noexcept
     {
@@ -49,8 +44,6 @@ namespace plf
   //!   namespace plf
   //!   {
   //!      template<concepts::polyfloat_like T> constexpr auto ulp(T z) noexcept;                //1
-  //!      template<concepts::polyfloat_like T> constexpr auto ulp[effective](T z) noexcept;     //1
-  //!      template<concepts::polyfloat_like T> constexpr auto ulp[structural](T z) noexcept;    //2
   //!   }
   //!   @endcode
   //!
@@ -78,22 +71,7 @@ namespace plf::_
 {
   template<typename Z, eve::callable_options O> constexpr auto ulp_(POLYFLOAT_DELAY(), O const&, Z const& z) noexcept
   {
-    //     if constexpr(O::contains(plf::structural))
-    //     {
-    //       if constexpr (limbs_v<Z> == 2)
-    //       {
-    //         auto [h, l] = z;
-    //         return if_else(is_nez(l), ulp(l), ulp(h));
-    //       }
-    //       else if constexpr (limbs_v<Z> == 3)
-    //       {
-    //         auto [h, m, l] = z;
-    //         return plf::if_else(eve::is_nez(l), eve::ulp(l), plf::if_else(eve::is_nez(m), eve::ulp(m), eve::ulp(h)));
-    //       }
-    //     }
-    //     else
-    {
-      return exp2n(exponent(hi(x) - nbmantissabits(as(z)) + 1));
-    }
+    auto n = plf::effective_mantissa_bits(as(z)) - 1;
+    return plf::exp2n(exponent(hi(z)) - n, eve::as(z));
   }
 }
