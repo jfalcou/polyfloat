@@ -130,7 +130,7 @@ namespace plf::_
     else return from_pair(hi(x), plf::zero(eve::as(hi(x))));
   }
 
-  template<typename T, eve::callable_options O> constexpr auto erfc_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto erfc_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
     if constexpr (O::contains(eve::pedantic))
     {
