@@ -91,104 +91,110 @@ namespace plf::_
     using u_t = eve::underlying_type_t<T>;
     static constexpr int const lnb = plf::limbs_v<T>;
     static constexpr bool const is_float = sizeof(u_t) == 4;
-    static int constexpr nas() noexcept
+    static int constexpr taylor_n() noexcept
     {
-      return (lnb == 1 ? (is_float ? 19 : 37) : (lnb == 2 ? (is_float ? 35 : 70) : (is_float ? 50 : 98)));
+      return (lnb == 1 ? (is_float ? 14 : 25) : (lnb == 2 ? (is_float ? 26 : 62) : (is_float ? 38 : 120)));
     };
-    static int constexpr cf() noexcept
+    static u_t constexpr x_mid() noexcept
     {
-      return (lnb == 1 ? (is_float ? 6 : 9) : (lnb == 2 ? (is_float ? 13 : 35) : (is_float ? 21 : 58)));
+      return (lnb == 1 ? (is_float ? 2.0f : 2.0) : (lnb == 2 ? (is_float ? 2.3f : 3.0) : (is_float ? 2.6f : 3.8)));
     };
-    static u_t constexpr thresh() noexcept
+    static int constexpr forwardrec_n() noexcept
     {
-      return (lnb == 1 ? (is_float ? 1.85 : 2.6) : (lnb == 2 ? (is_float ? 2.5 : 3.3) : (is_float ? 2.9 : 3.7)));
+      return (lnb == 1 ? (is_float ? 16 : 32) : (lnb == 2 ? (is_float ? 28 : 62) : (is_float ? 42 : 95)));
     };
-    static u_t constexpr ovf() noexcept
+    static u_t constexpr x_asymp() noexcept
     {
-      return (lnb == 1 ? (is_float ? 3.92 : 5.96) : (lnb == 2 ? (is_float ? 5.66 : 8.53) : (is_float ? 6.83 : 10.40)));
+      return (lnb == 1 ? (is_float ? 2.5f : 6.0) : (lnb == 2 ? (is_float ? 6.0f : 9.03) : (is_float ? 6.7f : 10.8)));
     };
-    static u_t constexpr udf() noexcept
+    static int constexpr asymp_n() noexcept
     {
-      return (lnb == 1 ? (is_float ? 9.195 : 26.543)
-                       : (lnb == 2 ? (is_float ? 8.247 : 25.842) : (is_float ? 7.177 : 25.122)));
+      return (lnb == 1 ? (is_float ? 9 : 20) : (lnb == 2 ? (is_float ? 18 : 44) : (is_float ? 26 : 66)));
     };
+    static u_t constexpr x_max() noexcept { return (is_float ? 10.06f : 27.23); };
   };
 
   template<typename T, eve::callable_options O> constexpr auto erfc_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
     using u_t = eve::underlying_type_t<T>;
-    constexpr int lnb = plf::limbs_v<T>;
     auto xneg = plf::is_negative(xx);
     auto x = plf::abs(xx);
-    auto r = plf::one[plf::is_not_nan(x)](eve::as(x));
-    auto less_ovf = plf::is_not_greater(x, crossover_erfc<T>::udf());
-    r = plf::if_else(less_ovf, r, zero(as(r)));
-    auto notdone = less_ovf;
-    auto emx2 = plf::exp(-plf::sqr(x));
-    auto const one_over_sqrt_pi = plf::rsqrtpi(eve::as(x));
-    auto const epsi = plf::eps(eve::as(x)) / 100;
+    auto r = plf::nan(eve::as(x));
+    auto notdone = is_not_nan(x);
+    auto const inv_sqrt_pi = plf::rsqrtpi(eve::as(x));
+    auto const epsi = plf::eps(eve::as(x)) * 100;
 
-    auto br_small = [emx2, one_over_sqrt_pi, epsi](auto x) {
-      std::cout << "icitte" << std::endl;
-      int n = 1;
-      auto x2 = plf::sqr(x);
-      auto u = 2 * x2;
-      auto term = plf::one(eve::as(x));
-      auto sum = term;
-      for (int n = 1; n < crossover_erfc<T>::nas(); ++n)
+    auto br_taylor = [inv_sqrt_pi](auto x) {
+      //std::cout << "taylor" << std::endl;
+      T x2 = plf::sqr(x);
+      T term = x;
+      T sum = x;
+      for (int n = 1; n <= crossover_erfc<T>::taylor_n(); ++n)
       {
-        term = (term * u) / u_t(2 * n + 1);
-        sum += term;
-        if (eve::all(hi(term) < hi(sum) * epsi)) break;
+        term = term * (2 * x2) / T(2 * n + 1);
+        sum = sum + term;
       }
-      return plf::oneminus(2 * x * one_over_sqrt_pi * emx2 * sum);
+      T erf_val = (T(2) * inv_sqrt_pi) * exp(-x2) * sum;
+      return T(1) - erf_val;
     };
 
-    auto br_great = [emx2, one_over_sqrt_pi, epsi](auto a) {
-      std::cout << "latte" << std::endl;
-      //  Régime des grandes valeurs (x > 2.0) : fraction continue paire de Laplace
-      //    évaluée via l'algorithme de Lentz modifié.
-      //
-      //    f = b_0 + a_1 / (b_1 + a_2 / (b_2 + ...))
-      //    avec :
-      //      b_0 = 0
-      //      a_1 = 1,              b_1 = x^2 + 0.5
-      //      a_k = -(k - 1)*(k - 0.5), b_k = x^2 + 2*k - 1.5   (pour k >= 2)
-      auto x2 = plf::sqr(a);
-      double const tiny = 1e-290; // Évite toute division par zéro dans Lentz
+    auto br_forwardrec = [inv_sqrt_pi](auto x) {
+      //std::cout << "forwardrec" << std::endl;
+      // Forward recurrence for x + (1/2)/(x + 1/(x + (3/2)/(x + ...)))
+      T A_prev = T(1), A_curr = x;
+      T B_prev = T(0), B_curr = T(1);
 
-      T f = T(tiny);
-      T C = f;
-      T D = T(0.0);
-
-      for (int k = 1; k < crossover_erfc<T>::cf(); ++k)
+      for (int k = 1; k <= crossover_erfc<T>::forwardrec_n(); ++k)
       {
-        double a_k = (k == 1) ? 1.0 : -(k - 1.0) * (k - 0.5);
-        T b_k = x2 + (2.0 * k - 1.5);
-
-        D = b_k + a_k * D;
-        D = plf::if_else(plf::is_eqz(D), T(tiny), D);
-
-        C = b_k + a_k / C;
-        C = plf::if_else(plf::is_eqz(C), T(tiny), D);
-
-        D = plf::rec(D);
-        T delta = C * D;
-        f = f * delta;
-
-        if (eve::all(eve::abs(eve::dec(hi(delta))) < epsi)) break;
+        T a_k = T(0.5 * k); // Exact dyadic rational (k / 2.0)
+        T A_next = x * A_curr + a_k * A_prev;
+        T B_next = x * B_curr + a_k * B_prev;
+        A_prev = A_curr;
+        A_curr = A_next;
+        B_prev = B_curr;
+        B_curr = B_next;
       }
+      // Single division at the very end: (B_M / A_M) * exp(-x^2) / sqrt(pi)
+      return (exp(-plf::sqr(x)) * inv_sqrt_pi) * (B_curr / A_curr);
+    };
 
-      auto r = (one_over_sqrt_pi * emx2) * a * f;
-      return plf::oneminus(r);
+    auto br_asymp = [inv_sqrt_pi](auto x) {
+      //std::cout << "asymp" << std::endl;
+      T inv_x = plf::rec[eve::pedantic](x);
+      T neg_t = u_t(-0.5) * plf::sqr(inv_x);
+      T term = T(1);
+      T sum = T(1);
+      for (int n = 1; n <= crossover_erfc<T>::asymp_n(); ++n)
+      {
+        term = term * neg_t * T(2 * n - 1);
+        sum = sum + term;
+      }
+      return (exp(-plf::sqr(x)) * inv_sqrt_pi * inv_x) * sum;
+    };
+
+    auto br_z_cutoff = [](auto x) {
+      //std::cout << "cutoff" << std::endl;
+      return T(0);
     };
 
     if (eve::any(notdone))
     {
-      notdone = plf::next_interval(br_small, notdone, hi(x) <= 2.0 /*crossover_erfc<T>::thresh()*/, r, x);
+      notdone = plf::next_interval(br_z_cutoff, notdone, x >= crossover_erfc<T>::x_max(), r, x);
+      //      //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_max() << std::endl;
       if (eve::any(notdone))
       {
-        plf::last_interval(br_great, notdone, r, x);
+        notdone = plf::next_interval(br_asymp, notdone, x >= crossover_erfc<T>::x_asymp(), r, x);
+        //        //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_asymp() << std::endl;
+        if (eve::any(notdone))
+        {
+          notdone = plf::next_interval(br_forwardrec, notdone, x >= crossover_erfc<T>::x_mid(), r, x);
+          //          //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_mid() << std::endl;
+          if (eve::any(notdone))
+          {
+            //            //std::cout << notdone <<  std::endl;
+            plf::last_interval(br_taylor, notdone, r, x);
+          }
+        }
       }
     }
     return plf::if_else(xneg, u_t(2) - r, r);
