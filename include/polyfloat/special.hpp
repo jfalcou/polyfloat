@@ -15,3 +15,4 @@
 
 #include <polyfloat/module/special/erf.hpp>
 #include <polyfloat/module/special/erfc.hpp>
+#include <polyfloat/module/special/erfcx.hpp>
