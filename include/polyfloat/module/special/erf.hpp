@@ -109,33 +109,9 @@ namespace plf::_
     };
   };
 
-  //   template<typename T > struct crossover_erfc
-  //   {
-  //     using u_t = eve::underlying_type_t<T>;
-  //     static const int lnb = plf::limbs_v<T>;
-  //     static const bool is_float = sizeof(u_t) == 4;
-  //     static const int nas =
-  //       lnb == 1 ? (is_float ? 18 :39) :
-  //         (lnb == 2 ? is_float ? 36 : 76) :
-  //          lnb == 3 ? is_float ? 52 : 103));
-  //     static const int cf =
-  //       lnb == 1 ? (is_float ? 18 : 39) :
-  //         (lnb == 2 ? is_float ? 35 : 76) :
-  //          lnb == 3 ? is_float ? 52 : 136));
-  //     static const u_t thresh =
-  //       lnb == 1 ? (is_float ? 1.85 : 2.65 ) :
-  //         (lnb == 2 ? is_float ? 2.5 : 3.65) :
-  //          lnb == 3 ? is_float ? 3.0 : 4.33));
-  //     static const u_t ovf =
-  //       lnb == 1 ? (is_float ? 3.92 : 5.96) :
-  //         (lnb == 2 ? is_float ? 5.66 : 8.53) :
-  //          lnb == 3 ? is_float ? 6.83 : 10.40));
-  //   };
-
   template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
     using u_t = eve::underlying_type_t<T>;
-    constexpr int lnb = plf::limbs_v<T>;
     auto xneg = plf::is_negative(xx);
     auto x = plf::abs(xx);
     auto r = plf::one[plf::is_not_nan(x)](eve::as(x));
@@ -146,7 +122,6 @@ namespace plf::_
     auto const one_over_sqrt_pi = plf::rsqrtpi(eve::as(x));
 
     auto br_small = [emx2, one_over_sqrt_pi](auto x) {
-      int n = 1;
       auto x2 = plf::sqr(x);
       auto u = 2 * x2;
       auto term = plf::one(eve::as(x));
