@@ -11,6 +11,8 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/details/hz_device.hpp>
+#include <polyfloat/types/double_real.hpp>
+#include <polyfloat/types/triple_real.hpp>
 #include <type_traits>
 
 namespace plf
@@ -114,89 +116,100 @@ namespace plf::_
     static u_t constexpr x_max() noexcept { return (is_float ? 10.06f : 27.23); };
   };
 
+  template<concepts::polyfloat U> auto narrow(U x) noexcept
+  {
+    if constexpr (plf::limbs_v<U> == 3) return plf::_::from_pair(hi(x), md(x));
+    else return hi(x);
+  }
+
+  template<concepts::polyfloat_like U>
+  auto enlarge(U x) noexcept
+  requires(plf::limbs_v<U> < 3)
+  {
+    if constexpr (plf::limbs_v<U> == 2) return from_triple(hi(x), md(x), plf::zero(eve::as(hi(x))));
+    else return from_pair(hi(x), plf::zero(eve::as(hi(x))));
+  }
+
   template<typename T, eve::callable_options O> constexpr auto erfc_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
-    using u_t = eve::underlying_type_t<T>;
-    auto xneg = plf::is_negative(xx);
-    auto x = plf::abs(xx);
-    auto r = plf::nan(eve::as(x));
-    auto notdone = is_not_nan(x);
-    auto const inv_sqrt_pi = plf::rsqrtpi(eve::as(x));
-    auto const epsi = plf::eps(eve::as(x)) * 100;
-
-    auto br_taylor = [inv_sqrt_pi](auto x) {
-      //std::cout << "taylor" << std::endl;
-      T x2 = plf::sqr(x);
-      T term = x;
-      T sum = x;
-      for (int n = 1; n <= crossover_erfc<T>::taylor_n(); ++n)
-      {
-        term = term * (2 * x2) / T(2 * n + 1);
-        sum = sum + term;
-      }
-      T erf_val = (T(2) * inv_sqrt_pi) * exp(-x2) * sum;
-      return T(1) - erf_val;
-    };
-
-    auto br_forwardrec = [inv_sqrt_pi](auto x) {
-      //std::cout << "forwardrec" << std::endl;
-      // Forward recurrence for x + (1/2)/(x + 1/(x + (3/2)/(x + ...)))
-      T A_prev = T(1), A_curr = x;
-      T B_prev = T(0), B_curr = T(1);
-
-      for (int k = 1; k <= crossover_erfc<T>::forwardrec_n(); ++k)
-      {
-        T a_k = T(0.5 * k); // Exact dyadic rational (k / 2.0)
-        T A_next = x * A_curr + a_k * A_prev;
-        T B_next = x * B_curr + a_k * B_prev;
-        A_prev = A_curr;
-        A_curr = A_next;
-        B_prev = B_curr;
-        B_curr = B_next;
-      }
-      // Single division at the very end: (B_M / A_M) * exp(-x^2) / sqrt(pi)
-      return (exp(-plf::sqr(x)) * inv_sqrt_pi) * (B_curr / A_curr);
-    };
-
-    auto br_asymp = [inv_sqrt_pi](auto x) {
-      //std::cout << "asymp" << std::endl;
-      T inv_x = plf::rec[eve::pedantic](x);
-      T neg_t = u_t(-0.5) * plf::sqr(inv_x);
-      T term = T(1);
-      T sum = T(1);
-      for (int n = 1; n <= crossover_erfc<T>::asymp_n(); ++n)
-      {
-        term = term * neg_t * T(2 * n - 1);
-        sum = sum + term;
-      }
-      return (exp(-plf::sqr(x)) * inv_sqrt_pi * inv_x) * sum;
-    };
-
-    auto br_z_cutoff = [](auto x) {
-      //std::cout << "cutoff" << std::endl;
-      return T(0);
-    };
-
-    if (eve::any(notdone))
+    if constexpr (O::contains(eve::pedantic))
     {
-      notdone = plf::next_interval(br_z_cutoff, notdone, x >= crossover_erfc<T>::x_max(), r, x);
-      //      //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_max() << std::endl;
+      return narrow(erfc(enlarge(xx)));
+    }
+    else
+    {
+      using u_t = eve::underlying_type_t<T>;
+      auto xneg = plf::is_negative(xx);
+      auto x = plf::abs(xx);
+      auto r = plf::nan(eve::as(x));
+      auto notdone = is_not_nan(x);
+      auto const inv_sqrt_pi = plf::rsqrtpi(eve::as(x));
+      auto const epsi = plf::eps(eve::as(x)) * 100;
+
+      auto br_taylor = [inv_sqrt_pi](auto x) {
+        T x2 = plf::sqr(x);
+        T term = x;
+        T sum = x;
+        for (int n = 1; n <= crossover_erfc<T>::taylor_n(); ++n)
+        {
+          term = term * (2 * x2) / T(2 * n + 1);
+          sum = sum + term;
+        }
+        T erf_val = (T(2) * inv_sqrt_pi) * exp(-x2) * sum;
+        return T(1) - erf_val;
+      };
+
+      auto br_forwardrec = [inv_sqrt_pi](auto x) {
+        // Forward recurrence for x + (1/2)/(x + 1/(x + (3/2)/(x + ...)))
+        T A_prev = T(1), A_curr = x;
+        T B_prev = T(0), B_curr = T(1);
+
+        for (int k = 1; k <= crossover_erfc<T>::forwardrec_n(); ++k)
+        {
+          T a_k = T(0.5 * k); // Exact dyadic rational (k / 2.0)
+          T A_next = x * A_curr + a_k * A_prev;
+          T B_next = x * B_curr + a_k * B_prev;
+          A_prev = A_curr;
+          A_curr = A_next;
+          B_prev = B_curr;
+          B_curr = B_next;
+        }
+        // Single division at the very end: (B_M / A_M) * exp(-x^2) / sqrt(pi)
+        return (exp(-plf::sqr(x)) * inv_sqrt_pi) * (B_curr / A_curr);
+      };
+
+      auto br_asymp = [inv_sqrt_pi](auto x) {
+        T inv_x = plf::rec[eve::pedantic](x);
+        T neg_t = u_t(-0.5) * plf::sqr(inv_x);
+        T term = T(1);
+        T sum = T(1);
+        for (int n = 1; n <= crossover_erfc<T>::asymp_n(); ++n)
+        {
+          term = term * neg_t * T(2 * n - 1);
+          sum = sum + term;
+        }
+        return (exp(-plf::sqr(x)) * inv_sqrt_pi * inv_x) * sum;
+      };
+
+      auto br_z_cutoff = []() { return T(0); };
+
       if (eve::any(notdone))
       {
-        notdone = plf::next_interval(br_asymp, notdone, x >= crossover_erfc<T>::x_asymp(), r, x);
-        //        //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_asymp() << std::endl;
+        notdone = plf::next_interval(br_z_cutoff, notdone, x >= crossover_erfc<T>::x_max(), r);
         if (eve::any(notdone))
         {
-          notdone = plf::next_interval(br_forwardrec, notdone, x >= crossover_erfc<T>::x_mid(), r, x);
-          //          //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_mid() << std::endl;
+          notdone = plf::next_interval(br_asymp, notdone, x >= crossover_erfc<T>::x_asymp(), r, x);
           if (eve::any(notdone))
           {
-            //            //std::cout << notdone <<  std::endl;
-            plf::last_interval(br_taylor, notdone, r, x);
+            notdone = plf::next_interval(br_forwardrec, notdone, x >= crossover_erfc<T>::x_mid(), r, x);
+            if (eve::any(notdone))
+            {
+              plf::last_interval(br_taylor, notdone, r, x);
+            }
           }
         }
       }
+      return plf::if_else(xneg, u_t(2) - r, r);
     }
-    return plf::if_else(xneg, u_t(2) - r, r);
   }
 }
