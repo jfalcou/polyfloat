@@ -8,7 +8,8 @@
 #include "test.hpp"
 #include <polyfloat/polyfloat.hpp>
 
-TTS_CASE_WITH("Check erf ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
+TTS_CASE_WITH(
+  "Check erf ", plf::scalar_real_types, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
 <<<<<<< HEAD
@@ -87,7 +88,11 @@ TTS_CASE_WITH("Check erf ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa(a0, a1);
-    TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 16 * tts::epsprec<pv_t>());
+    for (T i = 0; i < 10; i += 0.1)
+    {
+      pa += T(0.5);
+      TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 16 * tts::epsprec<pv_t>());
+    }
     pv_t o(T(1), T(0));
     TTS_RELATIVE_EQUAL(erf(o), tts::mpfr_exec(merf, o), tts::epsprec<pv_t>());
     pv_t z(T(0), T(0));
@@ -101,6 +106,11 @@ TTS_CASE_WITH("Check erf ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1
     TTS_EQUAL(erf(minf), -one);
     pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t pa(a0, a1, a2);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> e4f5d5bf (erfc)
     for (T i = T(0); i < plf::_::crossover_erf<pv_t>::x_mid(); i += 0.1)
     {
       pa = plf::poly<T>(i, a1, a2);
@@ -124,6 +134,14 @@ TTS_CASE_WITH("Check erf ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1
     TTS_EQUAL(plf::erf(z), z);
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 512 * tts::epsprec<pv_t>());
+=======
+
+    for (T i = 0; i < 10; i += 0.1)
+    {
+      pa += T(0.5);
+      TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 512 * tts::epsprec<pv_t>());
+    }
+>>>>>>> 6d82c31f (erfc)
     pv_t o(T(1), T(0), T(0));
     TTS_RELATIVE_EQUAL(erf(o), tts::mpfr_exec(merf, o), tts::epsprec<pv_t>());
     pv_t z(T(0), T(0), T(0));
