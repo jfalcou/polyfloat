@@ -109,7 +109,7 @@ namespace plf::_
     };
   };
 
-  template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
     using u_t = eve::underlying_type_t<T>;
     auto xneg = plf::is_negative(xx);
