@@ -77,7 +77,7 @@ namespace plf
   //!   *  [Wikipedia: Error Function](https://en.wikipedia.org/wiki/Error_function)
   //!
   //!   @groupheader{Example}
-  //!   @godbolt{doc/special/erfc.cpp}
+  //!   @godbolt_todo{doc/special/erfc.cpp}
   //================================================================================================
   inline constexpr auto erfc = eve::functor<erfc_t>;
   //================================================================================================
