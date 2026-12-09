@@ -23,7 +23,7 @@ namespace plf
   {
     template<concepts::polyfloat_like Z1, concepts::polyfloat_like Z2>
     POLYFLOAT_ABI constexpr auto operator()(Z1 z1, Z2 z2) const noexcept
-      -> decltype(plf::hi(as_polyfloat_like_t<Z1, Z2>()))
+      -> plf::as_component_type_t<decltype(Z1() + Z2())>
 
     {
       return POLYFLOAT_CALL(z1, z2);
@@ -80,10 +80,8 @@ namespace plf::_
   {
     using r_t = plf::as_polyfloat_like_t<Z0, Z1>;
     auto diff = plf::if_else(plf::is_equal[eve::numeric](z0, z1), plf::zero(eve::as<r_t>()), plf::abs(z0 - z1));
-    //    auto [mi, ma] = plf::minmax(plf::abs(z0), plf::abs(z1));
-    auto ma = plf::maxabs(z0, z1);
-    auto mi = plf::minabs(z0, z1);
-    auto ref = plf::if_else(plf::is_eqz(diff), plf::one(eve::as(ma)), plf::if_else(plf::is_eqz(mi), ma, mi));
+    auto [mi, ma] = plf::minmax(plf::abs(z0), plf::abs(z1));
+    auto ref = plf::if_else(plf::is_eqz(diff), plf::one(eve::as<r_t>()), plf::if_else(plf::is_eqz(mi), ma, mi));
     auto pu = diff / plf::ulp(ref);
     return hi(pu);
   }
