@@ -20,9 +20,9 @@
             "branch_percent": 100.0,
             "branch_total": 4,
             "filename": "include/polyfloat/details/callable.hpp",
-            "function_covered": 1820,
+            "function_covered": 1832,
             "function_percent": 96.4,
-            "function_total": 1888,
+            "function_total": 1900,
             "line_covered": 6,
             "line_percent": 100.0,
             "line_total": 6
@@ -260,9 +260,9 @@
             "branch_percent": 100.0,
             "branch_total": 1,
             "filename": "include/polyfloat/module/core/constants/effective_mantissa_bits.hpp",
-            "function_covered": 12,
+            "function_covered": 13,
             "function_percent": 100.0,
-            "function_total": 12,
+            "function_total": 13,
             "line_covered": 4,
             "line_percent": 100.0,
             "line_total": 4
@@ -620,9 +620,9 @@
             "branch_percent": 100.0,
             "branch_total": 2,
             "filename": "include/polyfloat/module/core/exp2n.hpp",
-            "function_covered": 99,
+            "function_covered": 105,
             "function_percent": 100.0,
-            "function_total": 99,
+            "function_total": 105,
             "line_covered": 24,
             "line_percent": 100.0,
             "line_total": 24
@@ -632,9 +632,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/exponent.hpp",
-            "function_covered": 48,
+            "function_covered": 51,
             "function_percent": 100.0,
-            "function_total": 48,
+            "function_total": 51,
             "line_covered": 5,
             "line_percent": 100.0,
             "line_total": 5
@@ -884,12 +884,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/is_equal.hpp",
-            "function_covered": 64,
+            "function_covered": 79,
             "function_percent": 100.0,
-            "function_total": 64,
-            "line_covered": 6,
+            "function_total": 79,
+            "line_covered": 7,
             "line_percent": 100.0,
-            "line_total": 6
+            "line_total": 7
         },
         {
             "branch_covered": 0,
@@ -1508,9 +1508,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/minmax.hpp",
-            "function_covered": 36,
+            "function_covered": 39,
             "function_percent": 100.0,
-            "function_total": 36,
+            "function_total": 39,
             "line_covered": 9,
             "line_percent": 100.0,
             "line_total": 9
@@ -2042,6 +2042,30 @@
             "line_covered": 10,
             "line_percent": 100.0,
             "line_total": 10
+        },
+        {
+            "branch_covered": 0,
+            "branch_percent": null,
+            "branch_total": 0,
+            "filename": "include/polyfloat/module/core/ulp.hpp",
+            "function_covered": 21,
+            "function_percent": 100.0,
+            "function_total": 21,
+            "line_covered": 6,
+            "line_percent": 100.0,
+            "line_total": 6
+        },
+        {
+            "branch_covered": 0,
+            "branch_percent": null,
+            "branch_total": 0,
+            "filename": "include/polyfloat/module/core/ulpdist.hpp",
+            "function_covered": 17,
+            "function_percent": 100.0,
+            "function_total": 17,
+            "line_covered": 9,
+            "line_percent": 100.0,
+            "line_total": 9
         },
         {
             "branch_covered": 0,
@@ -3232,12 +3256,12 @@
             "line_total": 5
         }
     ],
-    "function_covered": 13544,
+    "function_covered": 13622,
     "function_percent": 97.6,
-    "function_total": 13875,
+    "function_total": 13953,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 3040,
+    "line_covered": 3056,
     "line_percent": 98.9,
-    "line_total": 3073,
+    "line_total": 3089,
     "root": "../../.."
 }
