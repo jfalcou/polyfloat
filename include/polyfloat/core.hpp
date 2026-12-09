@@ -122,8 +122,6 @@
 #include <polyfloat/module/core/is_unit.hpp>
 #include <polyfloat/module/core/is_unordered.hpp>
 #include <polyfloat/module/core/ldexp.hpp>
-#include <polyfloat/module/core/lentz_a.hpp>
-#include <polyfloat/module/core/lentz_b.hpp>
 #include <polyfloat/module/core/lerp.hpp>
 #include <polyfloat/module/core/mantissa.hpp>
 #include <polyfloat/module/core/max.hpp>
