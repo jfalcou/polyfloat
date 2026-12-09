@@ -13,6 +13,7 @@
 #include <polyfloat/details/hz_device.hpp>
 #include <polyfloat/types/double_real.hpp>
 #include <polyfloat/types/triple_real.hpp>
+#include <polyfloat/types/narrow_enlarge.hpp>
 #include <type_traits>
 
 namespace plf
@@ -116,20 +117,6 @@ namespace plf::_
     };
     static u_t constexpr x_max() noexcept { return (is_float ? 10.06f : 27.23); };
   };
-
-  template<concepts::polyfloat U> auto narrow(U x) noexcept
-  {
-    if constexpr (plf::limbs_v<U> == 3) return plf::_::from_pair(hi(x), md(x));
-    else return hi(x);
-  }
-
-  template<concepts::polyfloat_like U>
-  auto enlarge(U x) noexcept
-  requires(plf::limbs_v<U> < 3)
-  {
-    if constexpr (plf::limbs_v<U> == 2) return from_triple(hi(x), md(x), plf::zero(eve::as(hi(x))));
-    else return from_pair(hi(x), plf::zero(eve::as(hi(x))));
-  }
 
   template<typename T, eve::callable_options O> constexpr auto erfc_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {

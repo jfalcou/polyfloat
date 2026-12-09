@@ -11,6 +11,9 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/details/hz_device.hpp>
+#include <polyfloat/types/double_real.hpp>
+#include <polyfloat/types/triple_real.hpp>
+#include <polyfloat/types/narrow_enlarge.hpp>
 #include <type_traits>
 
 namespace plf
@@ -112,25 +115,12 @@ namespace plf::_
                        : (lnb == 2 ? (is_float ? 5.83f : 8.61) : ((is_float ? 7.11f : 10.53))));
     };
   };
-  template<concepts::polyfloat U> auto narrow1(U x) noexcept
-  {
-    if constexpr (plf::limbs_v<U> == 3) return plf::_::from_pair(hi(x), md(x));
-    else return hi(x);
-  }
-
-  template<concepts::polyfloat_like U>
-  auto enlarge1(U x) noexcept
-  requires(plf::limbs_v<U> < 3)
-  {
-    if constexpr (plf::limbs_v<U> == 2) return from_triple(hi(x), md(x), plf::zero(eve::as(hi(x))));
-    else return from_pair(hi(x), plf::zero(eve::as(hi(x))));
-  }
 
   template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
     if constexpr (O::contains(eve::pedantic))
     {
-      return narrow1(erf(enlarge1(xx)));
+      return narrow(erf(enlarge(xx)));
     }
     else
     {

@@ -12,31 +12,26 @@ TTS_CASE_WITH(
   "Check erf ", plf::scalar_real_types, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
-  //  //std::cout << a0 << a1 << a2 << std::endl;
   using plf::erf;
   auto merf = [](auto a) { return mpfr::erf(a); };
   {
-    //std::cout << plf::showparts << std::endl;
     using pv_t = T;
     pv_t pa(a0);
     for (T i = T(0); i < plf::_::crossover_erf<pv_t>::x_mid(); i += 0.1)
     {
       pa = pv_t(i);
-      //std::cout << "pa " << pa << " -> " << erf(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 1600 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erf[eve::pedantic](pa), tts::mpfr_exec(merf, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erf<pv_t>::x_mid(); i < plf::_::crossover_erf<pv_t>::x_max(); i += 0.1)
     {
       pa = pv_t(i);
-      ////std::cout << "pa " << pa << " -> " << erf(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erf[eve::pedantic](pa), tts::mpfr_exec(merf, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erf<pv_t>::x_max(); i < plf::_::crossover_erf<pv_t>::x_max() + 10; i += 0.1)
     {
       pa = pv_t(i);
-      //std::cout << "pa " << pa << " -> " << erf(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erf[eve::pedantic](pa), tts::mpfr_exec(merf, pa), 8 * tts::epsprec<pv_t>());
     }
@@ -59,7 +54,6 @@ TTS_CASE_WITH(
     for (T i = T(0); i < plf::_::crossover_erf<pv_t>::x_mid(); i += 0.1)
     {
       pa = pv_t(i, a1);
-      //std::cout << "pa " << pa << " -> " << erf(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erf[eve::pedantic](pa), tts::mpfr_exec(merf, pa), 0.5 * tts::epsprec<pv_t>());
     }
@@ -94,7 +88,6 @@ TTS_CASE_WITH(
     for (T i = T(0); i < plf::_::crossover_erf<pv_t>::x_mid(); i += 0.1)
     {
       pa = pv_t(i, a1, a2);
-      //std::cout << "pa " << pa << " -> " << erf(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erf(pa), tts::mpfr_exec(merf, pa), 40000 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erf<pv_t>::x_mid(); i < plf::_::crossover_erf<pv_t>::x_max(); i += 0.1)

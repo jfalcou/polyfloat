@@ -8,45 +8,36 @@
 #include "test.hpp"
 #include <polyfloat/polyfloat.hpp>
 
-TTS_CASE_WITH("Check erfc ",
-              float /*plf::scalar_real_types*/,
-              tts::randoms(0.0, 88.0),
-              tts::randoms(0.0, 1.e-20),
-              tts::randoms(0.0, 1.e-30))
+TTS_CASE_WITH(
+  "Check erfc ", plf::scalar_real_types, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
-  //  std::cout << a0 << a1 << a2 << std::endl;
   using plf::erfc;
   auto merfc = [](auto a) { return 1 - mpfr::erf(a); };
   {
-    std::cout << plf::showparts << std::endl;
     using pv_t = T;
     pv_t pa(a0);
     for (T i = T(0); i < plf::_::crossover_erfc<pv_t>::x_mid(); i += 0.1)
     {
       pa = pv_t(i);
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 1600 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_mid(); i < plf::_::crossover_erfc<pv_t>::x_asymp(); i += 0.1)
     {
       pa = pv_t(i);
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_asymp(); i < plf::_::crossover_erfc<pv_t>::x_max(); i += 0.1)
     {
       pa = pv_t(i);
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_max(); i < plf::_::crossover_erfc<pv_t>::x_max() + 10; i += 0.1)
     {
       pa = pv_t(i);
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
