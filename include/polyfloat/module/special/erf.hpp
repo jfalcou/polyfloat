@@ -28,9 +28,10 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_erf plf::erf
   //! @ingroup special
+  //! @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
+  //! \mbox{erf}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
+  //! @{
   //!   @var erf
-  //!   @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
-  //!   \mbox{erf}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
   //!
   //!   @groupheader{Header file}
   //!
