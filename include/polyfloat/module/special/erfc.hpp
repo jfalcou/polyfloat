@@ -30,9 +30,10 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_erfc plf::erfc
   //! @ingroup special
+  //! @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
+  //! \mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
+  //! @{
   //!   @var erfc
-  //!   @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
-  //!   \mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
   //!
   //!   @groupheader{Header file}
   //!
@@ -144,7 +145,6 @@ namespace plf::_
       auto r = plf::nan(eve::as(x));
       auto notdone = is_not_nan(x);
       auto const inv_sqrt_pi = plf::rsqrtpi(eve::as(x));
-      auto const epsi = plf::eps(eve::as(x)) * 100;
 
       auto br_taylor = [inv_sqrt_pi](auto x) {
         T x2 = plf::sqr(x);
