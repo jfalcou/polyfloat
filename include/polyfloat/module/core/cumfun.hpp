@@ -42,7 +42,7 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_cumfun plf::cumfun
   //! @ingroup core
-  //! @brief convert a pack of values into a tuple of the cumulative application of an associative function of two parameters with an identity.
+  //! @brief computes the running results of a function of two arguments over its arguments.
   //! @{
   //!   @var cumfun
   //!
@@ -58,7 +58,7 @@ namespace plf
   //!   namespace plf
   //!   {
   //!      // Regular overloads
-  //!      constexpr auto cumfun(auto f, eve::value auto ... xs)     noexcept; // 1
+  //!      constexpr auto cumfun(auto f, concepts::polyfloat_like auto ... xs) noexcept; // 1
   //!      constexpr auto cumfun(auto f, eve::non_empty_product_type auto tup) noexcept; // 2
   //!
   //!   }
@@ -66,19 +66,19 @@ namespace plf
   //!
   //!   **Parameters**
   //!
-  //!     * `f`: invocable of two arguments.
-  //!     * `xs...`: [values](@ref eve::value) arguments.
-  //!     * `tup`: kumi tuple of values.
+  //!     * `f`: a function of **POLYFLOAT** that has a neutral element: plf::add, plf::mul,
+  //!       plf::min, plf::max, plf::minabs, plf::maxabs, plf::minmag, plf::maxmag, plf::negminabs,
+  //!       or plf::hypot.
+  //!     * `xs...`: [polyfloat like](@ref plf::concepts::polyfloat_like) arguments.
+  //!     * `tup`: a `kumi::tuple` or a `kumi::array` of polyfloat like values.
   //!
   //!    **Return value**
   //!
-  //!     1. return a kumi tuple of the values of the cumulated values of all `xs` converted to
-  //!         the element type of the common value of the `xs` using f.
-  //!     2. same as 1., using the tuple elements.
-  //!
-  //!  @note currently cumfun can only be applied with `f` being one of these **POLYFLOAT** functors :
-  //!   `add`, `mul`, `min`, `max` that define abelian monoids and each possess
-  //!   a well defined neutral element.
+  //!     1. A [kumi::array](https://jfalcou.github.io/kumi/structkumi_1_1array.html) of as many
+  //!        values as `xs`, in the common polyfloat like type of the `xs`, a register when one of
+  //!        them is a register. Its element `0` is `f(e, xs[0])`, `e` being the neutral element of
+  //!        `f`, and its element `k` is `f` of its element `k - 1` and `xs[k]`.
+  //!     2. Same as 1., on the elements of `tup`.
   //!
   //!  @groupheader{Example}
   //!  @godbolt{doc/core/cumfun.cpp}

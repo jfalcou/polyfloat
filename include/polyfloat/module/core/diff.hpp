@@ -64,7 +64,7 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_diff plf::diff
   //! @ingroup core
-  //! @brief computes the adjacent differences of its arguments, applied n times.
+  //! @brief computes the adjacent differences of its arguments, of order `N`.
   //! @{
   //!   @var diff
   //!
@@ -88,16 +88,20 @@ namespace plf
   //!
   //!   **Parameters**
   //!
-  //!     * `xs ...` : polyfloat arguments
-  //!     * `x`      : kumi::tuple of arguments
+  //!     * `xs...`: [polyfloat like](@ref plf::concepts::polyfloat_like) arguments.
+  //!     * `x`: a `kumi::tuple` or a `kumi::array` of polyfloat like values.
+  //!     * `N`: the order, passed as `kumi::index_t<N>{}`, and 1 in the forms without it.
   //!
   //!    **Return value**
   //!
-  //!      * 1. Return a tuple containing the elementwise adjacent differences of the parameters or of the elements of the tuple.
-  //!      * 2. Return a tuple containing the elementwise Nth adjacent differences of the parameters or of the elements of the tuple.
+  //!     1. A [kumi::array](https://jfalcou.github.io/kumi/structkumi_1_1array.html) of `n - 1`
+  //!        values for `n` arguments, whose element `k` is `xs[k] - xs[k+1]`, in the common
+  //!        polyfloat like type of the arguments.
+  //!     2. The result of 1. applied `N` times, of `n - N` values. It is the arguments converted to
+  //!        the common type when `N` is 0, and an empty `kumi::array` when `N` is `n` or more.
   //!
   //!  @groupheader{External references}
-  //!   *  [Wikipedia divided differences](https://en.cppreference.com/w/cpp/types/integral_constant.html)
+  //!   *  [Wikipedia: Finite difference](https://en.wikipedia.org/wiki/Finite_difference)
   //!
   //!  @groupheader{Example}
   //!  @godbolt{doc/core/diff.cpp}

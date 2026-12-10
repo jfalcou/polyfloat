@@ -42,8 +42,7 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_cumprod plf::cumprod
   //! @ingroup core
-  //! @brief convert a pack of values into
-  //!   a tuple of the cumulative product of its values
+  //! @brief computes the running products of its arguments.
   //! @{
   //!   @var cumprod
   //!
@@ -68,14 +67,15 @@ namespace plf
   //!   **Parameters**
   //!
   //!     * `xs...`: [polyfloat like](@ref plf::concepts::polyfloat_like) arguments.
-  //!     * `tup`: kumi tuple of values.
+  //!     * `tup`: a `kumi::tuple` or a `kumi::array` of polyfloat like values.
   //!
   //!    **Return value**
   //!
-  //!     1. return a kumi tuple of the values of the cumulated products of all `xs` converted to
-  //!         the element type of the common polyfloat like value of the `xs`.
-  //!     2. same as 1., using the tuple elements.
-  //!
+  //!     1. A [kumi::array](https://jfalcou.github.io/kumi/structkumi_1_1array.html) of as many
+  //!        values as `xs`, whose element `k` is `xs[0] * ... * xs[k]`, computed from left to
+  //!        right, in the common polyfloat like type of the `xs`, a register when one of them is a
+  //!        register.
+  //!     2. Same as 1., on the elements of `tup`.
   //!
   //!  @groupheader{Example}
   //!  @godbolt{doc/core/cumprod.cpp}
