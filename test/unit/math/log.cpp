@@ -19,6 +19,7 @@ TTS_CASE_WITH(
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(log(pa), tts::mpfr_exec(mlog, pa), 256 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(log(pa), tts::mpfr_exec(mlog, pa), 10);
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));
     pv_t inf(plf::inf(eve::as<pv_t>()));
@@ -32,8 +33,15 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
+<<<<<<< HEAD
     pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(log(pa), tts::mpfr_exec(mlog, pa), 204804 * tts::epsprec<pv_t>());
+=======
+    pv_t pa(a0, a1, a2);
+    std::cout << "pa" << plf::showparts << std::hexfloat << pa << std::endl;
+    TTS_RELATIVE_EQUAL(log(pa), tts::mpfr_exec(mlog, pa), 204804 * tts::epsprec<pv_t>()) << pa << "\n";
+    TTS_ULP_EQUAL(log(pa), tts::mpfr_exec(mlog, pa), 8);
+>>>>>>> 2aa36292 (ULP_EQUAL use and refurbishing log)
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));
     pv_t inf(plf::inf(eve::as<pv_t>()));

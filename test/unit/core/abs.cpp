@@ -23,11 +23,13 @@ TTS_CASE_WITH("Check abs",
       using pv_t = plf::polyfloat<T, 2>;
       pv_t pa = plf::poly<T>(a0, a1);
       TTS_RELATIVE_EQUAL(abs(pa), tts::mpfr_exec(mabs, pa), tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(abs(pa), tts::mpfr_exec(mabs, pa), 0.5);
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
       pv_t pa = plf::poly<T>(a0, a1, a2);
       TTS_RELATIVE_EQUAL(abs(pa), tts::mpfr_exec(mabs, pa), tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(abs(pa), tts::mpfr_exec(mabs, pa), 0.5);
     }
   }
 };
