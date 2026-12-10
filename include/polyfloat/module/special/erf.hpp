@@ -11,6 +11,9 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/details/hz_device.hpp>
+#include <polyfloat/types/double_real.hpp>
+#include <polyfloat/types/triple_real.hpp>
+#include <polyfloat/types/narrow_enlarge.hpp>
 #include <type_traits>
 
 namespace plf
@@ -93,72 +96,80 @@ namespace plf::_
     static constexpr bool const is_float = sizeof(u_t) == 4;
     static u_t constexpr x_mid() noexcept
     {
-      return (lnb == 1 ? (is_float ? 2.18 : 3.07) : (lnb == 2 ? (is_float ? 3.07 : 4.25) : ((is_float ? 3.55 : 6.13))));
+      return (lnb == 1 ? (is_float ? 2.18f : 3.07)
+                       : (lnb == 2 ? (is_float ? 3.07f : 4.25) : ((is_float ? 3.55f : 5.13))));
     };
     static int constexpr taylor_n() noexcept
     {
       return (lnb == 1 ? (is_float ? 21 : 44) : (lnb == 2 ? (is_float ? 40 : 88) : ((is_float ? 60 : 132))));
     };
 
-    static int constexpr great_n() noexcept
+    static int constexpr cf_n() noexcept
     {
-      return (lnb == 1 ? (is_float ? 15 : 34) : (lnb == 2 ? (is_float ? 45 : 68) : ((is_float ? 46 : 102))));
+      return (lnb == 1 ? (is_float ? 14 : 30) : (lnb == 2 ? (is_float ? 27 : 59) : ((is_float ? 40 : 113))));
     };
 
     static u_t constexpr x_max() noexcept
     {
-      return (lnb == 1 ? (is_float ? 3.92 : 5.96)
-                       : (lnb == 2 ? (is_float ? 5.66 : 8.53) : ((is_float ? 6.93 : 10.40))));
+      return (lnb == 1 ? (is_float ? 4.16f : 6.12)
+                       : (lnb == 2 ? (is_float ? 5.83f : 8.61) : ((is_float ? 7.11f : 10.53))));
     };
   };
 
   template<typename T, eve::callable_options O> constexpr auto erf_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
-    using u_t = eve::underlying_type_t<T>;
-    auto xneg = plf::is_negative(xx);
-    auto x = plf::abs(xx);
-    auto r = plf::one[plf::is_not_nan(x)](eve::as(x));
-    auto less_x_max = plf::is_not_greater(x, crossover_erf<T>::x_max());
-    r = plf::if_else(less_x_max, r, one(as(r)));
-    auto notdone = less_x_max;
-    auto emx2 = plf::exp(-plf::sqr(x));
-    auto const one_over_sqrt_pi = plf::rsqrtpi(eve::as(x));
-
-    auto br_small = [emx2, one_over_sqrt_pi](auto x) {
-      auto x2 = plf::sqr(x);
-      auto u = 2 * x2;
-      auto term = plf::one(eve::as(x));
-      auto sum = term;
-      auto const epsi = plf::eps(eve::as(x)) / 100;
-      for (int n = 1; n < crossover_erf<T>::taylor_n(); ++n)
-      {
-        term = (term * u) / u_t(2 * n + 1);
-        sum += term;
-        if (eve::all(term < sum * epsi)) break;
-      }
-      return 2 * x * one_over_sqrt_pi * emx2 * sum;
-    };
-
-    auto br_great = [emx2, one_over_sqrt_pi](auto a) {
-      auto c = a;
-      for (int k = crossover_erf<T>::great_n(); k >= 1; --k)
-      {
-        auto a_k = k * eve::half(eve::as<u_t>());
-        c = a + a_k / c;
-      }
-
-      auto r = (one_over_sqrt_pi * emx2) / c;
-      return plf::oneminus(r);
-    };
-
-    if (eve::any(notdone))
+    if constexpr (O::contains(eve::pedantic))
     {
-      notdone = plf::next_interval(br_small, notdone, hi(x) <= crossover_erf<T>::x_mid(), r, x);
+      return narrow(erf(enlarge(xx)));
+    }
+    else
+    {
+      using u_t = eve::underlying_type_t<T>;
+      auto xneg = plf::is_negative(xx);
+      auto x = plf::abs(xx);
+      auto r = plf::one[plf::is_not_nan(x)](eve::as(x));
+      auto less_x_max = plf::is_not_greater(x, crossover_erf<T>::x_max());
+      r = plf::if_else(less_x_max, r, one(as(r)));
+      auto notdone = less_x_max;
+      auto emx2 = plf::exp(-plf::sqr(x));
+      auto const one_over_sqrt_pi = plf::rsqrtpi(eve::as(x));
+
+      auto br_taylor = [emx2, one_over_sqrt_pi](auto x) {
+        auto x2 = plf::sqr(x);
+        auto u = 2 * x2;
+        auto term = plf::one(eve::as(x));
+        auto sum = term;
+        auto const epsi = plf::eps(eve::as(x));
+        for (int n = 1; n < crossover_erf<T>::taylor_n(); ++n)
+        {
+          term = (term * u) / u_t(2 * n + 1);
+          sum += term;
+          if (eve::all(term < sum * epsi)) break;
+        }
+        return 2 * x * one_over_sqrt_pi * emx2 * sum;
+      };
+
+      auto br_cf = [emx2, one_over_sqrt_pi](auto a) {
+        auto c = a;
+        for (int k = crossover_erf<T>::cf_n(); k >= 1; --k)
+        {
+          auto a_k = k * eve::half(eve::as<u_t>());
+          c = a + a_k / c;
+        }
+
+        auto r = (one_over_sqrt_pi * emx2) / c;
+        return plf::oneminus(r);
+      };
+
       if (eve::any(notdone))
       {
-        plf::last_interval(br_great, notdone, r, x);
+        notdone = plf::next_interval(br_taylor, notdone, x <= crossover_erf<T>::x_mid(), r, x);
+        if (eve::any(notdone))
+        {
+          plf::last_interval(br_cf, notdone, r, x);
+        }
       }
+      return plf::if_else(xneg, -r, r);
     }
-    return plf::if_else(xneg, -r, r);
   }
 }
