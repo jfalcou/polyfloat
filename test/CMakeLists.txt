@@ -32,6 +32,11 @@ if(POLYFLOAT_BUILD_TEST)
     PATTERN "doc/math/*.cpp"
     INTERFACE polyfloat_docs ${DOC_PCH}
     EXTERNALS mpfr gmp)
+  copa_glob_unit(
+    QUIET
+    PATTERN "doc/special/*.cpp"
+    INTERFACE polyfloat_docs ${DOC_PCH}
+    EXTERNALS mpfr gmp)
 
   ##====================================================================================================================
   ## Unit tests
@@ -50,6 +55,11 @@ if(POLYFLOAT_BUILD_TEST)
   copa_glob_unit(
     QUIET
     PATTERN "unit/math/*.cpp"
+    INTERFACE polyfloat_test ${UNIT_PCH}
+    EXTERNALS mpfr gmp)
+  copa_glob_unit(
+    QUIET
+    PATTERN "unit/special/*.cpp"
     INTERFACE polyfloat_test ${UNIT_PCH}
     EXTERNALS mpfr gmp)
 endif()

@@ -70,6 +70,8 @@ namespace plf
   template<typename T> inline constexpr unsigned int limbs_v = *implementation - defined*;
 #endif
 
+  constexpr int max_limbs_v = 3;
+
   template<concepts::polyfloat T>
   inline constexpr auto limbs_v<T> = eve::element_type_t<std::remove_cvref_t<T>>::static_dimension;
 
@@ -193,27 +195,7 @@ namespace plf
   //====================================================================================================================
 
   //====================================================================================================================
-  //! @struct complexify
-  //! @brief compute the cayley dickson type associated to a floating type or any other type.
-  //!
-  //! if the type is an eve::floating_value return the complex type associated else let the type as is.
-  //!
-  //! @tparam T Type to wrap
-  //====================================================================================================================
-  template<typename T> struct double_it
-  {
-    using type = T;
-  };
-
-  template<eve::floating_value T> struct double_it<T>
-  {
-    using type = plf::as_polyfloat_n_t<2, T>;
-  };
-
-  template<typename T> using double_it_t = typename double_it<T>::type;
-
-  //====================================================================================================================
-  //! @brief Compute the cayley_dickson_like type associated to a Poly-Float-like family of types
+  //! @brief Compute the polyfloat_like type associated to a Poly-Float-like family of types
   //!
   //! @tparam Ts Types used to compute the Poly-Float_like common type.
   //====================================================================================================================
@@ -239,5 +221,11 @@ namespace plf
   {
   };
   template<typename... Ts> using as_polyfloat_like_t = typename as_polyfloat_like<Ts...>::type;
+
+  //====================================================================================================================
+  //! @brief Compute the polyfloat_like value with one limb less
+  //!
+  //! @param x  polyfloat value to be narrowed.
+  //====================================================================================================================
 
 }
