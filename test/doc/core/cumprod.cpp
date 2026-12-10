@@ -1,5 +1,3 @@
-#include <eve/wide.hpp>
-#include <eve/module/math.hpp>
 #include <iostream>
 #include <iomanip>
 #include <polyfloat/polyfloat.hpp>
@@ -7,13 +5,11 @@
 int main()
 {
   std::cout << std::setprecision(48);
-  using plf::add;
   using plf::cumprod;
   auto f = 1.0;
   auto a = plf::polyfloat(1.3);
   auto b = plf::polyfloat(1.0, 1.0e-300);
   auto c = plf::polyfloat(1.0, 1.0e-10, 1.0e-300);
-  std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
   std::cout << "b  " << b << std::endl;
@@ -39,5 +35,5 @@ int main()
   std::cout << "cumprod(wb, wb) " << cumprod(wb, wb) << std::endl;
   std::cout << "cumprod(wc, wc) " << cumprod(wc, wc) << std::endl;
   std::cout << "cumprod(wc, wb) " << cumprod(wc, wb) << std::endl;
-  std::cout << "cumprod(wc, wb, b) " << cumprod(wb, wb, wb, b, c, 1) << std::endl;
+  std::cout << "cumprod(wb, wb, wb, b, c, 1) " << cumprod(wb, wb, wb, b, c, 1) << std::endl;
 }

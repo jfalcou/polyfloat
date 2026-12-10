@@ -104,3 +104,17 @@ TTS_CASE_WITH("Check add three params",
     }
   }
 };
+
+TTS_CASE_TPL("Check the result type of diff for each order", plf::scalar_real_types)
+<typename T>(tts::type<T>)
+{
+  using pv_t = plf::polyfloat<T, 2>;
+  pv_t a(T(1)), b(T(2)), c(T(4));
+
+  TTS_EXPR_IS(plf::diff(a, b, c), (kumi::array<pv_t, 2>));
+  TTS_EXPR_IS(plf::diff(kumi::tuple{a, b, c}), (kumi::array<pv_t, 2>));
+  TTS_EXPR_IS(plf::diff(kumi::index_t<0>{}, a, b, c), (kumi::array<pv_t, 3>));
+  TTS_EXPR_IS(plf::diff(kumi::index_t<3>{}, a, b, c), (kumi::array<pv_t, 0>));
+  TTS_EQUAL(kumi::get<1>(plf::diff(kumi::index_t<0>{}, a, b, c)), b);
+  TTS_EQUAL(kumi::get<0>(plf::diff(kumi::index_t<2>{}, a, b, c)), pv_t(T(1)));
+};

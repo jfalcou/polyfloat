@@ -98,3 +98,14 @@ TTS_CASE_WITH("Check cumprod three params",
     std::cout << r << std::endl;
   }
 };
+
+TTS_CASE_TPL("Check the result type of cumprod", plf::scalar_real_types)
+<typename T>(tts::type<T>)
+{
+  using pv_t = plf::polyfloat<T, 2>;
+  pv_t a(T(1.5)), b(T(2)), c(T(-3));
+
+  TTS_EXPR_IS(plf::cumprod(a, b, c), (kumi::array<pv_t, 3>));
+  TTS_EXPR_IS(plf::cumprod(kumi::tuple{a, b, c}), (kumi::array<pv_t, 3>));
+  TTS_EQUAL(kumi::get<2>(plf::cumprod(a, b, c)), pv_t(T(-9)));
+};

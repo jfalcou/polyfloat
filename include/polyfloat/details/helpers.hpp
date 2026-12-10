@@ -49,4 +49,9 @@ namespace plf::_
     auto [hi1, hm2] = eve::two_add[eve::raw](hi, hm1);
     return eve::zip(hi1, hm2, ml2, lo1);
   }
+
+  template<typename T, eve::product_type PT> constexpr auto array_of(PT const& t) noexcept
+  {
+    return kumi::apply([](auto const&... v) { return kumi::array<T, sizeof...(v)>{v...}; }, t);
+  }
 }
