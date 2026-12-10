@@ -46,10 +46,11 @@ namespace plf
     /// Constructs a value from two reals converted to the base type, as their exact sum by 2Sum, the rest zero.
     template<std::convertible_to<Type> T0, std::convertible_to<Type> T1>
     requires(2 <= static_dimension)
-    constexpr polyfloat(T0 v0, T1 v1) noexcept
-      : contents(
-          kumi::cat(eve::two_add[pedantic](static_cast<Type>(v0), static_cast<Type>(v1)), kumi::fill<(N - 2)>(Type{0})))
+    constexpr polyfloat(T0 v0, T1 v1) noexcept : contents{}
     {
+      auto [hi, lo] = eve::two_add[pedantic](static_cast<Type>(v0), static_cast<Type>(v1));
+      kumi::get<0>(contents) = hi;
+      kumi::get<1>(contents) = lo;
     }
 
     /// Constructs a value of dimension 3 from three reals, each converted to the base type, as their normalized sum.
@@ -65,7 +66,12 @@ namespace plf
     }
 
     /// Constructs a value from a product type of `N` parts, taken as they are, without normalization.
-    constexpr polyfloat(eve::sized_product_type<N> auto const& vs) : contents{vs} {}
+    constexpr polyfloat(eve::sized_product_type<N> auto const& vs)
+      : contents{kumi::apply([](auto const&... v) { return data_type{v...}; }, vs)}
+    {
+      static_assert(!concepts::polyfloat<std::remove_cvref_t<decltype(vs)>>,
+                    "a polyfloat of another base type converts by plf::convert");
+    }
 
     /// Constructs a value from a polyfloat of the same base type and of limbs count 2 to `N`, the missing parts zero.
     template<unsigned int M>
