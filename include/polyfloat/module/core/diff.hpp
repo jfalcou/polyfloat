@@ -23,14 +23,14 @@ namespace plf
 
     template<size_t N, size_t SZ> static constexpr size_t sz = SZ > N ? SZ - N : 0;
 
-    template<std::size_t N, concepts::polyfloat_like... Ts>
-    struct result<N, Ts...> : kumi::result::fill<sz<N, sizeof...(Ts)>, plf::as_polyfloat_like_t<Ts...>>
+    template<std::size_t N, concepts::polyfloat_like... Ts> struct result<N, Ts...>
     {
+      using type = kumi::array<plf::as_polyfloat_like_t<Ts...>, sz<N, sizeof...(Ts)>>;
     };
 
-    template<std::size_t N, eve::same_lanes_or_scalar_tuple Tup>
-    struct result<N, Tup> : kumi::result::fill<sz<N, kumi::size_v<Tup>>, kumi::apply_traits_t<as_polyfloat_like, Tup>>
+    template<std::size_t N, eve::same_lanes_or_scalar_tuple Tup> struct result<N, Tup>
     {
+      using type = kumi::array<kumi::apply_traits_t<as_polyfloat_like, Tup>, sz<N, kumi::size_v<Tup>>>;
     };
 
     template<eve::same_lanes_or_scalar_tuple Tup>
@@ -152,7 +152,7 @@ namespace plf::_
     using u_t = eve::element_type_t<r_t>;
     auto cvt = [](auto a) { return plf::convert(a, as<u_t>()); };
     auto xx = kumi::map([cvt](auto m) { return cvt(m); }, x);
-    return kumi::map(eve::sub, kumi::pop_back(xx), kumi::pop_front(xx));
+    return _::array_of<r_t>(kumi::map(eve::sub, kumi::pop_back(xx), kumi::pop_front(xx)));
   }
 
   template<std::size_t N, eve::non_empty_product_type PT, eve::callable_options O>
@@ -162,8 +162,8 @@ namespace plf::_
     using u_t = eve::element_type_t<r_t>;
     auto cvt = [](auto a) { return plf::convert(a, as<u_t>()); };
     auto xx = kumi::map([cvt](auto m) { return cvt(m); }, x);
-    if constexpr (N >= kumi::size_v<PT>) return kumi::tuple{};
-    else if constexpr (N == 0) return xx;
+    if constexpr (N >= kumi::size_v<PT>) return kumi::array<r_t, 0>{};
+    else if constexpr (N == 0) return _::array_of<r_t>(xx);
     else
     {
       if constexpr (N == 1) return diff(xx);

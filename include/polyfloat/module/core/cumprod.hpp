@@ -21,11 +21,10 @@ namespace plf
   {
     template<typename T> using return_type = T;
 
-    template<typename... Ts>
-    using result = kumi::result::fill_t<sizeof...(Ts), return_type<plf::as_polyfloat_like_t<Ts...>>>;
+    template<typename... Ts> using result = kumi::array<return_type<plf::as_polyfloat_like_t<Ts...>>, sizeof...(Ts)>;
 
     template<eve::product_type Tup>
-    using tuple_result = kumi::result::fill_t<Tup::size(), return_type<kumi::apply_traits_t<as_polyfloat_like, Tup>>>;
+    using tuple_result = kumi::array<return_type<kumi::apply_traits_t<as_polyfloat_like, Tup>>, Tup::size()>;
 
     template<concepts::polyfloat_like... Zs>
     POLYFLOAT_ABI result<Zs...> constexpr operator()(Zs const&... zs) const noexcept

@@ -97,11 +97,12 @@ TTS_CASE_WITH("Check cumsum of reals with a chosen width",
 <typename T>(T const& a0, T const& a1)
 {
   using w_t = eve::wide<T, 2>;
-  using r_t = kumi::tuple<w_t, w_t>;
+  using r_t = kumi::array<w_t, 2>;
   w_t a(a0, a1);
   w_t b(a1, a0);
 
   TTS_EXPR_IS(plf::cumsum(kumi::tuple{a, b}), r_t);
+  TTS_EXPR_IS(plf::cumsum(a, b), r_t);
   TTS_EQUAL(kumi::get<0>(plf::cumsum(kumi::tuple{a, b})), a);
   TTS_EQUAL(kumi::get<1>(plf::cumsum(kumi::tuple{a, b})), a + b);
 };
