@@ -133,7 +133,8 @@ $(function(){initNavTree('group__constants.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#groups">Topics</a>  </div>
+<a href="#groups">Topics</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">Constants </div></div>
 </div><!--header-->
 <div class="contents">
@@ -259,6 +260,11 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__valmin"><td class="mdescLeft">&#160;</td><td class="mdescRight">the lowest finite value of the type, the opposite of <a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>. <br /></td></tr>
 <tr class="memitem:plf_5Fzero" id="r_plf_5Fzero"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__zero.html">plf::zero</a></td></tr>
 <tr class="memdesc:group__plf__zero"><td class="mdescLeft">&#160;</td><td class="mdescRight">zero, for the requested polyfloat type. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga9deb3e9bd65abbf24df97f1cc4c43e43" id="r_ga9deb3e9bd65abbf24df97f1cc4c43e43"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga9deb3e9bd65abbf24df97f1cc4c43e43">plf::rsqrtpi</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;rsqrtpi_t&gt;</td></tr>
+<tr class="memdesc:ga9deb3e9bd65abbf24df97f1cc4c43e43"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the rsqrtpi value.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Constants of every polyfloat type, from the limits of the representation to the mathematical constants. </p>
@@ -266,9 +272,53 @@ Topics</h2></td></tr>
 <ul>
 <li>the limits of the representation, <a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a>, <a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>, or <a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a>,</li>
 <li>the arithmetic constants of EVE, <a class="el" href="group__plf__half.html#gafdc7f58bede6debd2ef66a4b3521cb84">plf::half</a>, <a class="el" href="group__plf__inf.html#ga17a6561e33fcb9f3bf0be566ca5751f7">plf::inf</a>, or <a class="el" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a>, whose high part is the EVE value,</li>
-<li>the mathematical constants, <a class="el" href="group__plf__pi.html#gab9b05ae205213ff9eb38c22b9f777eb4">plf::pi</a>, <a class="el" href="group__plf__euler.html#ga307c6361163f5ebe3b6a3c7ca0472da8">plf::euler</a>, or <a class="el" href="group__plf__catalan.html#gaee63e6e9e1962dca40c5cde1b52ab905">plf::catalan</a>, rounded to the precision of the type. </li>
+<li>the mathematical constants, <a class="el" href="group__plf__pi.html#gab9b05ae205213ff9eb38c22b9f777eb4">plf::pi</a>, <a class="el" href="group__plf__euler.html#ga307c6361163f5ebe3b6a3c7ca0472da8">plf::euler</a>, or <a class="el" href="group__plf__catalan.html#gaee63e6e9e1962dca40c5cde1b52ab905">plf::catalan</a>, rounded to the precision of the type.</li>
 </ul>
-</div></div><!-- contents -->
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ga9deb3e9bd65abbf24df97f1cc4c43e43" name="ga9deb3e9bd65abbf24df97f1cc4c43e43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9deb3e9bd65abbf24df97f1cc4c43e43">&#9670;&#160;</a></span>rsqrtpi</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto plf::rsqrtpi = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;rsqrtpi_t&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;polyfloat/module/math/constants/rsqrtpi.hpp&gt;</code></p>
+
+<p>return the rsqrtpi value. </p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;polyfloat/core.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_class" href="structplf_1_1polyfloat.html">polyfloat</a></div>
+<div class="line">{</div>
+<div class="line">   <span class="keyword">template</span>&lt;poly<span class="keywordtype">float</span>::concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga9deb3e9bd65abbf24df97f1cc4c43e43">rsqrtpi</a>(T z) <span class="keyword">noexcept</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__constants_html_ga9deb3e9bd65abbf24df97f1cc4c43e43"><div class="ttname"><a href="#ga9deb3e9bd65abbf24df97f1cc4c43e43">plf::rsqrtpi</a></div><div class="ttdeci">constexpr auto rsqrtpi</div><div class="ttdoc">return the rsqrtpi value.</div><div class="ttdef"><b>Definition</b> rsqrtpi.hpp:84</div></div>
+<div class="ttc" id="astructplf_1_1polyfloat_html"><div class="ttname"><a href="structplf_1_1polyfloat.html">plf::polyfloat</a></div><div class="ttdoc">Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap.</div><div class="ttdef"><b>Definition</b> polyfloat.hpp:32</div></div>
+</div><!-- fragment --><p><b>Parameters</b></p>
+<ul>
+<li><span class="tt">z</span>: Value to process.</li>
+</ul>
+<p><b>Return value</b></p>
+<p>Returns the rsqrtpi value as T.</p>
+<h2 class="groupheader">Example </h2>
+<dl class="section attention"><dt>Attention</dt><dd>An example for this function is still to be written, as <span class="tt">doc/rsqrtpi.cpp</span>. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

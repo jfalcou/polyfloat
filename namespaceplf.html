@@ -151,7 +151,7 @@ Classes</h2></td></tr>
 <tr class="memitem:as_5Fcomponent" id="r_as_5Fcomponent"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structplf_1_1as__component.html">as_component</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lightweight type-wrapper of real value type.  <a href="structplf_1_1as__component.html#details">More...</a><br /></td></tr>
 <tr class="memitem:as_5Fpolyfloat_5Flike" id="r_as_5Fpolyfloat_5Flike"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structplf_1_1as__polyfloat__like.html">as_polyfloat_like</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the cayley_dickson_like type associated to a Poly-Float-like family of types.  <a href="structplf_1_1as__polyfloat__like.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the polyfloat_like type associated to a Poly-Float-like family of types.  <a href="structplf_1_1as__polyfloat__like.html#details">More...</a><br /></td></tr>
 <tr class="memitem:callable" id="r_callable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structplf_1_1callable.html">callable</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><b>POLYFLOAT</b> counterpart of <a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1callable.html">eve::callable</a>.  <a href="structplf_1_1callable.html#details">More...</a><br /></td></tr>
 <tr class="memitem:constant_5Fcallable" id="r_constant_5Fcallable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structplf_1_1constant__callable.html">constant_callable</a></td></tr>
@@ -185,6 +185,12 @@ template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1f
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:af1711cb4657710588d79d79d4309afbd" id="r_af1711cb4657710588d79d79d4309afbd"><td class="memTemplParams" colspan="2">template&lt;concepts::polyfloat_like U&gt; </td></tr>
+<tr class="memitem:af1711cb4657710588d79d79d4309afbd template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#af1711cb4657710588d79d79d4309afbd">enlarge</a> (U x) noexcept</td></tr>
+<tr class="memdesc:af1711cb4657710588d79d79d4309afbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the polyfloat_like value with one limb more put to 0. Requires that the template param has at least one limb less than max_limbs_v or the value is returned unchanged.  <br /></td></tr>
+<tr class="memitem:a7a54f4f0fbdda723c0cef8c5f4efbc7e" id="r_a7a54f4f0fbdda723c0cef8c5f4efbc7e"><td class="memTemplParams" colspan="2">template&lt;concepts::polyfloat U&gt; </td></tr>
+<tr class="memitem:a7a54f4f0fbdda723c0cef8c5f4efbc7e template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a7a54f4f0fbdda723c0cef8c5f4efbc7e">narrow</a> (U x) noexcept</td></tr>
+<tr class="memdesc:a7a54f4f0fbdda723c0cef8c5f4efbc7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the polyfloat_like value with one limb less.  <br /></td></tr>
 <tr class="memitem:a0d9579fedf83ffc6e9e39706329882dd" id="r_a0d9579fedf83ffc6e9e39706329882dd"><td class="memTemplParams" colspan="2"><a id="a0d9579fedf83ffc6e9e39706329882dd" name="a0d9579fedf83ffc6e9e39706329882dd"></a>
 template&lt;concepts::polyfloat T1, concepts::polyfloat_like T2&gt; </td></tr>
 <tr class="memitem:a0d9579fedf83ffc6e9e39706329882dd template"><td class="memItemLeft">constexpr auto &amp;&#160;</td><td class="memItemRight"><b>operator/=</b> (T1 &amp;self, T2 other) noexcept</td></tr>
@@ -248,6 +254,8 @@ Variables</h2></td></tr>
 <tr class="memitem:gab41420b093b23cbda01fe8617f29e5cb" id="r_gab41420b093b23cbda01fe8617f29e5cb"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__egamma.html#gab41420b093b23cbda01fe8617f29e5cb">egamma</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;egamma_t&gt;</td></tr>
 <tr class="memitem:gacd69b768b1e3278712c5dd2b3cd7b58c" id="r_gacd69b768b1e3278712c5dd2b3cd7b58c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">eps</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;eps_t&gt;</td></tr>
 <tr class="memitem:gac68d4fa443f186a4893bda40bdadcd39" id="r_gac68d4fa443f186a4893bda40bdadcd39"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__epsilon.html#gac68d4fa443f186a4893bda40bdadcd39">epsilon</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;epsilon_t&gt;</td></tr>
+<tr class="memitem:ga067627879055d1f895e3a88f130f7f4d" id="r_ga067627879055d1f895e3a88f130f7f4d"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__erf.html#ga067627879055d1f895e3a88f130f7f4d">erf</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;erf_t&gt;</td></tr>
+<tr class="memitem:ga563e27594955243fbabe57398545a92f" id="r_ga563e27594955243fbabe57398545a92f"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__erfc.html#ga563e27594955243fbabe57398545a92f">erfc</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;erfc_t&gt;</td></tr>
 <tr class="memitem:ga307c6361163f5ebe3b6a3c7ca0472da8" id="r_ga307c6361163f5ebe3b6a3c7ca0472da8"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__euler.html#ga307c6361163f5ebe3b6a3c7ca0472da8">euler</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;euler_t&gt;</td></tr>
 <tr class="memitem:gab8e08b05daa3ee86e2ed652a07352d64" id="r_gab8e08b05daa3ee86e2ed652a07352d64"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__exp.html#gab8e08b05daa3ee86e2ed652a07352d64">exp</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;exp_t&gt;</td></tr>
 <tr class="memitem:gab2d4aa80b5aa4a96f314f3e94932f28c" id="r_gab2d4aa80b5aa4a96f314f3e94932f28c"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__exp10.html#gab2d4aa80b5aa4a96f314f3e94932f28c">exp10</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;exp10_t&gt;</td></tr>
@@ -421,6 +429,8 @@ Variables</h2></td></tr>
 <tr class="memitem:ga94fa0cf071f9760d3b0ba4d9c3b86170" id="r_ga94fa0cf071f9760d3b0ba4d9c3b86170"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__round.html#ga94fa0cf071f9760d3b0ba4d9c3b86170">round</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;round_t&gt;</td></tr>
 <tr class="memitem:ga7e269986153d615f074a5497e163999a" id="r_ga7e269986153d615f074a5497e163999a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__roundscale.html#ga7e269986153d615f074a5497e163999a">roundscale</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;roundscale_t&gt;</td></tr>
 <tr class="memitem:ga6b68af3438bb67d5a0ac3634a01fd610" id="r_ga6b68af3438bb67d5a0ac3634a01fd610"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__rsqrt.html#ga6b68af3438bb67d5a0ac3634a01fd610">rsqrt</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;rsqrt_t&gt;</td></tr>
+<tr class="memitem:ga9deb3e9bd65abbf24df97f1cc4c43e43" id="r_ga9deb3e9bd65abbf24df97f1cc4c43e43"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__constants.html#ga9deb3e9bd65abbf24df97f1cc4c43e43">rsqrtpi</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;rsqrtpi_t&gt;</td></tr>
+<tr class="memdesc:ga9deb3e9bd65abbf24df97f1cc4c43e43"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the rsqrtpi value.  <br /></td></tr>
 <tr class="memitem:ga7df98fd9e56c73c6cfc8ab445879d514" id="r_ga7df98fd9e56c73c6cfc8ab445879d514"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__sec.html#ga7df98fd9e56c73c6cfc8ab445879d514">sec</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;sec_t&gt;</td></tr>
 <tr class="memitem:ga682c42c12657647392743320cfde271a" id="r_ga682c42c12657647392743320cfde271a"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__sech.html#ga682c42c12657647392743320cfde271a">sech</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;sech_t&gt;</td></tr>
 <tr class="memitem:ga9a96b98b82224fbc30934b00faca9876" id="r_ga9a96b98b82224fbc30934b00faca9876"><td class="memItemLeft">
@@ -461,6 +471,77 @@ constexpr auto&#160;</td><td class="memItemRight"><b>separator</b></td></tr>
 <tr class="memitem:gafce94c0fcb7990527f77886c832f2d7b" id="r_gafce94c0fcb7990527f77886c832f2d7b"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__valmin.html#gafce94c0fcb7990527f77886c832f2d7b">valmin</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;valmin_t&gt;</td></tr>
 <tr class="memitem:ga0b8af824ea99e25f0aafc7e5756d97d3" id="r_ga0b8af824ea99e25f0aafc7e5756d97d3"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="group__plf__variance.html#ga0b8af824ea99e25f0aafc7e5756d97d3">variance</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;variance_t&gt;</td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="af1711cb4657710588d79d79d4309afbd" name="af1711cb4657710588d79d79d4309afbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1711cb4657710588d79d79d4309afbd">&#9670;&#160;</a></span>enlarge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::polyfloat_like U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto plf::enlarge </td>
+          <td>(</td>
+          <td class="paramtype">U</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the polyfloat_like value with one limb more put to 0. Requires that the template param has at least one limb less than max_limbs_v or the value is returned unchanged. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>polyfloat value to be enlarged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7a54f4f0fbdda723c0cef8c5f4efbc7e" name="a7a54f4f0fbdda723c0cef8c5f4efbc7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a54f4f0fbdda723c0cef8c5f4efbc7e">&#9670;&#160;</a></span>narrow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;concepts::polyfloat U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto plf::narrow </td>
+          <td>(</td>
+          <td class="paramtype">U</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the polyfloat_like value with one limb less. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>polyfloat value to be narrowed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

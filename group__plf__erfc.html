@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
-<title>polyfloat: complexify Struct Reference</title>
+<title>polyfloat: plf::erfc</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -106,7 +106,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structcomplexify.html','',''); });
+$(function(){initNavTree('group__plf__erfc.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -132,31 +132,95 @@ $(function(){initNavTree('structcomplexify.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">complexify Struct Reference</div></div>
+  <div class="summary">
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">plf::erfc <div class="ingroups"><a class="el" href="group__special.html">Special functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>compute the cayley dickson type associated to a floating type or any other type.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;polyfloat/types/traits.hpp&gt;</code></p>
+<p><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing the error function:  \( \displaystyle
+\mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\).  
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga563e27594955243fbabe57398545a92f" id="r_ga563e27594955243fbabe57398545a92f"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga563e27594955243fbabe57398545a92f">plf::erfc</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;erfc_t&gt;</td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>compute the cayley dickson type associated to a floating type or any other type. </p>
-<p>if the type is an <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> return the complex type associated else let the type as is.</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">T</td><td>Type to wrap </td></tr>
-  </table>
-  </dd>
-</dl>
-</div></div><!-- contents -->
+<div class="textblock"><p><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing the error function:  \( \displaystyle
+\mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\). </p>
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ga563e27594955243fbabe57398545a92f" name="ga563e27594955243fbabe57398545a92f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga563e27594955243fbabe57398545a92f">&#9670;&#160;</a></span>erfc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto plf::erfc = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;erfc_t&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;polyfloat/module/special/erfc.hpp&gt;</code></p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/module/special.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespaceRef" href="https://jfalcou.github.io/eve/namespaceeve.html">eve</a></div>
+<div class="line">{</div>
+<div class="line">   <span class="comment">// Regular overload</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga563e27594955243fbabe57398545a92f">erfc</a>(floating_value <span class="keyword">auto</span> x)                          <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
+<div class="line"> </div>
+<div class="line">   <span class="comment">// Lanes masking</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga563e27594955243fbabe57398545a92f">erfc</a>[conditional_expr <span class="keyword">auto</span> c](floating_value <span class="keyword">auto</span> x) <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga563e27594955243fbabe57398545a92f">erfc</a>[logical_value <span class="keyword">auto</span> m](floating_value <span class="keyword">auto</span> x)    <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__plf__erfc_html_ga563e27594955243fbabe57398545a92f"><div class="ttname"><a href="#ga563e27594955243fbabe57398545a92f">plf::erfc</a></div><div class="ttdeci">constexpr auto erfc</div><div class="ttdef"><b>Definition</b> erfc.hpp:84</div></div>
+<div class="ttc" id="anamespaceeve_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/namespaceeve.html">eve</a></div></div>
+</div><!-- fragment --><p><b>Parameters</b></p>
+<ul>
+<li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html" title="eve::value">floating value</a>.</li>
+<li><span class="tt">c</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html" title="eve::conditional_expr">Conditional expression</a> masking the operation.</li>
+<li><span class="tt">m</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1logical__value.html" title="eve::logical_value">Logical value</a> masking the operation.</li>
+</ul>
+<p><b>Return value</b></p>
+<ol type="1">
+<li>The value of the error function is returned:  \( \displaystyle
+       \mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\). In particular:<ul>
+<li>If the argument is \(\pm0\), \(\pm0\) is returned.</li>
+<li>If the argument is \(\pm\infty\), \(\pm1\) is returned.</li>
+<li>If the argument is Nan, nan returned.</li>
+</ul>
+</li>
+<li><a class="elRef" href="https://jfalcou.github.io/eve/conditional.html" title="Conditional operations">The operation is perfcormed conditionally</a>.</li>
+</ol>
+<h2 class="groupheader">External references </h2>
+<ul>
+<li><a href="https://en.cppreference.com/w/cpp/numeric/math/erfc">C++ standard reference: erfc</a></li>
+<li><a href="https://mathworld.wolfram.com/Erfc.html">Wolfram MathWorld: Erfc</a></li>
+<li><a href="https://dlmf.nist.gov/7.2#i">DLMF: Error Functions</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Error_function">Wikipedia: Error Function</a></li>
+</ul>
+<h2 class="groupheader">Example </h2>
+<dl class="section attention"><dt>Attention</dt><dd>An example for this function is still to be written, as <span class="tt">doc/special/erfc.cpp</span>. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="structcomplexify.html">complexify</a></li>
   </ul>
 </div>
 </div> <!-- DOXYSTRAP RELATED -->

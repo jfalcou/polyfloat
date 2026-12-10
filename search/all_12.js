@@ -21,6 +21,7 @@ var searchData=
   ['sinh_60',['sinh',['../group__plf__sinh.html#gab98365d8cb868ac99d97f9d0297fedfa',1,'plf::sinh']]],
   ['sinhcosh_63',['sinhcosh',['../group__plf__sinhcosh.html#ga02d2b89a953909ef1283cb5847c2054a',1,'plf::sinhcosh']]],
   ['smallestposval_70',['smallestposval',['../group__plf__smallestposval.html#ga1089f4e0a6091f3da50a5c7655ec3643',1,'plf::smallestposval']]],
+  ['special_20functions_76',['Special functions',['../group__special.html',1,'Special functions']]],
   ['sqr_79',['sqr',['../group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf',1,'plf::sqr']]],
   ['sqrt_80',['sqrt',['../group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77',1,'plf::sqrt']]],
   ['sqrt_5f2_81',['sqrt_2',['../group__plf__sqrt__2.html#ga4242d1daac24e1aa6e29ce62d230d171',1,'plf::sqrt_2']]],

@@ -20,10 +20,6 @@
     <templarg>typename... Options</templarg>
   </compound>
   <compound kind="struct">
-    <name>complexify</name>
-    <filename>structcomplexify.html</filename>
-  </compound>
-  <compound kind="struct">
     <name>plf::constant_callable</name>
     <filename>structplf_1_1constant__callable.html</filename>
     <templarg>template&lt; typename &gt; class Func</templarg>
@@ -432,6 +428,20 @@
       <arglist></arglist>
     </member>
     <member kind="function">
+      <type>auto</type>
+      <name>enlarge</name>
+      <anchorfile>namespaceplf.html</anchorfile>
+      <anchor>af1711cb4657710588d79d79d4309afbd</anchor>
+      <arglist>(U x) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>auto</type>
+      <name>narrow</name>
+      <anchorfile>namespaceplf.html</anchorfile>
+      <anchor>a7a54f4f0fbdda723c0cef8c5f4efbc7e</anchor>
+      <arglist>(U x) noexcept</arglist>
+    </member>
+    <member kind="function">
       <type>constexpr auto &amp;</type>
       <name>operator/=</name>
       <anchorfile>namespaceplf.html</anchorfile>
@@ -814,6 +824,20 @@
       <name>epsilon</name>
       <anchorfile>group__plf__epsilon.html</anchorfile>
       <anchor>gac68d4fa443f186a4893bda40bdadcd39</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>erf</name>
+      <anchorfile>group__plf__erf.html</anchorfile>
+      <anchor>ga067627879055d1f895e3a88f130f7f4d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>erfc</name>
+      <anchorfile>group__plf__erfc.html</anchorfile>
+      <anchor>ga563e27594955243fbabe57398545a92f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -2008,6 +2032,13 @@
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
+      <name>rsqrtpi</name>
+      <anchorfile>group__constants.html</anchorfile>
+      <anchor>ga9deb3e9bd65abbf24df97f1cc4c43e43</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
       <name>sec</name>
       <anchorfile>group__plf__sec.html</anchorfile>
       <anchor>ga7df98fd9e56c73c6cfc8ab445879d514</anchor>
@@ -2446,6 +2477,13 @@
     <subgroup>plf_valmax</subgroup>
     <subgroup>plf_valmin</subgroup>
     <subgroup>plf_zero</subgroup>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rsqrtpi</name>
+      <anchorfile>group__constants.html</anchorfile>
+      <anchor>ga9deb3e9bd65abbf24df97f1cc4c43e43</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>core</name>
@@ -2681,6 +2719,13 @@
     <subgroup>plf_horner</subgroup>
     <subgroup>plf_neville</subgroup>
     <subgroup>plf_reverse_horner</subgroup>
+  </compound>
+  <compound kind="group">
+    <name>special</name>
+    <title>Special functions</title>
+    <filename>group__special.html</filename>
+    <subgroup>plf_erf</subgroup>
+    <subgroup>plf_erfc</subgroup>
   </compound>
   <compound kind="group">
     <name>traits</name>
@@ -3385,6 +3430,30 @@
       <name>plf::epsilon</name>
       <anchorfile>group__plf__epsilon.html</anchorfile>
       <anchor>gac68d4fa443f186a4893bda40bdadcd39</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_erf</name>
+    <title>plf::erf</title>
+    <filename>group__plf__erf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::erf</name>
+      <anchorfile>group__plf__erf.html</anchorfile>
+      <anchor>ga067627879055d1f895e3a88f130f7f4d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_erfc</name>
+    <title>plf::erfc</title>
+    <filename>group__plf__erfc.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::erfc</name>
+      <anchorfile>group__plf__erfc.html</anchorfile>
+      <anchor>ga563e27594955243fbabe57398545a92f</anchor>
       <arglist></arglist>
     </member>
   </compound>

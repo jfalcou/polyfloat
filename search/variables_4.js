@@ -4,6 +4,8 @@ var searchData=
   ['egamma_1',['egamma',['../group__plf__egamma.html#gab41420b093b23cbda01fe8617f29e5cb',1,'plf::egamma']]],
   ['eps_12',['eps',['../group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c',1,'plf::eps']]],
   ['epsilon_13',['epsilon',['../group__plf__epsilon.html#gac68d4fa443f186a4893bda40bdadcd39',1,'plf::epsilon']]],
+  ['erf_16',['erf',['../group__plf__erf.html#ga067627879055d1f895e3a88f130f7f4d',1,'plf::erf']]],
+  ['erfc_18',['erfc',['../group__plf__erfc.html#ga563e27594955243fbabe57398545a92f',1,'plf::erfc']]],
   ['euler_21',['euler',['../group__plf__euler.html#ga307c6361163f5ebe3b6a3c7ca0472da8',1,'plf::euler']]],
   ['exp_22',['exp',['../group__plf__exp.html#gab8e08b05daa3ee86e2ed652a07352d64',1,'plf::exp']]],
   ['exp10_23',['exp10',['../group__plf__exp10.html#gab2d4aa80b5aa4a96f314f3e94932f28c',1,'plf::exp10']]],

@@ -12,4 +12,5 @@ var searchData=
   ['round_28',['round',['../group__plf__round.html#ga94fa0cf071f9760d3b0ba4d9c3b86170',1,'plf::round']]],
   ['roundscale_29',['roundscale',['../group__plf__roundscale.html#ga7e269986153d615f074a5497e163999a',1,'plf::roundscale']]],
   ['rsqrt_32',['rsqrt',['../group__plf__rsqrt.html#ga6b68af3438bb67d5a0ac3634a01fd610',1,'plf::rsqrt']]],
+  ['rsqrtpi_37',['rsqrtpi',['../group__constants.html#ga9deb3e9bd65abbf24df97f1cc4c43e43',1,'plf']]]
 ];
