@@ -138,7 +138,7 @@ $(function(){initNavTree('group__plf__diff.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>computes the adjacent differences of its arguments, applied n times.  
+<p>computes the adjacent differences of its arguments, of order <span class="tt">N</span>.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -146,7 +146,7 @@ Variables</h2></td></tr>
 <tr class="memitem:ga197b906315ce84f0c78181a9314c0988" id="r_ga197b906315ce84f0c78181a9314c0988"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga197b906315ce84f0c78181a9314c0988">plf::diff</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;diff_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>computes the adjacent differences of its arguments, applied n times. </p>
+<div class="textblock"><p>computes the adjacent differences of its arguments, of order <span class="tt">N</span>. </p>
 </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga197b906315ce84f0c78181a9314c0988" name="ga197b906315ce84f0c78181a9314c0988"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga197b906315ce84f0c78181a9314c0988">&#9670;&#160;</a></span>diff</h2>
@@ -179,26 +179,25 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">template</span>&lt;auto N&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga197b906315ce84f0c78181a9314c0988">diff</a>(kumi::index_t&lt;N&gt;,  <span class="keyword">auto</span> <span class="keyword">const</span>&amp;... xs)                        <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
 <div class="line">   <span class="keyword">template</span>&lt;auto N&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga197b906315ce84f0c78181a9314c0988">diff</a>(kumi::index_t&lt;N&gt;,eve::non_empty_product_type <span class="keyword">auto</span> <span class="keyword">const</span>&amp; x)  <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__plf__diff_html_ga197b906315ce84f0c78181a9314c0988"><div class="ttname"><a href="#ga197b906315ce84f0c78181a9314c0988">plf::diff</a></div><div class="ttdeci">constexpr auto diff</div><div class="ttdef"><b>Definition</b> diff.hpp:105</div></div>
+<div class="ttc" id="agroup__plf__diff_html_ga197b906315ce84f0c78181a9314c0988"><div class="ttname"><a href="#ga197b906315ce84f0c78181a9314c0988">plf::diff</a></div><div class="ttdeci">constexpr auto diff</div><div class="ttdef"><b>Definition</b> diff.hpp:109</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">xs ...</span> : polyfloat arguments</li>
-<li><span class="tt">x</span> : kumi::tuple of arguments</li>
+<li><span class="tt">xs...</span>: <a class="el" href="conceptplf_1_1concepts_1_1polyfloat__like.html" title="plf::concepts::polyfloat_like">polyfloat like</a> arguments.</li>
+<li><span class="tt">x</span>: a <span class="tt">kumi::tuple</span> or a <span class="tt">kumi::array</span> of polyfloat like values.</li>
+<li><span class="tt">N</span>: the order, passed as <span class="tt">kumi::index_t&lt;N&gt;{}</span>, and 1 in the forms without it.</li>
 </ul>
 <p><b>Return value</b></p>
-<ul>
-<li>1. Return a tuple containing the elementwise adjacent differences of the parameters or of the elements of the tuple.</li>
-<li>2. Return a tuple containing the elementwise Nth adjacent differences of the parameters or of the elements of the tuple.</li>
-</ul>
+<ol type="1">
+<li>A <a href="https://jfalcou.github.io/kumi/structkumi_1_1array.html">kumi::array</a> of <span class="tt">n - 1</span> values for <span class="tt">n</span> arguments, whose element <span class="tt">k</span> is <span class="tt">xs[k] - xs[k+1]</span>, in the common polyfloat like type of the arguments.</li>
+<li>The result of 1. applied <span class="tt">N</span> times, of <span class="tt">n - N</span> values. It is the arguments converted to the common type when <span class="tt">N</span> is 0, and an empty <span class="tt">kumi::array</span> when <span class="tt">N</span> is <span class="tt">n</span> or more.</li>
+</ol>
 <h2 class="groupheader">External references </h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/types/integral_constant.html">Wikipedia divided differences</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Finite_difference">Wikipedia: Finite difference</a></li>
 </ul>
 <h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/wide.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;eve/module/math.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
