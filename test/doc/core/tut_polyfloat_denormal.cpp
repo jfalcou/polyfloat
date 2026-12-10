@@ -3,7 +3,7 @@
 
 int main()
 {
-  // The smallest positive denormal of double, then a value built from three denormals.
+  // d1 is the smallest positive denormal of double, and the high part of d3.
   auto d1 = plf::mindenormal(eve::as<double>());
   auto d3 = plf::mindenormal(eve::as<plf::triple_real_t<double>>());
 
