@@ -89,16 +89,16 @@ namespace plf
     template<typename Z, eve::callable_options O>
     constexpr auto frexp_(POLYFLOAT_DELAY(), O const& o, Z const& z) noexcept
     {
-      auto [h, n] = eve::frexp[o](hi(z));
+      auto [h, n] = eve::frexp[o](get<0>(z));
       if constexpr (limbs_v<Z> == 2)
       {
-        auto l = eve::ldexp[o](lo(z), -n);
+        auto l = eve::ldexp[o](get<1>(z), -n);
         return kumi::tuple{Z(h, l), n};
       }
       else if constexpr (limbs_v<Z> == 3)
       {
-        auto l = eve::ldexp[o](lo(z), -n);
-        auto m = eve::ldexp[o](md(z), -n);
+        auto l = eve::ldexp[o](get<2>(z), -n);
+        auto m = eve::ldexp[o](get<1>(z), -n);
         return kumi::tuple{Z(h, m, l), n};
       }
     }

@@ -24,8 +24,8 @@ TTS_CASE_WITH(
     TTS_RELATIVE_EQUAL(exp10(o), tts::mpfr_exec(mexp10, o), 128 * tts::epsprec<pv_t>());
     pv_t z(T(0), T(0));
     auto ez = plf::exp10(z);
-    TTS_EQUAL(plf::hi(ez), T(1));
-    TTS_EQUAL(plf::lo(ez), T(0));
+    TTS_EQUAL(get<0>(ez), T(1));
+    TTS_EQUAL(get<1>(ez), T(0));
     TTS_EQUAL(plf::exp10(z), o);
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_EQUAL(exp10(inf), inf);

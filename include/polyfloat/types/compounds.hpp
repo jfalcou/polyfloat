@@ -91,7 +91,7 @@ namespace plf
         }
         else if constexpr (limbs_v<T> == 3)
         {
-          auto a0 = plf::double_real_t<as_component_type_t<T>>(plf::hi(a), plf::md(a));
+          auto a0 = plf::double_real_t<as_component_type_t<T>>(get<0>(a), get<1>(a));
           auto x0 = plf::_::rec(a0);
           auto x1 = x0 * (t - a * x0);
           return correct(x1);

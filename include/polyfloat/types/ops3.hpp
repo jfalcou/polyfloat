@@ -30,18 +30,18 @@ namespace plf
     plf_t b(cvt(bb));
     if constexpr (N == 2)
     {
-      auto th0 = hi(a) < hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tl0 = lo(a) < lo(b);
+      auto th0 = get<0>(a) < get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tl0 = get<1>(a) < get<1>(b);
       return th0 || (th1 && tl0);
     }
     else if constexpr (N == 3)
     {
-      auto th0 = hi(a) < hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tm0 = md(a) < md(b);
-      auto tm1 = md(a) == md(b);
-      auto tl0 = lo(a) < lo(b);
+      auto th0 = get<0>(a) < get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tm0 = get<1>(a) < get<1>(b);
+      auto tm1 = get<1>(a) == get<1>(b);
+      auto tl0 = get<2>(a) < get<2>(b);
       return th0 || (th1 && tm0) || (th1 && tm1 && tl0);
     }
   }
@@ -59,18 +59,18 @@ namespace plf
     plf_t b(cvt(bb));
     if constexpr (N == 2)
     {
-      auto th0 = hi(a) > hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tl0 = lo(a) > lo(b);
+      auto th0 = get<0>(a) > get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tl0 = get<1>(a) > get<1>(b);
       return th0 || (th1 && tl0);
     }
     else if constexpr (N == 3)
     {
-      auto th0 = hi(a) > hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tm0 = md(a) > md(b);
-      auto tm1 = md(a) == md(b);
-      auto tl0 = lo(a) > lo(b);
+      auto th0 = get<0>(a) > get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tm0 = get<1>(a) > get<1>(b);
+      auto tm1 = get<1>(a) == get<1>(b);
+      auto tl0 = get<2>(a) > get<2>(b);
       return th0 || (th1 && tm0) || (th1 && tm1 && tl0);
     }
   }
@@ -88,18 +88,18 @@ namespace plf
     plf_t b(cvt(bb));
     if constexpr (N == 2)
     {
-      auto th0 = hi(a) <= hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tl0 = lo(a) <= lo(b);
+      auto th0 = get<0>(a) <= get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tl0 = get<1>(a) <= get<1>(b);
       return th0 || (th1 && tl0);
     }
     else if constexpr (N == 3)
     {
-      auto th0 = hi(a) <= hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tm0 = md(a) <= md(b);
-      auto tm1 = md(a) == md(b);
-      auto tl0 = lo(a) <= lo(b);
+      auto th0 = get<0>(a) <= get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tm0 = get<1>(a) <= get<1>(b);
+      auto tm1 = get<1>(a) == get<1>(b);
+      auto tl0 = get<2>(a) <= get<2>(b);
       return th0 || (th1 && tm0) || (th1 && tm1 && tl0);
     }
   }
@@ -117,18 +117,18 @@ namespace plf
     plf_t b(cvt(bb));
     if constexpr (N == 2)
     {
-      auto th0 = hi(a) >= hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tl0 = lo(a) >= lo(b);
+      auto th0 = get<0>(a) >= get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tl0 = get<1>(a) >= get<1>(b);
       return th0 || (th1 && tl0);
     }
     else if constexpr (N == 3)
     {
-      auto th0 = hi(a) >= hi(b);
-      auto th1 = hi(a) == hi(b);
-      auto tm0 = md(a) >= md(b);
-      auto tm1 = md(a) == md(b);
-      auto tl0 = lo(a) >= lo(b);
+      auto th0 = get<0>(a) >= get<0>(b);
+      auto th1 = get<0>(a) == get<0>(b);
+      auto tm0 = get<1>(a) >= get<1>(b);
+      auto tm1 = get<1>(a) == get<1>(b);
+      auto tl0 = get<2>(a) >= get<2>(b);
       return th0 || (th1 && tm0) || (th1 && tm1 && tl0);
     }
   }

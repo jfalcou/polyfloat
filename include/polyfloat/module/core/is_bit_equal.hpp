@@ -76,9 +76,10 @@ namespace plf::_
   template<typename Z, eve::callable_options O>
   constexpr auto is_bit_equal_(POLYFLOAT_DELAY(), O const&, Z const& z1, Z const& z2) noexcept
   {
-    if constexpr (limbs_v<Z> == 2) return eve::is_bit_equal(lo(z1), lo(z2)) && eve::is_bit_equal(hi(z1), hi(z2));
+    if constexpr (limbs_v<Z> == 2)
+      return eve::is_bit_equal(get<1>(z1), get<1>(z2)) && eve::is_bit_equal(get<0>(z1), get<0>(z2));
     else if constexpr (limbs_v<Z> == 3)
-      return eve::is_bit_equal(lo(z1), lo(z2)) && eve::is_bit_equal(md(z1), md(z2)) &&
-             eve::is_bit_equal(hi(z1), hi(z2));
+      return eve::is_bit_equal(get<2>(z1), get<2>(z2)) && eve::is_bit_equal(get<1>(z1), get<1>(z2)) &&
+             eve::is_bit_equal(get<0>(z1), get<0>(z2));
   }
 }

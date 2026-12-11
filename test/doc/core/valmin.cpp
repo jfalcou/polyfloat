@@ -6,9 +6,6 @@
 
 int main()
 {
-  using plf::hi;
-  using plf::lo;
-  using plf::md;
   std::cout << std::setprecision(16);
   auto mxfl1 = plf::valmin(eve::as<double>());
   auto mxfl2 = plf::valmin(eve::as<plf::polyfloat<double, 2>>());

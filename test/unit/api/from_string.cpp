@@ -37,40 +37,40 @@ TTS_CASE_TPL("Check from_string", plf::scalar_real_types)
 
   auto r2 = plf::from_string(eve::as<pv2>(), sqrt2_digits);
   auto e2 = plf::sqrt_2(eve::as<pv2>());
-  TTS_EQUAL(plf::hi(r2), plf::hi(e2));
-  TTS_EQUAL(plf::lo(r2), plf::lo(e2));
+  TTS_EQUAL(get<0>(r2), get<0>(e2));
+  TTS_EQUAL(get<1>(r2), get<1>(e2));
 
   auto r3 = plf::from_string(eve::as<pv3>(), sqrt2_digits);
   auto e3 = plf::sqrt_2(eve::as<pv3>());
-  TTS_EQUAL(plf::hi(r3), plf::hi(e3));
-  TTS_EQUAL(plf::md(r3), plf::md(e3));
-  TTS_EQUAL(plf::lo(r3), plf::lo(e3));
+  TTS_EQUAL(get<0>(r3), get<0>(e3));
+  TTS_EQUAL(get<1>(r3), get<1>(e3));
+  TTS_EQUAL(get<2>(r3), get<2>(e3));
 
   auto tenth = plf::from_string(eve::as<pv2>(), "0.1");
   if constexpr (std::same_as<T, double>)
   {
-    TTS_EQUAL(plf::hi(tenth), 0x1.999999999999ap-4);
-    TTS_EQUAL(plf::lo(tenth), -0x1.999999999999ap-58);
+    TTS_EQUAL(get<0>(tenth), 0x1.999999999999ap-4);
+    TTS_EQUAL(get<1>(tenth), -0x1.999999999999ap-58);
   }
   else
   {
-    TTS_EQUAL(plf::hi(tenth), 0x1.99999ap-4f);
-    TTS_EQUAL(plf::lo(tenth), -0x1.99999ap-30f);
+    TTS_EQUAL(get<0>(tenth), 0x1.99999ap-4f);
+    TTS_EQUAL(get<1>(tenth), -0x1.99999ap-30f);
   }
 
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "0X1.8P+1")), T(3));
-  TTS_EQUAL(plf::lo(plf::from_string(eve::as<pv2>(), "0x1.8p1")), T(0));
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "-0")), T(0));
-  TTS_EXPECT(std::signbit(plf::hi(plf::from_string(eve::as<pv2>(), "-0"))));
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "-Infinity")), eve::minf(eve::as<T>()));
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "1e400")), eve::inf(eve::as<T>()));
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "1e-400")), T(0));
-  TTS_EXPECT(eve::is_nan(plf::hi(plf::from_string(eve::as<pv2>(), "NaN"))));
-  TTS_EXPECT(std::signbit(plf::hi(plf::from_string(eve::as<pv2>(), "-nan"))));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "0X1.8P+1")), T(3));
+  TTS_EQUAL(get<1>(plf::from_string(eve::as<pv2>(), "0x1.8p1")), T(0));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "-0")), T(0));
+  TTS_EXPECT(std::signbit(get<0>(plf::from_string(eve::as<pv2>(), "-0"))));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "-Infinity")), eve::minf(eve::as<T>()));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "1e400")), eve::inf(eve::as<T>()));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "1e-400")), T(0));
+  TTS_EXPECT(eve::is_nan(get<0>(plf::from_string(eve::as<pv2>(), "NaN"))));
+  TTS_EXPECT(std::signbit(get<0>(plf::from_string(eve::as<pv2>(), "-nan"))));
   for (auto s : {"", "-", "1.2.3", "0x", "0x.p1", "1e", "1e+", " 1", "1 ", "abc", "1.5x", "--1", "infinit"})
   {
     TTS_EXPECT(!plf::from_string[plf::pedantic](eve::as<pv2>(), s).has_value());
-    TTS_EXPECT(eve::is_nan(plf::hi(plf::from_string(eve::as<pv2>(), s))));
+    TTS_EXPECT(eve::is_nan(get<0>(plf::from_string(eve::as<pv2>(), s))));
   }
 };
 
@@ -83,11 +83,11 @@ TTS_CASE_TPL("Check from_string for a real, a register, and under pedantic", plf
 
   auto w = plf::from_string(eve::as<eve::wide<pv2>>(), "0.1");
   auto x = plf::from_string(eve::as<pv2>(), "0.1");
-  TTS_EXPECT(eve::all(plf::hi(w) == plf::hi(x)) && eve::all(plf::lo(w) == plf::lo(x)));
+  TTS_EXPECT(eve::all(get<0>(w) == get<0>(x)) && eve::all(get<1>(w) == get<1>(x)));
 
   auto checked = plf::from_string[plf::pedantic](eve::as<pv2>(), "0.1");
   TTS_EXPECT(checked.has_value());
-  TTS_EQUAL(plf::hi(*checked), plf::hi(x));
+  TTS_EQUAL(get<0>(*checked), get<0>(x));
   TTS_EXPECT(plf::from_string[plf::pedantic](eve::as<pv2>(), "nan").has_value());
 };
 
@@ -110,11 +110,11 @@ TTS_CASE_TPL("Check from_string of one string per lane", plf::scalar_real_types)
   TTS_EXPECT(checked.has_value(), REQUIRED);
   for (std::ptrdiff_t i = 0; i < 4; ++i)
   {
-    TTS_IEEE_EQUAL(plf::hi(w.get(i)), plf::hi(expected[i]));
-    TTS_IEEE_EQUAL(plf::lo(w.get(i)), plf::lo(expected[i]));
-    TTS_IEEE_EQUAL(plf::hi(checked->get(i)), plf::hi(expected[i]));
-    TTS_IEEE_EQUAL(plf::lo(checked->get(i)), plf::lo(expected[i]));
-    if (i != 2) TTS_IEEE_EQUAL(plf::hi(bad.get(i)), plf::hi(expected[i]));
+    TTS_IEEE_EQUAL(get<0>(w.get(i)), get<0>(expected[i]));
+    TTS_IEEE_EQUAL(get<1>(w.get(i)), get<1>(expected[i]));
+    TTS_IEEE_EQUAL(get<0>(checked->get(i)), get<0>(expected[i]));
+    TTS_IEEE_EQUAL(get<1>(checked->get(i)), get<1>(expected[i]));
+    if (i != 2) TTS_IEEE_EQUAL(get<0>(bad.get(i)), get<0>(expected[i]));
   }
   TTS_EXPECT(plf::is_nan(bad.get(2)));
   TTS_EXPECT(!plf::from_string[plf::pedantic](eve::as<wpv2>(), "0.1", pointer, "1.5x", view).has_value());
@@ -124,15 +124,15 @@ TTS_CASE_TPL("Check from_string of one string per lane", plf::scalar_real_types)
   TTS_EXPECT(spaced.has_value(), REQUIRED);
   for (std::ptrdiff_t i = 0; i < 4; ++i)
   {
-    TTS_IEEE_EQUAL(plf::hi(spaced->get(i)), plf::hi(expected[i]));
-    TTS_IEEE_EQUAL(plf::lo(spaced->get(i)), plf::lo(expected[i]));
+    TTS_IEEE_EQUAL(get<0>(spaced->get(i)), get<0>(expected[i]));
+    TTS_IEEE_EQUAL(get<1>(spaced->get(i)), get<1>(expected[i]));
   }
 
   auto pair = plf::from_string(eve::as<eve::wide<pv2, 2>>(), "0.1", pointer);
   for (std::ptrdiff_t i = 0; i < 2; ++i)
   {
-    TTS_IEEE_EQUAL(plf::hi(pair.get(i)), plf::hi(expected[i]));
-    TTS_IEEE_EQUAL(plf::lo(pair.get(i)), plf::lo(expected[i]));
+    TTS_IEEE_EQUAL(get<0>(pair.get(i)), get<0>(expected[i]));
+    TTS_IEEE_EQUAL(get<1>(pair.get(i)), get<1>(expected[i]));
   }
 
   TTS_IEEE_EQUAL(plf::from_string(eve::as<wT>(), "1", "2.5", "-0x1.8p1", "inf"),
@@ -153,7 +153,7 @@ TTS_CASE_TPL("Check from_string with a separator", plf::scalar_real_types)
 <typename T>(tts::type<T>)
 {
   using pv2 = plf::polyfloat<T, 2>;
-  auto same = [](pv2 a, pv2 b) { return plf::hi(a) == plf::hi(b) && plf::lo(a) == plf::lo(b); };
+  auto same = [](pv2 a, pv2 b) { return get<0>(a) == get<0>(b) && get<1>(a) == get<1>(b); };
   auto plain = plf::from_string(eve::as<pv2>(), "3.14566599923332566");
 
   TTS_EXPECT(same(plf::from_string(eve::as<pv2>(), "3.1456'65999'2333'2566"), plain));
@@ -187,13 +187,13 @@ TTS_CASE_TPL("Check the rounding of from_string at its boundaries", plf::scalar_
   std::string tie =
     std::same_as<T, double> ? "1.00000000000000011102230246251565404236316680908203125" : "1.000000059604644775390625";
   auto at = plf::from_string(eve::as<pv2>(), tie);
-  TTS_EQUAL(plf::hi(at), T(1));
-  TTS_EQUAL(plf::lo(at), eps / 2);
+  TTS_EQUAL(get<0>(at), T(1));
+  TTS_EQUAL(get<1>(at), eps / 2);
   for (std::size_t zeros : {10u, 5000u, 100000u})
   {
     auto above = plf::from_string(eve::as<pv2>(), tie + std::string(zeros, '0') + "1");
-    TTS_EQUAL(plf::hi(above), T(1));
-    TTS_EQUAL(plf::lo(above), eps / 2);
+    TTS_EQUAL(get<0>(above), T(1));
+    TTS_EQUAL(get<1>(above), eps / 2);
   }
 
   std::string lo_tie = std::same_as<T, double>
@@ -202,44 +202,43 @@ TTS_CASE_TPL("Check the rounding of from_string at its boundaries", plf::scalar_
                          : "1.000000000931322630126629746882827021181583404541015625";
   auto lo_even = std::same_as<T, double> ? T(0x1p-60) : T(0x1p-30);
   auto lo_odd = lo_even + (std::same_as<T, double> ? T(0x1p-112) : T(0x1p-53));
-  TTS_EQUAL(plf::lo(plf::from_string(eve::as<pv2>(), lo_tie)), lo_even);
+  TTS_EQUAL(get<1>(plf::from_string(eve::as<pv2>(), lo_tie)), lo_even);
   for (std::size_t zeros : {10u, 5000u, 100000u})
   {
     auto above = plf::from_string(eve::as<pv2>(), lo_tie + std::string(zeros, '0') + "1");
-    TTS_EQUAL(plf::hi(above), T(1));
-    TTS_EQUAL(plf::lo(above), lo_odd);
+    TTS_EQUAL(get<0>(above), T(1));
+    TTS_EQUAL(get<1>(above), lo_odd);
   }
 
   auto e = std::ilogb(eve::mindenormal(eve::as<T>()));
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "0x1p" + std::to_string(e - 1))), T(0));
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "0x1.8p" + std::to_string(e - 1))),
-            eve::mindenormal(eve::as<T>()));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "0x1p" + std::to_string(e - 1))), T(0));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "0x1.8p" + std::to_string(e - 1))), eve::mindenormal(eve::as<T>()));
 
   std::string half = std::same_as<T, double> ? half_min_double : half_min_float;
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), half)), T(0));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), half)), T(0));
   auto e10 = half.find('e');
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), half.substr(0, e10) + "1" + half.substr(e10))),
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), half.substr(0, e10) + "1" + half.substr(e10))),
             eve::mindenormal(eve::as<T>()));
 
   if constexpr (std::same_as<T, double>)
   {
-    TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "1e305")), 1e305);
-    TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "1e-305")), 1e-305);
+    TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "1e305")), 1e305);
+    TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "1e-305")), 1e-305);
   }
   else
   {
-    TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "1e38")), 1e38f);
-    TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), "1e-38")), 1e-38f);
+    TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "1e38")), 1e38f);
+    TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), "1e-38")), 1e-38f);
   }
 
   auto top = std::same_as<T, double> ? std::string("0x1.fffffffffffff8p1023") : std::string("0x1.ffffffp127");
   auto below = std::same_as<T, double> ? std::string("0x1.fffffffffffff7ffp1023") : std::string("0x1.fffffefp127");
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), top)), eve::inf(eve::as<T>()));
-  TTS_EQUAL(plf::hi(plf::from_string(eve::as<pv2>(), below)), eve::valmax(eve::as<T>()));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), top)), eve::inf(eve::as<T>()));
+  TTS_EQUAL(get<0>(plf::from_string(eve::as<pv2>(), below)), eve::valmax(eve::as<T>()));
 
   auto odd =
     std::same_as<T, double> ? std::string("0x1.00000000000017fffffffffffffp0") : std::string("0x1.000002ffffffcp0");
   auto normalized = plf::from_string(eve::as<pv2>(), odd);
-  TTS_EQUAL(plf::hi(normalized), T(1) + 2 * eps);
-  TTS_EQUAL(plf::lo(normalized), -eps / 2);
+  TTS_EQUAL(get<0>(normalized), T(1) + 2 * eps);
+  TTS_EQUAL(get<1>(normalized), -eps / 2);
 };

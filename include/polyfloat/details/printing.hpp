@@ -66,8 +66,8 @@ namespace plf::_
     using mpfr::mpreal;
     mpfr::mpreal::set_default_prec(bitprec<T>() * 10);
     if constexpr (plf::limbs_v<T> == 1) return mpreal(a);
-    else if constexpr (plf::limbs_v<T> == 2) return mpreal(plf::hi(a)) + mpreal(plf::lo(a));
-    else if constexpr (plf::limbs_v<T> == 3) return mpreal(plf::hi(a)) + mpreal(plf::md(a)) + mpreal(plf::lo(a));
+    else if constexpr (plf::limbs_v<T> == 2) return mpreal(get<0>(a)) + mpreal(get<1>(a));
+    else if constexpr (plf::limbs_v<T> == 3) return mpreal(get<0>(a)) + mpreal(get<1>(a)) + mpreal(get<2>(a));
   }
 
   template<typename T> void print(std::string s, T a)

@@ -6,9 +6,6 @@
 
 int main()
 {
-  using plf::hi;
-  using plf::lo;
-  using plf::md;
   std::cout << std::setprecision(16);
   auto mxfl1 = plf::valmax(eve::as<double>());
   auto mxfl2 = plf::valmax(eve::as<plf::polyfloat<double, 2>>());
@@ -16,8 +13,8 @@ int main()
   std::cout << std::hexfloat << "mxfl1 " << mxfl1 << std::endl;
   std::cout << "mxfl2 " << mxfl2 << std::endl;
   std::cout << "mxfl3 " << mxfl3 << std::endl;
-  std::cout << "is_morn 2  " << plf::_::inner_is_normalized(hi(mxfl2), lo(mxfl2)) << std::endl;
-  std::cout << "is_morn 3  " << plf::_::inner_is_normalized(hi(mxfl3), md(mxfl3), lo(mxfl3)) << std::endl;
+  std::cout << "is_morn 2  " << plf::_::inner_is_normalized(get<0>(mxfl2), get<1>(mxfl2)) << std::endl;
+  std::cout << "is_morn 3  " << plf::_::inner_is_normalized(get<0>(mxfl3), get<1>(mxfl3), get<2>(mxfl3)) << std::endl;
 
   std::cout << "mxfl1/2 " << mxfl1 / 2 << std::endl;
   std::cout << "mxfl2/2 " << mxfl2 / 2 << std::endl;

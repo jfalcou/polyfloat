@@ -14,13 +14,10 @@ TTS_CASE_WITH(
 {
 
   auto f = []<typename Z>(Z z) {
-    using plf::hi;
-    using plf::lo;
-    using plf::md;
     auto t = plf::is_flint(z);
-    auto hiodd = eve::is_odd(hi(z));
-    auto loodd = eve::is_odd(lo(z));
-    auto loeqz = eve::is_eqz(lo(z));
+    auto hiodd = eve::is_odd(get<0>(z));
+    auto loodd = eve::is_odd(get<plf::limbs_v<Z> - 1>(z));
+    auto loeqz = eve::is_eqz(get<plf::limbs_v<Z> - 1>(z));
 
     if constexpr (plf::limbs_v<Z> == 2)
     {
@@ -28,8 +25,8 @@ TTS_CASE_WITH(
     }
     else if constexpr (plf::limbs_v<Z> == 3)
     {
-      auto mdeqz = eve::is_eqz(md(z));
-      auto mdodd = eve::is_odd(md(z));
+      auto mdeqz = eve::is_eqz(get<1>(z));
+      auto mdodd = eve::is_odd(get<1>(z));
       auto t1 = loeqz && mdeqz;
       return t && ((t1 && hiodd) || (!mdeqz && mdodd) || (!loeqz && loodd));
     }

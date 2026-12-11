@@ -28,11 +28,11 @@ TTS_CASE_TPL("Check the parts of plf::valmax and plf::valmin", plf::scalar_real_
   auto const vmax = eve::valmax(eve::as<T>());
   auto const p = plf::effective_mantissa_bits(eve::as<T>());
 
-  TTS_IEEE_EQUAL(plf::hi(plf::valmax(eve::as<d2_t>())), vmax);
-  TTS_IEEE_EQUAL(plf::lo(plf::valmax(eve::as<d2_t>())), eve::ldexp(vmax, -p - 1));
-  TTS_IEEE_EQUAL(plf::hi(plf::valmax(eve::as<d3_t>())), vmax);
-  TTS_IEEE_EQUAL(plf::md(plf::valmax(eve::as<d3_t>())), eve::ldexp(vmax, -p - 1));
-  TTS_IEEE_EQUAL(plf::lo(plf::valmax(eve::as<d3_t>())), eve::ldexp(vmax, -2 * p - 2));
+  TTS_IEEE_EQUAL(get<0>(plf::valmax(eve::as<d2_t>())), vmax);
+  TTS_IEEE_EQUAL(get<1>(plf::valmax(eve::as<d2_t>())), eve::ldexp(vmax, -p - 1));
+  TTS_IEEE_EQUAL(get<0>(plf::valmax(eve::as<d3_t>())), vmax);
+  TTS_IEEE_EQUAL(get<1>(plf::valmax(eve::as<d3_t>())), eve::ldexp(vmax, -p - 1));
+  TTS_IEEE_EQUAL(get<2>(plf::valmax(eve::as<d3_t>())), eve::ldexp(vmax, -2 * p - 2));
   TTS_IEEE_EQUAL(plf::valmin(eve::as<d2_t>()), -plf::valmax(eve::as<d2_t>()));
   TTS_IEEE_EQUAL(plf::valmin(eve::as<d3_t>()), -plf::valmax(eve::as<d3_t>()));
 };
