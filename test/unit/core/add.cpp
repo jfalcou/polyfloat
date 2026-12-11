@@ -23,8 +23,8 @@ TTS_CASE_WITH("Check add two params",
   auto madd = [](auto a, auto b) { return a + b; };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     pa += T(1.0e-35);
     pb += T(1.0e-37);
     TTS_RELATIVE_EQUAL(add(pa, pb), tts::mpfr_exec(madd, pa, pb), tts::epsprec<pv_t>());
@@ -46,8 +46,8 @@ TTS_CASE_WITH("Check add two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     pa += T(1.0e-35);
     pb += T(1.0e-37);
     TTS_RELATIVE_EQUAL(add(pa, pb), tts::mpfr_exec(madd, pa, pb), tts::epsprec<pv_t>());
@@ -66,8 +66,8 @@ TTS_CASE_WITH("Check add two params",
     TTS_IEEE_EQUAL(add(inf, minf), nan);
     TTS_IEEE_EQUAL(add(pa, 1), plf::inc(pa));
     using pv2_t = plf::polyfloat<T, 2>;
-    pv2_t pb2(a3, a4);
-    pv_t pb3(a3, a4, T(0));
+    pv2_t pb2 = plf::poly<T>(a3, a4);
+    pv_t pb3 = plf::poly<T>(a3, a4, T(0));
     TTS_IEEE_EQUAL(add(pa, pb2), add(pa, pb3));
   }
 };
@@ -90,9 +90,9 @@ TTS_CASE_WITH("Check add three params",
   using plf::add;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
     TTS_EQUAL(tts::to_mpreal(add(pa, pb, pc)), (tts::to_mpreal(pa) + tts::to_mpreal(pb) + tts::to_mpreal(pc)));
     TTS_RELATIVE_EQUAL(add(a0, pa, pc), add(pv_t(a0), pa, pc), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(add(pa, a0, pc), add(pa, pv_t(a0), pc), tts::epsprec<pv_t>());
@@ -106,9 +106,9 @@ TTS_CASE_WITH("Check add three params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
     TTS_EQUAL(tts::to_mpreal(add(pa, pb, pc)), (tts::to_mpreal(pa) + tts::to_mpreal(pb) + tts::to_mpreal(pc)));
     TTS_RELATIVE_EQUAL(add(a0, pa, pc), add(pv_t(a0), pa, pc), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(add(pa, a0, pc), add(pa, pv_t(a0), pc), tts::epsprec<pv_t>());

@@ -82,7 +82,7 @@ namespace plf::_
       e00 = eve::fma(xh, xl + xl, e00);
       auto [p, e] = eve::two_add[raw](p00, e00);
       auto test = eve::is_not_finite(p + e);
-      return plf::if_else(test, Z(p0), plf::_::from_pair(p, e));
+      return plf::if_else(test, Z(p0), Z(p, e));
 
       //      auto [zhi, zlo] = z;
       //       auto [p1, p2] = eve::two_prod(zhi, zhi);
@@ -117,7 +117,7 @@ namespace plf::_
       p00 = a6;
       e00 = b6;
       auto test = eve::is_not_finite(p00 + e00 + p01);
-      return plf::if_else(test, Z(p), plf::_::from_triple(p00, e00, p01));
+      return plf::if_else(test, Z(p), Z(p00, e00, p01));
 
       //       auto [ahi, amd, alo] = z;
       //       auto [hi, t1] = eve::two_prod(ahi, ahi);

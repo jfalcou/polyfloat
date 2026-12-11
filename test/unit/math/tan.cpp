@@ -44,7 +44,7 @@ TTS_CASE_WITH("Check tan ", double, tts::randoms(50.0, 100.0), tts::randoms(0.0,
   }
   {
     using pv_t = plf::polyfloat<float, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<float>(a0, a1);
     TTS_RELATIVE_EQUAL(tan[eve::medium](pa), tts::mpfr_exec(mtan, pa), 2 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = 0; i < pio4; i += pv_t(0.05))
@@ -58,7 +58,7 @@ TTS_CASE_WITH("Check tan ", double, tts::randoms(50.0, 100.0), tts::randoms(0.0,
   }
   {
     using pv_t = plf::polyfloat<double, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<double>(a0, a1);
     TTS_RELATIVE_EQUAL(tan[eve::medium](pa), tts::mpfr_exec(mtan, pa), 2 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = 0; i < pio4; i += pv_t(0.05))
@@ -72,7 +72,7 @@ TTS_CASE_WITH("Check tan ", double, tts::randoms(50.0, 100.0), tts::randoms(0.0,
   }
   {
     using pv_t = plf::polyfloat<float, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<float>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(tan[eve::medium](pa), tts::mpfr_exec(mtan, pa), 2 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = 0; i < pio4; i += pv_t(0.0051))
@@ -90,7 +90,7 @@ TTS_CASE_WITH("Check tan ", double, tts::randoms(50.0, 100.0), tts::randoms(0.0,
   }
   {
     using pv_t = plf::polyfloat<double, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<double>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(tan[eve::medium](pa), tts::mpfr_exec(mtan, pa), 2 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = 0; i < pio4; i += pv_t(0.005))

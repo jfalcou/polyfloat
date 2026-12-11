@@ -15,7 +15,7 @@ int main()
   std::cout << "rec(d3)   = " << plf::rec(d3) << "\n";
 
   auto a = plf::triple_real_t<double>(1.0e-20);
-  auto b = plf::triple_real_t<double>(d1, d1, d1);
+  auto b = plf::poly<double>(d1, d1, d1);
 
   std::cout << "b         = " << b << "\n";
   std::cout << "a / b     = " << a / b << "\n";

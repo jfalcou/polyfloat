@@ -87,14 +87,16 @@ namespace plf
     else if constexpr (limbs_v<T1> == 1)
     {
       if constexpr (limbs_v<T2> == 1) return r_t(a == b);
-      else if constexpr (limbs_v<T2> >= 2) return r_t(a == hi(b)) && eve::is_eqz(md(b));
+      else if constexpr (limbs_v<T2> >= 2) return r_t(a == get<0>(b)) && eve::is_eqz(get<1>(b));
     }
     else if constexpr (limbs_v<T1> == 2)
     {
-      if constexpr (limbs_v<T2> == 2) return r_t((hi(a) == hi(b)) && (md(a) == md(b)));
-      else if constexpr (limbs_v<T2> == 3) return r_t((hi(a) == b) && (md(a) == md(b)) && eve::is_eqz(lo(b)));
+      if constexpr (limbs_v<T2> == 2) return r_t((get<0>(a) == get<0>(b)) && (get<1>(a) == get<1>(b)));
+      else if constexpr (limbs_v<T2> == 3)
+        return r_t((get<0>(a) == b) && (get<1>(a) == get<1>(b)) && eve::is_eqz(get<2>(b)));
     }
-    else if constexpr (limbs_v<T1> == 3) return r_t((hi(a) == hi(b)) && (md(a) == md(b)) && (lo(a) == lo(b)));
+    else if constexpr (limbs_v<T1> == 3)
+      return r_t((get<0>(a) == get<0>(b)) && (get<1>(a) == get<1>(b)) && (get<2>(a) == get<2>(b)));
   }
 
   //! @brief Compares two polyfloat_like for inequality
@@ -106,14 +108,16 @@ namespace plf
     else if constexpr (limbs_v<T1> == 1) //now limbs_v<T1> <=  limbs_v<T2>
     {
       if constexpr (limbs_v<T2> == 1) return r_t(a != b);
-      else if constexpr (limbs_v<T2> >= 2) return r_t(a != hi(b)) || eve::is_nez(md(b));
+      else if constexpr (limbs_v<T2> >= 2) return r_t(a != get<0>(b)) || eve::is_nez(get<1>(b));
     }
     else if constexpr (limbs_v<T1> == 2)
     {
-      if constexpr (limbs_v<T2> == 2) return r_t((hi(a) != hi(b)) || (md(a) != md(b)));
-      else if constexpr (limbs_v<T2> == 3) return r_t((hi(a) != b) || (md(a) != md(b)) || eve::is_nez(lo(b)));
+      if constexpr (limbs_v<T2> == 2) return r_t((get<0>(a) != get<0>(b)) || (get<1>(a) != get<1>(b)));
+      else if constexpr (limbs_v<T2> == 3)
+        return r_t((get<0>(a) != b) || (get<1>(a) != get<1>(b)) || eve::is_nez(get<2>(b)));
     }
-    else if constexpr (limbs_v<T1> == 3) return r_t((hi(a) != hi(b)) || (md(a) != md(b)) || (lo(a) != lo(b)));
+    else if constexpr (limbs_v<T1> == 3)
+      return r_t((get<0>(a) != get<0>(b)) || (get<1>(a) != get<1>(b)) || (get<2>(a) != get<2>(b)));
   }
 
   //====================================================================================================================
@@ -136,12 +140,12 @@ namespace plf
     if constexpr (limbs_v<type> == 1) return r_t(aa < bb);
     else if constexpr (limbs_v<type> == 2)
     {
-      return r_t(hi(aa) < hi(bb)) || ((hi(aa) == hi(bb)) && (lo(aa) < lo(bb)));
+      return r_t(get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb)));
     }
     else if constexpr (limbs_v<type> == 3)
     {
-      return r_t((hi(aa) < hi(bb)) || ((hi(aa) == hi(bb)) && (md(aa) < md(bb))) ||
-                 ((hi(aa) == hi(bb)) && (md(aa) == md(bb)) && (lo(aa) < lo(bb))));
+      return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
+                 ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb))));
     }
   }
 
@@ -155,12 +159,12 @@ namespace plf
     if constexpr (limbs_v<type> == 1) return aa > bb;
     else if constexpr (limbs_v<type> == 2)
     {
-      return (hi(aa) > hi(bb)) || ((hi(aa) == hi(bb)) && (lo(aa) > lo(bb)));
+      return (get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb)));
     }
     else if constexpr (limbs_v<type> == 3)
     {
-      return ((hi(aa) > hi(bb)) || ((hi(aa) == hi(bb)) && (md(aa) > md(bb))) ||
-              ((hi(aa) == hi(bb)) && (md(aa) == md(bb)) && (lo(aa) > lo(bb))));
+      return ((get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb))) ||
+              ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) > get<2>(bb))));
     }
   }
 

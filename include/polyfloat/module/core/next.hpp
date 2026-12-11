@@ -8,6 +8,7 @@
 #pragma once
 
 #include <polyfloat/details/callable.hpp>
+#include <polyfloat/types/poly.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
@@ -83,12 +84,12 @@ namespace plf::_
     if constexpr (limbs_v<Z> == 2)
     {
       auto [h, l] = z;
-      return Z(h, eve::next(l));
+      return plf::poly<as_component_type_t<Z>>(h, eve::next(l));
     }
     else if constexpr (limbs_v<Z> == 3)
     {
       auto [h, m, l] = z;
-      auto r = Z(h, m, eve::next(l));
+      auto r = plf::poly<as_component_type_t<Z>>(h, m, eve::next(l));
       return if_else(plf::is_not_nan(z) && is_nan(r), inf(eve::as(r)), r);
     }
   }
@@ -99,12 +100,12 @@ namespace plf::_
     if constexpr (limbs_v<Z> == 2)
     {
       auto [h, l] = z;
-      return Z(h, eve::next(l, n));
+      return plf::poly<as_component_type_t<Z>>(h, eve::next(l, n));
     }
     else if constexpr (limbs_v<Z> == 3)
     {
       auto [h, m, l] = z;
-      auto r = Z(h, m, eve::next(l, n));
+      auto r = plf::poly<as_component_type_t<Z>>(h, m, eve::next(l, n));
       return if_else(plf::is_not_nan(z) && is_nan(r), inf(eve::as(r)), r);
     }
   }

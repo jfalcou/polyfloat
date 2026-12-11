@@ -29,12 +29,12 @@ namespace tts
       auto m = u_t(mpa - mu_t(h));
       if constexpr (plf::limbs_v<T> == 2)
       {
-        return plf::as_polyfloat_n_t<2, u_t>(h, m);
+        return plf::poly<u_t>(h, m);
       }
       else if constexpr (plf::limbs_v<T> == 3)
       {
         auto l = u_t(mpa - (mu_t(h) + mu_t(m)));
-        return plf::as_polyfloat_n_t<3, u_t>(h, m, l);
+        return plf::poly<u_t>(h, m, l);
       }
     }
   }
@@ -52,8 +52,8 @@ namespace tts
     using mpfr::mpreal;
     mpfr::mpreal::set_default_prec(bitprec<T>() * 10);
     if constexpr (plf::limbs_v<T> == 1) return mpreal(a);
-    else if constexpr (plf::limbs_v<T> == 2) return mpreal(plf::hi(a)) + mpreal(plf::lo(a));
-    else if constexpr (plf::limbs_v<T> == 3) return mpreal(plf::hi(a)) + mpreal(plf::md(a)) + mpreal(plf::lo(a));
+    else if constexpr (plf::limbs_v<T> == 2) return mpreal(get<0>(a)) + mpreal(get<1>(a));
+    else if constexpr (plf::limbs_v<T> == 3) return mpreal(get<0>(a)) + mpreal(get<1>(a)) + mpreal(get<2>(a));
   }
 
   template<typename T> constexpr auto epsprec()

@@ -25,9 +25,9 @@ TTS_CASE_WITH("Check abs",
   using plf::chi;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
     pc += pb;
     TTS_EQUAL(chi(pa, pb, pc), plf::if_else((pa < pb) || (pa >= pc), pv_t(0), pv_t(1)));
     auto belong = [pb, pc](auto x) { return (x >= pb) && (x < pc); };
@@ -36,9 +36,9 @@ TTS_CASE_WITH("Check abs",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
     pc += pb;
     TTS_EQUAL(chi(pa, pb, pc), plf::if_else((pa < pb) || (pa >= pc), pv_t(0), pv_t(1)));
     auto belong = [pb, pc](auto x) { return (x >= pb) && (x < pc); };

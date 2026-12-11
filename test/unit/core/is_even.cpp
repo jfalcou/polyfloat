@@ -14,13 +14,10 @@ TTS_CASE_WITH(
 {
 
   auto f = []<typename Z>(Z z) {
-    using plf::hi;
-    using plf::lo;
-    using plf::md;
     auto t = plf::is_flint(z);
-    auto hieven = eve::is_even(hi(z));
-    auto loeven = eve::is_even(lo(z));
-    auto loeqz = eve::is_eqz(lo(z));
+    auto hieven = eve::is_even(get<0>(z));
+    auto loeven = eve::is_even(get<plf::limbs_v<Z> - 1>(z));
+    auto loeqz = eve::is_eqz(get<plf::limbs_v<Z> - 1>(z));
 
     if constexpr (plf::limbs_v<Z> == 2)
     {
@@ -28,8 +25,8 @@ TTS_CASE_WITH(
     }
     else if constexpr (plf::limbs_v<Z> == 3)
     {
-      auto mdeqz = eve::is_eqz(md(z));
-      auto mdeven = eve::is_even(md(z));
+      auto mdeqz = eve::is_eqz(get<1>(z));
+      auto mdeven = eve::is_even(get<1>(z));
       auto t1 = loeqz && mdeqz;
       return t && ((t1 && hieven) || (!mdeqz && mdeven) || (!loeqz && loeven));
     }
@@ -39,12 +36,12 @@ TTS_CASE_WITH(
   using plf::is_even;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(trunc(a0), trunc(a1));
+    pv_t pa = plf::poly<T>(trunc(a0), trunc(a1));
     TTS_EQUAL(is_even(pa), f(pa));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(trunc(a0), trunc(a1), trunc(a2));
+    pv_t pa = plf::poly<T>(trunc(a0), trunc(a1), trunc(a2));
     TTS_EQUAL(is_even(pa), f(pa));
   }
 };

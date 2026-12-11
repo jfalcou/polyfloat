@@ -17,14 +17,14 @@ TTS_CASE_WITH(
   auto mexp = [](auto a) { return mpfr::exp(a); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 128 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     TTS_RELATIVE_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 64 * tts::epsprec<pv_t>());
     pv_t z(T(0), T(0));
     auto ez = plf::exp(z);
-    TTS_EQUAL(plf::hi(ez), T(1));
-    TTS_EQUAL(plf::lo(ez), T(0));
+    TTS_EQUAL(get<0>(ez), T(1));
+    TTS_EQUAL(get<1>(ez), T(0));
     TTS_EQUAL(plf::exp(z), o);
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_EQUAL(exp(inf), inf);
@@ -37,7 +37,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 80000 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0), T(0));
     TTS_RELATIVE_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 3 * tts::epsprec<pv_t>());

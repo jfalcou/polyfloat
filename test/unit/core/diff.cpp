@@ -38,10 +38,10 @@ TTS_CASE_WITH("Check add three params",
   using plf::diff;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa0(a0, a1);
-    pv_t pa1(a3, a4);
-    pv_t pa2(a6, a7);
-    pv_t pa3(a9, a10);
+    pv_t pa0 = plf::poly<T>(a0, a1);
+    pv_t pa1 = plf::poly<T>(a3, a4);
+    pv_t pa2 = plf::poly<T>(a6, a7);
+    pv_t pa3 = plf::poly<T>(a9, a10);
     {
       auto d = diff((pa0), (pa1), (pa2), (pa3));
       TTS_EQUAL(get<0>(d), pa0 - pa1);
@@ -60,10 +60,10 @@ TTS_CASE_WITH("Check add three params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa0(a0, a1, a2);
-    pv_t pa1(a3, a4, a5);
-    pv_t pa2(a6, a7, a8);
-    pv_t pa3(a9, a10, a11);
+    pv_t pa0 = plf::poly<T>(a0, a1, a2);
+    pv_t pa1 = plf::poly<T>(a3, a4, a5);
+    pv_t pa2 = plf::poly<T>(a6, a7, a8);
+    pv_t pa3 = plf::poly<T>(a9, a10, a11);
     {
       auto d = diff((pa0), (pa1), (pa2), (pa3));
       TTS_EQUAL(get<0>(d), pa0 - pa1);
@@ -83,10 +83,10 @@ TTS_CASE_WITH("Check add three params",
 
   {
     using pv_t = plf::triple_real_t<eve::wide<T, 2>>;
-    pv_t pa0(a0, a1, a2);
-    pv_t pa1(a3, a4, a5);
-    pv_t pa2(a6, a7, a8);
-    pv_t pa3(a9, a10, a11);
+    pv_t pa0 = plf::poly<eve::wide<T, 2>>(a0, a1, a2);
+    pv_t pa1 = plf::poly<eve::wide<T, 2>>(a3, a4, a5);
+    pv_t pa2 = plf::poly<eve::wide<T, 2>>(a6, a7, a8);
+    pv_t pa3 = plf::poly<eve::wide<T, 2>>(a9, a10, a11);
     {
       auto d = diff((pa0), (pa1), (pa2), (pa3));
       TTS_EQUAL(get<0>(d), pa0 - pa1);

@@ -17,7 +17,7 @@ TTS_CASE_WITH(
   auto masec = [](auto a) { return mpfr::asec(a); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(asec(pa), tts::mpfr_exec(masec, pa), 2 * tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::asec(z), plf::inf(eve::as(z)));
@@ -31,7 +31,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(asec(pa), tts::mpfr_exec(masec, pa), tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::asec(z), plf::inf(eve::as(z)));

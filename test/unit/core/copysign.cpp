@@ -22,14 +22,14 @@ TTS_CASE_WITH("Check copysign two params",
   auto mcopysign = [](auto a, auto b) { return plf::abs(a) * plf::sign(b); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(copysign(pa, pb), mcopysign(pa, pb));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(copysign(pa, pb), mcopysign(pa, pb));
   }
 };

@@ -23,8 +23,8 @@ TTS_CASE_WITH("Check atan2 ",
   auto matan2 = [](auto a, auto b) { return mpfr::atan2(a, b); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_RELATIVE_EQUAL(atan2(pa, pb), tts::mpfr_exec(matan2, pa, pb), 2 * tts::epsprec<pv_t>())
       << "pa " << pa << "pb " << pb << "\n";
     pv_t z = plf::zero(eve::as(a0));
@@ -69,8 +69,8 @@ TTS_CASE_WITH("Check atan2 ",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_RELATIVE_EQUAL(atan2(pa, pb), tts::mpfr_exec(matan2, pa, pb), 2 * tts::epsprec<pv_t>())
       << "pa " << pa << "pb " << pb << "\n";
     pv_t z = plf::zero(eve::as(a0));

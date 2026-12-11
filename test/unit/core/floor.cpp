@@ -20,7 +20,7 @@ TTS_CASE_WITH("Check floor",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       pv_t fpa = plf::floor(pa);
       TTS_EXPECT(pa >= fpa);
       TTS_EXPECT(fpa >= plf::dec(pa));
@@ -28,7 +28,7 @@ TTS_CASE_WITH("Check floor",
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       pv_t fpa = plf::floor(pa);
       TTS_EXPECT(pa >= fpa);
       TTS_EXPECT(fpa >= plf::dec(pa));

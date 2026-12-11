@@ -24,16 +24,16 @@ TTS_CASE_WITH("Check dist two params",
 
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_RELATIVE_EQUAL(dist(pa, pb), tts::mpfr_exec(mdist, pa, pb), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(dist(a0, pa), dist(pv_t(a0), pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(dist(pa, a0), dist(pa, pv_t(a0)), tts::epsprec<pv_t>());
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a5);
-    pv_t pb(a3, a4, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a5);
+    pv_t pb = plf::poly<T>(a3, a4, a2);
     TTS_RELATIVE_EQUAL(dist(pa, pb), tts::mpfr_exec(mdist, pa, pb), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(dist(a0, pa), dist(pv_t(a0), pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(dist(pa, a0), dist(pa, pv_t(a0)), tts::epsprec<pv_t>());

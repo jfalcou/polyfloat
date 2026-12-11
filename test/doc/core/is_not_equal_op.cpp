@@ -9,8 +9,8 @@ int main()
 
   auto a = plf::polyfloat(1.0);
   auto b = plf::polyfloat(1.0, 1.0e-300);
-  auto d0 = plf::polyfloat(1.0, 1.0e-10, 1.0e-30);
-  auto d1 = plf::polyfloat(1.0, 1.0e-10, 1.0e-20);
+  auto d0 = plf::poly<double>(1.0, 1.0e-10, 1.0e-30);
+  auto d1 = plf::poly<double>(1.0, 1.0e-10, 1.0e-20);
   std::cout << (a != a) << std::endl;
   std::cout << (a != b) << std::endl;
   std::cout << (d0 != d1) << std::endl;

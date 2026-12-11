@@ -18,14 +18,14 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<T, 2>;
     std::cout << plf::exp(plf::log_10(eve::as<pv_t>())) << std::endl;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 128 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     TTS_RELATIVE_EQUAL(exp10(o), tts::mpfr_exec(mexp10, o), 128 * tts::epsprec<pv_t>());
     pv_t z(T(0), T(0));
     auto ez = plf::exp10(z);
-    TTS_EQUAL(plf::hi(ez), T(1));
-    TTS_EQUAL(plf::lo(ez), T(0));
+    TTS_EQUAL(get<0>(ez), T(1));
+    TTS_EQUAL(get<1>(ez), T(0));
     TTS_EQUAL(plf::exp10(z), o);
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_EQUAL(exp10(inf), inf);
@@ -38,7 +38,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     std::cout << plf::exp(plf::log_10(eve::as<pv_t>())) << std::endl;
     TTS_RELATIVE_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 80000 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0), T(0));

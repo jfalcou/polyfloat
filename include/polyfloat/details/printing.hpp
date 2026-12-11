@@ -32,7 +32,7 @@ namespace plf::_
     {
       auto h = u_t(mpa);
       auto l = u_t(mpa - mu_t(h));
-      return plf::as_polyfloat_n_t<2, u_t>(h, l);
+      return plf::poly<u_t>(h, l);
     }
     else if constexpr (plf::limbs_v<T> == 3)
     {
@@ -41,7 +41,7 @@ namespace plf::_
       //       auto [z1, e1] =  eve::two_add(h, m);
       //       auto l = u_t(mpa - mpfr::mpreal((mu_t(z1)+mu_t(e1))));
       auto l = u_t(mpa - mpfr::mpreal(mu_t(h) + mu_t(m)));
-      return plf::as_polyfloat_n_t<3, u_t>(h, m, l);
+      return plf::poly<u_t>(h, m, l);
     }
   }
 
@@ -66,8 +66,8 @@ namespace plf::_
     using mpfr::mpreal;
     mpfr::mpreal::set_default_prec(bitprec<T>() * 10);
     if constexpr (plf::limbs_v<T> == 1) return mpreal(a);
-    else if constexpr (plf::limbs_v<T> == 2) return mpreal(plf::hi(a)) + mpreal(plf::lo(a));
-    else if constexpr (plf::limbs_v<T> == 3) return mpreal(plf::hi(a)) + mpreal(plf::md(a)) + mpreal(plf::lo(a));
+    else if constexpr (plf::limbs_v<T> == 2) return mpreal(get<0>(a)) + mpreal(get<1>(a));
+    else if constexpr (plf::limbs_v<T> == 3) return mpreal(get<0>(a)) + mpreal(get<1>(a)) + mpreal(get<2>(a));
   }
 
   template<typename T> void print(std::string s, T a)

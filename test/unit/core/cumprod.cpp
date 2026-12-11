@@ -26,8 +26,8 @@ TTS_CASE_WITH("Check cumprod two params",
   };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_RELATIVE_EQUAL(kumi::get<0>(cumprod(pa, pb)), kumi::get<0>(mcs(pa, pb)), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kumi::get<1>(cumprod(pa, pb)), kumi::get<1>(mcs(pa, pb)), tts::epsprec<pv_t>());
     using wpv_t = eve::wide<pv_t, 2>;
@@ -38,8 +38,8 @@ TTS_CASE_WITH("Check cumprod two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_RELATIVE_EQUAL(kumi::get<0>(cumprod(pa, pb)), kumi::get<0>(mcs(pa, pb)), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kumi::get<1>(cumprod(pa, pb)), kumi::get<1>(mcs(pa, pb)), tts::epsprec<pv_t>());
     using wpv_t = eve::wide<pv_t, 2>;
@@ -73,27 +73,27 @@ TTS_CASE_WITH("Check cumprod three params",
   };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
     TTS_RELATIVE_EQUAL(kumi::get<0>(cumprod(pa, pb, pc)), kumi::get<0>(mcs(pa, pb, pc)), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kumi::get<1>(cumprod(pa, pb, pc)), kumi::get<1>(mcs(pa, pb, pc)), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kumi::get<2>(cumprod(pa, pb, pc)), kumi::get<2>(mcs(pa, pb, pc)), tts::epsprec<pv_t>());
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
     TTS_RELATIVE_EQUAL(kumi::get<0>(cumprod(pa, pb, pc)), kumi::get<0>(mcs(pa, pb, pc)), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kumi::get<1>(cumprod(pa, pb, pc)), kumi::get<1>(mcs(pa, pb, pc)), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kumi::get<2>(cumprod(pa, pb, pc)), kumi::get<2>(mcs(pa, pb, pc)), 2 * tts::epsprec<pv_t>());
   }
   {
     using pv_t = plf::triple_real_t<eve::wide<T, 2>>;
-    pv_t wpa(a0, a1, a2);
-    pv_t wpb(a3, a4, a5);
-    pv_t wpc(a6, a7, a8);
+    pv_t wpa = plf::poly<eve::wide<T, 2>>(a0, a1, a2);
+    pv_t wpb = plf::poly<eve::wide<T, 2>>(a3, a4, a5);
+    pv_t wpc = plf::poly<eve::wide<T, 2>>(a6, a7, a8);
     auto r = cumprod(wpa, wpb, wpc);
     std::cout << r << std::endl;
   }

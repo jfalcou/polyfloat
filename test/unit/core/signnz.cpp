@@ -20,12 +20,12 @@ TTS_CASE_WITH("Check signnz",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       TTS_EQUAL(signnz(pa), plf::copysign(pv_t(1), pa));
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       TTS_EQUAL(signnz(pa), plf::copysign(pv_t(1), pa));
     }
   }

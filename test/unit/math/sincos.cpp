@@ -21,14 +21,14 @@ TTS_CASE_WITH("Check sincos ",
   auto mcos = [](auto a) { return mpfr::cos(a); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     auto [spa, cpa] = sincos[eve::medium](pa);
     TTS_RELATIVE_EQUAL(spa, tts::mpfr_exec(msin, pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(cpa, tts::mpfr_exec(mcos, pa), tts::epsprec<pv_t>());
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     auto [spa, cpa] = sincos[eve::medium](pa);
     TTS_RELATIVE_EQUAL(spa, tts::mpfr_exec(msin, pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(cpa, tts::mpfr_exec(mcos, pa), tts::epsprec<pv_t>());

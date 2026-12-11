@@ -69,7 +69,7 @@ TTS_CASE_WITH("Check that a printed value reads back",
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
   using pv3 = plf::polyfloat<T, 3>;
-  pv3 x(a0, a1, a2);
+  pv3 x = plf::poly<T>(a0, a1, a2);
 
   auto exact = text(x, std::hexfloat);
   TTS_EQUAL(text(plf::from_string(eve::as<pv3>(), exact), std::hexfloat), exact);
@@ -135,11 +135,11 @@ TTS_CASE_TPL("Check stream output", plf::scalar_real_types)
   }
 
   auto eps = eve::eps(eve::as<T>());
-  pv2 below_one(T(1), -eps * eps);
+  pv2 below_one = plf::poly<T>(T(1), -eps * eps);
   TTS_EQUAL(text(below_one, std::fixed, std::setprecision(3)), std::string("1.000"));
   TTS_EQUAL(text(below_one, std::scientific, std::setprecision(2)), std::string("1.00e+00"));
   TTS_EQUAL(text(below_one, std::setprecision(3)), std::string("1"));
-  pv2 above_one(T(1), eps * eps);
+  pv2 above_one = plf::poly<T>(T(1), eps * eps);
   TTS_EQUAL(text(above_one), std::string("1"));
   TTS_EQUAL(text(above_one, std::showpoint), std::string("1.00000"));
   TTS_EQUAL(text(r2, std::scientific, std::showpoint, std::setprecision(0)), std::string("1.e+00"));
@@ -181,18 +181,18 @@ TTS_CASE("Check half precision")
 {
   using pv2 = plf::polyfloat<eve::float16_t, 2>;
   auto x = plf::from_string(eve::as<pv2>(), "0.1");
-  TTS_EQUAL(static_cast<double>(plf::hi(x)), 0x1.998p-4);
-  TTS_EQUAL(static_cast<double>(plf::lo(x)), 0x1.9ap-16);
+  TTS_EQUAL(static_cast<double>(get<0>(x)), 0x1.998p-4);
+  TTS_EQUAL(static_cast<double>(get<1>(x)), 0x1.9ap-16);
   TTS_EQUAL(text(x), std::string("0.1"));
   TTS_EQUAL(text(x, std::hexfloat), std::string("0x1.9999ap-4"));
   TTS_EQUAL(text(x, plf::showparts), std::string("0.0999756 + 2.44379e-05"));
 
-  auto hi = [](char const* s) { return static_cast<double>(plf::hi(plf::from_string(eve::as<pv2>(), s))); };
+  auto hi = [](char const* s) { return static_cast<double>(get<0>(plf::from_string(eve::as<pv2>(), s))); };
   TTS_EQUAL(hi("0x1p-25"), 0.0);
   TTS_EQUAL(hi("0x1.8p-25"), 0x1p-24);
   TTS_EXPECT(std::isinf(hi("0x1.ffep15")));
   TTS_EQUAL(hi("65519"), 65504.0);
-  TTS_EQUAL(static_cast<double>(plf::lo(plf::from_string(eve::as<pv2>(), "65519"))), 15.0);
+  TTS_EQUAL(static_cast<double>(get<1>(plf::from_string(eve::as<pv2>(), "65519"))), 15.0);
 };
 
 TTS_CASE_TPL("Check stream output of a register", plf::scalar_real_types)

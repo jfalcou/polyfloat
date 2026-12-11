@@ -8,9 +8,9 @@ int main()
   using plf::is_nan;
   auto f = eve::nan(eve::as<double>());
   auto a = plf::polyfloat(f);
-  auto b = plf::polyfloat(0.0, f);
+  auto b = plf::poly<double>(0.0, f);
   auto c = plf::polyfloat(1.0, 0.0, 0.0);
-  auto d = plf::polyfloat(f, f, f);
+  auto d = plf::poly<double>(f, f, f);
   std::cout << std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;

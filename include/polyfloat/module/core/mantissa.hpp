@@ -86,17 +86,17 @@ namespace plf
     constexpr auto mantissa_(POLYFLOAT_DELAY(), O const& o, Z const& z) noexcept
     {
       auto n = plf::exponent(z);
-      auto h = eve::ldexp[o](hi(z), -n);
+      auto h = eve::ldexp[o](get<0>(z), -n);
       if constexpr (limbs_v<Z> == 2)
       {
-        auto l = eve::ldexp[o](lo(z), -n);
-        return plf::_::from_pair(h, l);
+        auto l = eve::ldexp[o](get<1>(z), -n);
+        return Z(h, l);
       }
       else if constexpr (limbs_v<Z> == 3)
       {
-        auto m = eve::ldexp[o](md(z), -n);
-        auto l = eve::ldexp[o](lo(z), -n);
-        return plf::_::from_triple(h, m, l);
+        auto m = eve::ldexp[o](get<1>(z), -n);
+        auto l = eve::ldexp[o](get<2>(z), -n);
+        return Z(h, m, l);
       }
     }
   }
