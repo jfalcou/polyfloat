@@ -121,15 +121,65 @@ namespace plf
   //! @}
   //====================================================================================================================
 
-  template<std::size_t I, typename T, unsigned int N> constexpr auto& get(polyfloat<T, N>& c) noexcept
+  //====================================================================================================================
+  //! @defgroup plf_get plf::get
+  //! @ingroup core
+  //! @brief Extracts the `I`th part of a value.
+  //! @{
+  //====================================================================================================================
+
+  //====================================================================================================================
+  //!   The parts are in the order of plf::limbs, from the high part at index 0 to the low part at index `N - 1`. If
+  //!   `I` is not less than `N`, or if `v` is a [real](@ref plf::concepts::real), the program is ill-formed.
+  //!
+  //!   On a register `eve::wide<plf::polyfloat<T, N>>`, `get<I>` gives the register of the `I`th parts, with the same
+  //!   access as on a value.
+  //!
+  //!   A part written through the reference can leave `v` unnormalized, which plf::is_normalized tests, and the other
+  //!   functions then can return wrong results without any error. plf::poly builds a normalized value from the sum of
+  //!   the parts. plf::hi and plf::limbs return copies of the parts.
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Callable Signatures}
+  //!
+  //!   @code
+  //!   namespace plf
+  //!   {
+  //!     template<std::size_t I, typename T, unsigned int N> constexpr T& get(polyfloat<T, N>& v) noexcept;
+  //!     template<std::size_t I, typename T, unsigned int N> constexpr T get(polyfloat<T, N> const& v) noexcept;
+  //!   }
+  //!   @endcode
+  //!
+  //!   **Parameters**
+  //!
+  //!   * `v`: Value whose part to extract.
+  //!
+  //!   **Return value**
+  //!
+  //!   A reference to the `I`th part of `v` when `v` is a modifiable lvalue, and a copy of it otherwise.
+  //!
+  //!  @groupheader{Example}
+  //!
+  //!  @godbolt{doc/core/get.cpp}
+  //====================================================================================================================
+  template<std::size_t I, typename T, unsigned int N> constexpr auto& get(polyfloat<T, N>& v) noexcept
   {
-    return kumi::get<I>(c.contents);
+    return kumi::get<I>(v.contents);
   }
 
-  template<std::size_t I, typename T, unsigned int N> constexpr auto get(polyfloat<T, N> const& c) noexcept
+  //! Extracts a copy of the `I`th part of a value that is not a modifiable lvalue.
+  template<std::size_t I, typename T, unsigned int N> constexpr auto get(polyfloat<T, N> const& v) noexcept
   {
-    return kumi::get<I>(c.contents);
+    return kumi::get<I>(v.contents);
   }
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
 
   //====================================================================================================================
   //! @name Deduction Guides

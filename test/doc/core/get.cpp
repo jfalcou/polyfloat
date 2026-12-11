@@ -1,19 +1,18 @@
-#include <eve/wide.hpp>
 #include <iostream>
-#include <iomanip>
 #include <polyfloat/polyfloat.hpp>
 
 int main()
 {
-  std::cout << std::setprecision(48);
+  // The parts read, then a write that leaves the value unnormalized, and the value rebuilt by plf::poly.
+  plf::triple_real_t<double> c(1.0, 0x1p-60, 0x1p-120);
+  std::cout << std::hexfloat;
+  std::cout << "c: " << get<0>(c) << ", " << get<1>(c) << ", " << get<2>(c) << std::endl;
 
-  auto a = plf::polyfloat(1.0);
-  auto b = plf::polyfloat(1.0, 1.0e-300);
-  auto c = plf::poly<double>(1.0, 1.0e-10, 1.0e-300);
-  std::cout << get<0>(a) << std::endl;
-  std::cout << get<0>(b) << std::endl;
-  std::cout << get<0>(c) << std::endl;
-  std::cout << get<1>(b) << std::endl;
-  std::cout << get<1>(c) << std::endl;
-  std::cout << get<2>(c) << std::endl;
+  get<1>(c) = 0.5;
+  std::cout << "c: " << get<0>(c) << ", " << get<1>(c) << ", " << get<2>(c) << ", normalized " << plf::is_normalized(c)
+            << std::endl;
+
+  c = plf::poly<double>(get<0>(c), get<1>(c), get<2>(c));
+  std::cout << "c: " << get<0>(c) << ", " << get<1>(c) << ", " << get<2>(c) << ", normalized " << plf::is_normalized(c)
+            << std::endl;
 }
