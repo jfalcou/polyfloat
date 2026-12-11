@@ -8,6 +8,7 @@
 #pragma once
 
 #include <polyfloat/details/callable.hpp>
+#include <polyfloat/types/poly.hpp>
 
 namespace plf
 {
@@ -100,7 +101,16 @@ namespace plf::_
       else
       {
         using u_t = as_component_type_t<Z>;
-        return kumi::apply([](auto const&... e) { return type{plf::convert(e, eve::as<u_t>{})...}; }, v);
+        using b_t = as_component_type_t<type>;
+        if constexpr (sizeof(u_t) > sizeof(eve::underlying_type_t<T>))
+          return kumi::apply(
+            [](auto const&... e) {
+              return [&]<std::size_t... I>(std::index_sequence<I...>) {
+                return type{plf::poly<b_t>(plf::convert(e, eve::as<u_t>{})..., b_t((void(I), 0))...)};
+              }(std::make_index_sequence<limbs_v<Z> - limbs_v<T>>{});
+            },
+            v);
+        else return kumi::apply([](auto const&... e) { return type{plf::convert(e, eve::as<u_t>{})...}; }, v);
       }
     }
     else return eve::convert(v, eve::as<Z>{});

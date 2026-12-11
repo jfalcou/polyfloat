@@ -25,8 +25,8 @@ TTS_CASE_WITH("Check mul two params",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
-      pv_t pb(a3, a4);
+      pv_t pa = plf::poly<T>(a0, a1);
+      pv_t pb = plf::poly<T>(a3, a4);
       pa += T(1.0e-35);
       pb += T(1.0e-37);
       std::cout << pa << std::endl;
@@ -38,9 +38,9 @@ TTS_CASE_WITH("Check mul two params",
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       pa += T(1.0e-35);
-      pv_t pb(a3, a4, a5);
+      pv_t pb = plf::poly<T>(a3, a4, a5);
       pb += T(1.0e-37);
       ;
       std::cout << pa << std::endl;
@@ -49,8 +49,8 @@ TTS_CASE_WITH("Check mul two params",
       TTS_EQUAL(mul(a0, pa), mul(pv_t(a0), pa));
       TTS_EQUAL(mul(pa, a0), mul(pa, pv_t(a0)));
       using pv2_t = plf::polyfloat<T, 2>;
-      pv_t pb3(a3, a4, T(0));
-      pv2_t pb2(a3, a4);
+      pv_t pb3 = plf::poly<T>(a3, a4, T(0));
+      pv2_t pb2 = plf::poly<T>(a3, a4);
       TTS_EQUAL(mul(pa, pb2), mul(pa, pb3));
     }
   }

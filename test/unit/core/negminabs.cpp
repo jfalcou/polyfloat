@@ -22,16 +22,16 @@ TTS_CASE_WITH("Check negminabs two params",
   using plf::negminabs;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(negminabs(pa, pb), -plf::if_else(plf::abs(pb) < plf::abs(pa), plf::abs(pb), plf::abs(pa)));
     TTS_EQUAL(negminabs(a0, pa), negminabs(pv_t(a0), pa));
     TTS_EQUAL(negminabs(pa, a0), negminabs(pa, pv_t(a0)));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(negminabs(pa, pb), -plf::if_else(plf::abs(pb) < plf::abs(pa), plf::abs(pb), plf::abs(pa)));
     TTS_EQUAL(negminabs(a0, pa), negminabs(pv_t(a0), pa));
     TTS_EQUAL(negminabs(pa, a0), negminabs(pa, pv_t(a0)));

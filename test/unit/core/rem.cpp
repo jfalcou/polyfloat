@@ -23,16 +23,16 @@ TTS_CASE_WITH("Check rem two params",
   auto mrem = [](auto a, auto b) { return a - trunc(a / b) * b; };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_RELATIVE_EQUAL(rem(pa, pb), tts::mpfr_exec(mrem, pa, pb), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(rem(a0, pa), rem(pv_t(a0), pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(rem(pa, a3), rem(pa, pv_t(a3)), tts::epsprec<pv_t>());
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_RELATIVE_EQUAL(rem(pa, pb), tts::mpfr_exec(mrem, pa, pb), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(rem(a0, pa), rem(pv_t(a0), pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(rem(pa, a3), rem(pa, pv_t(a3)), tts::epsprec<pv_t>());

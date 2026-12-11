@@ -21,7 +21,7 @@ TTS_CASE_WITH("Check rec",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       pv_t rpa = plf::rec(pa);
       TTS_RELATIVE_EQUAL(rpa, tts::mpfr_exec(mrec, pa), tts::epsprec<pv_t>());
       pv_t inf(plf::inf(eve::as(pa)));
@@ -31,7 +31,7 @@ TTS_CASE_WITH("Check rec",
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       pv_t rpa = plf::rec(pa);
       TTS_RELATIVE_EQUAL(rpa, tts::mpfr_exec(mrec, pa), tts::epsprec<pv_t>());
       pv_t inf(plf::inf(eve::as(pa)));
@@ -41,7 +41,7 @@ TTS_CASE_WITH("Check rec",
     }
 
     using pv_t = plf::polyfloat<float, 3>;
-    pv_t f = plf::_::from_triple(-0x1.38ab52p-1f, +0x1.2a9844p-69f, 0x1.53ed1ap-102f);
+    pv_t f(-0x1.38ab52p-1f, +0x1.2a9844p-69f, 0x1.53ed1ap-102f);
     std::cout << " f " << f << std::endl;
     std::cout << " rec(f) " << plf::rec(f) << std::endl;
     std::cout << " pv_t(1)/f    " << pv_t(1) / f << std::endl;

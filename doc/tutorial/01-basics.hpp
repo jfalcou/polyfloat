@@ -13,9 +13,10 @@
 //! # Construction and printing
 //!
 //! A value is built by the constructor of plf::polyfloat from as many values as its limbs count at
-//! most, each converted to its base type. The default constructor gives zero. A single value of a
-//! wider type, a `double` into a polyfloat of `float`, is split over the parts, and rounded when
-//! they hold fewer bits than its mantissa.
+//! most, each converted to its base type and taken as a part, the missing parts zero. The function
+//! plf::poly builds a value from the sum of its arguments instead. The default constructor gives
+//! zero. A single value of a wider type is split over the parts, and rounded when they hold fewer
+//! bits than its mantissa, as a `double` given to a polyfloat of `float`.
 //!
 //! The function plf::from_string reads a decimal or hexadecimal number exactly,
 //! `plf::from_string(eve::as<plf::double_real_t<double>>(), "0.1")`, and returns a NaN when the
@@ -52,18 +53,19 @@
 //!
 //! # Normalization
 //!
-//! The constructors from values normalize their arguments: two successive parts \f$x\f$ and \f$y\f$
-//! of the result satisfy \f$x + y = x\f$ in the base type, two NaN comparing equal. The condition
-//! is stronger than the absence of overlap, which \f$(1, 0.5)\f$ satisfies and the condition
-//! rejects. The parts of a value differ from the arguments of its constructor when these overlap,
-//! and plf::is_normalized tests the property:
+//! A value is normalized when two successive parts \f$x\f$ and \f$y\f$ satisfy \f$x + y = x\f$
+//! in the base type, two NaN comparing equal. The condition is stronger than the absence of
+//! overlap, which \f$(1, 0.5)\f$ satisfies and the condition rejects.
+//!
+//! The function plf::poly normalizes the sum of its arguments, so the parts of its result differ
+//! from the arguments when these are not normalized. The constructors take their arguments as the
+//! parts, normalized or not, and plf::is_normalized tests the property:
 //!
 //! @godbolt{doc/core/tut_polyfloat_normalization.cpp}
 //!
-//! @warning A part written directly, through plf::hi, plf::md, or plf::lo, can leave the value
-//! unnormalized, and the functions then can return wrong results without any error. The
-//! constructor from a product type takes its parts as they are, and the constructors from values
-//! normalize arbitrary parts.
+//! @warning A value built by a constructor from parts that are not normalized, or a part written
+//! directly through plf::hi, plf::md, or plf::lo, can leave the value unnormalized, and the
+//! functions then can return wrong results without any error.
 //!
 //! # Mixed limbs count
 //!

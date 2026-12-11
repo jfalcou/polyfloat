@@ -21,12 +21,12 @@ TTS_CASE_WITH("Check rsqrt",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       TTS_ABSOLUTE_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), tts::epsprec<decltype(pa)>());
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       TTS_ABSOLUTE_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), tts::epsprec<decltype(pa)>());
     }
   }
@@ -44,12 +44,12 @@ TTS_CASE_WITH("Check rsqrt",
   auto mrsqrt = [](auto b) { return 1 / mpfr::sqrt(b); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_ABSOLUTE_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), tts::epsprec<decltype(pa)>());
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_ABSOLUTE_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), tts::epsprec<decltype(pa)>());
   }
 };

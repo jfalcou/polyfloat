@@ -26,19 +26,19 @@ template<typename T> void print(T a)
   else if constexpr (dim == 2)
   {
     if constexpr (std::same_as<u_t, float>)
-      std::cout << " plf::_::from_pair<float>(" << std::hexfloat << plf::hi(a) << ",  " << plf::lo(a) << ");"
+      std::cout << " plf::double_real_t<float>(" << std::hexfloat << plf::hi(a) << ",  " << plf::lo(a) << ");"
                 << std::endl;
     else
-      std::cout << " plf::_::from_pair<double>(" << std::hexfloat << plf::hi(a) << ",  " << plf::lo(a) << ");"
+      std::cout << " plf::double_real_t<double>(" << std::hexfloat << plf::hi(a) << ",  " << plf::lo(a) << ");"
                 << std::endl;
   }
   else if constexpr (dim == 3)
   {
     if constexpr (std::same_as<u_t, float>)
-      std::cout << " plf::_::from_triple<float>(" << std::hexfloat << plf::hi(a) << ",  " << plf::md(a) << ",  "
+      std::cout << " plf::triple_real_t<float>(" << std::hexfloat << plf::hi(a) << ",  " << plf::md(a) << ",  "
                 << plf::lo(a) << ");" << std::endl;
     else
-      std::cout << " plf::_::from_triple<double>(" << std::hexfloat << plf::hi(a) << ",  " << plf::md(a) << ",  "
+      std::cout << " plf::triple_real_t<double>(" << std::hexfloat << plf::hi(a) << ",  " << plf::md(a) << ",  "
                 << plf::lo(a) << ");" << std::endl;
   }
 }

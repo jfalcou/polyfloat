@@ -90,13 +90,13 @@ namespace plf
       if constexpr (limbs_v<Z> == 2)
       {
         auto l = eve::ldexp[o](lo(z), -n);
-        return plf::_::from_pair(h, l);
+        return Z(h, l);
       }
       else if constexpr (limbs_v<Z> == 3)
       {
         auto m = eve::ldexp[o](md(z), -n);
         auto l = eve::ldexp[o](lo(z), -n);
-        return plf::_::from_triple(h, m, l);
+        return Z(h, m, l);
       }
     }
   }

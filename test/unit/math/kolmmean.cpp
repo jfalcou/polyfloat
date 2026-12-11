@@ -28,9 +28,9 @@ TTS_CASE_WITH("Check kolmmean",
   auto am = []<typename... Ts>(Ts... e) { return (abs(e) + ...) / (sizeof...(Ts)); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
     TTS_RELATIVE_EQUAL(kolmmean(f0, f0, pa, pb), tts::mpfr_exec(am, pa, pb), 2 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kolmmean(f0, f0, pa, pb, pc), tts::mpfr_exec(am, pa, pb, pc), 1 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kolmmean(f0, f0, a0, pa, pc), kolmmean(f0, f0, pv_t(a0), pa, pc), tts::epsprec<pv_t>());
@@ -38,9 +38,9 @@ TTS_CASE_WITH("Check kolmmean",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
     TTS_RELATIVE_EQUAL(kolmmean(f0, f0, pa, pb), tts::mpfr_exec(am, pa, pb), 2 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kolmmean(f0, f0, pa, pb, pc), tts::mpfr_exec(am, pa, pb, pc), 1 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(kolmmean(f0, f0, a0, pa, pc), kolmmean(f0, f0, pv_t(a0), pa, pc), tts::epsprec<pv_t>());

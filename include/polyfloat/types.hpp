@@ -21,3 +21,4 @@
 #include <polyfloat/types/polyfloat.hpp>
 #include <polyfloat/types/double_real.hpp>
 #include <polyfloat/types/triple_real.hpp>
+#include <polyfloat/types/poly.hpp>

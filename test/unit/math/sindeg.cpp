@@ -21,7 +21,7 @@ TTS_CASE_WITH("Check sin[eve::deg] ",
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(sin[eve::deg][eve::medium](pa), tts::mpfr_exec(msindeg, pa), tts::epsprec<pv_t>());
     pv_t o(T(30), T(0));
     TTS_RELATIVE_EQUAL(sin[eve::deg][eve::medium](o), tts::mpfr_exec(msindeg, o), tts::epsprec<pv_t>());
@@ -40,7 +40,7 @@ TTS_CASE_WITH("Check sin[eve::deg] ",
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t inf(plf::inf(eve::as<pv_t>()));
     pv_t minf(plf::minf(eve::as<pv_t>()));
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t o(T(30), T(0));
     TTS_RELATIVE_EQUAL(sin[eve::deg][eve::medium](o), tts::mpfr_exec(msindeg, o), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sin[eve::deg][eve::medium](pa), tts::mpfr_exec(msindeg, pa), tts::epsprec<pv_t>());

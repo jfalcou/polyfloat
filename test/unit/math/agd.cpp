@@ -18,7 +18,7 @@ TTS_CASE_WITH(
   {
     auto fac = 8.0e3;
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(agd(pa), tts::mpfr_exec(magd, pa), fac * tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t o(T(0.625), T(0));
     TTS_RELATIVE_EQUAL(agd(o), tts::mpfr_exec(magd, o), fac * tts::epsprec<pv_t>());
@@ -33,7 +33,7 @@ TTS_CASE_WITH(
   {
     auto fac = 5.0e5;
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(agd(pa), tts::mpfr_exec(magd, pa), fac * tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t o(T(0.625), T(0));
     TTS_RELATIVE_EQUAL(agd(o), tts::mpfr_exec(magd, o), fac * tts::epsprec<pv_t>());

@@ -39,12 +39,12 @@ TTS_CASE_WITH(
   using plf::is_even;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(trunc(a0), trunc(a1));
+    pv_t pa = plf::poly<T>(trunc(a0), trunc(a1));
     TTS_EQUAL(is_even(pa), f(pa));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(trunc(a0), trunc(a1), trunc(a2));
+    pv_t pa = plf::poly<T>(trunc(a0), trunc(a1), trunc(a2));
     TTS_EQUAL(is_even(pa), f(pa));
   }
 };

@@ -18,7 +18,7 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(cos[eve::medium](pa), tts::mpfr_exec(mcos, pa), tts::epsprec<pv_t>());
     pv_t o(T(1.0) / 3, T(0));
     TTS_RELATIVE_EQUAL(cos[eve::medium](o), tts::mpfr_exec(mcos, o), tts::epsprec<pv_t>());
@@ -37,7 +37,7 @@ TTS_CASE_WITH(
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t inf(plf::inf(eve::as<pv_t>()));
     pv_t minf(plf::minf(eve::as<pv_t>()));
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     //    pv_t nan(plf::nan(eve::as<pv_t>()));
     TTS_RELATIVE_EQUAL(cos[eve::medium](pa), tts::mpfr_exec(mcos, pa), tts::epsprec<pv_t>());
     pv_t o(T(1.0) / 3, T(0), T(0));

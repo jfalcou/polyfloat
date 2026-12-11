@@ -20,7 +20,7 @@ namespace plf::_
     auto phm = xlo * other;
     fasttwoadd(p, e + phm, p, e);
     auto test = eve::is_not_finite(p + e);
-    self = plf::if_else(test, T1(pp), plf::_::from_pair(p, e));
+    self = plf::if_else(test, T1(pp), T1(p, e));
     EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of += is not normalized");
     return self;
   }
@@ -36,7 +36,7 @@ namespace plf::_
     auto phm = xhi * ylo + xlo * yhi;
     fasttwoadd(p, e + phm, p, e);
     auto test = eve::is_not_finite(p + e);
-    self = plf::if_else(test, T1(pp), plf::_::from_pair(p, e));
+    self = plf::if_else(test, T1(pp), T1(p, e));
     EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of += is not normalized");
     return self;
   }
@@ -57,7 +57,7 @@ namespace plf::_
     fasttwoadd(ehh, phm, ehh, phm);
     fasttwoadd(phh, ehh, phh, ehh);
     auto test = eve::is_not_finite(phh + ehh + phm);
-    self = plf::if_else(test, T1(p), plf::_::from_triple(phh, ehh, phm));
+    self = plf::if_else(test, T1(p), T1(phh, ehh, phm));
     EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of += is not normalized");
     return self;
   }
@@ -87,7 +87,7 @@ namespace plf::_
     fasttwoadd(ehh, phm, ehh, phm);
     fasttwoadd(phh, ehh, phh, ehh);
     auto test = eve::is_not_finite(phh + ehh + phm);
-    self = plf::if_else(test, T1(p), plf::_::from_triple(phh, ehh, phm));
+    self = plf::if_else(test, T1(p), T1(phh, ehh, phm));
     EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of += is not normalized");
     return self;
   }
@@ -119,7 +119,7 @@ namespace plf::_
     fasttwoadd(ehh, phm, ehh, phm);
     fasttwoadd(phh, ehh, phh, ehh);
     auto test = eve::is_not_finite(phh + ehh + phm);
-    self = plf::if_else(test, T1(p), plf::_::from_triple(phh, ehh, phm));
+    self = plf::if_else(test, T1(p), T1(phh, ehh, phm));
     EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of += is not normalized");
     return self;
   }

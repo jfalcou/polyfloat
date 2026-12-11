@@ -24,7 +24,8 @@ namespace plf
 
   //====================================================================================================================
   //! @class polyfloat
-  //! @brief Floating-point expansion of `N` values of type `Type`, of decreasing magnitude and without overlap.
+  //! @brief Floating-point expansion of `N` values of type `Type`, of decreasing magnitude and without overlap once
+  //! normalized.
   //====================================================================================================================
   template<eve::floating_scalar_value Type, unsigned int N>
   requires(N > 1 && N <= _::MAX_N)
@@ -43,26 +44,15 @@ namespace plf
     /// Constructs a value from a real of the base type, in the high part, the other parts zero.
     constexpr polyfloat(Type v) noexcept : contents{} { kumi::get<0>(contents) = v; }
 
-    /// Constructs a value from two reals converted to the base type, as their exact sum by 2Sum, the rest zero.
-    template<std::convertible_to<Type> T0, std::convertible_to<Type> T1>
-    requires(2 <= static_dimension)
-    constexpr polyfloat(T0 v0, T1 v1) noexcept : contents{}
+    /// Constructs a value from 2 to `N` reals converted to the base type, taken as its leading parts without
+    /// normalization, the other parts zero.
+    template<std::convertible_to<Type>... Ts>
+    requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= static_dimension)
+    constexpr polyfloat(Ts... vs) noexcept : contents{}
     {
-      auto [hi, lo] = eve::two_add[pedantic](static_cast<Type>(v0), static_cast<Type>(v1));
-      kumi::get<0>(contents) = hi;
-      kumi::get<1>(contents) = lo;
-    }
-
-    /// Constructs a value of dimension 3 from three reals, each converted to the base type, as their normalized sum.
-    template<std::convertible_to<Type> T0, std::convertible_to<Type> T1, std::convertible_to<Type> T2>
-    requires(3 <= static_dimension)
-    constexpr polyfloat(T0 v0, T1 v1, T2 v2) noexcept
-    {
-      kumi::get<0>(contents) = static_cast<Type>(v0);
-      kumi::get<1>(contents) = Type(0);
-      kumi::get<2>(contents) = Type(0);
-      contents = plf::_::a31(contents, static_cast<Type>(v1));
-      contents = plf::_::a31(contents, static_cast<Type>(v2));
+      [&]<std::size_t... I>(std::index_sequence<I...>) {
+        ((kumi::get<I>(contents) = static_cast<Type>(vs)), ...);
+      }(std::index_sequence_for<Ts...>{});
     }
 
     /// Constructs a value from a product type of `N` parts, taken as they are, without normalization.

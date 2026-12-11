@@ -45,7 +45,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<float, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<float>(a0, a1);
     TTS_RELATIVE_EQUAL(tand[eve::medium](pa), tts::mpfr_exec(mtand, pa), 256 * tts::epsprec<pv_t>());
     auto quarter = pv_t(45);
     for (pv_t i = 0; i < quarter; i += pv_t(0.51))
@@ -59,7 +59,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<double, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<double>(a0, a1);
     TTS_RELATIVE_EQUAL(tand[eve::medium](pa), tts::mpfr_exec(mtand, pa), 256 * tts::epsprec<pv_t>());
     auto quarter = pv_t(45);
     for (pv_t i = 0; i < quarter; i += pv_t(0.51))
@@ -73,7 +73,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<float, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<float>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(tand[eve::medium](pa), tts::mpfr_exec(mtand, pa), 256 * tts::epsprec<pv_t>());
     auto quarter = pv_t(45);
     for (pv_t i = 0; i < quarter; i += pv_t(0.51))
@@ -87,7 +87,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<double, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<double>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(tand[eve::medium](pa), tts::mpfr_exec(mtand, pa), 256 * tts::epsprec<pv_t>());
     auto quarter = pv_t(45);
     for (pv_t i = 0; i < quarter; i += pv_t(0.51))

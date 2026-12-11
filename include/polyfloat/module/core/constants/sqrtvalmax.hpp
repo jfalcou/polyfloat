@@ -24,13 +24,13 @@ namespace plf
       using u_t = eve::underlying_type_t<T>;
       if constexpr (limbs_v<T> == 2)
       {
-        if constexpr (sizeof(u_t) == 8) return plf::_::from_pair<u_t>(0x1p+512, -0x1p+405);
-        else return plf::_::from_pair<u_t>(0x1p+64, -0x1p+15);
+        if constexpr (sizeof(u_t) == 8) return plf::double_real_t<u_t>(0x1p+512, -0x1p+405);
+        else return plf::double_real_t<u_t>(0x1p+64, -0x1p+15);
       }
       else if constexpr (limbs_v<T> == 3)
       {
-        if constexpr (sizeof(u_t) == 8) return plf::_::from_triple<u_t>(0x1p+512, -0x1p+352, -0x1p+191);
-        else return plf::_::from_triple<u_t>(0x1p+64, -0x1p-9, -0x1p-83);
+        if constexpr (sizeof(u_t) == 8) return plf::triple_real_t<u_t>(0x1p+512, -0x1p+352, -0x1p+191);
+        else return plf::triple_real_t<u_t>(0x1p+64, -0x1p-9, -0x1p-83);
       }
     }
 

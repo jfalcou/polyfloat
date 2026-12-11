@@ -26,7 +26,7 @@ namespace plf
 
   template<concepts::polyfloat U> auto narrow(U x) noexcept
   {
-    if constexpr (plf::limbs_v<U> == 3) return plf::_::from_pair(hi(x), md(x));
+    if constexpr (plf::limbs_v<U> == 3) return plf::double_real_t<plf::as_component_type_t<U>>(hi(x), md(x));
     else return hi(x);
   }
 
@@ -39,8 +39,9 @@ namespace plf
   template<concepts::polyfloat_like U> auto enlarge(U x) noexcept
   {
     if constexpr (plf::limbs_v<U> == max_limbs_v) return x;
-    else if constexpr (plf::limbs_v<U> == 2) return plf::_::from_triple(hi(x), md(x), plf::zero(eve::as(hi(x))));
-    else return plf::_::from_pair(hi(x), plf::zero(eve::as(hi(x))));
+    else if constexpr (plf::limbs_v<U> == 2)
+      return plf::triple_real_t<plf::as_component_type_t<U>>(hi(x), md(x), plf::zero(eve::as(hi(x))));
+    else return plf::double_real_t<plf::as_component_type_t<U>>(hi(x), plf::zero(eve::as(hi(x))));
   }
 
 }

@@ -23,15 +23,15 @@ TTS_CASE_WITH("Check heaviside",
   using plf::hi;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(heaviside(pa), eve::heaviside(hi(pa)));
     TTS_EQUAL(heaviside(pa, pb), eve::heaviside(hi(pa - pb)));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(heaviside(pa), eve::heaviside(hi(pa)));
     TTS_EQUAL(heaviside(pa, pb), eve::heaviside(hi(pa - pb)));
   }

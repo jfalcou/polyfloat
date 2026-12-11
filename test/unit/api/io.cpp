@@ -69,7 +69,7 @@ TTS_CASE_WITH("Check that a printed value reads back",
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
   using pv3 = plf::polyfloat<T, 3>;
-  pv3 x(a0, a1, a2);
+  pv3 x = plf::poly<T>(a0, a1, a2);
 
   auto exact = text(x, std::hexfloat);
   TTS_EQUAL(text(plf::from_string(eve::as<pv3>(), exact), std::hexfloat), exact);
@@ -135,11 +135,11 @@ TTS_CASE_TPL("Check stream output", plf::scalar_real_types)
   }
 
   auto eps = eve::eps(eve::as<T>());
-  pv2 below_one(T(1), -eps * eps);
+  pv2 below_one = plf::poly<T>(T(1), -eps * eps);
   TTS_EQUAL(text(below_one, std::fixed, std::setprecision(3)), std::string("1.000"));
   TTS_EQUAL(text(below_one, std::scientific, std::setprecision(2)), std::string("1.00e+00"));
   TTS_EQUAL(text(below_one, std::setprecision(3)), std::string("1"));
-  pv2 above_one(T(1), eps * eps);
+  pv2 above_one = plf::poly<T>(T(1), eps * eps);
   TTS_EQUAL(text(above_one), std::string("1"));
   TTS_EQUAL(text(above_one, std::showpoint), std::string("1.00000"));
   TTS_EQUAL(text(r2, std::scientific, std::showpoint, std::setprecision(0)), std::string("1.e+00"));

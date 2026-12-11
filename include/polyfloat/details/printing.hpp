@@ -32,7 +32,7 @@ namespace plf::_
     {
       auto h = u_t(mpa);
       auto l = u_t(mpa - mu_t(h));
-      return plf::as_polyfloat_n_t<2, u_t>(h, l);
+      return plf::poly<u_t>(h, l);
     }
     else if constexpr (plf::limbs_v<T> == 3)
     {
@@ -41,7 +41,7 @@ namespace plf::_
       //       auto [z1, e1] =  eve::two_add(h, m);
       //       auto l = u_t(mpa - mpfr::mpreal((mu_t(z1)+mu_t(e1))));
       auto l = u_t(mpa - mpfr::mpreal(mu_t(h) + mu_t(m)));
-      return plf::as_polyfloat_n_t<3, u_t>(h, m, l);
+      return plf::poly<u_t>(h, m, l);
     }
   }
 

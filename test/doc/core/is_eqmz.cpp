@@ -8,7 +8,7 @@ int main()
   using plf::is_eqmz;
   auto f = 1.0;
   auto a = plf::polyfloat(-0.0);
-  auto b = plf::polyfloat(0.0, 1.0e-300);
+  auto b = plf::poly<double>(0.0, 1.0e-300);
   auto c = plf::polyfloat(-0.0, 0.0, 0.0);
   auto d = plf::polyfloat(0.0, 0.0, 0.0);
   std::cout << std::setprecision(48);

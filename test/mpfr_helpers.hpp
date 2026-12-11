@@ -29,12 +29,12 @@ namespace tts
       auto m = u_t(mpa - mu_t(h));
       if constexpr (plf::limbs_v<T> == 2)
       {
-        return plf::as_polyfloat_n_t<2, u_t>(h, m);
+        return plf::poly<u_t>(h, m);
       }
       else if constexpr (plf::limbs_v<T> == 3)
       {
         auto l = u_t(mpa - (mu_t(h) + mu_t(m)));
-        return plf::as_polyfloat_n_t<3, u_t>(h, m, l);
+        return plf::poly<u_t>(h, m, l);
       }
     }
   }

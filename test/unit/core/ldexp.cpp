@@ -24,7 +24,7 @@ TTS_CASE_WITH("Check ldexp",
   using plf::ldexp;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     auto n = 2;
     TTS_EQUAL(ldexp(pa, n), pa * 4);
     TTS_EQUAL(ldexp(pa, n), myldexp(pa, n));
@@ -35,7 +35,7 @@ TTS_CASE_WITH("Check ldexp",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     auto n = 2;
     TTS_EQUAL(ldexp(pa, n), pa * 4);
     TTS_EQUAL(ldexp(pa, n), myldexp(pa, n));

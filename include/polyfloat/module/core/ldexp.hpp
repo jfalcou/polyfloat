@@ -8,6 +8,7 @@
 #pragma once
 
 #include <polyfloat/details/callable.hpp>
+#include <polyfloat/types/poly.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
@@ -104,7 +105,7 @@ namespace plf::_
       auto [zh, zl] = z;
       auto h = eve::ldexp[o](zh, n);
       auto l = eve::ldexp[o](zl, n);
-      auto r = double_real_t<decltype(h)>(h, l);
+      auto r = plf::poly<decltype(h)>(h, l);
       EVE_ASSERT(eve::all(is_normalized(r)), "output of ldexp is not normalized");
       return r;
     }
@@ -114,7 +115,7 @@ namespace plf::_
       auto h = eve::ldexp[o](zh, n);
       auto m = eve::ldexp[o](zm, n);
       auto l = eve::ldexp[o](zl, n);
-      auto r = triple_real_t<decltype(h)>(h, m, l);
+      auto r = plf::poly<decltype(h)>(h, m, l);
       EVE_ASSERT(eve::all(is_normalized(r)), "output of ldexp is not normalized");
       return r;
     }

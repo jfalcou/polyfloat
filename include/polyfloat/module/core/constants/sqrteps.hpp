@@ -30,7 +30,7 @@ namespace plf
       {
         if constexpr (std::same_as<u_t, eve::float16_t>) return T(0x1p-15);
         else if constexpr (std::same_as<u_t, float>)
-          return plf::_::from_triple<u_t>(0x1.6a09e6p-35, 0x1.9fcef4p-61, -0x1.b7ba68p-86);
+          return plf::triple_real_t<u_t>(0x1.6a09e6p-35, 0x1.9fcef4p-61, -0x1.b7ba68p-86);
         else if constexpr (std::same_as<u_t, double>) return T(0x1p-78);
       }
       else

@@ -44,7 +44,7 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   }
   {
     using pv_t = plf::polyfloat<float, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<float>(a0, a1);
     std::cout << pa << std::endl;
     TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 2 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
@@ -59,7 +59,7 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   }
   {
     using pv_t = plf::polyfloat<double, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<double>(a0, a1);
     std::cout << pa << std::endl;
     TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 4 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
@@ -74,7 +74,7 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   }
   {
     using pv_t = plf::polyfloat<float, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<float>(a0, a1, a2);
     std::cout << pa << std::endl;
     TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 2 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
@@ -89,7 +89,7 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   }
   {
     using pv_t = plf::polyfloat<double, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<double>(a0, a1, a2);
     std::cout << pa << std::endl;
     TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 2 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());

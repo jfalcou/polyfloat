@@ -33,11 +33,14 @@ TTS_CASE_TPL("Check constructors", plf::scalar_real_types)
 
   {
     pv_t a2(T(1.0), T(0.1));
-    TTS_IEEE_EQUAL(a2, parts(s, e));
+    TTS_IEEE_EQUAL(a2, parts(T(1.0), T(0.1)));
+    TTS_IEEE_EQUAL(plf::poly<T>(T(1.0), T(0.1)), parts(s, e));
     using wT2 = eve::wide<T, 2>;
     using wpv_t2 = eve::wide<plf::polyfloat<T, 2>, 2>;
     wpv_t2 wa2(wT2(1.0), wT2(0.1));
-    TTS_IEEE_EQUAL(wa2, wpv_t2(parts(s, e)));
+    TTS_IEEE_EQUAL(wa2, wpv_t2(parts(T(1.0), T(0.1))));
+    TTS_IEEE_EQUAL(plf::poly<wT2>(wT2(1.0), wT2(0.1)), wpv_t2(parts(s, e)));
+    TTS_EXPR_IS(plf::poly<wT2>(wT2(1.0), T(0.1)), wpv_t2);
 
     TTS_EXPECT(plf::is_pinf(pv_t(inf)));
     TTS_EXPECT(plf::is_nan(pv_t(nan)));
@@ -47,14 +50,17 @@ TTS_CASE_TPL("Check constructors", plf::scalar_real_types)
     TTS_EXPECT(plf::is_nan(pv_t(nan, zero)));
     TTS_EXPECT(eve::all(plf::is_pinf(wpv_t(wT(inf), wT(zero)))));
     TTS_EXPECT(eve::all(plf::is_nan(wpv_t(wT(nan), wT(zero)))));
-    TTS_EXPECT(eve::all(plf::is_pinf(wpv_t(wT(inf), wT(inf)))));
+    TTS_EXPECT(plf::is_pinf(plf::poly<T>(inf, inf)));
+    TTS_EXPECT(plf::is_nan(plf::poly<T>(inf, -inf)));
   }
   {
     using pv_t3 = plf::polyfloat<T, 3>;
     using wpv_t3 = eve::wide<plf::polyfloat<T, 3>, 2>;
     using wT = eve::wide<T, 2>;
     wpv_t3 wa3(wT(1.0), wT(0.1));
-    TTS_IEEE_EQUAL(wa3, wpv_t3(parts(s, e, zero)));
+    TTS_IEEE_EQUAL(wa3, wpv_t3(parts(T(1.0), T(0.1), zero)));
+    TTS_IEEE_EQUAL(plf::poly<wT>(wT(1.0), wT(0.1), zero), wpv_t3(parts(s, e, zero)));
+    TTS_EXPR_IS(plf::poly<T>(T(1.0), T(0.1), zero), pv_t3);
 
     TTS_EXPECT(plf::is_pinf(pv_t3(inf)));
     TTS_EXPECT(plf::is_nan(pv_t3(nan)));
@@ -64,11 +70,11 @@ TTS_CASE_TPL("Check constructors", plf::scalar_real_types)
     TTS_EXPECT(plf::is_nan(pv_t3(nan, zero)));
     TTS_EXPECT(eve::all(plf::is_pinf(wpv_t3(wT(inf), wT(zero)))));
     TTS_EXPECT(eve::all(plf::is_nan(wpv_t3(wT(nan), wT(zero)))));
-    TTS_EXPECT(eve::all(plf::is_pinf(wpv_t3(wT(inf), wT(inf)))));
+    TTS_EXPECT(plf::is_pinf(plf::poly<T>(inf, zero, inf)));
   }
 };
 
-TTS_CASE_WITH("Check constructor for normalization",
+TTS_CASE_WITH("Check plf::poly for normalization",
               plf::scalar_real_types,
               tts::randoms(-1000, 1000),
               tts::randoms(-1000, 1000),
@@ -78,20 +84,63 @@ TTS_CASE_WITH("Check constructor for normalization",
               tts::randoms(-1000, 1000))
 <typename T>(T const& a0, T const& a1, T const& a2, T const& a3, T const& a4, T const& a5)
 {
-  using mpfr::mpreal;
   using plf::is_normalized;
+  using wT = eve::wide<T, 2>;
   {
-    using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    auto pa = plf::poly<T>(a0, a1);
+    auto pb = plf::poly<T>(a3, a4);
     TTS_EXPECT(is_normalized(pa));
     TTS_EXPECT(is_normalized(pb));
+    auto w = plf::poly<wT>(wT{a0, a3}, wT{a1, a4});
+    TTS_IEEE_EQUAL(w.get(0), pa);
+    TTS_IEEE_EQUAL(w.get(1), pb);
   }
   {
-    using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    auto pa = plf::poly<T>(a0, a1, a2);
+    auto pb = plf::poly<T>(a3, a4, a5);
     TTS_EXPECT(is_normalized(pa));
     TTS_EXPECT(is_normalized(pb));
+    auto w = plf::poly<wT>(wT{a0, a3}, wT{a1, a4}, wT{a2, a5});
+    TTS_IEEE_EQUAL(w.get(0), pa);
+    TTS_IEEE_EQUAL(w.get(1), pb);
   }
+};
+
+TTS_CASE("Check plf::poly type deduction")
+{
+  using wd = eve::wide<double, 4>;
+  using wf = eve::wide<float, 4>;
+  using w8 = eve::wide<double, 8>;
+  using wdd = eve::wide<plf::double_real_t<double>, 4>;
+  using wtd = eve::wide<plf::triple_real_t<double>, 4>;
+  using wdf = eve::wide<plf::double_real_t<float>, 4>;
+
+  double d = 1.0;
+  float f = 0.5f;
+  int i = 3;
+  wd vd(1.0);
+  wf vf(1.0f);
+  w8 v8(1.0);
+
+  TTS_EXPR_IS(plf::poly(d, d), plf::double_real_t<double>);
+  TTS_EXPR_IS(plf::poly(d, vd), wdd);
+  TTS_EXPR_IS(plf::poly(f, vd), wdd);
+  TTS_EXPR_IS(plf::poly(vd, d, f), wtd);
+  TTS_EXPR_IS(plf::poly(f, vd, i), wtd);
+  TTS_EXPR_IS(plf::poly(d, vf), wdf);
+  TTS_EXPR_IS(plf::poly(i, i), plf::double_real_t<float>);
+  TTS_EXPR_IS(plf::poly(i, i, i), plf::triple_real_t<float>);
+  TTS_EXPR_IS(plf::poly(1u, 2u), plf::double_real_t<float>);
+  TTS_EXPR_IS(plf::poly(1LL, 2LL), plf::double_real_t<double>);
+  TTS_EXPR_IS(plf::poly(short(1), short(2)), (plf::polyfloat<eve::float16_t, 2>));
+
+  TTS_EXPECT_NOT_COMPILES(d, i, { plf::poly(d, i); });
+  TTS_EXPECT_NOT_COMPILES(d, i, { plf::poly(i, d); });
+  TTS_EXPECT_NOT_COMPILES(d, f, { plf::poly(f, d); });
+  TTS_EXPECT_NOT_COMPILES(vd, vf, { plf::poly(vd, vf); });
+  TTS_EXPECT_NOT_COMPILES(vd, vf, { plf::poly(vf, vd); });
+  TTS_EXPECT_NOT_COMPILES(vd, v8, { plf::poly(vd, v8); });
+
+  TTS_IEEE_EQUAL(plf::poly(d, 0x1p-60), plf::poly<double>(d, 0x1p-60));
+  TTS_IEEE_EQUAL(plf::poly(vd, i), plf::poly<wd>(vd, i));
 };

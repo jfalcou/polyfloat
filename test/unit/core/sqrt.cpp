@@ -21,12 +21,12 @@ TTS_CASE_WITH("Check sqrt",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       TTS_RELATIVE_EQUAL(sqrt[eve::pedantic](pa), tts::mpfr_exec(msqrt, pa), tts::epsprec<pv_t>());
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       TTS_RELATIVE_EQUAL(sqrt[eve::pedantic](pa), tts::mpfr_exec(msqrt, pa), tts::epsprec<pv_t>());
     }
   }
@@ -45,7 +45,7 @@ TTS_CASE_WITH("Check sqrt",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       TTS_RELATIVE_EQUAL(sqrt(pa), tts::mpfr_exec(msqrt, pa), tts::epsprec<pv_t>());
       TTS_EQUAL(sqrt(pv_t(0)), pv_t(0));
       TTS_EQUAL(sqrt(plf::inf(eve::as(pa))), plf::inf(eve::as(pa)));
@@ -53,7 +53,7 @@ TTS_CASE_WITH("Check sqrt",
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       TTS_RELATIVE_EQUAL(sqrt(pa), tts::mpfr_exec(msqrt, pa), tts::epsprec<pv_t>());
       TTS_EQUAL(sqrt(pv_t(0)), pv_t(0));
       TTS_EQUAL(sqrt(plf::inf(eve::as(pa))), plf::inf(eve::as(pa)));

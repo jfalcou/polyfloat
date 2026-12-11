@@ -21,12 +21,12 @@ TTS_CASE_WITH("Check radinpi",
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       TTS_RELATIVE_EQUAL(radinpi(pa), tts::mpfr_exec(mradinpi, pa), 128 * tts::epsprec<pv_t>());
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       TTS_RELATIVE_EQUAL(radinpi(pa), tts::mpfr_exec(mradinpi, pa), 128 * tts::epsprec<pv_t>());
     }
   }
