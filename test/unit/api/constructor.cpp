@@ -133,6 +133,8 @@ TTS_CASE("Check plf::poly type deduction")
   TTS_EXPR_IS(plf::poly(1u, 2u), plf::double_real_t<float>);
   TTS_EXPR_IS(plf::poly(1LL, 2LL), plf::double_real_t<double>);
   TTS_EXPR_IS(plf::poly(short(1), short(2)), (plf::polyfloat<eve::float16_t, 2>));
+  TTS_TYPE_IS((plf::result::poly_t<void, double, wd>), wdd);
+  TTS_TYPE_IS((plf::result::poly_t<wd, double, int>), wdd);
 
   TTS_EXPECT_NOT_COMPILES(d, i, { plf::poly(d, i); });
   TTS_EXPECT_NOT_COMPILES(d, i, { plf::poly(i, d); });
