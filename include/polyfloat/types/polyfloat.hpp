@@ -138,7 +138,7 @@ namespace plf
   //!
   //!   A part written through the reference can leave `v` unnormalized, which plf::is_normalized tests, and the other
   //!   functions then can return wrong results without any error. plf::poly builds a normalized value from the sum of
-  //!   the parts. plf::hi, plf::lo, and plf::limbs return copies of the parts.
+  //!   the parts. plf::hi, plf::lo, plf::limbs, and plf::lower_limbs return copies of the parts.
   //!
   //!   @groupheader{Header file}
   //!

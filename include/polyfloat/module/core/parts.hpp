@@ -117,17 +117,65 @@ namespace plf
   //! @}
   //====================================================================================================================
 
+  template<typename Options> struct lower_limbs_t : eve::callable<lower_limbs_t, Options>
+  {
+    template<concepts::polyfloat_like Z>
+    POLYFLOAT_ABI constexpr std::array<as_component_type_t<Z>, limbs_v<Z> - 1> operator()(Z const& z) const noexcept
+    {
+      using parts_t = std::array<as_component_type_t<Z>, limbs_v<Z> - 1>;
+
+      if constexpr (limbs_v<Z> == 1) return parts_t{};
+      else return kumi::apply([](auto const&, auto const&... l) { return parts_t{l...}; }, z);
+    }
+  };
+
+  //====================================================================================================================
+  //! @defgroup plf_lower_limbs plf::lower_limbs
+  //! @ingroup core
+  //! @brief Returns the lower limbs of a value, its parts below the high part, as an array.
+  //! @{
+  //!   @var lower_limbs
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Callable Signatures}
+  //!
+  //!   @code
+  //!   namespace plf
+  //!   {
+  //!     template<concepts::polyfloat_like Z>
+  //!     constexpr std::array<as_component_type_t<Z>, limbs_v<Z> - 1> lower_limbs(Z const& v) noexcept;
+  //!   }
+  //!   @endcode
+  //!
+  //!   **Parameters**
+  //!
+  //!   * `v`: Value to process.
+  //!
+  //!   **Return value**
+  //!
+  //!   A [std::array](https://en.cppreference.com/w/cpp/container/array) of the parts of `v` below its high part, from
+  //!   the second part to the low part, empty for a [real](@ref plf::concepts::real). Each part is of the base type of
+  //!   `v`, or a register of it when `v` is a register. The parts are copies, and changing one leaves `v` unchanged.
+  //!
+  //!  @groupheader{Example}
+  //!
+  //!  @godbolt{doc/core/lower_limbs.cpp}
+  //====================================================================================================================
+  inline constexpr auto lower_limbs = eve::functor<lower_limbs_t>;
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
+
   template<typename Options> struct limbs_t : eve::callable<limbs_t, Options>
   {
     template<concepts::polyfloat_like Z> POLYFLOAT_ABI constexpr auto operator()(Z const& z) const noexcept
     {
-      using part_t = as_component_type_t<Z>;
-      constexpr std::size_t n = limbs_v<Z>;
-
-      if constexpr (n == 1) return kumi::tuple<Z, std::array<Z, 0>>{z, {}};
-      else
-        return kumi::apply(
-          [](auto const& h, auto const&... l) { return kumi::tuple<part_t, std::array<part_t, n - 1>>{h, {l...}}; }, z);
+      return kumi::tuple{hi(z), lower_limbs(z)};
     }
   };
 
