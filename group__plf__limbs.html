@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
-<title>polyfloat: plf::md</title>
+<title>polyfloat: plf::limbs</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -106,7 +106,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group__plf__md.html','',''); });
+$(function(){initNavTree('group__plf__limbs.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -134,22 +134,22 @@ $(function(){initNavTree('group__plf__md.html','',''); });
 <div class="header">
   <div class="summary">
 <a href="#var-members">Variables</a>  </div>
-  <div class="headertitle"><div class="title">plf::md <div class="ingroups"><a class="el" href="group__core.html">Core functions</a></div></div></div>
+  <div class="headertitle"><div class="title">plf::limbs <div class="ingroups"><a class="el" href="group__core.html">Core functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>returns the second part of a value, the low part in limbs count 2 and the middle one in limbs count 3.  
+<p>Returns the limbs of a value, its high part and an array of its other parts.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ga0745f202e4af71621d3f5e84e37c6abe" id="r_ga0745f202e4af71621d3f5e84e37c6abe"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga0745f202e4af71621d3f5e84e37c6abe">plf::md</a> = extractor&lt;1&gt;{}</td></tr>
+<tr class="memitem:ga080143aa1301bf15ff108be49cc07efa" id="r_ga080143aa1301bf15ff108be49cc07efa"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;limbs_t&gt;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>returns the second part of a value, the low part in limbs count 2 and the middle one in limbs count 3. </p>
+<div class="textblock"><p>Returns the limbs of a value, its high part and an array of its other parts. </p>
 </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="ga0745f202e4af71621d3f5e84e37c6abe" name="ga0745f202e4af71621d3f5e84e37c6abe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga0745f202e4af71621d3f5e84e37c6abe">&#9670;&#160;</a></span>md</h2>
+<a id="ga080143aa1301bf15ff108be49cc07efa" name="ga080143aa1301bf15ff108be49cc07efa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga080143aa1301bf15ff108be49cc07efa">&#9670;&#160;</a></span>limbs</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -158,7 +158,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto plf::md = extractor&lt;1&gt;{}</td>
+          <td class="memname">auto plf::limbs = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;limbs_t&gt;</td>
         </tr>
       </table>
   </td>
@@ -174,64 +174,46 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_variable" href="#ga0745f202e4af71621d3f5e84e37c6abe">md</a>(<a class="code hl_concept" href="conceptplf_1_1concepts_1_1polyfloat.html">concepts::polyfloat</a> <span class="keyword">auto</span>&amp;&amp; v)  <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_variable" href="#ga0745f202e4af71621d3f5e84e37c6abe">md</a>(<a class="code hl_concept" href="conceptplf_1_1concepts_1_1real.html">concepts::real</a> <span class="keyword">auto</span>&amp;&amp; v)       <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">  <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like Z&gt;</div>
+<div class="line">  <span class="keyword">constexpr</span> kumi::tuple&lt;as_component_type_t&lt;Z&gt;, std::array&lt;as_component_type_t&lt;Z&gt;, <a class="code hl_variable" href="group__traits.html#gab3b2cf411221199f5e5260e91384e515">limbs_v&lt;Z&gt;</a> - 1&gt;&gt;</div>
+<div class="line">  <a class="code hl_variable" href="#ga080143aa1301bf15ff108be49cc07efa">limbs</a>(Z <span class="keyword">const</span>&amp; v) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptplf_1_1concepts_1_1polyfloat_html"><div class="ttname"><a href="conceptplf_1_1concepts_1_1polyfloat.html">plf::concepts::polyfloat</a></div><div class="ttdoc">A polyfloat_like of limbs count 2 or more, which excludes the reals.</div><div class="ttdef"><b>Definition</b> concepts.hpp:45</div></div>
-<div class="ttc" id="aconceptplf_1_1concepts_1_1real_html"><div class="ttname"><a href="conceptplf_1_1concepts_1_1real.html">plf::concepts::real</a></div><div class="ttdoc">A polyfloat_like of limbs count one, a scalar integer or a floating-point scalar or register.</div><div class="ttdef"><b>Definition</b> concepts.hpp:53</div></div>
-<div class="ttc" id="agroup__plf__md_html_ga0745f202e4af71621d3f5e84e37c6abe"><div class="ttname"><a href="#ga0745f202e4af71621d3f5e84e37c6abe">plf::md</a></div><div class="ttdeci">constexpr auto md</div><div class="ttdef"><b>Definition</b> parts.hpp:111</div></div>
+<div class="ttc" id="agroup__plf__limbs_html_ga080143aa1301bf15ff108be49cc07efa"><div class="ttname"><a href="#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a></div><div class="ttdeci">constexpr auto limbs</div><div class="ttdef"><b>Definition</b> parts.hpp:122</div></div>
+<div class="ttc" id="agroup__traits_html_gab3b2cf411221199f5e5260e91384e515"><div class="ttname"><a href="group__traits.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a></div><div class="ttdeci">constexpr unsigned int limbs_v</div><div class="ttdoc">Obtains the limbs count of a type, the number of its limbs.</div><div class="ttdef"><b>Definition</b> traits.hpp:70</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">v</span>: Value to process.</li>
 </ul>
 <p><b>Return value</b></p>
-<ol type="1">
-<li>Returns a properly const-qualified reference to the second part of <span class="tt">v</span>.</li>
-<li>Returns zero, of the type of <span class="tt">v</span>.</li>
-</ol>
+<p>A <a href="https://jfalcou.github.io/kumi/structkumi_1_1tuple.html">kumi::tuple</a> of the high part of <span class="tt">v</span> and of an array of the other parts of <span class="tt">v</span>, from the second part to the low part. A <a class="el" href="conceptplf_1_1concepts_1_1real.html" title="plf::concepts::real">real</a> is its own high part, of its own type, with an empty array. Each part is of the base type of <span class="tt">v</span>, or a register of it when <span class="tt">v</span> is a register. The parts are copies, and changing one leaves <span class="tt">v</span> unchanged.</p>
 <h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/wide.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="comment">// Parts of values of limbs counts 2 and 3, and of registers of them.</span></div>
-<div class="line">  <span class="comment">// Each argument is under half an ulp of the one before it, so the parts stay as written.</span></div>
-<div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">plf::hi</a>;</div>
-<div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">plf::lo</a>;</div>
-<div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga0745f202e4af71621d3f5e84e37c6abe">plf::md</a>;</div>
+<div class="line">  <span class="comment">// A real, values of two and three parts, and a register: the high part, then the array of the other parts.</span></div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.3);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.0, 0x1p-60);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.0, 0x1p-60, 0x1p-120);</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c  &quot;</span> &lt;&lt; c &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;hi(b) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a>(b) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;lo(b) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a>(b) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;hi(c) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a>(c) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;lo(c) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a>(c) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;md(c) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga0745f202e4af71621d3f5e84e37c6abe">md</a>(c) &lt;&lt; std::endl;</div>
+<div class="line">  <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a> b(1.0, 0x1p-60);</div>
+<div class="line">  <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a> c(1.0, 0x1p-60, 0x1p-120);</div>
+<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt; wc(c);</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>pf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt;;</div>
-<div class="line">  <span class="keyword">using </span>pf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 2&gt;</a>&gt;;</div>
-<div class="line">  pf2_t wb(b);</div>
-<div class="line">  pf3_t wc(c);</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb          &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wc          &quot;</span> &lt;&lt; wc &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;hi(wc) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a>(wc) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;md(wc) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga0745f202e4af71621d3f5e84e37c6abe">md</a>(wc) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;lo(wc) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a>(wc) &lt;&lt; std::endl;</div>
+<div class="line">  <span class="keyword">auto</span> [hf, lf] = <a class="code hl_variable" href="#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a>(f);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f:  high part &quot;</span> &lt;&lt; hf &lt;&lt; <span class="stringliteral">&quot;, number of other parts &quot;</span> &lt;&lt; lf.size() &lt;&lt; std::endl;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> [hb, lb] = <a class="code hl_variable" href="#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a>(b);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b:  high part &quot;</span> &lt;&lt; hb &lt;&lt; <span class="stringliteral">&quot;, low part &quot;</span> &lt;&lt; lb[0] &lt;&lt; std::endl;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> [hc, lc] = <a class="code hl_variable" href="#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a>(c);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c:  high part &quot;</span> &lt;&lt; hc &lt;&lt; <span class="stringliteral">&quot;, middle part &quot;</span> &lt;&lt; lc[0] &lt;&lt; <span class="stringliteral">&quot;, low part &quot;</span> &lt;&lt; lc[1] &lt;&lt; std::endl;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> [hw, lw] = <a class="code hl_variable" href="#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a>(wc);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wc: high part &quot;</span> &lt;&lt; hw &lt;&lt; <span class="stringliteral">&quot;, middle part &quot;</span> &lt;&lt; lw[0] &lt;&lt; <span class="stringliteral">&quot;, low part &quot;</span> &lt;&lt; lw[1] &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__plf__hi_html_ga85fa850c93bf943fe9e434de3552293d"><div class="ttname"><a href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">plf::hi</a></div><div class="ttdeci">constexpr auto hi</div><div class="ttdef"><b>Definition</b> parts.hpp:70</div></div>
-<div class="ttc" id="agroup__plf__lo_html_ga986719f5a39d352e01286ab52b9a54ff"><div class="ttname"><a href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">plf::lo</a></div><div class="ttdeci">constexpr auto lo</div><div class="ttdef"><b>Definition</b> parts.hpp:164</div></div>
+<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
+<div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
 <div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces limbs count 2 from one value.</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

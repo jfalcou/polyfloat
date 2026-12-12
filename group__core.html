@@ -211,10 +211,12 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__from__string"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a string to a polyfloat value or to a real, each part rounded to nearest in turn. <br /></td></tr>
 <tr class="memitem:plf_5Ffsm" id="r_plf_5Ffsm"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__fsm.html">plf::fsm</a></td></tr>
 <tr class="memdesc:group__plf__fsm"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the fused subtract multiply \(-x + y z\). <br /></td></tr>
+<tr class="memitem:plf_5Fget" id="r_plf_5Fget"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__get.html">plf::get</a></td></tr>
+<tr class="memdesc:group__plf__get"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts the <span class="tt">I</span>th part of a value. <br /></td></tr>
 <tr class="memitem:plf_5Fheaviside" id="r_plf_5Fheaviside"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__heaviside.html">plf::heaviside</a></td></tr>
 <tr class="memdesc:group__plf__heaviside"><td class="mdescLeft">&#160;</td><td class="mdescRight">return 1 or 0 according to strict positiveness of the input value. <br /></td></tr>
 <tr class="memitem:plf_5Fhi" id="r_plf_5Fhi"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__hi.html">plf::hi</a></td></tr>
-<tr class="memdesc:group__plf__hi"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the high part of a value, its first part, the largest in magnitude when the value is normalized. <br /></td></tr>
+<tr class="memdesc:group__plf__hi"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the high part of a value, its first part, the largest in magnitude when the value is normalized and not a NaN. <br /></td></tr>
 <tr class="memitem:plf_5Fhypot" id="r_plf_5Fhypot"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__hypot.html">plf::hypot</a></td></tr>
 <tr class="memdesc:group__plf__hypot"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the square root of the sum of the squares of the parameters. <br /></td></tr>
 <tr class="memitem:plf_5Fif_5Felse" id="r_plf_5Fif_5Felse"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__if__else.html">plf::if_else</a></td></tr>
@@ -319,8 +321,8 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__ldexp"><td class="mdescLeft">&#160;</td><td class="mdescRight">computes \(\textstyle x 2^n\). <br /></td></tr>
 <tr class="memitem:plf_5Flerp" id="r_plf_5Flerp"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__lerp.html">plf::lerp</a></td></tr>
 <tr class="memdesc:group__plf__lerp"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the linear interpolation \(x + t(y - x)\). <br /></td></tr>
-<tr class="memitem:plf_5Flo" id="r_plf_5Flo"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__lo.html">plf::lo</a></td></tr>
-<tr class="memdesc:group__plf__lo"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the low part of a value, its last part, the smallest in magnitude when the value is normalized. <br /></td></tr>
+<tr class="memitem:plf_5Flimbs" id="r_plf_5Flimbs"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__limbs.html">plf::limbs</a></td></tr>
+<tr class="memdesc:group__plf__limbs"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the limbs of a value, its high part and an array of its other parts. <br /></td></tr>
 <tr class="memitem:plf_5Fmantissa" id="r_plf_5Fmantissa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__mantissa.html">plf::mantissa</a></td></tr>
 <tr class="memdesc:group__plf__mantissa"><td class="mdescLeft">&#160;</td><td class="mdescRight">computes the IEEE mantissa of the floating value. <br /></td></tr>
 <tr class="memitem:plf_5Fmax" id="r_plf_5Fmax"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__max.html">plf::max</a></td></tr>
@@ -329,8 +331,6 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__maxabs"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the maximum of the absolute values. <br /></td></tr>
 <tr class="memitem:plf_5Fmaxmag" id="r_plf_5Fmaxmag"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__maxmag.html">plf::maxmag</a></td></tr>
 <tr class="memdesc:group__plf__maxmag"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the value having the maximum of the absolute values. <br /></td></tr>
-<tr class="memitem:plf_5Fmd" id="r_plf_5Fmd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__md.html">plf::md</a></td></tr>
-<tr class="memdesc:group__plf__md"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the second part of a value, the low part in limbs count 2 and the middle one in limbs count 3. <br /></td></tr>
 <tr class="memitem:plf_5Fmin" id="r_plf_5Fmin"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__min.html">plf::min</a></td></tr>
 <tr class="memdesc:group__plf__min"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the minimum value. <br /></td></tr>
 <tr class="memitem:plf_5Fminabs" id="r_plf_5Fminabs"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__minabs.html">plf::minabs</a></td></tr>

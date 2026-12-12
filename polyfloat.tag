@@ -35,6 +35,18 @@
     <templarg>typename OptionsValues</templarg>
     <templarg>typename... Options</templarg>
   </compound>
+  <compound kind="struct">
+    <name>plf::result::poly</name>
+    <filename>structplf_1_1result_1_1poly.html</filename>
+    <templarg>typename T</templarg>
+    <templarg>typename... Ts</templarg>
+  </compound>
+  <compound kind="struct">
+    <name>plf::result::poly&lt; T, Ts... &gt;</name>
+    <filename>structplf_1_1result_1_1poly_3_01T_00_01Ts_8_8_8_01_4.html</filename>
+    <templarg>typename T</templarg>
+    <templarg>typename... Ts</templarg>
+  </compound>
   <compound kind="class">
     <name>plf::polyfloat</name>
     <filename>structplf_1_1polyfloat.html</filename>
@@ -100,15 +112,8 @@
       <type>constexpr</type>
       <name>polyfloat</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a93d98a333193dec59b5a3aaffa6dc4f6</anchor>
-      <arglist>(T0 v0, T1 v1) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr</type>
-      <name>polyfloat</name>
-      <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>af550d771b0aae725115d9d62841b41f1</anchor>
-      <arglist>(T0 v0, T1 v1, T2 v2) noexcept</arglist>
+      <anchor>a71231e7f8fd9722a59f7da8866342845</anchor>
+      <arglist>(Ts... vs) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr</type>
@@ -435,6 +440,20 @@
       <arglist>(U x) noexcept</arglist>
     </member>
     <member kind="function">
+      <type>constexpr auto &amp;</type>
+      <name>get</name>
+      <anchorfile>group__plf__get.html</anchorfile>
+      <anchor>gac99b788ce730a5741cba803dd48a7cdb</anchor>
+      <arglist>(polyfloat&lt; T, N &gt; &amp;v) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>get</name>
+      <anchorfile>group__plf__get.html</anchorfile>
+      <anchor>gaaed374c981c8216c08c3c1f2d633f11c</anchor>
+      <arglist>(polyfloat&lt; T, N &gt; const &amp;v) noexcept</arglist>
+    </member>
+    <member kind="function">
       <type>auto</type>
       <name>narrow</name>
       <anchorfile>namespaceplf.html</anchorfile>
@@ -447,6 +466,13 @@
       <anchorfile>namespaceplf.html</anchorfile>
       <anchor>a0d9579fedf83ffc6e9e39706329882dd</anchor>
       <arglist>(T1 &amp;self, T2 other) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>result::poly_t&lt; T, Ts... &gt;</type>
+      <name>poly</name>
+      <anchorfile>group__plf__poly.html</anchorfile>
+      <anchor>ga78ecb957942c9dd1782bbad9a7963066</anchor>
+      <arglist>(Ts... xs) noexcept</arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
@@ -1464,17 +1490,17 @@
       <arglist></arglist>
     </member>
     <member kind="variable">
+      <type>constexpr auto</type>
+      <name>limbs</name>
+      <anchorfile>group__plf__limbs.html</anchorfile>
+      <anchor>ga080143aa1301bf15ff108be49cc07efa</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
       <type>constexpr unsigned int</type>
       <name>limbs_v</name>
       <anchorfile>group__traits.html</anchorfile>
       <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>lo</name>
-      <anchorfile>group__plf__lo.html</anchorfile>
-      <anchor>ga986719f5a39d352e01286ab52b9a54ff</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -1622,13 +1648,6 @@
       <name>maxmag</name>
       <anchorfile>group__plf__maxmag.html</anchorfile>
       <anchor>gaee2e0eb2ad65678b921da8c2b4de631e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>md</name>
-      <anchorfile>group__plf__md.html</anchorfile>
-      <anchor>ga0745f202e4af71621d3f5e84e37c6abe</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -2523,6 +2542,7 @@
     <subgroup>plf_frexp</subgroup>
     <subgroup>plf_from_string</subgroup>
     <subgroup>plf_fsm</subgroup>
+    <subgroup>plf_get</subgroup>
     <subgroup>plf_heaviside</subgroup>
     <subgroup>plf_hi</subgroup>
     <subgroup>plf_hypot</subgroup>
@@ -2577,12 +2597,11 @@
     <subgroup>plf_is_unordered</subgroup>
     <subgroup>plf_ldexp</subgroup>
     <subgroup>plf_lerp</subgroup>
-    <subgroup>plf_lo</subgroup>
+    <subgroup>plf_limbs</subgroup>
     <subgroup>plf_mantissa</subgroup>
     <subgroup>plf_max</subgroup>
     <subgroup>plf_maxabs</subgroup>
     <subgroup>plf_maxmag</subgroup>
-    <subgroup>plf_md</subgroup>
     <subgroup>plf_min</subgroup>
     <subgroup>plf_minabs</subgroup>
     <subgroup>plf_minmag</subgroup>
@@ -2769,6 +2788,7 @@
     <name>types</name>
     <title>Types</title>
     <filename>group__types.html</filename>
+    <subgroup>plf_poly</subgroup>
     <class kind="class">plf::polyfloat</class>
     <member kind="typedef">
       <type>as_polyfloat_n_t&lt; 2, T &gt;</type>
@@ -3734,6 +3754,25 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>plf_get</name>
+    <title>plf::get</title>
+    <filename>group__plf__get.html</filename>
+    <member kind="function">
+      <type>constexpr auto &amp;</type>
+      <name>plf::get</name>
+      <anchorfile>group__plf__get.html</anchorfile>
+      <anchor>gac99b788ce730a5741cba803dd48a7cdb</anchor>
+      <arglist>(polyfloat&lt; T, N &gt; &amp;v) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>plf::get</name>
+      <anchorfile>group__plf__get.html</anchorfile>
+      <anchor>gaaed374c981c8216c08c3c1f2d633f11c</anchor>
+      <arglist>(polyfloat&lt; T, N &gt; const &amp;v) noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>plf_half</name>
     <title>plf::half</title>
     <filename>group__plf__half.html</filename>
@@ -4526,14 +4565,14 @@
     </member>
   </compound>
   <compound kind="group">
-    <name>plf_lo</name>
-    <title>plf::lo</title>
-    <filename>group__plf__lo.html</filename>
+    <name>plf_limbs</name>
+    <title>plf::limbs</title>
+    <filename>group__plf__limbs.html</filename>
     <member kind="variable">
       <type>constexpr auto</type>
-      <name>plf::lo</name>
-      <anchorfile>group__plf__lo.html</anchorfile>
-      <anchor>ga986719f5a39d352e01286ab52b9a54ff</anchor>
+      <name>plf::limbs</name>
+      <anchorfile>group__plf__limbs.html</anchorfile>
+      <anchor>ga080143aa1301bf15ff108be49cc07efa</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4786,18 +4825,6 @@
       <name>plf::maxmag</name>
       <anchorfile>group__plf__maxmag.html</anchorfile>
       <anchor>gaee2e0eb2ad65678b921da8c2b4de631e</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_md</name>
-    <title>plf::md</title>
-    <filename>group__plf__md.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::md</name>
-      <anchorfile>group__plf__md.html</anchorfile>
-      <anchor>ga0745f202e4af71621d3f5e84e37c6abe</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -5243,6 +5270,18 @@
       <anchorfile>group__plf__pio__6.html</anchorfile>
       <anchor>ga3a5657d9a62ca57b93cff8f720aae898</anchor>
       <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_poly</name>
+    <title>plf::poly</title>
+    <filename>group__plf__poly.html</filename>
+    <member kind="function">
+      <type>result::poly_t&lt; T, Ts... &gt;</type>
+      <name>plf::poly</name>
+      <anchorfile>group__plf__poly.html</anchorfile>
+      <anchor>ga78ecb957942c9dd1782bbad9a7963066</anchor>
+      <arglist>(Ts... xs) noexcept</arglist>
     </member>
   </compound>
   <compound kind="group">
