@@ -80,7 +80,7 @@ namespace plf::_
     {
       k -= 1;
     }
-    std::cout << "k " << std::defaultfloat << k << std::endl;
+    //    std::cout << "k " << std::defaultfloat << k << std::endl;
     return kumi::make_tuple(plf::ldexp(x, -k), k);
   }
 
@@ -92,13 +92,13 @@ namespace plf::_
     if constexpr (plf::limbs_v<T> == 2)
     {
       // 1 Newton step: y = y + (m * exp(-y) - 1) -> 106 bits
-      y = y + (m * plf::exp(-y) - T(1.0));
+      y = y + (m * plf::exp[eve::pedantic](-y) - T(1.0));
     }
     else if constexpr (plf::limbs_v<T> == 3)
     {
       // 1 Halley step (cubic convergence: bits)
       // y = y + 2 * (m - exp(y)) / (m + exp(y))
-      auto ey = plf::exp(y);
+      auto ey = plf::exp[eve::pedantic](y);
       y = y + 2 * ((m - ey) / (m + ey));
     }
     auto r = plf::add[is_nez(k)](y, k * plf::log_2(as<T>()));
