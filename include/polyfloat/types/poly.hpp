@@ -28,19 +28,14 @@ namespace plf::_
   };
 
   template<typename T, typename... Ts> using poly_base_t = typename poly_base<T, Ts...>::type;
-}
 
-namespace plf::result
-{
-  //! [poly_t]
-  template<typename T, typename... Ts> struct poly;
+  template<typename T, typename... Ts> struct poly_result;
 
-  template<typename T, typename... Ts> using poly_t = typename poly<T, Ts...>::type;
-  //! [poly_t]
+  template<typename T, typename... Ts> using poly_result_t = typename poly_result<T, Ts...>::type;
 
   template<typename T, typename... Ts>
-  requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>>)
-  struct poly<T, Ts...> : as_polyfloat_n<sizeof...(Ts), _::poly_base_t<T, Ts...>>
+  requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= MAX_N && eve::floating_value<poly_base_t<T, Ts...>>)
+  struct poly_result<T, Ts...> : as_polyfloat_n<sizeof...(Ts), poly_base_t<T, Ts...>>
   {
   };
 }
@@ -101,13 +96,6 @@ namespace plf
   //!   The normalized expansion of the sum of `xs...`, of type `plf::polyfloat<T, sizeof...(xs)>` for a real `T`, and
   //!   `plf::as_polyfloat_n_t<sizeof...(xs), Ts...>` without `T`.
   //!
-  //!   @groupheader{Helper type}
-  //!
-  //!   @snippet polyfloat/types/poly.hpp poly_t
-  //!
-  //!   `plf::result::poly_t<T, Ts...>` computes the return type of a call to `plf::poly`, with `T` set to `void` when
-  //!   the call omits it.
-  //!
   //!  @groupheader{Example}
   //!
   //!  @godbolt{doc/types/poly.cpp}
@@ -115,10 +103,10 @@ namespace plf
   template<typename T = void, typename... Ts>
   requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>> &&
            (std::constructible_from<_::poly_base_t<T, Ts...>, Ts> && ...))
-  result::poly_t<T, Ts...> poly(Ts... xs) noexcept
+  _::poly_result_t<T, Ts...> poly(Ts... xs) noexcept
   {
     using b_t = _::poly_base_t<T, Ts...>;
-    using r_t = result::poly_t<T, Ts...>;
+    using r_t = _::poly_result_t<T, Ts...>;
     auto const v = kumi::tuple{static_cast<b_t>(xs)...};
     auto const build = [](auto const&... p) { return r_t(p...); };
     if constexpr (sizeof...(Ts) == 2)
