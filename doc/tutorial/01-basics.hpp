@@ -69,8 +69,8 @@
 //! normalized. A constructor given parts that are not normalized builds such a value, and so can a
 //! write through plf::get. plf::get gives write access to a part, the parts in the order of
 //! plf::limbs with the high part at index 0, as in `get<1>(v) = 0.5`, which leaves `v`
-//! unnormalized when its high part is 1. plf::hi and plf::limbs return copies of the parts and give
-//! no write access to them.
+//! unnormalized when its high part is 1. plf::hi, plf::lo, and plf::limbs return copies of the
+//! parts and give no write access to them.
 //!
 //! # Mixed limbs count
 //!

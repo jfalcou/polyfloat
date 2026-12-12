@@ -31,6 +31,34 @@ TTS_CASE_TPL("Check plf::hi", plf::scalar_real_types)
   TTS_EQUAL(plf::hi(w3), get<0>(w3));
 };
 
+TTS_CASE_TPL("Check plf::lo", plf::scalar_real_types)
+<typename T>(tts::type<T>)
+{
+  using wT = eve::wide<T>;
+  T a = 1.3;
+  T m = eve::eps(eve::as<T>()) / 8;
+  plf::polyfloat<T, 2> p2(T(1), m);
+  plf::polyfloat<T, 3> p3(T(1), m, m * m / 8);
+  eve::wide<plf::polyfloat<T, 2>> w2(p2);
+  eve::wide<plf::polyfloat<T, 3>> w3(p3);
+
+  TTS_EXPR_IS(plf::lo(a), T);
+  TTS_EXPR_IS(plf::lo(wT(a)), wT);
+  TTS_EXPR_IS(plf::lo(3), int);
+  TTS_EXPR_IS(plf::lo(p2), T);
+  TTS_EXPR_IS(plf::lo(p3), T);
+  TTS_EXPR_IS(plf::lo(w2), wT);
+  TTS_EXPR_IS(plf::lo(w3), wT);
+
+  TTS_EQUAL(plf::lo(a), T(0));
+  TTS_EQUAL(plf::lo(wT(a)), wT(0));
+  TTS_EQUAL(plf::lo(3), 0);
+  TTS_EQUAL(plf::lo(p2), get<1>(p2));
+  TTS_EQUAL(plf::lo(p3), get<2>(p3));
+  TTS_EQUAL(plf::lo(w2), get<1>(w2));
+  TTS_EQUAL(plf::lo(w3), get<2>(w3));
+};
+
 TTS_CASE_TPL("Check plf::limbs of a real", plf::scalar_real_types)
 <typename T>(tts::type<T>)
 {

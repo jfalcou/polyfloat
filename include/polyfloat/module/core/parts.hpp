@@ -66,6 +66,57 @@ namespace plf
   //! @}
   //====================================================================================================================
 
+  template<typename Options> struct lo_t : eve::callable<lo_t, Options>
+  {
+    template<concepts::polyfloat_like Z>
+    POLYFLOAT_ABI constexpr as_component_type_t<Z> operator()(Z const& z) const noexcept
+    {
+      if constexpr (limbs_v<Z> == 1) return as_component_type_t<Z>(0);
+      else return get<limbs_v<Z> - 1>(z);
+    }
+  };
+
+  //====================================================================================================================
+  //! @defgroup plf_lo plf::lo
+  //! @ingroup core
+  //! @brief Returns the low part of a value, zero for a real and otherwise its last part, the smallest in magnitude
+  //! when the value is normalized and not a NaN.
+  //! @{
+  //!   @var lo
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Callable Signatures}
+  //!
+  //!   @code
+  //!   namespace plf
+  //!   {
+  //!     template<concepts::polyfloat_like Z> constexpr as_component_type_t<Z> lo(Z const& v) noexcept;
+  //!   }
+  //!   @endcode
+  //!
+  //!   **Parameters**
+  //!
+  //!   * `v`: Value to process.
+  //!
+  //!   **Return value**
+  //!
+  //!   A copy of the low part of `v`, of the base type of `v`, or a register of it when `v` is a register. The low
+  //!   part of a [real](@ref plf::concepts::real) is zero, of its own type.
+  //!
+  //!  @groupheader{Example}
+  //!
+  //!  @godbolt{doc/core/lo.cpp}
+  //====================================================================================================================
+  inline constexpr auto lo = eve::functor<lo_t>;
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
+
   template<typename Options> struct limbs_t : eve::callable<limbs_t, Options>
   {
     template<concepts::polyfloat_like Z> POLYFLOAT_ABI constexpr auto operator()(Z const& z) const noexcept
