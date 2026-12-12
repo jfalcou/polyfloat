@@ -22,7 +22,7 @@ namespace plf
 {
   namespace _
   {
-    inline int showparts_index()
+    inline int showlimbs_index()
     {
       static int const index = std::ios_base::xalloc();
       return index;
@@ -83,16 +83,16 @@ namespace plf
 
   /// Makes the stream show the parts of a polyfloat, from the high part to the low part, each with the precision and
   /// the format of the stream.
-  inline std::ios_base& showparts(std::ios_base& s)
+  inline std::ios_base& showlimbs(std::ios_base& s)
   {
-    s.iword(_::showparts_index()) = 1;
+    s.iword(_::showlimbs_index()) = 1;
     return s;
   }
 
   /// Makes the stream show a polyfloat as one number, the default.
-  inline std::ios_base& noshowparts(std::ios_base& s)
+  inline std::ios_base& noshowlimbs(std::ios_base& s)
   {
-    s.iword(_::showparts_index()) = 0;
+    s.iword(_::showlimbs_index()) = 0;
     return s;
   }
 
@@ -124,7 +124,7 @@ namespace plf
         kumi::apply([](auto... v) { return std::array<double, sizeof...(v)>{static_cast<double>(v)...}; }, z.contents);
 
       // As for std::complex, the parts go to a stream of the same format, then the whole text to os.
-      if (os.iword(showparts_index()) != 0)
+      if (os.iword(showlimbs_index()) != 0)
       {
         std::basic_ostringstream<C, Ct> s;
         s.flags(os.flags());
@@ -152,7 +152,7 @@ namespace plf
   /// Inserts the sum of the parts as one number, rounded to nearest, as a `double` is inserted: with the precision,
   /// the format flags, the locale, and the width of the stream. `std::setprecision(32)` shows 32 significant digits,
   /// and `std::hexfloat` shows the value exactly, a subnormal value as `0x1p-1074` rather than
-  /// `0x0.0000000000001p-1022`. After plf::showparts, it inserts the parts, `1 - 1.2e-17` for instance, as one text
+  /// `0x0.0000000000001p-1022`. After plf::showlimbs, it inserts the parts, `1 - 1.2e-17` for instance, as one text
   /// the width applies to. A SIMD register shows its lanes in turn.
   template<typename C, typename Ct, concepts::scalar_polyfloat CD>
   auto& operator<<(std::basic_ostream<C, Ct>& os, CD const& z)

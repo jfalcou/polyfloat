@@ -39,9 +39,9 @@
 //! - `std::setprecision(n)` shows n significant digits, or n digits after the point under
 //!   `std::fixed`.
 //! - `std::hexfloat` shows the value exactly.
-//! - plf::showparts shows the parts instead, joined by `+` or `-`, `1.41421 - 9.66729e-17` for
+//! - plf::showlimbs shows the parts instead, joined by `+` or `-`, `1.41421 - 9.66729e-17` for
 //!   instance, from the high part to the low part, each with the precision and the format of the
-//!   stream, until plf::noshowparts.
+//!   stream, until plf::noshowlimbs.
 //!
 //! In EVE and **POLYFLOAT**, a constant is called with `eve::as<T>()`, where `T` is the type of the
 //! value it returns, so `eve::eps(eve::as<double>())` is the machine epsilon of `double`. A
@@ -52,7 +52,7 @@
 //!
 //! @warning A value whose parts lie far apart, \f$1 + 2^{-1000}\f$ in
 //! `plf::double_real_t<double>`, prints as 1 at 32 digits. `std::hexfloat` shows it exactly, and
-//! plf::showparts shows its two parts.
+//! plf::showlimbs shows its two parts.
 //!
 //! # Normalization
 //!

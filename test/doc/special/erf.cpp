@@ -20,7 +20,7 @@ int main()
 
   f1_t xf(1.5f);
   d1_t xd(1.5);
-  std::cout << plf::showparts << std::endl;
+  std::cout << plf::showlimbs << std::endl;
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
   std::cout << "erf(d1_t(xd)) = " << erf(d1_t(xd)) << std::endl;
