@@ -9,7 +9,7 @@ int main()
 
   auto a = plf::polyfloat(1.0);
   auto b = plf::polyfloat<double, 2>(1.0, 1.0e-300);
-  auto c = plf::polyfloat(1.0, 1.0e-10, 1.0e-300);
+  auto c = plf::poly<double>(1.0, 1.0e-10, 1.0e-300);
   std::cout << a << std::endl;
   std::cout << b << std::endl;
   std::cout << c << std::endl;

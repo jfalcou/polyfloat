@@ -40,10 +40,10 @@ TTS_CASE_WITH("Check dot three params",
   using plf::dot;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
-    pv_t pd(a9, a10);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
+    pv_t pd = plf::poly<T>(a9, a10);
     TTS_RELATIVE_EQUAL(dot(pa, pb, pc, pd), tts::mpfr_exec(mdot, pa, pb, pc, pd), tts::epsprec<T>());
     TTS_RELATIVE_EQUAL(dot(kumi::make_tuple(pa, pb), kumi::make_tuple(pc, pd)), tts::mpfr_exec(mdot, pa, pb, pc, pd),
                        tts::epsprec<T>());
@@ -55,10 +55,10 @@ TTS_CASE_WITH("Check dot three params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
-    pv_t pd(a9, a10, a11);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
+    pv_t pd = plf::poly<T>(a9, a10, a11);
     TTS_RELATIVE_EQUAL(dot(pa, pb, pc, pd), tts::mpfr_exec(mdot, pa, pb, pc, pd), tts::epsprec<T>());
     TTS_RELATIVE_EQUAL(dot[eve::kahan](pa, pb, pc, pd), tts::mpfr_exec(mdot, pa, pb, pc, pd), tts::epsprec<T>());
     using wpv_t = eve::wide<pv_t, 2>;

@@ -8,6 +8,7 @@
 #pragma once
 
 #include <polyfloat/details/callable.hpp>
+#include <polyfloat/types/poly.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
@@ -107,7 +108,7 @@ namespace plf::_
       auto [vhi, vlo] = eve::two_add[eve::raw](shi, c);
       auto w = tlo + vlo;
       auto [hi, lo] = eve::two_add[eve::raw](vhi, w);
-      return r_t(hi, lo);
+      return plf::poly<as_component_type_t<r_t>>(hi, lo);
     }
     else if constexpr ((limbs_v<Z1> == 1) && (limbs_v<Z2> == 1))
     {
@@ -119,7 +120,7 @@ namespace plf::_
       auto [vhi, vlo] = eve::two_add[eve::raw](shi, c);
       auto w = tlo + vlo;
       auto [hi, lo] = eve::two_add[eve::raw](vhi, w);
-      return r_t(hi, lo);
+      return plf::poly<as_component_type_t<r_t>>(hi, lo);
     }
     else
     {

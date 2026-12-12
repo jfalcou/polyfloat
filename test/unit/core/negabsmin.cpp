@@ -24,8 +24,8 @@ TTS_CASE_WITH("Check min two params",
   auto mnegabsmin = [](auto a, auto b) { return -mpfr::abs(mpfr::min(a, b)); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(negabsmin(pa, pb), tts::mpfr_exec(mnegabsmin, pa, pb));
     TTS_EQUAL(negabsmin(pa, pb), -plf::if_else(pa < pb, abs(pa), abs(pb)));
     TTS_EQUAL(negabsmin(a0, pa), negabsmin(pv_t(a0), pa));
@@ -33,8 +33,8 @@ TTS_CASE_WITH("Check min two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(negabsmin(pa, pb), tts::mpfr_exec(mnegabsmin, pa, pb));
     TTS_EQUAL(negabsmin(pa, pb), -plf::if_else(pa < pb, abs(pa), abs(pb)));
     TTS_EQUAL(negabsmin(a0, pa), negabsmin(pv_t(a0), pa));

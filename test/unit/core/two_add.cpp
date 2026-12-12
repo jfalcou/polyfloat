@@ -25,8 +25,8 @@ TTS_CASE_WITH("Check two_add",
   auto madd = [](auto a, auto b) { return a + b; };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     auto [s, e] = plf::two_add(pa, pb);
     auto z0 = tts::mpfr_exec(madd, pa, pb);
     auto z1 = tts::mpfr_exec(madd, s, e);
@@ -34,8 +34,8 @@ TTS_CASE_WITH("Check two_add",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     auto [s, e] = plf::two_add(pa, pb);
     auto z0 = tts::mpfr_exec(madd, pa, pb);
     auto z1 = tts::mpfr_exec(madd, s, e);

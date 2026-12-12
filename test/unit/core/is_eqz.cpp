@@ -22,12 +22,12 @@ TTS_CASE_WITH("Check add two params",
   auto mis_eqz = []<typename Z>(Z a) { return eve::as_logical_t<eve::element_type_t<Z>>(eve::is_eqz(plf::hi(a))); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_EQUAL(is_eqz(pa), mis_eqz(pa));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_EQUAL(is_eqz(pa), mis_eqz(pa));
   }
 };

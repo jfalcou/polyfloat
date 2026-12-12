@@ -10,31 +10,26 @@
 #include <polyfloat/details/callable.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
-#include <type_traits>
+#include <array>
+#include <cstddef>
 
 namespace plf
 {
-  template<std::ptrdiff_t Index> struct extractor
+  template<typename Options> struct hi_t : eve::callable<hi_t, Options>
   {
-    template<concepts::polyfloat Z> POLYFLOAT_ABI constexpr decltype(auto) operator()(Z&& z) const noexcept
+    template<concepts::polyfloat_like Z>
+    POLYFLOAT_ABI constexpr as_component_type_t<Z> operator()(Z const& z) const noexcept
     {
-      using type = eve::element_type_t<std::remove_cvref_t<Z>>;
-      if constexpr (Index < type::static_dimension) return get<Index>(POLYFLOAT_FWD(z));
-      else return as_component_type_t<std::remove_cvref_t<Z>>{0};
-    }
-
-    template<concepts::real V> POLYFLOAT_ABI constexpr decltype(auto) operator()(V&& v) const noexcept
-    {
-      using type = std::remove_cvref_t<V>;
-      if constexpr (Index == 0) return POLYFLOAT_FWD(v);
-      else return type{0};
+      if constexpr (limbs_v<Z> == 1) return z;
+      else return get<0>(z);
     }
   };
 
   //====================================================================================================================
   //! @defgroup plf_hi plf::hi
   //! @ingroup core
-  //! @brief returns the high part of a value, its first part, the largest in magnitude when the value is normalized.
+  //! @brief Returns the high part of a value, its first part, the largest in magnitude when the value is normalized
+  //! and not a NaN.
   //! @{
   //!   @var hi
   //!
@@ -49,8 +44,7 @@ namespace plf
   //!   @code
   //!   namespace plf
   //!   {
-  //!     constexpr decltype(auto) hi(concepts::polyfloat auto&& v)  noexcept; // 1
-  //!     constexpr decltype(auto) hi(concepts::real auto&& v)       noexcept; // 2
+  //!     template<concepts::polyfloat_like Z> constexpr as_component_type_t<Z> hi(Z const& v) noexcept;
   //!   }
   //!   @endcode
   //!
@@ -60,110 +54,73 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!   1. Returns a properly const-qualified reference to the first part of `v`.
-  //!   2. Returns a properly const-qualified reference to `v`.
+  //!   A copy of the high part of `v`, of the base type of `v`, or a register of it when `v` is a register. A
+  //!   [real](@ref plf::concepts::real) is its own high part, of its own type.
   //!
   //!  @groupheader{Example}
   //!
   //!  @godbolt{doc/core/hi.cpp}
   //====================================================================================================================
-  inline constexpr auto hi = extractor<0>{};
+  inline constexpr auto hi = eve::functor<hi_t>;
   //====================================================================================================================
   //! @}
   //====================================================================================================================
 
-  //====================================================================================================================
-  //! @defgroup plf_md plf::md
-  //! @ingroup core
-  //! @brief returns the second part of a value, the low part in limbs count 2 and the middle one in limbs count 3.
-  //! @{
-  //!   @var md
-  //!
-  //!   @groupheader{Header file}
-  //!
-  //!   @code
-  //!   #include <polyfloat/polyfloat.hpp>
-  //!   @endcode
-  //!
-  //!   @groupheader{Callable Signatures}
-  //!
-  //!   @code
-  //!   namespace plf
-  //!   {
-  //!     constexpr decltype(auto) md(concepts::polyfloat auto&& v)  noexcept; // 1
-  //!     constexpr decltype(auto) md(concepts::real auto&& v)       noexcept; // 2
-  //!   }
-  //!   @endcode
-  //!
-  //!   **Parameters**
-  //!
-  //!   * `v`: Value to process.
-  //!
-  //!   **Return value**
-  //!
-  //!   1. Returns a properly const-qualified reference to the second part of `v`.
-  //!   2. Returns zero, of the type of `v`.
-  //!
-  //!  @groupheader{Example}
-  //!
-  //!  @godbolt{doc/core/md.cpp}
-  //====================================================================================================================
-  inline constexpr auto md = extractor<1>{};
-  //====================================================================================================================
-  //! @}
-  //====================================================================================================================
-
-  //====================================================================================================================
-  //! @defgroup plf_lo plf::lo
-  //! @ingroup core
-  //! @brief returns the low part of a value, its last part, the smallest in magnitude when the value is normalized.
-  //! @{
-  //!   @var lo
-  //!
-  //!   @groupheader{Header file}
-  //!
-  //!   @code
-  //!   #include <polyfloat/polyfloat.hpp>
-  //!   @endcode
-  //!
-  //!   @groupheader{Callable Signatures}
-  //!
-  //!   @code
-  //!   namespace plf
-  //!   {
-  //!     constexpr decltype(auto) lo(concepts::polyfloat auto&& v)  noexcept; // 1
-  //!     constexpr decltype(auto) lo(concepts::real auto&& v)       noexcept; // 2
-  //!   }
-  //!   @endcode
-  //!
-  //!   **Parameters**
-  //!
-  //!   * `v`: Value to process.
-  //!
-  //!   **Return value**
-  //!
-  //!   1. Returns a properly const-qualified reference to the last part of `v`.
-  //!   2. Returns zero, of the type of `v`.
-  //!
-  //!  @groupheader{Example}
-  //!
-  //!  @godbolt{doc/core/lo.cpp}
-  //====================================================================================================================
-
-  // TODO
-  template<typename Options> struct lo_t : eve::elementwise_callable<lo_t, Options, raw_option, pedantic_option>
+  template<typename Options> struct limbs_t : eve::callable<limbs_t, Options>
   {
-    template<concepts::polyfloat_like Z> POLYFLOAT_ABI constexpr decltype(auto) operator()(Z&& z) const noexcept
+    template<concepts::polyfloat_like Z> POLYFLOAT_ABI constexpr auto operator()(Z const& z) const noexcept
     {
-      if constexpr (limbs_v<Z> == 1) return extractor<1>{}(z);
-      else return extractor<limbs_v<Z> - 1>{}(z);
-    }
+      using part_t = as_component_type_t<Z>;
+      constexpr std::size_t n = limbs_v<Z>;
 
-    POLYFLOAT_CALLABLE_OBJECT(lo_t, lo_);
+      if constexpr (n == 1) return kumi::tuple<Z, std::array<Z, 0>>{z, {}};
+      else
+        return kumi::apply(
+          [](auto const& h, auto const&... l) { return kumi::tuple<part_t, std::array<part_t, n - 1>>{h, {l...}}; }, z);
+    }
   };
-  inline constexpr auto lo = eve::functor<lo_t>;
+
+  //====================================================================================================================
+  //! @defgroup plf_limbs plf::limbs
+  //! @ingroup core
+  //! @brief Returns the limbs of a value, its high part and an array of its other parts.
+  //! @{
+  //!   @var limbs
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Callable Signatures}
+  //!
+  //!   @code
+  //!   namespace plf
+  //!   {
+  //!     template<concepts::polyfloat_like Z>
+  //!     constexpr kumi::tuple<as_component_type_t<Z>, std::array<as_component_type_t<Z>, limbs_v<Z> - 1>>
+  //!     limbs(Z const& v) noexcept;
+  //!   }
+  //!   @endcode
+  //!
+  //!   **Parameters**
+  //!
+  //!   * `v`: Value to process.
+  //!
+  //!   **Return value**
+  //!
+  //!   A [kumi::tuple](https://jfalcou.github.io/kumi/structkumi_1_1tuple.html) of the high part of `v` and of an
+  //!   array of the other parts of `v`, from the second part to the low part. A [real](@ref plf::concepts::real) is
+  //!   its own high part, of its own type, with an empty array. Each part is of the base type of `v`, or a register of
+  //!   it when `v` is a register. The parts are copies, and changing one leaves `v` unchanged.
+  //!
+  //!  @groupheader{Example}
+  //!
+  //!  @godbolt{doc/core/limbs.cpp}
+  //====================================================================================================================
+  inline constexpr auto limbs = eve::functor<limbs_t>;
   //====================================================================================================================
   //! @}
   //====================================================================================================================
-
 }

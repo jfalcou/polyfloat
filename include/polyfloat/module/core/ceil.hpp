@@ -8,6 +8,7 @@
 #pragma once
 
 #include <polyfloat/details/callable.hpp>
+#include <polyfloat/types/poly.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
@@ -80,7 +81,7 @@ namespace plf::_
       auto iflh = eve::is_flint(h);
       auto ifll = eve::is_flint(l);
       auto ch = ceil(h);
-      auto z1 = if_else(!iflh, Z(ch), Z(ch, ceil(l)));
+      auto z1 = if_else(!iflh, Z(ch), plf::poly<as_component_type_t<Z>>(ch, ceil(l)));
       return if_else(iflh && ifll, z, z1);
     }
     else if constexpr (limbs_v<Z> == 3)
@@ -92,7 +93,9 @@ namespace plf::_
       auto ch = ceil(h);
       auto cm = ceil(m);
       auto cl = ceil(l);
-      auto z1 = if_else(!iflh, Z(ch), if_else(!iflm, Z(ch, cm), Z(ch, cm, cl)));
+      auto z1 = if_else(!iflh, Z(ch),
+                        if_else(!iflm, plf::poly<as_component_type_t<Z>>(ch, cm, eve::zero(eve::as(ch))),
+                                plf::poly<as_component_type_t<Z>>(ch, cm, cl)));
       return if_else(iflh && iflm && ifll, z, z1);
     }
   }

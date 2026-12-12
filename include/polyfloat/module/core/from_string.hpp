@@ -8,6 +8,7 @@
 #pragma once
 
 #include <polyfloat/details/callable.hpp>
+#include <polyfloat/types/poly.hpp>
 #include <polyfloat/details/decimal/read.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
@@ -42,7 +43,7 @@ namespace plf
         else if (parts[1] == 0) return element_t(static_cast<base_t>(parts[0]));
         else
           return [&]<std::size_t... I>(std::index_sequence<I...>) {
-            return element_t(static_cast<base_t>(parts[I])...);
+            return plf::poly<base_t>(static_cast<base_t>(parts[I])...);
           }(std::make_index_sequence<n>{});
       };
 
@@ -106,8 +107,8 @@ namespace plf
   //!
   //!     The result is the value the string denotes. The high part is that value rounded to nearest, ties to even,
   //!     and each next part is the exact rest that the previous parts leave, rounded in the same way. The parts are
-  //!     then normalized as by the constructor of plf::polyfloat, which changes them at a tie of a next part and
-  //!     gives an infinity when their sum rounds past the largest finite value.
+  //!     then normalized by plf::poly, which changes them at a tie of a next part and gives an infinity when their
+  //!     sum rounds past the largest finite value.
   //!
   //!     Infinities, zeros, and NaNs are read into the high part, with the sign of the string, and the next parts are
   //!     zero. An infinity and a zero also come from a value whose high part rounds past the largest finite value of

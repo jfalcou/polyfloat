@@ -27,16 +27,16 @@ TTS_CASE_WITH("Check add two params",
   };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(is_unordered(pa, pb), mis_unordered(pa, pb));
     TTS_EQUAL(is_unordered(a0, pa), is_unordered(pv_t(a0), pa));
     TTS_EQUAL(is_unordered(pa, a0), is_unordered(pa, pv_t(a0)));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(is_unordered(pa, pb), mis_unordered(pa, pb));
     TTS_EQUAL(is_unordered(a0, pa), is_unordered(pv_t(a0), pa));
     TTS_EQUAL(is_unordered(pa, a0), is_unordered(pa, pv_t(a0)));

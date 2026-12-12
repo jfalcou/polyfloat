@@ -8,10 +8,10 @@ int main()
   using plf::is_flint;
   auto f = 1000.0;
   auto a = plf::polyfloat(13.0);
-  auto b = plf::polyfloat(13.0, 2.);
-  auto c = plf::polyfloat(100.0, 12.0, 1.0);
-  auto d = plf::polyfloat(100.0, 12.0, 1.0e-10);
-  auto e = plf::polyfloat(100.0, 12.3);
+  auto b = plf::poly<double>(13.0, 2.);
+  auto c = plf::poly<double>(100.0, 12.0, 1.0);
+  auto d = plf::poly<double>(100.0, 12.0, 1.0e-10);
+  auto e = plf::poly<double>(100.0, 12.3);
   std::cout << std::setprecision(48) << std::hexfloat;
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;

@@ -24,8 +24,8 @@ TTS_CASE_WITH("Check absmax two params",
   auto mabsmax = [](auto a, auto b) { return mpfr::abs(mpfr::max(a, b)); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(absmax(pa, pb), tts::mpfr_exec(mabsmax, pa, pb));
     TTS_EQUAL(absmax(pa, pb), plf::if_else(pa < pb, abs(pb), abs(pa)));
     TTS_EQUAL(absmax(a0, pa), absmax(pv_t(a0), pa));
@@ -36,8 +36,8 @@ TTS_CASE_WITH("Check absmax two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(absmax(pa, pb), tts::mpfr_exec(mabsmax, pa, pb));
     TTS_EQUAL(absmax(pa, pb), plf::if_else(pa < pb, abs(pb), abs(pa)));
     TTS_EQUAL(absmax(a0, pa), absmax(pv_t(a0), pa));

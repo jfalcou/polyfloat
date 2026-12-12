@@ -25,8 +25,8 @@ TTS_CASE_WITH("Check add two params",
   auto mpow3 = [](auto a) { return a * a * a; };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_RELATIVE_EQUAL(pown(pa, 2.0), tts::mpfr_exec(mpow2, pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(pown(pa, 3.0), tts::mpfr_exec(mpow3, pa), 3 * tts::epsprec<pv_t>());
     using wpv_t = eve::wide<pv_t, 2>;
@@ -36,8 +36,8 @@ TTS_CASE_WITH("Check add two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_RELATIVE_EQUAL(pown(pa, 2.0), tts::mpfr_exec(mpow2, pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(pown(pa, 3.0), tts::mpfr_exec(mpow3, pa), 3 * tts::epsprec<pv_t>());
     using wpv_t = eve::wide<pv_t, 2>;

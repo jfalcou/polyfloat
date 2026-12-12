@@ -16,7 +16,7 @@ TTS_CASE_WITH(
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       pv_t tpa(trunc(plf::hi(pa)));
       TTS_RELATIVE_EQUAL(exp2n(tpa), plf::exp2(tpa), tts::epsprec<pv_t>());
       auto maxe = pv_t(eve::maxexponent(eve::as<T>()));
@@ -28,7 +28,7 @@ TTS_CASE_WITH(
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       pv_t tpa(trunc(plf::hi(pa)));
       TTS_RELATIVE_EQUAL(exp2n(tpa), plf::exp2(tpa), tts::epsprec<pv_t>());
       auto maxe = pv_t(eve::maxexponent(eve::as<T>()));

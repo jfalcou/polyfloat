@@ -23,8 +23,8 @@ TTS_CASE_WITH("Check sum_of_squares two params",
   auto msum_of_squares = [](auto&&... as) { return ((as * as) + ...); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, pb), tts::mpfr_exec(msum_of_squares, pa, pb), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(a0, pa), sum_of_squares(pv_t(a0), pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, a0), sum_of_squares(pa, pv_t(a0)), tts::epsprec<pv_t>());
@@ -34,8 +34,8 @@ TTS_CASE_WITH("Check sum_of_squares two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, pb), tts::mpfr_exec(msum_of_squares, pa, pb), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(a0, pa), sum_of_squares(pv_t(a0), pa), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, a0), sum_of_squares(pa, pv_t(a0)), tts::epsprec<pv_t>());
@@ -64,18 +64,18 @@ TTS_CASE_WITH("Check sum_of_squares three params",
   auto msos = [](auto&&... as) { return ((as * as) + ...); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, pb, pc), tts::mpfr_exec(msos, pa, pb, pc), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(a0, pa, pc), sum_of_squares(pv_t(a0), pa, pc), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, a0, pc), sum_of_squares(pa, pv_t(a0), pc), tts::epsprec<pv_t>());
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, pb, pc), tts::mpfr_exec(msos, pa, pb, pc), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(a0, pa, pc), sum_of_squares(pv_t(a0), pa, pc), tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(sum_of_squares(pa, a0, pc), sum_of_squares(pa, pv_t(a0), pc), tts::epsprec<pv_t>());

@@ -21,7 +21,7 @@ TTS_CASE_WITH("Check acoth ",
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(acoth(pa), tts::mpfr_exec(macoth, pa), 12800 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     TTS_EQUAL(acoth(o), plf::inf(eve::as(pa)));
@@ -36,7 +36,7 @@ TTS_CASE_WITH("Check acoth ",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t nan(plf::nan(eve::as<pv_t>()));
     TTS_RELATIVE_EQUAL(acoth(pa), tts::mpfr_exec(macoth, pa), 30000 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));

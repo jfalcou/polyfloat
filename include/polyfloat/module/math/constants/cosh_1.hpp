@@ -23,16 +23,16 @@ namespace plf
       if constexpr (plf::limbs_v<T> == 2)
       {
         if constexpr (std::same_as<u_t, float>)
-          return plf::_::from_pair<u_t>(0x1.8b07560000000p+0, -0x1.c4c1560000000p-25);
+          return plf::double_real_t<u_t>(0x1.8b07560000000p+0, -0x1.c4c1560000000p-25);
         else if constexpr (std::same_as<u_t, double>)
-          return plf::_::from_pair<u_t>(0x1.8b07551d9f550p+0, 0x1.30af4a040065bp-54);
+          return plf::double_real_t<u_t>(0x1.8b07551d9f550p+0, 0x1.30af4a040065bp-54);
       }
       else if constexpr (plf::limbs_v<T> == 3)
       {
         if constexpr (std::same_as<u_t, float>)
-          return plf::_::from_triple<u_t>(0x1.8b07560000000p+0, -0x1.c4c1560000000p-25, 0x1.30af4a0000000p-54);
+          return plf::triple_real_t<u_t>(0x1.8b07560000000p+0, -0x1.c4c1560000000p-25, 0x1.30af4a0000000p-54);
         else if constexpr (std::same_as<u_t, double>)
-          return plf::_::from_triple<u_t>(0x1.8b07551d9f550p+0, 0x1.30af4a040065bp-54, -0x1.b099561407223p-108);
+          return plf::triple_real_t<u_t>(0x1.8b07551d9f550p+0, 0x1.30af4a040065bp-54, -0x1.b099561407223p-108);
       }
     }
 

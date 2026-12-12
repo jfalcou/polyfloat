@@ -28,9 +28,9 @@ TTS_CASE_WITH("Check lpnorm",
   auto lpn3 = [](auto e, auto f, auto g) { return pow(pow(e, 3) + pow(f, 3) + pow(g, 3), mpreal(1) / 3); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
     TTS_RELATIVE_EQUAL(lpnorm(3, pa, pb), tts::mpfr_exec(lpn2, pa, pb), 1000 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(lpnorm(3, pa, pb, pc), tts::mpfr_exec(lpn3, pa, pb, pc), 2000 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(lpnorm(3, a0, pa, pc), lpnorm(3, pv_t(a0), pa, pc), tts::epsprec<pv_t>());
@@ -38,9 +38,9 @@ TTS_CASE_WITH("Check lpnorm",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
     TTS_RELATIVE_EQUAL(lpnorm(3, pa, pb), tts::mpfr_exec(lpn2, pa, pb), 4000000 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(lpnorm(3, pa, pb, pc), tts::mpfr_exec(lpn3, pa, pb, pc), 400000 * tts::epsprec<pv_t>());
     TTS_RELATIVE_EQUAL(lpnorm(3, a0, pa, pc), lpnorm(3, pv_t(a0), pa, pc), tts::epsprec<pv_t>());

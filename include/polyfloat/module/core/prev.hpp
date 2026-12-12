@@ -84,12 +84,12 @@ namespace plf::_
     if constexpr (limbs_v<Z> == 2)
     {
       auto [h, l] = z;
-      return plf::_::from_pair<c_t>(h, eve::prev(l));
+      return plf::double_real_t<c_t>(h, eve::prev(l));
     }
     else if constexpr (limbs_v<Z> == 3)
     {
       auto [h, m, l] = z;
-      return plf::_::from_triple<c_t>(h, m, eve::prev(l));
+      return plf::triple_real_t<c_t>(h, m, eve::prev(l));
     }
   }
 
@@ -100,12 +100,12 @@ namespace plf::_
     if constexpr (limbs_v<Z> == 2)
     {
       auto [h, l] = z;
-      return plf::_::from_pair<c_t>(h, eve::prev(l, n));
+      return plf::double_real_t<c_t>(h, eve::prev(l, n));
     }
     else if constexpr (limbs_v<Z> == 3)
     {
       auto [h, m, l] = z;
-      return plf::_::from_triple<c_t>(h, m, eve::prev(l, n));
+      return plf::triple_real_t<c_t>(h, m, eve::prev(l, n));
     }
   }
 }

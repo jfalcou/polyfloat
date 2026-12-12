@@ -24,8 +24,8 @@ TTS_CASE_WITH("Check negabsmax two params",
   auto mnegabsmax = [](auto a, auto b) { return -mpfr::abs(mpfr::max(a, b)); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(negabsmax(pa, pb), tts::mpfr_exec(mnegabsmax, pa, pb));
     TTS_EQUAL(negabsmax(pa, pb), -plf::if_else(pa < pb, abs(pb), abs(pa)));
     TTS_EQUAL(negabsmax(a0, pa), negabsmax(pv_t(a0), pa));
@@ -33,8 +33,8 @@ TTS_CASE_WITH("Check negabsmax two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(negabsmax(pa, pb), tts::mpfr_exec(mnegabsmax, pa, pb));
     TTS_EQUAL(negabsmax(pa, pb), -plf::if_else(pa < pb, abs(pb), abs(pa)));
     TTS_EQUAL(negabsmax(a0, pa), negabsmax(pv_t(a0), pa));

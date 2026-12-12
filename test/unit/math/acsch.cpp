@@ -24,7 +24,7 @@ TTS_CASE_WITH("Check acsch ",
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(acsch(pa), tts::mpfr_exec(macsch, pa), 256 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));
@@ -39,7 +39,7 @@ TTS_CASE_WITH("Check acsch ",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(acsch(pa), tts::mpfr_exec(macsch, pa), 128000 * tts::epsprec<pv_t>());
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t o(T(1), T(0));

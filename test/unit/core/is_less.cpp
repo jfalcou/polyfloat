@@ -25,16 +25,16 @@ TTS_CASE_WITH("Check add two params",
   auto mis_less = [](auto a, auto b) { return a < b; };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
     TTS_EQUAL(is_less(pa, pb), tts::lmpfr_exec(mis_less, pa, pb));
     TTS_EQUAL(is_less(a0, pa), is_less(pv_t(a0), pa));
     TTS_EQUAL(is_less(pa, a0), is_less(pa, pv_t(a0)));
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_EQUAL(is_less(pa, pb), tts::lmpfr_exec(mis_less, pa, pb));
     TTS_EQUAL(is_less(a0, pa), is_less(pv_t(a0), pa));
     TTS_EQUAL(is_less(pa, a0), is_less(pa, pv_t(a0)));

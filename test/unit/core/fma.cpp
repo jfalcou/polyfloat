@@ -27,16 +27,16 @@ TTS_CASE_WITH("Check fma",
   auto mfma = [](auto a, auto b, auto c) { return a * b + c; };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pb = plf::poly<T>(a3, a4);
+    pv_t pc = plf::poly<T>(a6, a7);
     TTS_RELATIVE_EQUAL(fma(pa, pb, pc), tts::mpfr_exec(mfma, pa, pb, pc), 2 * tts::epsprec<pv_t>());
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
+    pv_t pc = plf::poly<T>(a6, a7, a8);
     TTS_RELATIVE_EQUAL(fma(pa, pb, pc), tts::mpfr_exec(mfma, pa, pb, pc), 2 * tts::epsprec<pv_t>());
   }
 };

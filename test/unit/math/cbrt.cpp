@@ -16,7 +16,7 @@ TTS_CASE_WITH(
   using plf::cbrt;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     auto pa3 = cbrt(pa);
     TTS_RELATIVE_EQUAL(pa3 * pa3 * pa3, pa, 128 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
@@ -32,7 +32,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     auto pa3 = cbrt(pa);
     TTS_RELATIVE_EQUAL(pa3 * pa3 * pa3, pa, 128 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));

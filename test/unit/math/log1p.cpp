@@ -20,7 +20,7 @@ TTS_CASE_WITH("Check log1p ",
   auto mlog1p = [](auto a) { return mpfr::log1p(a); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(log1p(pa), tts::mpfr_exec(mlog1p, pa), 256 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));
@@ -35,7 +35,7 @@ TTS_CASE_WITH("Check log1p ",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(log1p(pa), tts::mpfr_exec(mlog1p, pa), 204804 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));

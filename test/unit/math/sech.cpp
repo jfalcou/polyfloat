@@ -17,7 +17,7 @@ TTS_CASE_WITH(
   auto msech = [](auto a) { return 2 / (mpfr::exp(a) + mpfr::exp(-a)); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(sech(pa), tts::mpfr_exec(msech, pa), 128 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     TTS_RELATIVE_EQUAL(sech(o), tts::mpfr_exec(msech, o), 64 * tts::epsprec<pv_t>());
@@ -32,7 +32,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(sech(pa), tts::mpfr_exec(msech, pa), 80000 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0), T(0));
     TTS_RELATIVE_EQUAL(sech(o), tts::mpfr_exec(msech, o), 3 * tts::epsprec<pv_t>());

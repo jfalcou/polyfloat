@@ -17,7 +17,7 @@ TTS_CASE_WITH(
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       pv_t cpa = plf::ceil(pa);
       TTS_EXPECT(pa <= cpa);
       TTS_EXPECT(plf::inc(pa) >= cpa);
@@ -25,7 +25,7 @@ TTS_CASE_WITH(
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       pv_t cpa = plf::ceil(pa);
       TTS_EXPECT(pa <= cpa);
       TTS_EXPECT(plf::inc(pa) >= cpa);

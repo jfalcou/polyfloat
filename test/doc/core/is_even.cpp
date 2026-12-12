@@ -9,9 +9,9 @@ int main()
   auto f = 1000.0;
   auto a = plf::polyfloat(13.0);
   auto b = plf::polyfloat(1.0e30, 2.0);
-  auto c = plf::polyfloat(1.0e30, 1.0e15, 1.0);
-  auto d = plf::polyfloat(100.0, 12.0, 1.0e-10);
-  auto e = plf::polyfloat(100.0, 12.0);
+  auto c = plf::poly<double>(1.0e30, 1.0e15, 1.0);
+  auto d = plf::poly<double>(100.0, 12.0, 1.0e-10);
+  auto e = plf::poly<double>(100.0, 12.0);
   std::cout << std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;

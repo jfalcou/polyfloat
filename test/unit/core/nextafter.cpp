@@ -25,14 +25,14 @@ TTS_CASE_WITH("Check nextafter",
     {
       {
         using pv_t = plf::polyfloat<T, 2>;
-        pv_t pa(a0, a1);
-        pv_t pb(a3, a4);
+        pv_t pa = plf::poly<T>(a0, a1);
+        pv_t pb = plf::poly<T>(a3, a4);
         TTS_EQUAL(plf::nextafter(pa, pb), plf::if_else(pa < pb, plf::next(pa), plf::prev(pa)));
       }
       {
         using pv_t = plf::polyfloat<T, 3>;
-        pv_t pa(a0, a1, a2);
-        pv_t pb(a3, a4, a5);
+        pv_t pa = plf::poly<T>(a0, a1, a2);
+        pv_t pb = plf::poly<T>(a3, a4, a5);
         TTS_EQUAL(plf::nextafter(pa, pb), plf::if_else(pa < pb, plf::next(pa), plf::prev(pa)));
       }
     }

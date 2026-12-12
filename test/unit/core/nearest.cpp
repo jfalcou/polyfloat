@@ -16,14 +16,14 @@ TTS_CASE_WITH(
   {
     {
       using pv_t = plf::polyfloat<T, 2>;
-      pv_t pa(a0, a1);
+      pv_t pa = plf::poly<T>(a0, a1);
       pv_t npa = nearest(pa);
       TTS_EXPECT(plf::abs(pa - npa) <= eve::half(eve::as(plf::hi(pa))));
       TTS_EXPECT(plf::is_flint(npa));
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      pv_t pa(a0, a1, a2);
+      pv_t pa = plf::poly<T>(a0, a1, a2);
       pv_t npa = nearest(pa);
       TTS_EXPECT(plf::abs(pa - npa) <= eve::half(eve::as(plf::hi(pa))));
       TTS_EXPECT(plf::is_flint(npa));

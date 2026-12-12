@@ -31,8 +31,8 @@ TTS_CASE_WITH("Check remainder two params",
   //   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pb = plf::poly<T>(a3, a4, a5);
     TTS_RELATIVE_EQUAL(remainder(pa, pb), tts::mpfr_exec(mremainder, pa, pb), tts::epsprec<pv_t>());
     //     TTS_RELATIVE_EQUAL(remainder(a0, pa), remainder(pv_t(a0), pa), tts::epsprec<pv_t>());
     //     TTS_RELATIVE_EQUAL(remainder(pa, a3), remainder(pa, pv_t(a3)), tts::epsprec<pv_t>());

@@ -18,7 +18,7 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(acosh(pa), tts::mpfr_exec(macosh, pa), 128 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0));
     TTS_RELATIVE_EQUAL(acosh(o), tts::mpfr_exec(macosh, o), 64 * tts::epsprec<pv_t>());
@@ -35,7 +35,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t nan(plf::nan(eve::as<pv_t>()));
     TTS_RELATIVE_EQUAL(acosh(pa), tts::mpfr_exec(macosh, pa), 40000 * tts::epsprec<pv_t>());
     pv_t o(T(1), T(0), T(0));

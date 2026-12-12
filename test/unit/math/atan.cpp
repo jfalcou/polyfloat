@@ -17,7 +17,7 @@ TTS_CASE_WITH(
   auto matan = [](auto a) { return mpfr::atan(a); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
+    pv_t pa = plf::poly<T>(a0, a1);
     TTS_RELATIVE_EQUAL(atan(pa), tts::mpfr_exec(matan, pa), 2 * tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::atan(z), plf::zero(eve::as(z)));
@@ -34,7 +34,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
+    pv_t pa = plf::poly<T>(a0, a1, a2);
     TTS_RELATIVE_EQUAL(atan(pa), tts::mpfr_exec(matan, pa), 2 * tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::atan(z), plf::zero(eve::as(z)));
