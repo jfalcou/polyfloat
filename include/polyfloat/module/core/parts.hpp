@@ -134,7 +134,7 @@ namespace plf
   //====================================================================================================================
   //! @defgroup plf_limbs plf::limbs
   //! @ingroup core
-  //! @brief Returns the limbs of a value, its high part and an array of its other parts.
+  //! @brief Returns the limbs of a value, as its high part and an array of its other parts.
   //! @{
   //!   @var limbs
   //!

@@ -2,13 +2,15 @@
 //! @page tutorial-basics Polyfloat numbers
 //!
 //! A floating-point expansion represents a real number as the unevaluated sum of floating-point
-//! numbers of decreasing magnitude, which do not overlap. **POLYFLOAT** represents an expansion of
-//! two parts by `plf::double_real_t<T>`, and one of three parts by `plf::triple_real_t<T>`, with
-//! `T` either `float` or `double`. About two hundred functions apply to them, in namespace `plf`,
-//! under the names of their EVE counterparts: the @ref core "core functions", from the arithmetic
-//! to the predicates, and the @ref math "elementary functions". The @ref constants "constants",
-//! plf::pi, plf::euler for \f$e\f$, or plf::sqrt_2, are given at the precision of each type. The
-//! special functions are not implemented yet.
+//! numbers of decreasing magnitude, which do not overlap. These numbers are the parts of the
+//! expansion, or its limbs, and their number is its limbs count. **POLYFLOAT** represents an
+//! expansion of two parts by `plf::double_real_t<T>`, and one of three parts by
+//! `plf::triple_real_t<T>`, with `T` either `float` or `double`. About two hundred functions apply
+//! to them, in namespace `plf`, under the names of their EVE counterparts: the
+//! @ref core "core functions", from the arithmetic to the predicates, and the
+//! @ref math "elementary functions". The @ref constants "constants", plf::pi, plf::euler for
+//! \f$e\f$, or plf::sqrt_2, are given at the precision of each type. The special functions are not
+//! implemented yet.
 //!
 //! # Construction and printing
 //!
@@ -38,8 +40,8 @@
 //!   `std::fixed`.
 //! - `std::hexfloat` shows the value exactly.
 //! - plf::showparts shows the parts instead, joined by `+` or `-`, `1.41421 - 9.66729e-17` for
-//!   instance, the largest first, each with the precision and the format of the stream, until
-//!   plf::noshowparts.
+//!   instance, from the high part to the low part, each with the precision and the format of the
+//!   stream, until plf::noshowparts.
 //!
 //! In EVE and **POLYFLOAT**, a constant is called with `eve::as<T>()`, where `T` is the type of the
 //! value it returns, so `eve::eps(eve::as<double>())` is the machine epsilon of `double`. A
@@ -74,9 +76,9 @@
 //!
 //! # Mixed limbs count
 //!
-//! An operation accepts operands of different limbs over the same base type, a `double` being
-//! of limbs count 1, each operand satisfying plf::concepts::polyfloat_like. The result has the
-//! largest limbs count, with zero in the missing parts of the other operands, and plf::limbs_v
+//! An operation accepts operands of different limbs counts over the same base type, a `double`
+//! being of limbs count 1, each operand satisfying plf::concepts::polyfloat_like. The result has
+//! the largest limbs count, with zero in the missing parts of the other operands, and plf::limbs_v
 //! gives the limbs count of a type:
 //!
 //! @godbolt{doc/core/tut_polyfloat_mixed.cpp}

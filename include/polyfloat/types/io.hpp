@@ -81,7 +81,8 @@ namespace plf
   //! @{
   //====================================================================================================================
 
-  /// Makes the stream show the parts of a polyfloat, the largest first, each with the precision of the stream.
+  /// Makes the stream show the parts of a polyfloat, from the high part to the low part, each with the precision and
+  /// the format of the stream.
   inline std::ios_base& showparts(std::ios_base& s)
   {
     s.iword(_::showparts_index()) = 1;
