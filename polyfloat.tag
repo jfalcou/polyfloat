@@ -35,18 +35,6 @@
     <templarg>typename OptionsValues</templarg>
     <templarg>typename... Options</templarg>
   </compound>
-  <compound kind="struct">
-    <name>plf::result::poly</name>
-    <filename>structplf_1_1result_1_1poly.html</filename>
-    <templarg>typename T</templarg>
-    <templarg>typename... Ts</templarg>
-  </compound>
-  <compound kind="struct">
-    <name>plf::result::poly&lt; T, Ts... &gt;</name>
-    <filename>structplf_1_1result_1_1poly_3_01T_00_01Ts_8_8_8_01_4.html</filename>
-    <templarg>typename T</templarg>
-    <templarg>typename... Ts</templarg>
-  </compound>
   <compound kind="class">
     <name>plf::polyfloat</name>
     <filename>structplf_1_1polyfloat.html</filename>
@@ -145,16 +133,16 @@
     </member>
     <member kind="function">
       <type>std::ios_base &amp;</type>
-      <name>showparts</name>
+      <name>showlimbs</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a5e7a983471b17e48d43ae491213b5db3</anchor>
+      <anchor>a40e9c58046a0c6a6ea89a42f8af9fb20</anchor>
       <arglist>(std::ios_base &amp;s)</arglist>
     </member>
     <member kind="function">
       <type>std::ios_base &amp;</type>
-      <name>noshowparts</name>
+      <name>noshowlimbs</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a37f27b72ec915d2e82b346cd8ab5afb9</anchor>
+      <anchor>a55b8881e4ff8b3c6e7f7d14a1d8fa1ef</anchor>
       <arglist>(std::ios_base &amp;s)</arglist>
     </member>
     <member kind="function">
@@ -257,16 +245,16 @@
     </member>
     <member kind="function">
       <type>std::ios_base &amp;</type>
-      <name>showparts</name>
+      <name>showlimbs</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a5e7a983471b17e48d43ae491213b5db3</anchor>
+      <anchor>a40e9c58046a0c6a6ea89a42f8af9fb20</anchor>
       <arglist>(std::ios_base &amp;s)</arglist>
     </member>
     <member kind="function">
       <type>std::ios_base &amp;</type>
-      <name>noshowparts</name>
+      <name>noshowlimbs</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a37f27b72ec915d2e82b346cd8ab5afb9</anchor>
+      <anchor>a55b8881e4ff8b3c6e7f7d14a1d8fa1ef</anchor>
       <arglist>(std::ios_base &amp;s)</arglist>
     </member>
     <member kind="function">
@@ -468,10 +456,10 @@
       <arglist>(T1 &amp;self, T2 other) noexcept</arglist>
     </member>
     <member kind="function">
-      <type>result::poly_t&lt; T, Ts... &gt;</type>
+      <type>polyfloat_implementation_defined</type>
       <name>poly</name>
       <anchorfile>group__plf__poly.html</anchorfile>
-      <anchor>ga78ecb957942c9dd1782bbad9a7963066</anchor>
+      <anchor>gaec982eb40240c1e1fb984b4c99263fcc</anchor>
       <arglist>(Ts... xs) noexcept</arglist>
     </member>
     <member kind="variable">
@@ -1505,6 +1493,13 @@
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
+      <name>lo</name>
+      <anchorfile>group__plf__lo.html</anchorfile>
+      <anchor>ga986719f5a39d352e01286ab52b9a54ff</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
       <name>log</name>
       <anchorfile>group__plf__log.html</anchorfile>
       <anchor>ga39d37d0f777a93ba32640c56565e2710</anchor>
@@ -1571,6 +1566,13 @@
       <name>logspace_sub</name>
       <anchorfile>group__plf__logspace__sub.html</anchorfile>
       <anchor>gac6e8817a750645f722883e1b8f7d319d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>lower_limbs</name>
+      <anchorfile>group__plf__lower__limbs.html</anchorfile>
+      <anchor>ga95a39628608d24f57a1489871005b695</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -2338,16 +2340,16 @@
     </member>
     <member kind="function">
       <type>std::ios_base &amp;</type>
-      <name>showparts</name>
+      <name>showlimbs</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a5e7a983471b17e48d43ae491213b5db3</anchor>
+      <anchor>a40e9c58046a0c6a6ea89a42f8af9fb20</anchor>
       <arglist>(std::ios_base &amp;s)</arglist>
     </member>
     <member kind="function">
       <type>std::ios_base &amp;</type>
-      <name>noshowparts</name>
+      <name>noshowlimbs</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a37f27b72ec915d2e82b346cd8ab5afb9</anchor>
+      <anchor>a55b8881e4ff8b3c6e7f7d14a1d8fa1ef</anchor>
       <arglist>(std::ios_base &amp;s)</arglist>
     </member>
     <member kind="function">
@@ -2598,6 +2600,8 @@
     <subgroup>plf_ldexp</subgroup>
     <subgroup>plf_lerp</subgroup>
     <subgroup>plf_limbs</subgroup>
+    <subgroup>plf_lo</subgroup>
+    <subgroup>plf_lower_limbs</subgroup>
     <subgroup>plf_mantissa</subgroup>
     <subgroup>plf_max</subgroup>
     <subgroup>plf_maxabs</subgroup>
@@ -4577,6 +4581,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>plf_lo</name>
+    <title>plf::lo</title>
+    <filename>group__plf__lo.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lo</name>
+      <anchorfile>group__plf__lo.html</anchorfile>
+      <anchor>ga986719f5a39d352e01286ab52b9a54ff</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>plf_log</name>
     <title>plf::log</title>
     <filename>group__plf__log.html</filename>
@@ -4693,6 +4709,18 @@
       <name>plf::logspace_sub</name>
       <anchorfile>group__plf__logspace__sub.html</anchorfile>
       <anchor>gac6e8817a750645f722883e1b8f7d319d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lower_limbs</name>
+    <title>plf::lower_limbs</title>
+    <filename>group__plf__lower__limbs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lower_limbs</name>
+      <anchorfile>group__plf__lower__limbs.html</anchorfile>
+      <anchor>ga95a39628608d24f57a1489871005b695</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -5277,10 +5305,10 @@
     <title>plf::poly</title>
     <filename>group__plf__poly.html</filename>
     <member kind="function">
-      <type>result::poly_t&lt; T, Ts... &gt;</type>
+      <type>polyfloat_implementation_defined</type>
       <name>plf::poly</name>
       <anchorfile>group__plf__poly.html</anchorfile>
-      <anchor>ga78ecb957942c9dd1782bbad9a7963066</anchor>
+      <anchor>gaec982eb40240c1e1fb984b4c99263fcc</anchor>
       <arglist>(Ts... xs) noexcept</arglist>
     </member>
   </compound>

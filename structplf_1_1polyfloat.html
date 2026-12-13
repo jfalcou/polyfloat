@@ -202,12 +202,10 @@ template&lt;concepts::polyfloat T1, concepts::polyfloat_like T2&gt; </td></tr>
 <tr class="memitem:a360eb56323e6297cc8b531aa36c59537 template"><td class="memItemLeft">constexpr T1 &amp;&#160;</td><td class="memItemRight"><b>operator*=</b> (T1 &amp;self, T2 other) noexcept</td></tr>
 <tr class="memdesc:a360eb56323e6297cc8b531aa36c59537"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiply the polyfloat value <span class="tt">other</span> to <span class="tt">self</span> and returns the new value of <span class="tt">self</span>. <br /></td></tr>
 <tr id="related-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Streaming Operators</div></td></tr>
-<tr class="memitem:a5e7a983471b17e48d43ae491213b5db3" id="r_a5e7a983471b17e48d43ae491213b5db3"><td class="memItemLeft"><a id="a5e7a983471b17e48d43ae491213b5db3" name="a5e7a983471b17e48d43ae491213b5db3"></a>
-std::ios_base &amp;&#160;</td><td class="memItemRight"><b>showparts</b> (std::ios_base &amp;s)</td></tr>
-<tr class="memdesc:a5e7a983471b17e48d43ae491213b5db3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the stream show the parts of a polyfloat, the largest first, each with the precision of the stream. <br /></td></tr>
-<tr class="memitem:a37f27b72ec915d2e82b346cd8ab5afb9" id="r_a37f27b72ec915d2e82b346cd8ab5afb9"><td class="memItemLeft"><a id="a37f27b72ec915d2e82b346cd8ab5afb9" name="a37f27b72ec915d2e82b346cd8ab5afb9"></a>
-std::ios_base &amp;&#160;</td><td class="memItemRight"><b>noshowparts</b> (std::ios_base &amp;s)</td></tr>
-<tr class="memdesc:a37f27b72ec915d2e82b346cd8ab5afb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the stream show a polyfloat as one number, the default. <br /></td></tr>
+<tr class="memitem:a40e9c58046a0c6a6ea89a42f8af9fb20" id="r_a40e9c58046a0c6a6ea89a42f8af9fb20"><td class="memItemLeft">std::ios_base &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a40e9c58046a0c6a6ea89a42f8af9fb20">showlimbs</a> (std::ios_base &amp;s)</td></tr>
+<tr class="memitem:a55b8881e4ff8b3c6e7f7d14a1d8fa1ef" id="r_a55b8881e4ff8b3c6e7f7d14a1d8fa1ef"><td class="memItemLeft"><a id="a55b8881e4ff8b3c6e7f7d14a1d8fa1ef" name="a55b8881e4ff8b3c6e7f7d14a1d8fa1ef"></a>
+std::ios_base &amp;&#160;</td><td class="memItemRight"><b>noshowlimbs</b> (std::ios_base &amp;s)</td></tr>
+<tr class="memdesc:a55b8881e4ff8b3c6e7f7d14a1d8fa1ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes the stream show a polyfloat as one number, the default. <br /></td></tr>
 <tr class="memitem:a1d50add5f2f5370f64b20919751ccdcf" id="r_a1d50add5f2f5370f64b20919751ccdcf"><td class="memTemplParams" colspan="2">template&lt;typename C, typename Ct, concepts::scalar_polyfloat CD&gt; </td></tr>
 <tr class="memitem:a1d50add5f2f5370f64b20919751ccdcf template"><td class="memItemLeft">auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1d50add5f2f5370f64b20919751ccdcf">operator&lt;&lt;</a> (std::basic_ostream&lt; C, Ct &gt; &amp;os, CD const &amp;z)</td></tr>
 <tr id="related-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Unary Operators</div></td></tr>
@@ -315,7 +313,35 @@ template&lt;typename C, typename Ct, concepts::scalar_polyfloat CD&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Inserts the sum of the parts as one number, rounded to nearest, as a <span class="tt">double</span> is inserted: with the precision, the format flags, the locale, and the width of the stream. <span class="tt">std::setprecision(32)</span> shows 32 significant digits, and <span class="tt">std::hexfloat</span> shows the value exactly, a subnormal value as <span class="tt">0x1p-1074</span> rather than <span class="tt">0x0.0000000000001p-1022</span>. After <a class="el" href="#a5e7a983471b17e48d43ae491213b5db3" title="Makes the stream show the parts of a polyfloat, the largest first, each with the precision of the str...">plf::showparts</a>, it inserts the parts, <span class="tt">1 - 1.2e-17</span> for instance, as one text the width applies to. A SIMD register shows its lanes in turn. </p>
+<p>Inserts the sum of the parts as one number, rounded to nearest, as a <span class="tt">double</span> is inserted: with the precision, the format flags, the locale, and the width of the stream. <span class="tt">std::setprecision(32)</span> shows 32 significant digits, and <span class="tt">std::hexfloat</span> shows the value exactly, a subnormal value as <span class="tt">0x1p-1074</span> rather than <span class="tt">0x0.0000000000001p-1022</span>. After <a class="el" href="#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a>, it inserts the parts, <span class="tt">1 - 1.2e-17</span> for instance, as one text the width applies to. A SIMD register shows its lanes in turn. </p>
+
+</div>
+</div>
+<a id="a40e9c58046a0c6a6ea89a42f8af9fb20" name="a40e9c58046a0c6a6ea89a42f8af9fb20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40e9c58046a0c6a6ea89a42f8af9fb20">&#9670;&#160;</a></span>showlimbs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__scalar__value.html">eve::floating_scalar_value</a> Type, unsigned int N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ios_base &amp; showlimbs </td>
+          <td>(</td>
+          <td class="paramtype">std::ios_base &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel related">related</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Makes the stream show the parts of a polyfloat, from the high part to the low part, each with the precision and the format of the stream. </p>
 
 </div>
 </div>

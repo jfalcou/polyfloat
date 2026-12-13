@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['showparts_1',['showparts',['../structplf_1_1polyfloat.html#a5e7a983471b17e48d43ae491213b5db3',1,'plf::polyfloat::showparts()'],['../structplf_1_1polyfloat.html#a5e7a983471b17e48d43ae491213b5db3',1,'plf::showparts()']]],
+  ['showlimbs_1',['showlimbs',['../structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20',1,'plf::polyfloat::showlimbs()'],['../structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20',1,'plf::showlimbs()']]],
 ];

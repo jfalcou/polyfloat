@@ -174,20 +174,21 @@ Variables</h2></td></tr>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">clamp</a>(<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> x, <a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> lo,  <a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a>)  <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
+<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">clamp</a>(<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> x, <a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a>,  <a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> <span class="keyword">auto</span> <a class="code hl_variable" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a>)  <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
 <div class="line">}</div>
 <div class="ttc" id="aconcepteve_1_1value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a></div></div>
 <div class="ttc" id="agroup__plf__clamp_html_gaf3b6e14fd2890b610b24438a70b5ba87"><div class="ttname"><a href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a></div><div class="ttdeci">constexpr auto clamp</div><div class="ttdef"><b>Definition</b> clamp.hpp:72</div></div>
 <div class="ttc" id="agroup__plf__hi_html_ga85fa850c93bf943fe9e434de3552293d"><div class="ttname"><a href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">plf::hi</a></div><div class="ttdeci">constexpr auto hi</div><div class="ttdef"><b>Definition</b> parts.hpp:64</div></div>
+<div class="ttc" id="agroup__plf__lo_html_ga986719f5a39d352e01286ab52b9a54ff"><div class="ttname"><a href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">plf::lo</a></div><div class="ttdeci">constexpr auto lo</div><div class="ttdef"><b>Definition</b> parts.hpp:115</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">x</span>: value to clamp.</li>
-<li><span class="tt">lo</span>, <span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html" title="eve::value">the boundary values</a> of the interval.</li>
+<li><span class="tt"><a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a></span>, <span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html" title="eve::value">the boundary values</a> of the interval.</li>
 </ul>
 <p><b>Return value</b></p><ol type="1">
 <li>Each <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">element</a> of the result contains:<ul>
-<li><span class="tt">lo</span>, if <span class="tt">x</span> is less than <span class="tt">lo</span>.</li>
+<li><span class="tt"><a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a></span>, if <span class="tt">x</span> is less than <span class="tt"><a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a></span>.</li>
 <li><span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span>, if <span class="tt"><a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">hi</a></span> is less than <span class="tt">x</span>.</li>
 <li>otherwise <span class="tt">x</span>.</li>
 </ul>
@@ -206,7 +207,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaf3b6e14fd2890b610b24438a70b5ba87">plf::clamp</a>;</div>
 <div class="line">  <span class="keyword">using </span>dd = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
 <div class="line">  <span class="keyword">using </span>wdd = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;dd, 4&gt;</a>;</div>
-<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a> lo = {2.0, 4.0, -10.0, 0.0};</div>
+<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a> <a class="code hl_variable" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">lo</a> = {2.0, 4.0, -10.0, 0.0};</div>
 <div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a> hi = {4.0, 8.0, 0.0, 5.0};</div>
 <div class="line">  dd x(2.0, 2.0e-25);</div>
 <div class="line">  wdd wlo(lo);</div>

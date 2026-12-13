@@ -16,7 +16,7 @@ var searchData=
   ['nextafter_20',['nextafter',['../group__plf__nextafter.html#ga09f396a43b0cf65385e8a586a2b410e9',1,'plf::nextafter']]],
   ['nextint_21',['nextint',['../group__plf__nextint.html#gaf1c232d7bc7f81fc1a42edb3c7b7cd88',1,'plf::nextint']]],
   ['normalization_28',['Normalization',['../tutorial-basics.html#autotoc_md1',1,'']]],
-  ['noshowparts_29',['noshowparts',['../structplf_1_1polyfloat.html#a37f27b72ec915d2e82b346cd8ab5afb9',1,'plf::polyfloat::noshowparts()'],['../structplf_1_1polyfloat.html#a37f27b72ec915d2e82b346cd8ab5afb9',1,'plf::noshowparts()']]],
+  ['noshowlimbs_29',['noshowlimbs',['../structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef',1,'plf::polyfloat::noshowlimbs()'],['../structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef',1,'plf::noshowlimbs()']]],
   ['nthroot_32',['nthroot',['../group__plf__nthroot.html#ga51f47a92f62d391bf10c55c304a691da',1,'plf::nthroot']]],
   ['numbers_33',['Polyfloat numbers',['../tutorial-basics.html',1,'']]],
 ];
