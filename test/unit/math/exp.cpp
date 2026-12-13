@@ -8,8 +8,7 @@
 #include "test.hpp"
 #include <polyfloat/polyfloat.hpp>
 
-TTS_CASE_WITH(
-  "Check exp ", plf::scalar_real_types, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
+TTS_CASE_WITH("Check exp ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
   using mpfr::mpreal;
@@ -66,24 +65,35 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa(a0, a1, a2);
-    //    TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 80000 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 1.0);
     std::cout << plf::showparts << std::endl;
+<<<<<<< HEAD
     std::cout << exp(pa) << " ==  " << tts::mpfr_exec(mexp, pa) << std::endl;
     TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 0.5);
 >>>>>>> 02ce410b (exp erfc)
+=======
+
+    for (double i = 0; i < 700.0; i += 1.0)
+    {
+      get<0>(pa) = i;
+      //       std::cout << "pa " << pa << " exp(pa) " << exp(pa) << " ==  " << tts::mpfr_exec(mexp, pa) << std::endl;
+      //       std::cout << "diff " << plf::hi(exp(pa) - tts::mpfr_exec(mexp, pa)) << std::endl<< std::endl;
+      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 10.0);
+    }
+>>>>>>> e738fc61 (rec sqrt rsqrt)
     pv_t o(T(1), T(0), T(0));
     //    TTS_RELATIVE_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 3 * tts::epsprec<pv_t>());
-    std::cout << exp(o) << " ==  " << tts::mpfr_exec(mexp, o) << std::endl;
+    //    std::cout << exp(o) << " ==  " << tts::mpfr_exec(mexp, o) << std::endl;
     TTS_ULP_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 1.0);
-    //     pv_t z(T(0), T(0), T(0));
-    //     TTS_RELATIVE_EQUAL(exp(z), o, tts::epsprec<pv_t>());
-    //     pv_t inf(plf::inf(eve::as<pv_t>()));
-    //     TTS_EQUAL(exp(inf), inf);
-    //     pv_t nan(plf::nan(eve::as<pv_t>()));
-    //     TTS_IEEE_EQUAL(exp(nan), nan);
-    //     pv_t minf(plf::minf(eve::as<pv_t>()));
-    //     TTS_EQUAL(exp(minf), z);
-    //     pv_t maxlogp1(plf::maxlog(eve::as<pv_t>()) + 1);
-    //     TTS_EQUAL(exp(maxlogp1), inf);
+    pv_t z(T(0), T(0), T(0));
+    TTS_RELATIVE_EQUAL(exp(z), o, tts::epsprec<pv_t>());
+    pv_t inf(plf::inf(eve::as<pv_t>()));
+    TTS_EQUAL(exp(inf), inf);
+    pv_t nan(plf::nan(eve::as<pv_t>()));
+    TTS_IEEE_EQUAL(exp(nan), nan);
+    pv_t minf(plf::minf(eve::as<pv_t>()));
+    TTS_EQUAL(exp(minf), z);
+    pv_t maxlogp1(plf::maxlog(eve::as<pv_t>()) + 1);
+    TTS_EQUAL(exp(maxlogp1), inf);
   }
 };

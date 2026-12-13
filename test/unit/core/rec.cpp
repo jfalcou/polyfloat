@@ -28,6 +28,13 @@ TTS_CASE_WITH("Check rec",
       TTS_EQUAL(plf::rec(inf), pv_t(0));
       TTS_EQUAL(plf::rec(plf::zero(eve::as(pa))), inf);
       TTS_EQUAL(plf::rec(plf::mzero(eve::as(pa))), -inf);
+      TTS_EQUAL(plf::rec(inf), plf::zero(eve::as(pa)));
+      for (T i = 1; i < 100; i += 1.0)
+      {
+        pv_t pa(i);
+        TTS_ULP_EQUAL(rec(pa), tts::mpfr_exec(mrec, pa), 1.0);
+        TTS_ULP_EQUAL(rec(rec(pa)), pa, 1.0);
+      }
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
@@ -38,7 +45,15 @@ TTS_CASE_WITH("Check rec",
       TTS_EQUAL(plf::rec(inf), pv_t(0));
       TTS_EQUAL(plf::rec(plf::zero(eve::as(pa))), inf);
       TTS_EQUAL(plf::rec(plf::mzero(eve::as(pa))), -inf);
+      TTS_EQUAL(plf::rec(inf), plf::zero(eve::as(pa)));
+      for (T i = 1; i < 100; i += 1.0)
+      {
+        pv_t pa(i);
+        TTS_ULP_EQUAL(rec(pa), tts::mpfr_exec(mrec, pa), 1.0);
+        TTS_ULP_EQUAL(rec(rec(pa)), pa, 1.0);
+      }
     }
+<<<<<<< HEAD
 
     using pv_t = plf::polyfloat<float, 3>;
     pv_t f(-0x1.38ab52p-1f, +0x1.2a9844p-69f, 0x1.53ed1ap-102f);
@@ -48,5 +63,7 @@ TTS_CASE_WITH("Check rec",
     std::cout << " 1.0f/f       " << 1.0f / f << std::endl;
     std::cout << " cos(f)    " << plf::acos(1.0f / f) << std::endl;
     std::cout << " acsec(f)     " << plf::asec(f) << std::endl;
+=======
+>>>>>>> e738fc61 (rec sqrt rsqrt)
   }
 };

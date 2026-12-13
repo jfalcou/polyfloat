@@ -93,7 +93,7 @@ namespace plf::_
     {
       auto x0 = eve::rsqrt(plf::hi(z));
       Z x1 = x0 * (th - z * (h * eve::sqr(x0)));
-      return x1 * (th - h * plf::sqr(x1) * z);
+      return x1 * (th - z * (h * plf::sqr(x1)));
     }
     else if constexpr (limbs_v<Z> == 3)
     {

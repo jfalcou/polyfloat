@@ -91,9 +91,9 @@ namespace plf::_
         auto c3 = plf::_::from_triple<double>(0x1.9ca62d8b62834p-158, 0x1.75b8baafa2be8p-212, -0x1.1e277e48514dap-266);
         auto k = eve::nearest(hi(x) * eve::invlog_2(eve::as(hi(x))));
         auto r = ((x - k * c1) - k * c2) - k * c3;
-        auto u = r * u_t(0.25);
+        auto u = r * u_t(0.125);
         auto v = plf::sqr(u);
-        std::cout << "k " << k << " u " << u << std::endl;
+        //        std::cout << "k " << k << " u " << u << std::endl;
 
         // // PadeApproximant[Exp[x], {x, 0, {10,10}}]
         //         auto u = ((((y + 5940) * y + 5045040) * y + 1210809600) * y + 79394515200) * y + 670442572800;
@@ -107,8 +107,9 @@ namespace plf::_
         auto U = u * OO;
         auto f = (U * 2) / (E - U);
         // Two squaring steps (S = 2): f(2w) = f(w) * (2 + f(w))
-        f = f * (f + 2);
-        f = f * (f + 2);
+        f = plf::fma(f, f, 2 * f); //f * (f + 2);
+        f = plf::fma(f, f, 2 * f); //f * (f + 2);
+        f = plf::fma(f, f, 2 * f); //f * (f + 2);
         r = inc(f);
         r = ldexp(r, k);
         //       auto r = plf::pown(e, n);
