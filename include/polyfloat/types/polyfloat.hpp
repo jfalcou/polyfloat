@@ -132,12 +132,13 @@ namespace plf
   //!   The parts are in the order of plf::limbs, from the high part at index 0 to the low part at index `N - 1`. If
   //!   `I` is not less than `N`, or if `v` is a [real](@ref plf::concepts::real), the program is ill-formed.
   //!
-  //!   On a register `eve::wide<plf::polyfloat<T, N>>`, `get<I>` gives the register of the `I`th parts, with the same
-  //!   access as on a value.
+  //!   On a register `w` of type `eve::wide<plf::polyfloat<T, N>>`, the unqualified call `get<I>(w)` gives the register
+  //!   of the `I`th parts, with the same access as on a value. Argument-dependent lookup finds it, and `plf::get<I>(w)`
+  //!   does not compile.
   //!
   //!   A part written through the reference can leave `v` unnormalized, which plf::is_normalized tests, and the other
   //!   functions then can return wrong results without any error. plf::poly builds a normalized value from the sum of
-  //!   the parts. plf::hi and plf::limbs return copies of the parts.
+  //!   the parts. plf::hi, plf::lo, plf::limbs, and plf::lower_limbs return copies of the parts.
   //!
   //!   @groupheader{Header file}
   //!

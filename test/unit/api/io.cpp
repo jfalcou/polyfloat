@@ -117,8 +117,8 @@ TTS_CASE_TPL("Check stream output", plf::scalar_real_types)
     TTS_EQUAL(text(r3, std::setprecision(48)), std::string("1.41421356237309504880168872420969807856967187538"));
     TTS_EQUAL(text(r2, std::hexfloat), std::string("0x1.6a09e667f3bcc908b2fb1366ea8p+0"));
     TTS_EQUAL(text(r3, std::hexfloat), std::string("0x1.6a09e667f3bcc908b2fb1366ea957d3e3adec175p+0"));
-    TTS_EQUAL(text(r2, plf::showparts), std::string("1.41421 - 9.66729e-17"));
-    TTS_EQUAL(text(r2, std::showpos, plf::showparts), std::string("+1.41421 - 9.66729e-17"));
+    TTS_EQUAL(text(r2, plf::showlimbs), std::string("1.41421 - 9.66729e-17"));
+    TTS_EQUAL(text(r2, std::showpos, plf::showlimbs), std::string("+1.41421 - 9.66729e-17"));
     TTS_EQUAL(text(r2, std::fixed, std::setprecision(20)), std::string("1.41421356237309504880"));
     TTS_EQUAL(text(r2, std::scientific, std::setprecision(25)), std::string("1.4142135623730950488016887e+00"));
   }
@@ -128,8 +128,8 @@ TTS_CASE_TPL("Check stream output", plf::scalar_real_types)
     TTS_EQUAL(text(r3, std::setprecision(48)), std::string("1.41421356237309504880169279742146287714987806794"));
     TTS_EQUAL(text(r2, std::hexfloat), std::string("0x1.6a09e667f3bdp+0"));
     TTS_EQUAL(text(r3, std::hexfloat), std::string("0x1.6a09e667f3bcc908b3p+0"));
-    TTS_EQUAL(text(r2, plf::showparts), std::string("1.41421 + 2.42032e-08"));
-    TTS_EQUAL(text(r2, std::showpos, plf::showparts), std::string("+1.41421 + 2.42032e-08"));
+    TTS_EQUAL(text(r2, plf::showlimbs), std::string("1.41421 + 2.42032e-08"));
+    TTS_EQUAL(text(r2, std::showpos, plf::showlimbs), std::string("+1.41421 + 2.42032e-08"));
     TTS_EQUAL(text(r2, std::fixed, std::setprecision(20)), std::string("1.41421356237309581161"));
     TTS_EQUAL(text(r2, std::scientific, std::setprecision(25)), std::string("1.4142135623730958116084366e+00"));
   }
@@ -167,10 +167,10 @@ TTS_CASE_TPL("Check stream output", plf::scalar_real_types)
             std::string("0.x.1,8p+0"));
 
   TTS_EQUAL(text(r2), std::string("1.41421"));
-  TTS_EQUAL(text(r2, plf::showparts, plf::noshowparts), std::string("1.41421"));
+  TTS_EQUAL(text(r2, plf::showlimbs, plf::noshowlimbs), std::string("1.41421"));
 
-  auto parts = text(r2, plf::showparts);
-  TTS_EQUAL(text(r2, plf::showparts, std::setw(30), std::setfill('*')), std::string(30 - parts.size(), '*') + parts);
+  auto parts = text(r2, plf::showlimbs);
+  TTS_EQUAL(text(r2, plf::showlimbs, std::setw(30), std::setfill('*')), std::string(30 - parts.size(), '*') + parts);
 
   std::wostringstream ws;
   ws << plf::from_string(eve::as<pv2>(), "0.1");
@@ -185,7 +185,7 @@ TTS_CASE("Check half precision")
   TTS_EQUAL(static_cast<double>(get<1>(x)), 0x1.9ap-16);
   TTS_EQUAL(text(x), std::string("0.1"));
   TTS_EQUAL(text(x, std::hexfloat), std::string("0x1.9999ap-4"));
-  TTS_EQUAL(text(x, plf::showparts), std::string("0.0999756 + 2.44379e-05"));
+  TTS_EQUAL(text(x, plf::showlimbs), std::string("0.0999756 + 2.44379e-05"));
 
   auto hi = [](char const* s) { return static_cast<double>(get<0>(plf::from_string(eve::as<pv2>(), s))); };
   TTS_EQUAL(hi("0x1p-25"), 0.0);
@@ -201,5 +201,5 @@ TTS_CASE_TPL("Check stream output of a register", plf::scalar_real_types)
   using pv2 = plf::polyfloat<T, 2>;
   eve::wide<pv2> w(pv2(T(1)));
   TTS_EQUAL(text(w), lanes("1", w.size()));
-  TTS_EQUAL(text(w, plf::showparts), lanes("1 + 0", w.size()));
+  TTS_EQUAL(text(w, plf::showlimbs), lanes("1 + 0", w.size()));
 };

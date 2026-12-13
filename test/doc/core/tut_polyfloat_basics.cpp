@@ -17,6 +17,6 @@ int main()
   std::cout << std::setprecision(16) << "sqrt(z1) = " << plf::sqrt(z1) << "\n";
   std::cout << std::setprecision(32) << "sqrt(z2) = " << plf::sqrt(z2) << "\n";
   std::cout << std::setprecision(48) << "sqrt(z3) = " << plf::sqrt(z3) << "\n";
-  std::cout << plf::showparts << "z3       = " << z3 << "\n";
-  std::cout << plf::noshowparts << std::hexfloat << "z3       = " << z3 << "\n";
+  std::cout << plf::showlimbs << "z3       = " << z3 << "\n";
+  std::cout << plf::noshowlimbs << std::hexfloat << "z3       = " << z3 << "\n";
 }

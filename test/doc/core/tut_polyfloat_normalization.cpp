@@ -7,7 +7,7 @@ int main()
   auto z = plf::poly<double>(2.123456e49, 2.4527e51);
   auto c = plf::double_real_t<double>(2.123456e49, 2.4527e51);
 
-  std::cout << plf::showparts;
+  std::cout << plf::showlimbs;
 
   std::cout << "z                = " << z << "\n";
   std::cout << "is_normalized(z) = " << plf::is_normalized(z) << "\n";

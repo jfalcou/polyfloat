@@ -31,6 +31,34 @@ TTS_CASE_TPL("Check plf::hi", plf::scalar_real_types)
   TTS_EQUAL(plf::hi(w3), get<0>(w3));
 };
 
+TTS_CASE_TPL("Check plf::lo", plf::scalar_real_types)
+<typename T>(tts::type<T>)
+{
+  using wT = eve::wide<T>;
+  T a = 1.3;
+  T m = eve::eps(eve::as<T>()) / 8;
+  plf::polyfloat<T, 2> p2(T(1), m);
+  plf::polyfloat<T, 3> p3(T(1), m, m * m / 8);
+  eve::wide<plf::polyfloat<T, 2>> w2(p2);
+  eve::wide<plf::polyfloat<T, 3>> w3(p3);
+
+  TTS_EXPR_IS(plf::lo(a), T);
+  TTS_EXPR_IS(plf::lo(wT(a)), wT);
+  TTS_EXPR_IS(plf::lo(3), int);
+  TTS_EXPR_IS(plf::lo(p2), T);
+  TTS_EXPR_IS(plf::lo(p3), T);
+  TTS_EXPR_IS(plf::lo(w2), wT);
+  TTS_EXPR_IS(plf::lo(w3), wT);
+
+  TTS_EQUAL(plf::lo(a), T(0));
+  TTS_EQUAL(plf::lo(wT(a)), wT(0));
+  TTS_EQUAL(plf::lo(3), 0);
+  TTS_EQUAL(plf::lo(p2), get<1>(p2));
+  TTS_EQUAL(plf::lo(p3), get<2>(p3));
+  TTS_EQUAL(plf::lo(w2), get<1>(w2));
+  TTS_EQUAL(plf::lo(w3), get<2>(w3));
+};
+
 TTS_CASE_TPL("Check plf::limbs of a real", plf::scalar_real_types)
 <typename T>(tts::type<T>)
 {
@@ -84,4 +112,38 @@ TTS_CASE_TPL("Check plf::limbs of values of two and three parts", plf::scalar_re
   TTS_EQUAL(wh3, get<0>(w3));
   TTS_EQUAL(wl3[0], get<1>(w3));
   TTS_EQUAL(wl3[1], get<2>(w3));
+};
+
+TTS_CASE_TPL("Check plf::lower_limbs", plf::scalar_real_types)
+<typename T>(tts::type<T>)
+{
+  using wT = eve::wide<T>;
+  using none_t = std::array<T, 0>;
+  using wnone_t = std::array<wT, 0>;
+  using inone_t = std::array<int, 0>;
+  using one_t = std::array<T, 1>;
+  using two_t = std::array<T, 2>;
+  using wone_t = std::array<wT, 1>;
+  using wtwo_t = std::array<wT, 2>;
+  T a = 1.3;
+  T m = eve::eps(eve::as<T>()) / 8;
+  plf::polyfloat<T, 2> p2(T(1), m);
+  plf::polyfloat<T, 3> p3(T(1), m, m * m / 8);
+  eve::wide<plf::polyfloat<T, 2>> w2(p2);
+  eve::wide<plf::polyfloat<T, 3>> w3(p3);
+
+  TTS_EXPR_IS(plf::lower_limbs(a), none_t);
+  TTS_EXPR_IS(plf::lower_limbs(wT(a)), wnone_t);
+  TTS_EXPR_IS(plf::lower_limbs(3), inone_t);
+  TTS_EXPR_IS(plf::lower_limbs(p2), one_t);
+  TTS_EXPR_IS(plf::lower_limbs(p3), two_t);
+  TTS_EXPR_IS(plf::lower_limbs(w2), wone_t);
+  TTS_EXPR_IS(plf::lower_limbs(w3), wtwo_t);
+
+  TTS_EQUAL(plf::lower_limbs(p2)[0], get<1>(p2));
+  TTS_EQUAL(plf::lower_limbs(p3)[0], get<1>(p3));
+  TTS_EQUAL(plf::lower_limbs(p3)[1], get<2>(p3));
+  TTS_EQUAL(plf::lower_limbs(w2)[0], get<1>(w2));
+  TTS_EQUAL(plf::lower_limbs(w3)[0], get<1>(w3));
+  TTS_EQUAL(plf::lower_limbs(w3)[1], get<2>(w3));
 };
