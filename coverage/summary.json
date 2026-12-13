@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1267,
+    "branch_covered": 1265,
     "branch_percent": 79.6,
-    "branch_total": 1591,
+    "branch_total": 1589,
     "files": [
         {
             "branch_covered": 0,
@@ -820,9 +820,9 @@
             "line_total": 20
         },
         {
-            "branch_covered": 101,
+            "branch_covered": 99,
             "branch_percent": 100.0,
-            "branch_total": 101,
+            "branch_total": 99,
             "filename": "include/polyfloat/module/core/if_else.hpp",
             "function_covered": 433,
             "function_percent": 100.0,
