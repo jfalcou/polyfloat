@@ -1,16 +1,17 @@
-#include <iomanip>
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
 int main()
 {
-  // A double, a polyfloat<double, 2>, and a polyfloat<double, 3> in one expression.
-  double x = 0.1;
+  // 1 + 1e-20 rounds to 1 in double. y keeps the double nearest 1e-20 as a part,
+  // and z keeps the doubles nearest 1e-20 and 1e-40.
+  double x = 0.5;
   auto y = plf::poly(1.0, 1.0e-20);
   auto z = plf::poly(1.0, 1.0e-20, 1.0e-40);
 
   auto r = x + y * z;
 
-  std::cout << "x + y * z   = " << std::setprecision(48) << r << "\n";
+  std::cout << plf::showlimbs << "x + y * z   = " << r << "\n";
   std::cout << "limbs count = " << plf::limbs_v<decltype(r)> << "\n";
+  std::cout << "r / 3       = " << r / 3 << "\n";
 }

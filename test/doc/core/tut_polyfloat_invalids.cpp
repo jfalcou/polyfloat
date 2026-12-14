@@ -3,7 +3,7 @@
 
 int main()
 {
-  // The largest finite value of each type, doubled past the exponent range of double.
+  // x1, x2, and x3 are the largest finite value of each type. Doubling them overflows.
   auto x1 = plf::valmax(eve::as<double>());
   auto x2 = plf::valmax(eve::as<plf::polyfloat<double, 2>>());
   auto x3 = plf::valmax(eve::as<plf::polyfloat<double, 3>>());

@@ -4,8 +4,9 @@
   <navindex>
     <tab type="mainpage" visible="yes" title=""/>
     <tab type="usergroup" visible="yes" title="Getting Started" url="@ref setup">
-      <tab type="user" url="@ref setup"           title="Installation"/>
-      <tab type="user" url="@ref tutorial-basics" title="Polyfloat numbers"/>
+      <tab type="user" url="@ref setup"           title="Setup"/>
+      <tab type="user" url="@ref tutorial-basics" title="POLYFLOAT numbers"/>
+      <tab type="user" url="@ref tutorial-api"    title="Basic API"/>
       <tab type="user" url="@ref tutorial-simd"   title="SIMD support"/>
     </tab>
     <tab type="usergroup" visible="yes" title="Reference Documentation" url="@ref types">

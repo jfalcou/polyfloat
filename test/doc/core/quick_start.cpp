@@ -1,13 +1,19 @@
+#include <iomanip>
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
 int main()
 {
-  // Half the machine epsilon of double: 1 + eps/2 rounds to 1 in double, and is kept here.
-  auto z = plf::poly(1.0, eve::eps(eve::as<double>()) / 2, 0.0);
+  // 1 + 1e-20 rounds to 1 in double.
+  auto x = 1.0 + 1.0e-20;
+  auto z = plf::poly(1.0, 1.0e-20);
 
-  std::cout << "z        = " << z << "\n";
-  std::cout << "|z|      = " << plf::abs(z) << "\n";
-  std::cout << "log(z)   = " << plf::log(z) << "\n";
-  std::cout << "sqrt(-z) = " << plf::sqrt(-z) << "\n";
+  std::cout << std::setprecision(33);
+
+  std::cout << "x       = " << x << "\n";
+  std::cout << "z       = " << z << "\n";
+  std::cout << "log(x)  = " << plf::log(x) << "\n";
+  std::cout << "log(z)  = " << plf::log(z) << "\n";
+  std::cout << "sqrt(x) = " << plf::sqrt(x) << "\n";
+  std::cout << "sqrt(z) = " << plf::sqrt(z) << "\n";
 }
