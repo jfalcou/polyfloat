@@ -30,22 +30,23 @@ describe the representation, and do not bound the error of an operation.
 
 Over `float`, an expansion of dimension 3 exceeds the 53 bits of `double`, while one of
 dimension 2 falls short of them, and both keep the exponent range of `float`. They extend the
-precision on a target without `double`, or estimate the rounding error of a computation in
+precision on a target without `double`, or serve to estimate the rounding error of a computation in
 `float`. Over `double`, both dimensions exceed the 64 bits of the x87
 extended format, while the 113 bits of IEEE binary128, the `long double` of some targets, exceed
-the 106 bits of dimension 2. An expansion also applies to SIMD registers, which `long double`
-does not.
+the 106 bits of dimension 2. [EVE](https://jfalcou.github.io/eve/) has SIMD registers of expansions, and none of
+`long double`.
 
 # Limits
 
-- Overflow and underflow occur where they occur in `T`.
+- The high part overflows and underflows where `T` does.
 - The low part becomes denormal when the high part falls below about \f$2^{-969}\f$ for a
   `plf::polyfloat<double, 2>`, and \f$2^{-916}\f$ for a `plf::polyfloat<double, 3>`, and the
   precision decreases from there. Below the smallest positive normal value of `T`, the high part
   is itself denormal and has fewer bits than `T`.
 - The infinities and the quiet NaN are represented in the high part, the other parts being zero.
 - The distance from a finite value to the next representable one can be as small as the smallest
-  denormal of `T`, so the representable values are not evenly spaced as in `T`.
+  denormal of `T`, so the exponent of a value does not fix the spacing around it, while it does in
+  `T`.
 
 # Testing
 
@@ -54,11 +55,12 @@ exists. MPFR evaluates it with about ten times the mantissa bits of the tested t
 `plf::polyfloat<double, 2>`. Its result is converted to that type part by part: the high part is
 the result rounded to `T`, and each following part the remainder rounded to `T`. The reference
 carries a rounding error of its own, of the order of \f$2^{-\text{bits}}\f$. The test passes when
-the distance between the two results is under a multiple of the \f$2^{-\text{bits}}\f$ of the type,
-set by each test. The distance between \f$a\f$ and \f$b\f$, which plf::reldist computes, is
+the distance between the two results is under a multiple, set by each test, of
+\f$2^{-46}\f$ and \f$2^{-69}\f$ for dimensions 2 and 3 over `float`, and of \f$2^{-104}\f$ and
+\f$2^{-156}\f$ over `double`. The distance between \f$a\f$ and \f$b\f$, which plf::reldist computes, is
 
 \f[ \frac{|a - b|}{\max(|a|, |b|, 1)}, \f]
 
 the relative error when \f$\max(|a|, |b|)\f$ exceeds 1, and the absolute error below. A result
-of magnitude below 1 is therefore tested against an absolute bound, and a result below that
-bound passes whatever its value.
+of magnitude below 1 is therefore tested against an absolute bound, and a result of 0
+passes for every reference of magnitude below that bound.
