@@ -23,7 +23,7 @@ namespace plf::_
     r1 = y;
   }
 
-  // This adding routine is used in the triple_real constructor
+  // This adding routine is used by plf::poly and by the increments of three parts
   // to avoid bad normalization
   template<typename T1, typename T> POLYFLOAT_ABI T1 a31(T1 self, T other) noexcept
   {

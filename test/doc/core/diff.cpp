@@ -4,7 +4,7 @@
 
 int main()
 {
-  using u_t2 = plf::double_real_t<double>;
+  using u_t2 = plf::polyfloat<double, 2>;
 
   std::cout << std::setprecision(32);
   using plf::diff;

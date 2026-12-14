@@ -5,8 +5,8 @@ int main()
 {
   // The largest finite value of each type, doubled past the exponent range of double.
   auto x1 = plf::valmax(eve::as<double>());
-  auto x2 = plf::valmax(eve::as<plf::double_real_t<double>>());
-  auto x3 = plf::valmax(eve::as<plf::triple_real_t<double>>());
+  auto x2 = plf::valmax(eve::as<plf::polyfloat<double, 2>>());
+  auto x3 = plf::valmax(eve::as<plf::polyfloat<double, 3>>());
 
   auto y1 = x1 + x1;
   auto y2 = x2 + x2;

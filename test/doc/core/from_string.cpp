@@ -4,8 +4,8 @@
 
 int main()
 {
-  // Strings read exactly into double_real_t<double>, printed at 32 digits.
-  using d2_t = plf::double_real_t<double>;
+  // Strings read exactly into polyfloat<double, 2>, printed at 32 digits.
+  using d2_t = plf::polyfloat<double, 2>;
   auto tenth = plf::from_string(eve::as<d2_t>(), "0.1");
   auto grouped = plf::from_string(eve::as<d2_t>(), "3'125'569.000'000'000'000'1");
   auto spaced = plf::from_string[plf::separator = ' '](eve::as<d2_t>(), "3 125 569");

@@ -32,14 +32,13 @@
 //!
 //! # Registers of polyfloat values
 //!
-//! `eve::wide<plf::double_real_t<double>>` is a register of polyfloat values, with as many lanes as
+//! `eve::wide<plf::polyfloat<double, 2>>` is a register of polyfloat values, with as many lanes as
 //! `eve::wide<double>`. It is built in the same way, and the functions apply to all its lanes, the
 //! source differing from the scalar case only by the type of the values:
 //!
 //! @godbolt{doc/core/tut_simd_wide_plf.cpp}
 //!
-//! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T,N>>`, the same type as
-//! `plf::double_real_t<eve::wide<T>>` or `plf::triple_real_t<eve::wide<T>>`. The type
+//! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T,N>>`. The type
 //! `plf::polyfloat<eve::wide<T>,N>` is not supported.
 //!
 //! # Generic code

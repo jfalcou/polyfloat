@@ -12,11 +12,11 @@ int main()
 {
   // The machine ulpilon of each type.
   using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
+  using f2_t = plf::polyfloat<float, 2>;
+  using f3_t = plf::polyfloat<float, 3>;
   using plf::ulp;
   std::cout << std::hexfloat;
   std::cout << "ulp(as<d1_t>(1)) = " << ulp(d1_t(1)) << std::endl;

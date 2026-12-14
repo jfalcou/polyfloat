@@ -15,9 +15,8 @@
 //!
 //! ## Precision
 //!
-//! A value of plf::double_real_t or plf::triple_real_t keeps the parts of a computation that its
-//! base type rounds away. The functions take it under the names of their EVE counterparts, in
-//! namespace `plf`.
+//! A value of type plf::polyfloat keeps the parts of a computation that its base type rounds away.
+//! The functions take it under the names of their EVE counterparts, in namespace `plf`.
 //!
 //! @godbolt{doc/core/tut_polyfloat_basics.cpp}
 //!
@@ -53,18 +52,11 @@
 //!
 //! **POLYFLOAT** defines two types over a base type `T`, `float` or `double`:
 //!
-//! | Type                      | limbs     | Alias of               |
-//! |---------------------------|-----------|------------------------|
-//! | `plf::double_real_t<T>`   | 2         | `plf::polyfloat<T,2>`  |
-//! | `plf::triple_real_t<T>`   | 3         | `plf::polyfloat<T,3>`  |
+//! - `plf::polyfloat<T, 2>`, of two parts,
+//! - `plf::polyfloat<T, 3>`, of three parts.
 //!
-//! The SIMD forms take a register as argument:
-//!
-//! - `plf::double_real_t<eve::wide<T>>` is the type `eve::wide<plf::polyfloat<T,2>>`,
-//! - `plf::triple_real_t<eve::wide<T>>` is the type `eve::wide<plf::polyfloat<T,3>>`.
-//!
-//! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T,N>>`. The type
-//! `plf::polyfloat<eve::wide<T>,N>` is not supported.
+//! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T, N>>`. The type
+//! `plf::polyfloat<eve::wide<T>, N>` is not supported.
 //!
 //! Three concepts classify the operands:
 //!

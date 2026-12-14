@@ -11,11 +11,11 @@
 int main()
 {
   using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
+  using f2_t = plf::polyfloat<float, 2>;
+  using f3_t = plf::polyfloat<float, 3>;
   using plf::inf;
   std::cout << std::hexfloat;
   std::cout << "inf(<as<d1_t>()) = " << inf(eve::as<d1_t>()) << std::endl;
@@ -25,11 +25,11 @@ int main()
   std::cout << "inf(<as<f2_t>()) = " << inf(eve::as<f2_t>()) << std::endl;
   std::cout << "inf(<as<f3_t>()) = " << inf(eve::as<f3_t>()) << std::endl;
   using wd1_t = eve::wide<double>;
-  using wd2_t = eve::wide<plf::double_real_t<double>>;
-  using wd3_t = eve::wide<plf::triple_real_t<double>>;
+  using wd2_t = eve::wide<plf::polyfloat<double, 2>>;
+  using wd3_t = eve::wide<plf::polyfloat<double, 3>>;
   using wf1_t = eve::wide<float>;
-  using wf2_t = eve::wide<plf::double_real_t<float>>;
-  using wf3_t = eve::wide<plf::triple_real_t<float>>;
+  using wf2_t = eve::wide<plf::polyfloat<float, 2>>;
+  using wf3_t = eve::wide<plf::polyfloat<float, 3>>;
   std::cout << std::hexfloat;
   std::cout << "inf(<as<wd1_t>()) = " << inf(eve::as<wd1_t>()) << std::endl;
   std::cout << "inf(<as<wd2_t>()) = " << inf(eve::as<wd2_t>()) << std::endl;

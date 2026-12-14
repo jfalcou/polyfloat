@@ -11,7 +11,7 @@
 //! @defgroup constants Constants
 //! @brief Constants of every polyfloat type, from the limits of the representation to the mathematical constants.
 //!
-//! A constant takes the type of its result, `plf::pi(eve::as<plf::double_real_t<double>>())`. The constants are of
+//! A constant takes the type of its result, `plf::pi(eve::as<plf::polyfloat<double, 2>>())`. The constants are of
 //! three kinds:
 //!
 //! - the limits of the representation, plf::eps, plf::valmax, or plf::effective_mantissa_bits,

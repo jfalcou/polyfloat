@@ -10,8 +10,8 @@ int main()
   using plf::convert;
   //  using d1_t = double;
   constexpr eve::width_type f4 = 4;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   using w1_t = eve::wide<double, f4>;
   using w2_t = eve::wide<d2_t, f4>;
   //  using w3_t = eve::wide<d3_t, f4>;

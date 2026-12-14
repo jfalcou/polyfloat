@@ -12,11 +12,11 @@ int main()
 {
   // log 2 in each type.
   using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
+  using f2_t = plf::polyfloat<float, 2>;
+  using f3_t = plf::polyfloat<float, 3>;
   using plf::log_2;
   std::cout << std::hexfloat;
   std::cout << "log_2(as<d1_t>()) = " << log_2(eve::as<d1_t>()) << std::endl;

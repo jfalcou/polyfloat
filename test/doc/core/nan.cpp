@@ -12,11 +12,11 @@ int main()
 {
   // A quiet NaN in each type.
   using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
+  using f2_t = plf::polyfloat<float, 2>;
+  using f3_t = plf::polyfloat<float, 3>;
   using plf::nan;
   std::cout << "nan(as<d1_t>()) = " << nan(eve::as<d1_t>()) << std::endl;
   std::cout << "nan(as<d2_t>()) = " << nan(eve::as<d2_t>()) << std::endl;

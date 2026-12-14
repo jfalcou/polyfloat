@@ -12,8 +12,8 @@ TTS_CASE_TPL("Check quadrant", plf::scalar_real_types)
 <typename T>(tts::type<T>)
 {
   using plf::quadrant;
-  using pv2_t = plf::double_real_t<T>;
-  using pv3_t = plf::triple_real_t<T>;
+  using pv2_t = plf::polyfloat<T, 2>;
+  using pv3_t = plf::polyfloat<T, 3>;
   for (int i = -10; i < 11; ++i)
   {
     TTS_EQUAL(pv2_t(plf::quadrant(i)), plf::quadrant(pv2_t(i)));

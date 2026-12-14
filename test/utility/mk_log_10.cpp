@@ -26,19 +26,18 @@ template<typename T> void print(T a)
   else if constexpr (dim == 2)
   {
     if constexpr (std::same_as<u_t, float>)
-      std::cout << "plf::double_real_t<float>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ");"
-                << std::endl;
+      std::cout << "plf::polyfloat<float, 2>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ");" << std::endl;
     else
-      std::cout << "plf::double_real_t<double>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ");"
+      std::cout << "plf::polyfloat<double, 2>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ");"
                 << std::endl;
   }
   else if constexpr (dim == 3)
   {
     if constexpr (std::same_as<u_t, float>)
-      std::cout << "plf::triple_real_t<float>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ",  "
-                << get<2>(a) << ");" << std::endl;
+      std::cout << "plf::polyfloat<float, 3>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ",  " << get<2>(a)
+                << ");" << std::endl;
     else
-      std::cout << "plf::triple_real_t<double>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ",  "
+      std::cout << "plf::polyfloat<double, 3>(" << std::hexfloat << get<0>(a) << ",  " << get<1>(a) << ",  "
                 << get<2>(a) << ");" << std::endl;
   }
 }
@@ -48,12 +47,11 @@ TTS_CASE_WITH("mk_const ", plf::scalar_real_types, tts::randoms(0.0, 88.0))
 {
   using mpfr::mpreal;
   auto mlog = [](auto a) { return mpfr::log(a); };
-  using plf::double_real_t;
-  using plf::triple_real_t;
+  using plf::polyfloat;
   {
     print(eve::log(T(10)));
-    print(tts::mpfr_exec(mlog, double_real_t<T>(10)));
-    print(tts::mpfr_exec(mlog, triple_real_t<T>(10)));
+    print(tts::mpfr_exec(mlog, polyfloat<T, 2>(10)));
+    print(tts::mpfr_exec(mlog, polyfloat<T, 3>(10)));
   }
   return 0;
 };

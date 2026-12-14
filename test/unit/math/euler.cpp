@@ -11,8 +11,8 @@
 TTS_CASE_WITH("Check euler", plf::scalar_real_types, tts::randoms(eve::valmin, eve::valmax))
 <typename T>(T const&)
 {
-  using pfl3_t = plf::triple_real_t<T>;
-  using pfl2_t = plf::double_real_t<T>;
+  using pfl3_t = plf::polyfloat<T, 3>;
+  using pfl2_t = plf::polyfloat<T, 2>;
   using pfl1_t = T;
 
   mpfr::mpreal::set_default_prec(200);

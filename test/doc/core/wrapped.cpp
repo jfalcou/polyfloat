@@ -9,8 +9,8 @@ int main()
 {
   std::cout << std::setprecision(16);
   using t1_t = double;
-  using t2_t = plf::double_real_t<double>;
-  using t3_t = plf::triple_real_t<double>;
+  using t2_t = plf::polyfloat<double, 2>;
+  using t3_t = plf::polyfloat<double, 3>;
   using at1_t = eve::as<t1_t>;
   using at2_t = eve::as<t2_t>;
   using at3_t = eve::as<t3_t>;

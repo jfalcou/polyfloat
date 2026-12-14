@@ -8,7 +8,7 @@ int main()
 {
   std::cout << std::setprecision(48);
   //   using plf::abs;
-  using w_t = eve::wide<plf::double_real_t<double>, 4>;
+  using w_t = eve::wide<plf::polyfloat<double, 2>, 4>;
 
   w_t xd = {-0.3, 0.5, 0.0, 2.0};
   w_t b = {-2, 10.5, -4, 0.1};
@@ -39,7 +39,7 @@ int main()
     << "-> reverse_horner(1.0f, eve::coefficients(t))       = " << plf::reverse_horner(1.0f, eve::coefficients(t))
     << '\n';
 
-  using d2_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 3>;
   d2_t xs(2.0, 1.0e-30, 1.0e-54);
   std::cout << "---- scalar" << '\n'
             << "<- xs                          = " << xs << '\n'

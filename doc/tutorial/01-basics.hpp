@@ -4,8 +4,8 @@
 //! A floating-point expansion represents a real number as the unevaluated sum of floating-point
 //! numbers of decreasing magnitude, which do not overlap. These numbers are the parts of the
 //! expansion, or its limbs, and their number is its limbs count. **POLYFLOAT** represents an
-//! expansion of two parts by `plf::double_real_t<T>`, and one of three parts by
-//! `plf::triple_real_t<T>`, with `T` either `float` or `double`. About two hundred functions apply
+//! expansion of two parts by `plf::polyfloat<T, 2>`, and one of three parts by
+//! `plf::polyfloat<T, 3>`, with `T` either `float` or `double`. About two hundred functions apply
 //! to them, in namespace `plf`, under the names of their EVE counterparts: the
 //! @ref core "core functions", from the arithmetic to the predicates, and the
 //! @ref math "elementary functions". The @ref constants "constants", plf::pi, plf::euler for
@@ -22,7 +22,7 @@
 //! the base type, and rounded otherwise, as a `double` given to a polyfloat of `float`.
 //!
 //! The function plf::from_string reads a decimal or hexadecimal number exactly,
-//! `plf::from_string(eve::as<plf::double_real_t<double>>(), "0.1")`, and returns a NaN when the
+//! `plf::from_string(eve::as<plf::polyfloat<double, 2>>(), "0.1")`, and returns a NaN when the
 //! string is malformed. Spaces before or after the number are not skipped, and make the string
 //! malformed. Under plf::pedantic, it returns instead a
 //! [`std::optional`](https://en.cppreference.com/w/cpp/utility/optional) that holds no value for a
@@ -51,7 +51,7 @@
 //! @godbolt{doc/core/tut_polyfloat_basics.cpp}
 //!
 //! @warning A value whose parts lie far apart, \f$1 + 2^{-1000}\f$ in
-//! `plf::double_real_t<double>`, prints as 1 at 32 digits. `std::hexfloat` shows it exactly, and
+//! `plf::polyfloat<double, 2>`, prints as 1 at 32 digits. `std::hexfloat` shows it exactly, and
 //! plf::showlimbs shows its two parts.
 //!
 //! # Normalization

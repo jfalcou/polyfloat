@@ -12,8 +12,8 @@ int main()
 {
   using plf::cos;
   using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   using eve::deg;
   std::cout << "d1_t " << plf::cos[deg](d1_t(30.0)) << std::endl;
   std::cout << "d2_t " << plf::cos[deg](d2_t(30.0)) << std::endl;
