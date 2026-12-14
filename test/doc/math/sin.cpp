@@ -12,11 +12,11 @@ int main()
 {
   using plf::sin;
   using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
+  using f2_t = plf::polyfloat<float, 2>;
+  using f3_t = plf::polyfloat<float, 3>;
 
   f1_t xf(0.5f);
   d1_t xd(0.5);

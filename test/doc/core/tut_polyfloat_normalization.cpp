@@ -5,7 +5,7 @@ int main()
 {
   // plf::poly gives the rounded sum and its error, and the constructor keeps the two values as parts.
   auto z = plf::poly<double>(2.123456e49, 2.4527e51);
-  auto c = plf::double_real_t<double>(2.123456e49, 2.4527e51);
+  auto c = plf::polyfloat<double, 2>(2.123456e49, 2.4527e51);
 
   std::cout << plf::showlimbs;
 

@@ -25,7 +25,7 @@ namespace plf::_
     auto dh = eve::convert(h, eve::as<double>());
     auto dm = eve::convert(m, eve::as<double>());
     auto dl = eve::convert(l, eve::as<double>());
-    using r_t = plf::double_real_t<double>;
+    using r_t = plf::polyfloat<double, 2>;
     return plf::convert(dh, eve::as<r_t>()) + plf::convert(dm, eve::as<r_t>()) + plf::convert(dl, eve::as<r_t>());
   }
 
@@ -45,7 +45,7 @@ namespace plf::_
   {
     // a est polyfloat < double, 2 >  et on le convertit en polyfloat < float, 3 >e
     auto [h, l] = a;
-    //  using r_t = plf::triple_real_t<float>;
+    //  using r_t = plf::polyfloat<float, 3>;
     auto f0 = eve::convert(h, eve::as<float>());
     auto t = h - eve::convert(f0, eve::as<double>());
     auto [u, e] = eve::two_add(t, l);

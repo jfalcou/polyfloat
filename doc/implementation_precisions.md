@@ -11,9 +11,9 @@ tests this condition, which is stricter by a factor of 2 than the ulp-nonoverlap
 of Joldes, Marty, Muller, and Popescu, \f$|x_{k+1}| \le \mathrm{ulp}(x_k)\f$.
 
 The expansions of the literature have two, three, four, or more parts, and **POLYFLOAT**
-implements those of two and three parts, plf::double_real_t and plf::triple_real_t, over `float`
-and `double`. The arithmetic on the parts uses the hardware floating-point operations and the
-error-free transformations of @ref biblio "Joldes, Marty, Muller, and Popescu".
+implements those of two and three parts, `plf::polyfloat<T, 2>` and `plf::polyfloat<T, 3>`, over
+`float` and `double`. The arithmetic on the parts uses the hardware floating-point operations and
+the error-free transformations of @ref biblio "Joldes, Marty, Muller, and Popescu".
 
 # Precision
 
@@ -40,7 +40,7 @@ does not.
 
 - Overflow and underflow occur where they occur in `T`.
 - The low part becomes denormal when the high part falls below about \f$2^{-969}\f$ for a
-  `plf::double_real_t<double>`, and \f$2^{-916}\f$ for a `plf::triple_real_t<double>`, and the
+  `plf::polyfloat<double, 2>`, and \f$2^{-916}\f$ for a `plf::polyfloat<double, 3>`, and the
   precision decreases from there. Below the smallest positive normal value of `T`, the high part
   is itself denormal and has fewer bits than `T`.
 - The infinities and the quiet NaN are represented in the high part, the other parts being zero.
@@ -51,7 +51,7 @@ does not.
 
 A function is tested against its implementation in [MPFR](https://www.mpfr.org/), when one
 exists. MPFR evaluates it with ten times the mantissa bits of the tested type, 1060 bits for
-`plf::double_real_t<double>`. Its result is converted to that type part by part: the high part is
+`plf::polyfloat<double, 2>`. Its result is converted to that type part by part: the high part is
 the result rounded to `T`, and each following part the remainder rounded to `T`. The reference
 carries a rounding error of its own, of the order of \f$2^{-\text{bits}}\f$. The test passes when
 the distance between the two results is under a multiple of the \f$2^{-\text{bits}}\f$ of the type,

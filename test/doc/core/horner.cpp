@@ -7,7 +7,7 @@
 int main()
 {
   std::cout << std::setprecision(48);
-  using w_t = eve::wide<plf::double_real_t<double>, 4>;
+  using w_t = eve::wide<plf::polyfloat<double, 2>, 4>;
 
   w_t xd = {-0.3, 0.5, 0.0, 2.0};
   w_t b = {-2, 10.5, -4, 0.1};
@@ -33,9 +33,9 @@ int main()
             << "-> horner(xd, wv)                           = " << plf::horner(xd, eve::coefficients(wv)) << '\n'
             << "-> horner(1.0f, eve::coefficients(t))       = " << plf::horner(1.0f, eve::coefficients(t)) << '\n';
 
-  using d2_t = plf::triple_real_t<double>;
-  plf::double_real_t<float> dx(1.0f, 1.0e-30f);
-  plf::triple_real_t<float> tx(1.0f, 1.0e-30f);
+  using d2_t = plf::polyfloat<double, 3>;
+  plf::polyfloat<float, 2> dx(1.0f, 1.0e-30f);
+  plf::polyfloat<float, 3> tx(1.0f, 1.0e-30f);
   d2_t xs(2.0, 1.0e-30, 1.0e-54);
   std::cout << "---- scalar" << '\n'
             << "<- xs                          = " << xs << '\n'

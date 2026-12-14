@@ -4,7 +4,7 @@
 int main()
 {
   // Half the machine epsilon of double: 1 + eps/2 rounds to 1 in double, and is kept here.
-  auto z = plf::triple_real_t<double>(1.0, eve::eps(eve::as<double>()) / 2);
+  auto z = plf::polyfloat<double, 3>(1.0, eve::eps(eve::as<double>()) / 2);
 
   std::cout << "z        = " << z << "\n";
   std::cout << "|z|      = " << plf::abs(z) << "\n";

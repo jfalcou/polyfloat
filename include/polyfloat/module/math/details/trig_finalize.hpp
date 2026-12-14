@@ -68,29 +68,29 @@ namespace plf::_
       double den = plf::reverse_horner(z2, 2027025.0, -945945.0, 51975.0, -630.0, 1.0);
       return z * (num / den);
     }
-    else if constexpr (std::same_as<e_t, plf::double_real_t<float>>)
+    else if constexpr (std::same_as<e_t, plf::polyfloat<float, 2>>)
     {
-      kumi::tuple num_coefs{plf::double_real_t<float>(0x1p+0f, 0x0p+0f),
-                            plf::double_real_t<float>(-0x1.06b888p-3f, 0x1.f8471p-28f),
-                            plf::double_real_t<float>(0x1.6fc02cp-9f, 0x1.8e0b8p-36f),
-                            plf::double_real_t<float>(-0x1.f6161cp-18f, -0x1.70d7f6p-43f)};
-      kumi::tuple den_coefs{plf::double_real_t<float>(0x1p+0f, 0x0p+0f),
-                            plf::double_real_t<float>(-0x1.d8b198p-2f, -0x1.ae8718p-27f),
-                            plf::double_real_t<float>(0x1.7e7802p-6f, -0x1.0c8338p-31f),
-                            plf::double_real_t<float>(-0x1.b51608p-13f, -0x1.12306p-38f)};
+      kumi::tuple num_coefs{plf::polyfloat<float, 2>(0x1p+0f, 0x0p+0f),
+                            plf::polyfloat<float, 2>(-0x1.06b888p-3f, 0x1.f8471p-28f),
+                            plf::polyfloat<float, 2>(0x1.6fc02cp-9f, 0x1.8e0b8p-36f),
+                            plf::polyfloat<float, 2>(-0x1.f6161cp-18f, -0x1.70d7f6p-43f)};
+      kumi::tuple den_coefs{plf::polyfloat<float, 2>(0x1p+0f, 0x0p+0f),
+                            plf::polyfloat<float, 2>(-0x1.d8b198p-2f, -0x1.ae8718p-27f),
+                            plf::polyfloat<float, 2>(0x1.7e7802p-6f, -0x1.0c8338p-31f),
+                            plf::polyfloat<float, 2>(-0x1.b51608p-13f, -0x1.12306p-38f)};
       auto num = plf::reverse_horner(z2, eve::coefficients(num_coefs));
       auto den = plf::reverse_horner(z2, eve::coefficients(den_coefs));
       return z * (num / den);
     }
-    else if constexpr (std::same_as<e_t, plf::double_real_t<double>>)
+    else if constexpr (std::same_as<e_t, plf::polyfloat<double, 2>>)
     {
       return gauss(z2, z, 27);
     }
-    else if constexpr (std::same_as<e_t, plf::triple_real_t<float>>)
+    else if constexpr (std::same_as<e_t, plf::polyfloat<float, 3>>)
     {
       return gauss(z2, z, 21);
     }
-    else if constexpr (std::same_as<e_t, plf::triple_real_t<double>>)
+    else if constexpr (std::same_as<e_t, plf::polyfloat<double, 3>>)
     {
       return gauss(z2, z, 43);
     }

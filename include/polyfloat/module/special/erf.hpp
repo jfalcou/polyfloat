@@ -11,8 +11,7 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/details/hz_device.hpp>
-#include <polyfloat/types/double_real.hpp>
-#include <polyfloat/types/triple_real.hpp>
+#include <polyfloat/types/polyfloat.hpp>
 #include <polyfloat/types/narrow_enlarge.hpp>
 #include <type_traits>
 

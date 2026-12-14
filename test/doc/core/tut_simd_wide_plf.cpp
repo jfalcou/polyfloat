@@ -3,8 +3,8 @@
 
 int main()
 {
-  // A register of double_real_t<double>, lane i holding -1 + i.
-  using d2_t = plf::double_real_t<double>;
+  // A register of polyfloat<double, 2>, lane i holding -1 + i.
+  using d2_t = plf::polyfloat<double, 2>;
   eve::wide<d2_t> x = [](auto i, auto) { return d2_t(-1.0 + i); };
 
   std::cout << "size    = " << eve::wide<d2_t>::size() << "\n";

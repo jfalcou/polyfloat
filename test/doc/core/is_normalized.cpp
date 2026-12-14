@@ -16,7 +16,7 @@ int main()
   std::cout << "a  " << a << std::endl;
   std::cout << "b  " << b << std::endl;
   std::cout << "c  " << c << std::endl;
-  auto r = plf::double_real_t<double>(1.0e-10, 1.0);
+  auto r = plf::polyfloat<double, 2>(1.0e-10, 1.0);
   std::cout << "r  " << r << std::endl;
   std::cout << "is_normalized(f) = " << is_normalized(f) << std::endl;
   std::cout << "is_normalized(a) = " << is_normalized(a) << std::endl;

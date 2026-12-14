@@ -26,21 +26,21 @@ namespace plf::_
       auto Q = kumi::tuple{};
       return kumi::tuple{P, Q};
     }
-    else if constexpr (std::same_as<T, double_real_t<float>>)
+    else if constexpr (std::same_as<T, polyfloat<float, 2>>)
     {
       auto P = kumi::tuple{};
       auto Q = kumi::tuple{};
       return kumi::tuple{P, Q};
     }
-    else if constexpr (std::same_as<T, triple_real_t<float>>)
+    else if constexpr (std::same_as<T, polyfloat<float, 3>>)
     {
       auto P = kumi::tuple{};
       auto Q = kumi::tuple{};
       return kumi::tuple{P, Q};
     }
-    else if constexpr (std::same_as<T, double_real_t<double>>)
+    else if constexpr (std::same_as<T, polyfloat<double, 2>>)
     {
-      using d2_t = plf::double_real_t<double>;
+      using d2_t = plf::polyfloat<double, 2>;
       auto P = kumi::tuple{d2_t(0x1p+0, +0x1.09d8792fb4c49p-111),
                            d2_t(-0x1.344d1344d1345p-3, +0x1.765d9765d9766p-58),
                            d2_t(0x1.7b12d9e624ca8p-8, +0x1.6706c6fdaa3adp-62),
@@ -61,7 +61,7 @@ namespace plf::_
                            d2_t(0x1.808286c768445p-58, -0x1.6e0a64bb0d912p-112)};
       return kumi::tuple{P, Q};
     }
-    else if constexpr (std::same_as<T, triple_real_t<double>>)
+    else if constexpr (std::same_as<T, polyfloat<double, 3>>)
     {
       auto P = kumi::tuple{};
       auto Q = kumi::tuple{};

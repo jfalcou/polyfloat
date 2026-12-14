@@ -90,7 +90,7 @@ TTS_CASE_WITH("Check cumprod three params",
     TTS_RELATIVE_EQUAL(kumi::get<2>(cumprod(pa, pb, pc)), kumi::get<2>(mcs(pa, pb, pc)), 2 * tts::epsprec<pv_t>());
   }
   {
-    using pv_t = plf::triple_real_t<eve::wide<T, 2>>;
+    using pv_t = eve::wide<plf::polyfloat<T, 3>, 2>;
     pv_t wpa = plf::poly<eve::wide<T, 2>>(a0, a1, a2);
     pv_t wpb = plf::poly<eve::wide<T, 2>>(a3, a4, a5);
     pv_t wpc = plf::poly<eve::wide<T, 2>>(a6, a7, a8);

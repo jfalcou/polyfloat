@@ -4,7 +4,7 @@
 int main()
 {
   // The parts read, then a write that leaves the value unnormalized, and the value rebuilt by plf::poly.
-  plf::triple_real_t<double> c(1.0, 0x1p-60, 0x1p-120);
+  plf::polyfloat<double, 3> c(1.0, 0x1p-60, 0x1p-120);
   std::cout << std::hexfloat;
   std::cout << "c: " << get<0>(c) << ", " << get<1>(c) << ", " << get<2>(c) << std::endl;
 

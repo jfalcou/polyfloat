@@ -82,7 +82,7 @@ namespace plf::_
   // use 1 or 2 newton steps to reach precision
   //Perhaps 2 imprvt to see latter
   // 1 treat small values differently
-  // 2 the three steps can be progressive T,  double_real_t<T> and triple_real_t<T>
+  // 2 the three steps can be progressive T, polyfloat<T, 2> and polyfloat<T, 3>
   template<typename T, eve::callable_options O> constexpr auto atan_(POLYFLOAT_DELAY(), O const& o, T a0) noexcept
   {
     if constexpr (O::contains(eve::rad)) return atan[o.drop(rad)](a0);

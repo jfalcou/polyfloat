@@ -23,16 +23,16 @@ namespace plf
       using u_t = plf::as_component_type_t<T>;
       if constexpr (plf::limbs_v<T> == 2)
       {
-        if constexpr (std::same_as<u_t, float>) return plf::double_real_t<float>(0x1.bcb7b2p-2, -0x1.5b235ep-27);
+        if constexpr (std::same_as<u_t, float>) return plf::polyfloat<float, 2>(0x1.bcb7b2p-2, -0x1.5b235ep-27);
         else if constexpr (std::same_as<u_t, double>)
-          return plf::double_real_t<double>(0x1.bcb7b1526e50ep-2, 0x1.95355baaafad3p-57);
+          return plf::polyfloat<double, 2>(0x1.bcb7b1526e50ep-2, 0x1.95355baaafad3p-57);
       }
       else if constexpr (plf::limbs_v<T> == 3)
       {
         if constexpr (std::same_as<u_t, float>)
-          return plf::triple_real_t<float>(0x1.bcb7b2p-2, -0x1.5b235ep-27, -0x1.cd5954p-54);
+          return plf::polyfloat<float, 3>(0x1.bcb7b2p-2, -0x1.5b235ep-27, -0x1.cd5954p-54);
         else if constexpr (std::same_as<u_t, double>)
-          return plf::triple_real_t<double>(0x1.bcb7b1526e50ep-2, 0x1.95355baaafad3p-57, 0x1.ee191f71a3012p-112);
+          return plf::polyfloat<double, 3>(0x1.bcb7b1526e50ep-2, 0x1.95355baaafad3p-57, 0x1.ee191f71a3012p-112);
       }
     }
 

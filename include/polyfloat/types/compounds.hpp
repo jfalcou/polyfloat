@@ -12,8 +12,7 @@
 #include <polyfloat/module/core/if_else.hpp>
 #include <polyfloat/module/core/oneminus.hpp>
 #include <polyfloat/module/core/is_normalized.hpp>
-#include <polyfloat/types/triple_real.hpp>
-#include <polyfloat/types/double_real.hpp>
+#include <polyfloat/types/polyfloat.hpp>
 #include <polyfloat/details/plus_equal.hpp>
 #include <polyfloat/details/mul_equal.hpp>
 
@@ -91,7 +90,7 @@ namespace plf
         }
         else if constexpr (limbs_v<T> == 3)
         {
-          auto a0 = plf::double_real_t<as_component_type_t<T>>(get<0>(a), get<1>(a));
+          auto a0 = plf::as_polyfloat_n_t<2, as_component_type_t<T>>(get<0>(a), get<1>(a));
           auto x0 = plf::_::rec(a0);
           auto x1 = x0 * (t - a * x0);
           return correct(x1);

@@ -2,7 +2,7 @@
 #include <iomanip>
 #include <polyfloat/polyfloat.hpp>
 
-using pv_t = plf::triple_real_t<float>;
+using pv_t = plf::polyfloat<float, 3>;
 
 int main()
 {

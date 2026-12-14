@@ -9,8 +9,8 @@ auto energy(auto z)
 
 int main()
 {
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
 
   std::cout << "double            : " << energy(1.0) << "\n";
   std::cout << "d2_t              : " << energy(d2_t(1.0)) << "\n";
