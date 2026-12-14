@@ -25,8 +25,8 @@ describe the representation, and do not bound the error of an operation.
 |-----------|-----------|---------------|------------------------|-----------------|
 | `float`   | 2         | 48            | \f$3.5527 \cdot 10^{-15}\f$ | \f$2^{-48}\f$  |
 | `float`   | 3         | 72            | \f$2.1176 \cdot 10^{-22}\f$ | \f$2^{-72}\f$  |
-| `double`  | 2         | 106           | \f$1.2326 \cdot 10^{-32}\f$ | \f$2^{-104}\f$ |
-| `double`  | 3         | 159           | \f$1.3685 \cdot 10^{-48}\f$ | \f$2^{-156}\f$ |
+| `double`  | 2         | 106           | \f$1.2326 \cdot 10^{-32}\f$ | \f$2^{-106}\f$ |
+| `double`  | 3         | 159           | \f$1.3685 \cdot 10^{-48}\f$ | \f$2^{-159}\f$ |
 
 Over `float`, an expansion of dimension 3 exceeds the 53 bits of `double`, while one of
 dimension 2 falls short of them, and both keep the exponent range of `float`. They extend the
