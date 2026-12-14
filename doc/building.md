@@ -43,7 +43,7 @@ Seven options select the targets, and the presets set them:
 
 | Option | Default | Effect |
 | ------ | ------- | ------ |
-| `POLYFLOAT_BUILD_TEST` | `ON` | declare the test targets |
+| `POLYFLOAT_BUILD_TEST` | `ON`, or `OFF` when another project includes **POLYFLOAT** | declare the test targets |
 | `POLYFLOAT_BUILD_BENCHMARKS` | `OFF` | declare the `polyfloat-bench` target |
 | `POLYFLOAT_USE_PCH` | `ON` | build the tests against a precompiled header |
 | `POLYFLOAT_BUILD_DOCUMENTATION` | `OFF` | declare the `polyfloat-doxygen` target |

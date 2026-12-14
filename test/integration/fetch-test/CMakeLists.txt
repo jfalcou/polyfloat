@@ -16,7 +16,6 @@ FetchContent_Declare(polyfloat GIT_REPOSITORY "https://github.com/jfalcou/polyfl
 FetchContent_Declare(eve GIT_REPOSITORY "https://github.com/jfalcou/eve.git" GIT_TAG main)
 
 ## FetchContent has no per-package OPTIONS: what the dependencies read is pinned here.
-set(POLYFLOAT_BUILD_TEST OFF CACHE BOOL "" FORCE)
 set(EVE_BUILD_TEST OFF CACHE BOOL "" FORCE)
 set(EVE_BUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
 set(EVE_BUILD_DOCUMENTATION OFF CACHE BOOL "" FORCE)
