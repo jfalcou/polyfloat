@@ -36,3 +36,13 @@ TTS_CASE_WITH("Check heaviside",
     TTS_EQUAL(heaviside(pa, pb), eve::heaviside(hi(pa - pb)));
   }
 };
+
+TTS_CASE_TPL("Check heaviside on registers of reals of twice the native width", plf::scalar_real_types)
+<typename T>(tts::type<T>)
+{
+  using wT = eve::wide<T, 2 * eve::expected_width_v<T>>;
+  wT a([](auto i, auto) { return T(i); });
+  wT s(T(1));
+  TTS_EXPR_IS(plf::heaviside(a, s), wT);
+  TTS_EQUAL(plf::heaviside(a, s), wT([](auto i, auto) { return T(i > 1); }));
+};

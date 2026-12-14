@@ -136,8 +136,15 @@ namespace plf
     using type = std::conditional_t<card != 1ULL, eve::wide<cd_t, card>, cd_t>;
   };
 
-  template<typename... Ts> struct as_polyfloat_n<1, Ts...> : eve::common_value<_::sema_t<Ts>...>
+  template<typename... Ts> struct as_polyfloat_n<1, Ts...>
   {
+  };
+
+  template<typename... Ts>
+  requires(requires { typename eve::common_value_t<_::sema_t<Ts>...>; })
+  struct as_polyfloat_n<1, Ts...>
+  {
+    using type = _::widen<eve::common_value_t<_::sema_t<Ts>...>, Ts...>;
   };
 #endif
 
