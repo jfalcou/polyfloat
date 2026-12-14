@@ -30,7 +30,6 @@ build each of the three routes.
 CPMAddPackage ( NAME polyfloat
                 GIT_REPOSITORY "https://github.com/jfalcou/polyfloat.git"
                 GIT_TAG main
-                OPTIONS "POLYFLOAT_BUILD_TEST OFF"
               )
 
 target_link_libraries(my_app PUBLIC polyfloat::polyfloat eve::eve)
@@ -44,7 +43,6 @@ include(FetchContent)
 FetchContent_Declare(polyfloat GIT_REPOSITORY "https://github.com/jfalcou/polyfloat.git" GIT_TAG main)
 FetchContent_Declare(eve       GIT_REPOSITORY "https://github.com/jfalcou/eve.git"       GIT_TAG main)
 
-set(POLYFLOAT_BUILD_TEST    OFF CACHE BOOL "" FORCE)
 set(EVE_BUILD_TEST          OFF CACHE BOOL "" FORCE)
 set(EVE_BUILD_BENCHMARKS    OFF CACHE BOOL "" FORCE)
 set(EVE_BUILD_DOCUMENTATION OFF CACHE BOOL "" FORCE)
@@ -55,8 +53,8 @@ FetchContent_MakeAvailable(eve)
 target_link_libraries(my_app PUBLIC polyfloat::polyfloat eve::eve)
 ```
 
-`FetchContent` takes no option per package, so the options each dependency reads are set before
-the call. Without them, every dependency adds its own tests to the project.
+`FetchContent` takes no option per package, so the options that EVE reads are set before the call.
+Without them, EVE adds its own tests to the project.
 
 ## With a git clone
 
