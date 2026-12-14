@@ -7,9 +7,9 @@ int main()
 {
   using plf::is_eqpz;
   auto f = 1.0;
-  auto a = plf::polyfloat(0.0);
-  auto b = plf::poly<double>(0.0, 1.0e-300);
-  auto c = plf::polyfloat(0.0, 0.0, 0.0);
+  auto a = plf::poly(0.0, 0.0);
+  auto b = plf::poly(0.0, 1.0e-300);
+  auto c = plf::poly(0.0, 0.0, 0.0);
   auto d = plf::polyfloat(-0.0, 0.0, 0.0);
   std::cout << std::setprecision(48);
   std::cout << "f  " << f << std::endl;
@@ -22,10 +22,8 @@ int main()
   std::cout << "is_eqpz(b) " << is_eqpz(b) << std::endl;
   std::cout << "is_eqpz(c) " << is_eqpz(c) << std::endl;
   std::cout << "is_eqpz(d) " << is_eqpz(d) << std::endl;
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>, 2>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>, 2>;
-  pf2_t wb(b, 0.0);
-  pf3_t wc(c, 0.0);
+  auto wb = eve::wide(b, plf::poly(0.0, 0.0));
+  auto wc = eve::wide(c, plf::poly(0.0, 0.0, 0.0));
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
   std::cout << "is_eqpz(wb) " << is_eqpz(wb) << std::endl;

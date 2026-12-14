@@ -11,36 +11,34 @@
 int main()
 {
   using plf::pow;
-  using d1_t = double;
-  using d2_t = plf::polyfloat<double, 2>;
-  using d3_t = plf::polyfloat<double, 3>;
-  using f1_t = float;
-  using f2_t = plf::polyfloat<float, 2>;
-  using f3_t = plf::polyfloat<float, 3>;
 
-  f1_t xf(1.5f), yf(2.5);
-  d1_t xd(1.5), yd(2.5);
+  auto xf = 1.5f, yf = 2.5f;
+  auto xd = 1.5, yd = 2.5;
+
+  auto xd2 = plf::poly(xd, 0.0);
+  auto yd2 = plf::poly(yd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto yd3 = plf::poly(yd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto yf2 = plf::poly(yf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
+  auto yf3 = plf::poly(yf, 0.0f, 0.0f);
 
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
   std::cout << "yf " << yf << std::endl;
   std::cout << "yd " << yd << std::endl;
-  std::cout << "pow(d1_t(xd), d1_t(yd)) = " << pow(d1_t(xd), d1_t(yd)) << std::endl;
-  std::cout << "pow(d2_t(xd), d2_t(yd)) = " << pow(d2_t(xd), d2_t(yd)) << std::endl;
-  std::cout << "pow(d3_t(xd), d3_t(yd)) = " << pow(d3_t(xd), d3_t(yd)) << std::endl;
-  std::cout << "pow(f1_t(xf), f1_t(yf)) = " << pow(f1_t(xf), f1_t(yf)) << std::endl;
-  std::cout << "pow(f2_t(xf), f2_t(yf)) = " << pow(f2_t(xf), f2_t(yf)) << std::endl;
-  std::cout << "pow(f3_t(xf), f3_t(yf)) = " << pow(f3_t(xf), f3_t(yf)) << std::endl;
+  std::cout << "pow(xd, yd) = " << pow(xd, yd) << std::endl;
+  std::cout << "pow(xd2, yd2) = " << pow(xd2, yd2) << std::endl;
+  std::cout << "pow(xd3, yd3) = " << pow(xd3, yd3) << std::endl;
+  std::cout << "pow(xf, yf) = " << pow(xf, yf) << std::endl;
+  std::cout << "pow(xf2, yf2) = " << pow(xf2, yf2) << std::endl;
+  std::cout << "pow(xf3, yf3) = " << pow(xf3, yf3) << std::endl;
 
-  using wd1_t = eve::wide<d1_t, 4>;
-  using wd2_t = eve::wide<d2_t, 4>;
-  using wf1_t = eve::wide<f1_t, 4>;
-  using wf2_t = eve::wide<f2_t, 4>;
-
-  wf1_t wxf([](auto i, auto) { return 0.51f + i; });
-  wf1_t wyf([](auto i, auto) { return 2.0f + i; });
-  wd1_t wxd([](auto i, auto) { return 0.51 + i; });
-  wd1_t wyd([](auto i, auto) { return 2.0 + i; });
+  auto wxf = eve::wide<float, 4>([](auto i, auto) { return 0.51f + i; });
+  auto wyf = eve::wide<float, 4>([](auto i, auto) { return 2.0f + i; });
+  auto wxd = eve::wide<double, 4>([](auto i, auto) { return 0.51 + i; });
+  auto wyd = eve::wide<double, 4>([](auto i, auto) { return 2.0 + i; });
 
   std::cout << "wxf " << wxf << std::endl;
   std::cout << "wxd " << wxd << std::endl;
@@ -49,10 +47,10 @@ int main()
   std::cout << "pow(wxf, wyf) = " << pow(wxf, wyf) << std::endl;
   std::cout << "pow(wxd, wyd) = " << pow(wxd, wyd) << std::endl;
 
-  wf2_t wxf2([](auto i, auto) { return f1_t(0.51f + i); });
-  wf2_t wyf2([](auto i, auto) { return f1_t(2.0f + i); });
-  wd2_t wxd2([](auto i, auto) { return d1_t(0.51 + i); });
-  wd2_t wyd2([](auto i, auto) { return d1_t(2.0 + i); });
+  auto wxf2 = plf::poly(wxf, 0.0f);
+  auto wyf2 = plf::poly(wyf, 0.0f);
+  auto wxd2 = plf::poly(wxd, 0.0);
+  auto wyd2 = plf::poly(wyd, 0.0);
   std::cout << "wxf2 = " << wxf2 << std::endl;
   std::cout << "wyf2 = " << wyf2 << std::endl;
   std::cout << "wxd2 = " << wxd2 << std::endl;
@@ -60,12 +58,10 @@ int main()
   std::cout << "pow(wxf2, wyf2 ) = " << pow(wxf2, wyf2) << std::endl;
   std::cout << "pow(wxd2, wyd2 ) = " << pow(wxd2, wyd2) << std::endl;
 
-  using wd3_t = eve::wide<d3_t, 4>;
-  using wf3_t = eve::wide<f3_t, 4>;
-  wf3_t wxf3([](auto i, auto) { return f1_t(0.51f + i); });
-  wf3_t wyf3([](auto i, auto) { return f1_t(2.0f + i); });
-  wd3_t wxd3([](auto i, auto) { return d1_t(0.51 + i); });
-  wd3_t wyd3([](auto i, auto) { return d1_t(2.0 + i); });
+  auto wxf3 = plf::poly(wxf, 0.0f, 0.0f);
+  auto wyf3 = plf::poly(wyf, 0.0f, 0.0f);
+  auto wxd3 = plf::poly(wxd, 0.0, 0.0);
+  auto wyd3 = plf::poly(wyd, 0.0, 0.0);
 
   std::cout << "wxf3 = " << wxf3 << std::endl;
   std::cout << "wyf3 = " << wyf3 << std::endl;

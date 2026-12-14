@@ -8,7 +8,7 @@ int main()
 
   // plf::poly normalizes the sum, the constructor keeps the parts as given
   auto p = plf::poly<double>(1.0, 1.0);
-  plf::polyfloat<double, 2> q(1.0, 1.0);
+  auto q = plf::polyfloat<double, 2>(1.0, 1.0);
   std::cout << "poly       : " << get<0>(p) << " " << get<1>(p) << '\n';
   std::cout << "constructor: " << get<0>(q) << " " << get<1>(q) << '\n';
 

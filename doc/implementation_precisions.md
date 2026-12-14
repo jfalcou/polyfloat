@@ -10,10 +10,10 @@ rounded to nearest, which implies \f$|x_{k+1}| \le \mathrm{ulp}(x_k)/2\f$. plf::
 tests this condition, which is stricter by a factor of 2 than the ulp-nonoverlapping expansions
 of Joldes, Marty, Muller, and Popescu, \f$|x_{k+1}| \le \mathrm{ulp}(x_k)\f$.
 
-The expansions of the literature have two, three, four, or more parts, and **POLYFLOAT**
-implements those of two and three parts, `plf::polyfloat<T, 2>` and `plf::polyfloat<T, 3>`, over
-`float` and `double`. The arithmetic on the parts uses the hardware floating-point operations and
-the error-free transformations of @ref biblio "Joldes, Marty, Muller, and Popescu".
+**POLYFLOAT** implements the expansions of two and three parts over `float` and `double`, as
+`plf::polyfloat<T, 2>` and `plf::polyfloat<T, 3>`. The arithmetic on the parts uses the hardware
+floating-point operations and the @ref biblio "error-free transformations" of a sum and of a
+product.
 
 # Precision
 
@@ -50,7 +50,7 @@ does not.
 # Testing
 
 A function is tested against its implementation in [MPFR](https://www.mpfr.org/), when one
-exists. MPFR evaluates it with ten times the mantissa bits of the tested type, 1060 bits for
+exists. MPFR evaluates it with about ten times the mantissa bits of the tested type, 1040 bits for
 `plf::polyfloat<double, 2>`. Its result is converted to that type part by part: the high part is
 the result rounded to `T`, and each following part the remainder rounded to `T`. The reference
 carries a rounding error of its own, of the order of \f$2^{-\text{bits}}\f$. The test passes when

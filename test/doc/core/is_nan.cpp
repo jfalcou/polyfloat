@@ -7,10 +7,10 @@ int main()
 {
   using plf::is_nan;
   auto f = eve::nan(eve::as<double>());
-  auto a = plf::polyfloat(f);
-  auto b = plf::poly<double>(0.0, f);
-  auto c = plf::polyfloat(1.0, 0.0, 0.0);
-  auto d = plf::poly<double>(f, f, f);
+  auto a = plf::poly(f, 0.0);
+  auto b = plf::poly(0.0, f);
+  auto c = plf::poly(1.0, 0.0, 0.0);
+  auto d = plf::poly(f, f, f);
   std::cout << std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
@@ -23,10 +23,8 @@ int main()
   std::cout << "is_nan(c) " << is_nan(c) << std::endl;
   std::cout << "is_nan(d) " << is_nan(d) << std::endl;
 
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>, 2>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>, 2>;
-  pf2_t wb(b, 0.0);
-  pf3_t wc(c, 0.0);
+  auto wb = eve::wide(b, plf::poly(0.0, 0.0));
+  auto wc = eve::wide(c, plf::poly(0.0, 0.0, 0.0));
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
   std::cout << "is_nan(wb) " << is_nan(wb) << std::endl;

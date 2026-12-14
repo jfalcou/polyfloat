@@ -23,8 +23,7 @@ namespace plf::_
     r1 = y;
   }
 
-  // This adding routine is used by plf::poly and by the increments of three parts
-  // to avoid bad normalization
+  // Adds a real to three parts and normalizes the result, for plf::poly of three arguments and for ++ and --
   template<typename T1, typename T> POLYFLOAT_ABI T1 a31(T1 self, T other) noexcept
   {
     auto [xhi, xmd, xlo] = self;

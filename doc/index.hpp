@@ -1,10 +1,10 @@
 #error This file is for documentation only - DO NOT INCLUDE
 //! \mainpage SIMD-Aware Extended Precision Floating-Point
 //!
-//! **POLYFLOAT** is a C++20 library of floating-point expansions. A value is the unevaluated sum
-//! of two or three `float` or `double` of decreasing magnitude, which do not overlap. It carries
-//! two or three times the mantissa bits of its base type, within the exponent range of that type,
-//! as @ref implementation_precisions "Precision" details.
+//! **POLYFLOAT** is a C++20 library of floating-point expansions. An expansion is the unevaluated
+//! sum of two or three parts, or limbs, of a base type, `float` or `double`. It has two or
+//! three times the @ref implementation_precisions "mantissa bits" of its base type, within the same
+//! exponent range.
 //! About two hundred functions of [EVE](https://jfalcou.github.io/eve/) apply to these values,
 //! the arithmetic and the elementary functions, and every function accepts a scalar and a SIMD
 //! register alike.
@@ -15,8 +15,9 @@
 //!
 //! ## Precision
 //!
-//! A value of type plf::polyfloat keeps the parts of a computation that its base type rounds away.
-//! The functions take it under the names of their EVE counterparts, in namespace `plf`.
+//! A plf::polyfloat value keeps digits that its base type rounds away. plf::poly builds one from
+//! two or three numbers, and plf::from_string from a string. The functions have the names of their EVE
+//! counterparts, in namespace `plf`.
 //!
 //! @godbolt{doc/core/tut_polyfloat_basics.cpp}
 //!
@@ -50,20 +51,18 @@
 //!
 //! # Types
 //!
-//! **POLYFLOAT** defines two types over a base type `T`, `float` or `double`:
-//!
-//! - `plf::polyfloat<T, 2>`, of two parts,
-//! - `plf::polyfloat<T, 3>`, of three parts.
+//! A value of type `plf::polyfloat<T, N>` has `N` parts of the base type `T`. `N` is its limbs
+//! count, 2 or 3, and `T` is `float` or `double`.
 //!
 //! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T, N>>`. The type
-//! `plf::polyfloat<eve::wide<T>, N>` is not supported.
+//! `plf::polyfloat<eve::wide<T>, N>` does not compile.
 //!
 //! Three concepts classify the operands:
 //!
-//! - plf::concepts::polyfloat_like holds for `float`, `double`, their EVE registers, and the
-//!   polyfloat values, which the functions accept, except a few restricted to some limbs counts,
-//! - plf::concepts::polyfloat holds for the values of limbs counts 2 or more,
-//! - plf::concepts::real holds for `float`, `double`, and their registers, of limbs count 1.
+//! - plf::concepts::real holds for the integers, `float`, `double`, and the registers of `float`
+//!   and `double`.
+//! - plf::concepts::polyfloat holds for the polyfloat types and their registers.
+//! - plf::concepts::polyfloat_like holds for all of them.
 //!
 //! # References
 //!

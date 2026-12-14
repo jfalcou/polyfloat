@@ -5,9 +5,9 @@ int main()
 {
   // A real, values of two and three parts, and a register: the high part, then the array of the other parts.
   auto f = 1.0;
-  plf::polyfloat<double, 2> b(1.0, 0x1p-60);
-  plf::polyfloat<double, 3> c(1.0, 0x1p-60, 0x1p-120);
-  eve::wide<plf::polyfloat<double, 3>> wc(c);
+  auto b = plf::poly(1.0, 0x1p-60);
+  auto c = plf::poly(1.0, 0x1p-60, 0x1p-120);
+  auto wc = eve::wide(c);
 
   auto [hf, lf] = plf::limbs(f);
   std::cout << "f:  high part " << hf << ", number of other parts " << lf.size() << std::endl;

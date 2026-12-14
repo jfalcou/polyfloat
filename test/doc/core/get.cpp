@@ -4,7 +4,7 @@
 int main()
 {
   // The parts read, then a write that leaves the value unnormalized, and the value rebuilt by plf::poly.
-  plf::polyfloat<double, 3> c(1.0, 0x1p-60, 0x1p-120);
+  auto c = plf::poly(1.0, 0x1p-60, 0x1p-120);
   std::cout << std::hexfloat;
   std::cout << "c: " << get<0>(c) << ", " << get<1>(c) << ", " << get<2>(c) << std::endl;
 
@@ -12,7 +12,7 @@ int main()
   std::cout << "c: " << get<0>(c) << ", " << get<1>(c) << ", " << get<2>(c) << ", normalized " << plf::is_normalized(c)
             << std::endl;
 
-  c = plf::poly<double>(get<0>(c), get<1>(c), get<2>(c));
+  c = plf::poly(get<0>(c), get<1>(c), get<2>(c));
   std::cout << "c: " << get<0>(c) << ", " << get<1>(c) << ", " << get<2>(c) << ", normalized " << plf::is_normalized(c)
             << std::endl;
 }

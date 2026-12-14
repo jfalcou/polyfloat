@@ -7,14 +7,13 @@
 int main()
 {
   std::cout << std::setprecision(48);
-  using w_t = eve::wide<plf::polyfloat<double, 2>, 4>;
+  auto xd = plf::poly(eve::wide(-0.3, 0.5, 0.0, 2.0), 0.0);
+  auto b = plf::poly(eve::wide(-2.0, 10.5, -4.0, 0.1), 0.0);
 
-  w_t xd = {-0.3, 0.5, 0.0, 2.0};
-  w_t b = {-2, 10.5, -4, 0.1};
-
-  w_t x(0.2);
+  auto x = plf::poly(eve::wide<double, 4>(0.2), 0.0);
   kumi::tuple<float, float, float, float> v{1, -2, 3, -4};
-  kumi::tuple<w_t, w_t, w_t> wv{w_t{1.5, 1, 2, 3}, w_t{4, 5, 6, 7}, w_t{8, 9, 10, 11}};
+  auto wv = kumi::tuple{plf::poly(eve::wide(1.5, 1.0, 2.0, 3.0), 0.0), plf::poly(eve::wide(4.0, 5.0, 6.0, 7.0), 0.0),
+                        plf::poly(eve::wide(8.0, 9.0, 10.0, 11.0), 0.0)};
   auto t = kumi::tuple{1.5f, 4.0f, 8.0f};
 
   std::cout << "---- simd" << '\n'
@@ -33,20 +32,21 @@ int main()
             << "-> horner(xd, wv)                           = " << plf::horner(xd, eve::coefficients(wv)) << '\n'
             << "-> horner(1.0f, eve::coefficients(t))       = " << plf::horner(1.0f, eve::coefficients(t)) << '\n';
 
-  using d2_t = plf::polyfloat<double, 3>;
-  plf::polyfloat<float, 2> dx(1.0f, 1.0e-30f);
-  plf::polyfloat<float, 3> tx(1.0f, 1.0e-30f);
-  d2_t xs(2.0, 1.0e-30, 1.0e-54);
+  auto dx = plf::poly(1.0f, 1.0e-30f);
+  auto tx = plf::poly(1.0f, 1.0e-30f, 0.0f);
+  auto xs = plf::poly(2.0, 1.0e-30, 1.0e-54);
   std::cout << "---- scalar" << '\n'
             << "<- xs                          = " << xs << '\n'
             << "<- dx                          = " << dx << '\n'
             << "<- tx                          = " << tx << '\n'
-            << "-> horner(xs, 1.5, 2.0, 4.0)   = " << plf::horner(xs, d2_t(1.5, 1.0e-18, 1.0e-40), d2_t(2.0), 4.0)
-            << '\n'
             << "-> horner(xs, 1.5, 2.0, 4.0)   = "
-            << plf::horner[eve::kahan](xs, d2_t(1.5, 1.0e-18, 1.0e-40), d2_t(2.0), 4.0) << '\n'
+            << plf::horner(xs, plf::poly(1.5, 1.0e-18, 1.0e-40), plf::poly(2.0, 0.0, 0.0), 4.0) << '\n'
+            << "-> horner(xs, 1.5, 2.0, 4.0)   = "
+            << plf::horner[eve::kahan](xs, plf::poly(1.5, 1.0e-18, 1.0e-40), plf::poly(2.0, 0.0, 0.0), 4.0) << '\n'
             << "-> horner(xs, kumi::tuple{1.5, 2.0, 4.0}) = "
-            << plf::horner(xs, eve::coefficients(kumi::tuple{d2_t(1.5, 1.0e-18, 1.0e-40), d2_t(2.0), 4.0})) << '\n'
+            << plf::horner(
+                 xs, eve::coefficients(kumi::tuple{plf::poly(1.5, 1.0e-18, 1.0e-40), plf::poly(2.0, 0.0, 0.0), 4.0}))
+            << '\n'
             << "-> horner(dx, 1.0f, 2.0f, 3.0f)           = " << plf::horner(dx, 1.0f, 2.0f, 3.0f) << '\n'
             << "-> horner(tx, 1.0f, 2.0f, 3.0f)           = " << plf::horner(tx, 1.0f, 2.0f, 3.0f) << '\n';
 }

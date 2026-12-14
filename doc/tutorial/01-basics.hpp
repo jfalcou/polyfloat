@@ -3,25 +3,21 @@
 //!
 //! A floating-point expansion represents a real number as the unevaluated sum of floating-point
 //! numbers of decreasing magnitude, which do not overlap. These numbers are the parts of the
-//! expansion, or its limbs, and their number is its limbs count. **POLYFLOAT** represents an
-//! expansion of two parts by `plf::polyfloat<T, 2>`, and one of three parts by
-//! `plf::polyfloat<T, 3>`, with `T` either `float` or `double`. About two hundred functions apply
-//! to them, in namespace `plf`, under the names of their EVE counterparts: the
-//! @ref core "core functions", from the arithmetic to the predicates, and the
+//! expansion, or its limbs, and their number is its limbs count. In **POLYFLOAT**, an expansion of
+//! `N` parts is a `plf::polyfloat<T, N>`, where `N` is 2 or 3 and the base type `T` is `float` or
+//! `double`. About two hundred functions apply to expansions, in namespace `plf`, under the names of
+//! their EVE counterparts: the @ref core "core functions", from the arithmetic to the predicates,
+//! and the
 //! @ref math "elementary functions". The @ref constants "constants", plf::pi, plf::euler for
 //! \f$e\f$, or plf::sqrt_2, are given at the precision of each type. The special functions are not
 //! implemented yet.
 //!
 //! # Construction and printing
 //!
-//! A value is built by the constructor of plf::polyfloat from as many values as its limbs count at
-//! most, each converted to its base type and taken as a part, the missing parts zero. The function
-//! plf::poly builds a value from the sum of its arguments instead. The default constructor gives
-//! zero. A single value of the base type is the high part, the other parts zero. A single value of
-//! a wider type is split over the parts, exactly when it is the sum of as many normalized values of
-//! the base type, and rounded otherwise, as a `double` given to a polyfloat of `float`.
+//! plf::poly builds a value of two or three parts from the sum of as many numbers, as in
+//! `plf::poly(1.0, 1e-20)`.
 //!
-//! The function plf::from_string reads a decimal or hexadecimal number exactly,
+//! The function plf::from_string reads a decimal or hexadecimal number,
 //! `plf::from_string(eve::as<plf::polyfloat<double, 2>>(), "0.1")`, and returns a NaN when the
 //! string is malformed. Spaces before or after the number are not skipped, and make the string
 //! malformed. Under plf::pedantic, it returns instead a
@@ -63,7 +59,8 @@
 //!
 //! The function plf::poly returns a normalized expansion of the sum of its arguments, so the parts
 //! of its result differ from the arguments when these are not normalized. The constructors take
-//! their arguments as the parts, normalized or not, and plf::is_normalized tests the property:
+//! their arguments as the first parts, normalized or not, and set the others to zero.
+//! plf::is_normalized tests whether a value is normalized:
 //!
 //! @godbolt{doc/core/tut_polyfloat_normalization.cpp}
 //!

@@ -11,40 +11,36 @@
 int main()
 {
   using plf::pow1p;
-  using d1_t = double;
-  using d2_t = plf::polyfloat<double, 2>;
-  using d3_t = plf::polyfloat<double, 3>;
-  using f1_t = float;
-  using f2_t = plf::polyfloat<float, 2>;
-  using f3_t = plf::polyfloat<float, 3>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
-  f1_t yf(0.5f);
-  d1_t yd(0.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+  auto yf = 0.5f;
+  auto yd = 0.5;
+
+  auto yd2 = plf::poly(yd, 0.0);
+  auto xd2 = plf::poly(xd, 0.0);
+  auto yd3 = plf::poly(yd, 0.0, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto yf2 = plf::poly(yf, 0.0f);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto yf3 = plf::poly(yf, 0.0f, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
 
   std::cout << "yf " << yf << std::endl;
   std::cout << "yd " << yd << std::endl;
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "pow1p(d1_t(yd), d1_t(xd)) = " << pow1p(d1_t(yd), d1_t(xd)) << std::endl;
-  std::cout << "pow1p(d2_t(yd), d2_t(xd)) = " << pow1p(d2_t(yd), d2_t(xd)) << std::endl;
-  std::cout << "pow1p(d3_t(yd), d3_t(xd)) = " << pow1p(d3_t(yd), d3_t(xd)) << std::endl;
-  std::cout << "pow1p(f1_t(yf), f1_t(xf)) = " << pow1p(f1_t(yf), f1_t(xf)) << std::endl;
-  std::cout << "pow1p(f2_t(yf), f2_t(xf)) = " << pow1p(f2_t(yf), f2_t(xf)) << std::endl;
-  std::cout << "pow1p(f3_t(yf), f3_t(xf)) = " << pow1p(f3_t(yf), f3_t(xf)) << std::endl;
+  std::cout << "pow1p(yd, xd) = " << pow1p(yd, xd) << std::endl;
+  std::cout << "pow1p(yd2, xd2) = " << pow1p(yd2, xd2) << std::endl;
+  std::cout << "pow1p(yd3, xd3) = " << pow1p(yd3, xd3) << std::endl;
+  std::cout << "pow1p(yf, xf) = " << pow1p(yf, xf) << std::endl;
+  std::cout << "pow1p(yf2, xf2) = " << pow1p(yf2, xf2) << std::endl;
+  std::cout << "pow1p(yf3, xf3) = " << pow1p(yf3, xf3) << std::endl;
 
-  using wd1_t = eve::wide<d1_t, 4>;
-  using wd2_t = eve::wide<d2_t, 4>;
-  using wd3_t = eve::wide<d3_t, 4>;
-  using wf1_t = eve::wide<f1_t, 4>;
-  using wf2_t = eve::wide<f2_t, 4>;
-  using wf3_t = eve::wide<f3_t, 4>;
-
-  wf1_t wyf([](auto i, auto) { return -0.5f + i; });
-  wd1_t wyd([](auto i, auto) { return -0.5 + i; });
-  wf1_t wxf([](auto i, auto) { return 0.5f - i; });
-  wd1_t wxd([](auto i, auto) { return 0.5 - i; });
+  auto wyf = eve::wide<float, 4>([](auto i, auto) { return -0.5f + i; });
+  auto wyd = eve::wide<double, 4>([](auto i, auto) { return -0.5 + i; });
+  auto wxf = eve::wide<float, 4>([](auto i, auto) { return 0.5f - i; });
+  auto wxd = eve::wide<double, 4>([](auto i, auto) { return 0.5 - i; });
 
   std::cout << "wyf " << wyf << std::endl;
   std::cout << "wyd " << wyd << std::endl;
@@ -53,17 +49,19 @@ int main()
   std::cout << "pow1p(wyf, wxf) = " << pow1p(wyf, wxf) << std::endl;
   std::cout << "pow1p(wyd, wxd) = " << pow1p(wyd, wxd) << std::endl;
 
-  wf2_t wyf2([](auto i, auto) { return f1_t(0.5f - i); });
-  wd2_t wyd2([](auto i, auto) { return d1_t(0.5 - i); });
-  wf2_t wxf2([](auto i, auto) { return f1_t(-0.5f + i); });
-  wd2_t wxd2([](auto i, auto) { return d1_t(-0.5 + i); });
+  auto wyf2 = plf::poly(wyf, 0.0f);
+  auto wyd2 = plf::poly(wyd, 0.0);
+  auto wxf2 = plf::poly(wxf, 0.0f);
+  auto wxd2 = plf::poly(wxd, 0.0);
+  auto wyd3 = plf::poly(wyd, 0.0, 0.0);
+  auto wxd3 = plf::poly(wxd, 0.0, 0.0);
+  auto wyf3 = plf::poly(wyf, 0.0f, 0.0f);
+  auto wxf3 = plf::poly(wxf, 0.0f, 0.0f);
 
   std::cout << "wxf2 = " << wxf2 << std::endl;
   std::cout << "wxd2 = " << wxd2 << std::endl;
   std::cout << "pow1p(wyf2, wxf2) = " << pow1p(wyf2, wxf2) << std::endl;
   std::cout << "pow1p(wyd2, wxd2) = " << pow1p(wyd2, wxd2) << std::endl;
-  std::cout << "pow1p(wd3_t(yd), wd3_t(xd)) = " << pow1p(wd3_t(yd), wd3_t(wxd)) << std::endl;
-  std::cout << "pow1p(wf1_t(yf), wf1_t(xf)) = " << pow1p(wf1_t(yf), wf1_t(wxf)) << std::endl;
-  std::cout << "pow1p(wf2_t(yf), wf2_t(xf)) = " << pow1p(wf2_t(yf), wf2_t(wxf)) << std::endl;
-  std::cout << "pow1p(wf3_t(yf), wf3_t(xf)) = " << pow1p(wf3_t(yf), wf3_t(wxf)) << std::endl;
+  std::cout << "pow1p(wyd3, wxd3) = " << pow1p(wyd3, wxd3) << std::endl;
+  std::cout << "pow1p(wyf3, wxf3) = " << pow1p(wyf3, wxf3) << std::endl;
 };

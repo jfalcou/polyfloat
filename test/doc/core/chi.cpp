@@ -8,12 +8,11 @@ int main()
 {
   std::cout << std::setprecision(32);
   using plf::chi;
-  using dd = plf::polyfloat<double, 2>;
   eve::wide lo = {2.0, -4.0, -10.0, 0.0};
   eve::wide hi = {4.0, -1.0, 0.0, 5.0};
-  dd x(2.0, 2.0e-25);
-  auto belongs1 = [](auto v) { return v > dd(2.0, 2.0e-20); };
-  auto belongs2 = [](auto v) { return v > dd(2.0, 2.0e-30); };
+  auto x = plf::poly(2.0, 2.0e-25);
+  auto belongs1 = [](auto v) { return v > plf::poly(2.0, 2.0e-20); };
+  auto belongs2 = [](auto v) { return v > plf::poly(2.0, 2.0e-30); };
 
   std::cout << " <- x                       = " << x << '\n';
   std::cout << " <- lo                      = " << lo << '\n';

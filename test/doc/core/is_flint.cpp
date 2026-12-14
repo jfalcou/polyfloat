@@ -7,11 +7,11 @@ int main()
 {
   using plf::is_flint;
   auto f = 1000.0;
-  auto a = plf::polyfloat(13.0);
-  auto b = plf::poly<double>(13.0, 2.);
-  auto c = plf::poly<double>(100.0, 12.0, 1.0);
-  auto d = plf::poly<double>(100.0, 12.0, 1.0e-10);
-  auto e = plf::poly<double>(100.0, 12.3);
+  auto a = plf::poly(13.0, 0.0);
+  auto b = plf::poly(13.0, 2.);
+  auto c = plf::poly(100.0, 12.0, 1.0);
+  auto d = plf::poly(100.0, 12.0, 1.0e-10);
+  auto e = plf::poly(100.0, 12.3);
   std::cout << std::setprecision(48) << std::hexfloat;
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
@@ -26,10 +26,8 @@ int main()
   std::cout << "is_flint(d) " << is_flint(d) << std::endl;
   std::cout << "is_flint(e) " << is_flint(e) << std::endl;
 
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>, 2>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>, 2>;
-  pf2_t wb(b, e);
-  pf3_t wc(c, d);
+  auto wb = eve::wide(b, e);
+  auto wc = eve::wide(c, d);
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
   std::cout << "is_flint(wb) " << is_flint(wb) << std::endl;

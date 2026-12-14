@@ -51,8 +51,8 @@ namespace plf
 
   //====================================================================================================================
   //!   `plf::poly<T>(xs...)` computes the sum of its arguments, converted to `T`, as a normalized expansion whose
-  //!   limbs count is the number of arguments. For two values whose rounded sum is finite, the high part is the sum
-  //!   rounded to nearest and the low part its exact rest.
+  //!   limbs count is the number of arguments. For two values of magnitude less than plf::valmax of the base type
+  //!   whose rounded sum is finite, the high part is the sum rounded to nearest and the low part its exact rest.
   //!
   //!   Called without `T`, `plf::poly(xs...)` takes as base type the component type of
   //!   `plf::as_polyfloat_n_t<N, Ts...>`, where `N` is the number of arguments. A real given with a register is
