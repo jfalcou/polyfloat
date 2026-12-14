@@ -17,13 +17,8 @@ TTS_CASE_WITH(
   auto macos = [](auto a) { return mpfr::acos(a); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-<<<<<<< HEAD
-    pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(acos(pa), tts::mpfr_exec(macos, pa), 2 * tts::epsprec<pv_t>()) << "pa " << pa << "\n";
-=======
     pv_t pa(a0, a1);
     TTS_RELATIVE_EQUAL(acos(pa), tts::mpfr_exec(macos, pa), tts::epsprec<pv_t>()) << "pa " << pa << "\n";
->>>>>>> 2aa36292 (ULP_EQUAL use and refurbishing log)
     pv_t o(T(0.625), T(0));
     TTS_RELATIVE_EQUAL(acos(o), tts::mpfr_exec(macos, o), tts::epsprec<pv_t>());
     pv_t z(T(0), T(0));
@@ -36,7 +31,7 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa = plf::poly<T>(a0, a1, a2);
+    pv_t pa(a0, a1, a2);
     TTS_RELATIVE_EQUAL(acos(pa), tts::mpfr_exec(macos, pa), tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t o(T(0.625), T(0));
     TTS_RELATIVE_EQUAL(acos(o), tts::mpfr_exec(macos, o), tts::epsprec<pv_t>());

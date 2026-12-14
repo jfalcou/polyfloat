@@ -76,42 +76,30 @@ namespace plf::_
     auto [m_hi, k] = eve::frexp(hi(x));
 
     // Keep m centered around 1.0 so |ln(m)| <= 0.3466
-    if (m_hi < 0.70710678118654752440)
-    {
-      k -= 1;
-    }
+    using u_t = eve::underlying_type_t<T>;
+    k = plf::dec[m_hi < u_t(0.7071067811865475244)](k);
     //    std::cout << "k " << std::defaultfloat << k << std::endl;
     return kumi::make_tuple(plf::ldexp(x, -k), k);
   }
 
   template<typename T, eve::callable_options O> constexpr auto log_(POLYFLOAT_DELAY(), O const&, T x) noexcept
   {
+
     auto [m, k] = reduce_range(x);
     // Initial guess
-    T y(plf::log(hi(m)));
+    T y(eve::log(hi(m)));
     if constexpr (plf::limbs_v<T> == 2)
     {
-      // 1 Newton step: y = y + (m * exp(-y) - 1) -> 106 bits
+      // 1 Newton step: -> 106 bits
       y = y + (m * plf::exp[eve::pedantic](-y) - T(1.0));
     }
     else if constexpr (plf::limbs_v<T> == 3)
     {
-      // 1 Halley step (cubic convergence: bits)
-      // y = y + 2 * (m - exp(y)) / (m + exp(y))
+      // 1 Halley step -> 212 bits
       auto ey = plf::exp[eve::pedantic](y);
       y = y + 2 * ((m - ey) / (m + ey));
     }
-    auto r = plf::add[is_nez(k)](y, k * plf::log_2(as<T>()));
-    //    T r(eve::log[eve::pedantic](plf::hi(xx)));
-
-    //     auto ex = plf::exp[eve::pedantic](-r);
-    //     ex = if_else(eve::is_nan(ex), eve::zero, ex);
-    //     r -= plf::oneminus(xx * ex);
-    //     if constexpr (limbs_v<T> == 3)
-    //     {
-    //       r -= plf::oneminus(xx * plf::exp[pedantic](-r));
-    //       r -= plf::oneminus(xx * plf::exp[pedantic](-r));
-    //     }
+    auto r = plf::fma(k, plf::log_2(as<T>()), y); //plf::add[is_nez(k)](y, k * plf::log_2(as<T>()));
     r = if_else(is_ltz(x) || is_nan(x), eve::nan, r);
     r = if_else(is_infinite(x), plf::inf(as(x)), r);
     r = if_else(is_eqz(x), plf::minf(as(x)), r);

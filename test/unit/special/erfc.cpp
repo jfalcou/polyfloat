@@ -56,28 +56,28 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa = plf::poly<T>(a0, a1);
+    pv_t pa(a0, a1);
     for (T i = T(0); i < plf::_::crossover_erfc<pv_t>::x_mid(); i += 0.1)
     {
-      pa = plf::poly<T>(i, a1);
+      pa = pv_t(i, a1);
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_mid(); i < plf::_::crossover_erfc<pv_t>::x_asymp(); i += 0.1)
     {
-      pa = plf::poly<T>(i, a1);
+      pa = pv_t(i, a1);
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_asymp(); i < plf::_::crossover_erfc<pv_t>::x_max(); i += 0.1)
     {
-      pa = plf::poly<T>(i, a1);
+      pa = pv_t(i, a1);
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_max(); i < plf::_::crossover_erfc<pv_t>::x_max() + 10; i += 0.1)
     {
-      pa = plf::poly<T>(i, a1);
+      pa = pv_t(i, a1);
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
       TTS_RELATIVE_EQUAL(erfc[eve::pedantic](pa), tts::mpfr_exec(merfc, pa), 0.5 * tts::epsprec<pv_t>());
     }
@@ -96,82 +96,25 @@ TTS_CASE_WITH(
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-<<<<<<< HEAD
-    pv_t pa = plf::poly<T>(a0, a1, a2);
-=======
     pv_t pa(a0, a1, a2);
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> a23b3f83 (erfc)
-    for (T i = T(0); i < plf::_::crossover_erfc<pv_t>::x_mid(); i += 0.1)
-    {
-      pa = plf::poly<T>(i, a1, a2);
-=======
-<<<<<<< HEAD
     for (T i = T(0); i < plf::_::crossover_erfc<pv_t>::x_mid(); i += 0.1)
     {
       pa = pv_t(i, a1, a2);
-=======
-    for (T i = T(0); i < plf::_::crossover_erfc<pv_t>::x_mid(); i += 0.1)
-    {
-      pa = pv_t(i, a1, a2);
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
->>>>>>> 6d82c31f (erfc)
->>>>>>> e4f5d5bf (erfc)
-=======
-    for (T i = T(0); i < plf::_::crossover_erfc<pv_t>::x_mid(); i += 0.1)
-    {
-      pa = pv_t(i, a1, a2);
->>>>>>> bccacdc4 (erf erfc)
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 40000 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_mid(); i < plf::_::crossover_erfc<pv_t>::x_asymp(); i += 0.1)
     {
-<<<<<<< HEAD
-      pa = plf::poly<T>(i, a1, a2);
-=======
       pa = pv_t(i, a1, a2);
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
->>>>>>> 6d82c31f (erfc)
->>>>>>> e4f5d5bf (erfc)
-=======
->>>>>>> bccacdc4 (erf erfc)
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_asymp(); i < plf::_::crossover_erfc<pv_t>::x_max(); i += 0.1)
     {
-<<<<<<< HEAD
-      pa = plf::poly<T>(i, a1, a2);
-=======
       pa = pv_t(i, a1, a2);
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
->>>>>>> 6d82c31f (erfc)
->>>>>>> e4f5d5bf (erfc)
-=======
->>>>>>> bccacdc4 (erf erfc)
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
     }
     for (T i = plf::_::crossover_erfc<pv_t>::x_max(); i < plf::_::crossover_erfc<pv_t>::x_max() + 10; i += 0.1)
     {
-<<<<<<< HEAD
-      pa = plf::poly<T>(i, a1);
-=======
       pa = pv_t(i, a1);
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-      //std::cout << "pa " << pa << " -> " << erfc(pa) << std::endl;
->>>>>>> 6d82c31f (erfc)
->>>>>>> e4f5d5bf (erfc)
-=======
->>>>>>> bccacdc4 (erf erfc)
       TTS_RELATIVE_EQUAL(erfc(pa), tts::mpfr_exec(merfc, pa), 160 * tts::epsprec<pv_t>());
     }
 

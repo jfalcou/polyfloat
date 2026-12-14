@@ -72,14 +72,14 @@ namespace plf::_
 
   template<typename T, eve::callable_options O> constexpr auto exp_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
-    if constexpr (O::contains(eve::pedantic))
+    if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
     {
       return narrow(exp(enlarge(xx)));
     }
     else
     {
       using u_t = eve::underlying_type_t<T>;
-      if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 2))
+      if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 3))
       {
         auto negative = plf::is_ltz(xx);
         auto nan = plf::is_nan(xx);
@@ -90,15 +90,15 @@ namespace plf::_
           if constexpr (plf::limbs_v<T> == 3)
           {
             return kumi::make_tuple(
-              plf::_::from_triple<double>(0x1.62e42fefa39efp-1, 0x1.abc9e3b398000p-56, 0x0.0p+0),
-              plf::_::from_triple<double>(0x1.f97b57a079a19p-103, 0x0.0p+0, 0x0.0p+0),
-              plf::_::from_triple<double>(0x1.9ca62d8b62834p-158, 0x1.75b8baafa2be8p-212, -0x1.1e277e48514dap-266));
+              plf::triple_real_t<double>(0x1.62e42fefa39efp-1, 0x1.abc9e3b398000p-56, 0x0.0p+0),
+              plf::triple_real_t<double>(0x1.f97b57a079a19p-103, 0x0.0p+0, 0x0.0p+0),
+              plf::triple_real_t<double>(0x1.9ca62d8b62834p-158, 0x1.75b8baafa2be8p-212, -0x1.1e277e48514dap-266));
           }
           else if constexpr (plf::limbs_v<T> == 2)
           {
-            return kumi::make_tuple(plf::_::from_pair<double>(0x1.62e4300000000p-1, 0x0.0000000000000p+0),
-                                    plf::_::from_pair<double>(-0x1.05c610ca80000p-29, 0x0.0000000000000p+0),
-                                    plf::_::from_pair<double>(-0x1.b0e2633fe08p-67, 0x0p+0));
+            return kumi::make_tuple(plf::double_real_t<double>(0x1.62e4300000000p-1, 0x0.0000000000000p+0),
+                                    plf::double_real_t<double>(-0x1.05c610ca80000p-29, 0x0.0000000000000p+0),
+                                    plf::double_real_t<double>(-0x1.b0e2633fe08p-67, 0x0p+0));
           }
         };
         auto [c1, c2, c3] = coefs();
