@@ -2,57 +2,53 @@
 //! \mainpage SIMD-Aware Extended Precision Floating-Point
 //!
 //! **POLYFLOAT** is a C++20 library of floating-point expansions. An expansion is the unevaluated
-//! sum of two or three parts, or limbs, of a base type, `float` or `double`. It has two or
-//! three times the @ref implementation_precisions "mantissa bits" of its base type, within the same
-//! exponent range.
-//! About two hundred functions of [EVE](https://jfalcou.github.io/eve/) apply to these values,
-//! the arithmetic and the elementary functions, and every function accepts a scalar and a SIMD
-//! register alike.
+//! sum of two or three parts, or limbs, of one base type. The base type is `float` or `double`, and
+//! the expansion has two or three times its @ref implementation_precisions "mantissa bits", within
+//! the same exponent range.
+//! About two hundred arithmetic and elementary functions apply to expansions, and each one accepts
+//! a scalar or a SIMD register.
 //!
-//! @warning The library is a work in progress: the special functions are not implemented yet.
+//! @warning The library is a work in progress, and plf::erf and plf::erfc are the only special
+//! functions implemented so far.
 //!
 //! # Features
 //!
 //! ## Precision
 //!
-//! A plf::polyfloat value keeps digits that its base type rounds away. plf::poly builds one from
-//! two or three numbers, and plf::from_string from a string. The functions have the names of their EVE
+//! plf::poly builds a plf::polyfloat value from two or three numbers, and plf::from_string from a
+//! string. The functions have the names of their [EVE](https://jfalcou.github.io/eve/)
 //! counterparts, in namespace `plf`.
 //!
 //! @godbolt{doc/core/tut_polyfloat_basics.cpp}
 //!
-//! ## Mixed limb counts
+//! ## Mixed limbs count
 //!
-//! An operation accepts a `float` or a `double` and polyfloat values of different limbs counts over
-//! the same base type. The result has the largest limbs count of its operands, the missing parts
-//! being zero.
+//! An operation accepts polyfloat values of different limbs counts over one base type, and a scalar
+//! of that base type. The result has the largest limbs count of the operands, and the parts that an
+//! operand lacks are taken as zero.
 //!
 //! @godbolt{doc/core/tut_polyfloat_mixed.cpp}
 //!
 //! ## SIMD registers
 //!
-//! A function takes one value or an `eve::wide` of values under the same name.
+//! The same functions apply to an `eve::wide` of values.
 //!
 //! @godbolt{doc/core/tut_simd_wide_plf.cpp}
 //!
 //! ## Options
 //!
-//! An option is given between brackets, `plf::sqrt[plf::pedantic](x)`. The options of
-//! [EVE](https://jfalcou.github.io/eve/), such as eve::pedantic and eve::raw, keep their names in
-//! the namespace `plf` and the meaning the reference of EVE gives them. Most functions behave the
-//! same with eve::raw or eve::pedantic and without them, and the reference entry of a function
-//! describes an option only when it changes its result.
+//! An option is given between brackets, as in `plf::sqrt[plf::pedantic](x)`. The options of EVE,
+//! such as eve::pedantic and eve::raw, have the same names in namespace `plf`. Most functions give
+//! the same result with these two options and without them.
 //!
 //! ## Half-turns
 //!
-//! With the option `plf::radpi`, `plf::cos[plf::radpi](x)`, the functions on angles read and return
-//! an angle as a multiple of \f$\pi\f$ instead of radians. A small integer is exact in a polyfloat value, while \f$\pi\f$ is
-//! not.
+//! With the option `plf::radpi`, as in `plf::cos[plf::radpi](x)`, the functions on angles take and
+//! return multiples of \f$\pi\f$ instead of radians, so half a turn is the exact value 1.
 //!
 //! # Types
 //!
-//! A value of type `plf::polyfloat<T, N>` has `N` parts of the base type `T`. `N` is its limbs
-//! count, 2 or 3, and `T` is `float` or `double`.
+//! A value of type `plf::polyfloat<T, N>` has `N` parts of the base type `T`.
 //!
 //! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T, N>>`. The type
 //! `plf::polyfloat<eve::wide<T>, N>` does not compile.
@@ -66,10 +62,13 @@
 //!
 //! # References
 //!
-//! The representation and the algorithms come from the floating-point expansions of
-//! the @ref biblio "QD library" of Hida, Li, and Bailey, of Joldes, Marty, Muller, and Popescu,
-//! and of Zhang and Aiken, and the error-free transformations from the Handbook of Floating-Point
-//! Arithmetic and from Graillat and Muller.
+//! The representation and the algorithms come from these @ref biblio "works":
+//!
+//! - the QD library of Hida, Li, and Bailey,
+//! - the arithmetic of Joldes, Marty, Muller, and Popescu on expansions of any length,
+//! - the branch-free arithmetic of Zhang and Aiken,
+//! - the error-free transformations of the Handbook of Floating-Point Arithmetic,
+//! - the algorithms of Graillat and Muller for the correctly rounded sum of three numbers.
 //!
 //! # License
 //!

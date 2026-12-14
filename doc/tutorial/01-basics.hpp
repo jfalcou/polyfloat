@@ -9,8 +9,8 @@
 //! their EVE counterparts: the @ref core "core functions", from the arithmetic to the predicates,
 //! and the
 //! @ref math "elementary functions". The @ref constants "constants", plf::pi, plf::euler for
-//! \f$e\f$, or plf::sqrt_2, are given at the precision of each type. The special functions are not
-//! implemented yet.
+//! \f$e\f$, or plf::sqrt_2, are given at the precision of each type. plf::erf and plf::erfc are the
+//! only special functions.
 //!
 //! # Construction and printing
 //!
