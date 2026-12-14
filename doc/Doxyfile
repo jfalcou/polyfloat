@@ -8,7 +8,7 @@
 ## reason to restate.
 ##======================================================================================================================
 
-PROJECT_BRIEF          = "Flexible Multiprecision Types"
+PROJECT_BRIEF          = "Floats That Add Up"
 PROJECT_LOGO           = logo.svg
 LAYOUT_FILE            = layout.xml
 
