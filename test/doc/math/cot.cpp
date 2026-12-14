@@ -11,49 +11,41 @@
 int main()
 {
   using plf::cot;
-  using d1_t = double;
-  using d2_t = plf::polyfloat<double, 2>;
-  using d3_t = plf::polyfloat<double, 3>;
-  using f1_t = float;
-  using f2_t = plf::polyfloat<float, 2>;
-  using f3_t = plf::polyfloat<float, 3>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
 
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "cot(d1_t(xd)) = " << cot(d1_t(xd)) << std::endl;
-  std::cout << "cot(d2_t(xd)) = " << cot(d2_t(xd)) << std::endl;
-  std::cout << "cot(d3_t(xd)) = " << cot(d3_t(xd)) << std::endl;
-  std::cout << "cot(f1_t(xf)) = " << cot(f1_t(xf)) << std::endl;
-  std::cout << "cot(f2_t(xf)) = " << cot(f2_t(xf)) << std::endl;
-  std::cout << "cot(f3_t(xf)) = " << cot(f3_t(xf)) << std::endl;
+  std::cout << "cot(xd) = " << cot(xd) << std::endl;
+  std::cout << "cot(xd2) = " << cot(xd2) << std::endl;
+  std::cout << "cot(xd3) = " << cot(xd3) << std::endl;
+  std::cout << "cot(xf) = " << cot(xf) << std::endl;
+  std::cout << "cot(xf2) = " << cot(xf2) << std::endl;
+  std::cout << "cot(xf3) = " << cot(xf3) << std::endl;
 
-  using wd1_t = eve::wide<d1_t, 4>;
-  using wd2_t = eve::wide<d2_t, 4>;
-  using wd3_t = eve::wide<d3_t, 4>;
-  using wf1_t = eve::wide<f1_t, 4>;
-  using wf2_t = eve::wide<f2_t, 4>;
-  using wf3_t = eve::wide<f3_t, 4>;
-
-  wf1_t wxf([](auto i, auto) { return -0.5f + i; });
-  wd1_t wxd([](auto i, auto) { return -0.5 + i; });
+  auto wxf = eve::wide<float, 4>([](auto i, auto) { return -0.5f + i; });
+  auto wxd = eve::wide<double, 4>([](auto i, auto) { return -0.5 + i; });
 
   std::cout << "wxf " << wxf << std::endl;
   std::cout << "wxd " << wxd << std::endl;
   std::cout << "cot(wxf) = " << cot(wxf) << std::endl;
   std::cout << "cot(wxd) = " << cot(wxd) << std::endl;
 
-  wf2_t wxf2([](auto i, auto) { return f1_t(-0.5f + i); });
-  wd2_t wxd2([](auto i, auto) { return d1_t(-0.5 + i); });
+  auto wxf2 = plf::poly(wxf, 0.0f);
+  auto wxd2 = plf::poly(wxd, 0.0);
+  auto wxd3 = plf::poly(wxd, 0.0, 0.0);
+  auto wxf3 = plf::poly(wxf, 0.0f, 0.0f);
 
   std::cout << "wxf2 = " << wxf2 << std::endl;
   std::cout << "wxd2 = " << wxd2 << std::endl;
   std::cout << "cot(wxf2) = " << cot(wxf2) << std::endl;
   std::cout << "cot(wxd2) = " << cot(wxd2) << std::endl;
-  std::cout << "cot(wd3_t(xd)) = " << cot(wd3_t(wxd)) << std::endl;
-  std::cout << "cot(wf1_t(xf)) = " << cot(wf1_t(wxf)) << std::endl;
-  std::cout << "cot(wf2_t(xf)) = " << cot(wf2_t(wxf)) << std::endl;
-  std::cout << "cot(wf3_t(xf)) = " << cot(wf3_t(wxf)) << std::endl;
+  std::cout << "cot(wxd3) = " << cot(wxd3) << std::endl;
+  std::cout << "cot(wxf3) = " << cot(wxf3) << std::endl;
 };

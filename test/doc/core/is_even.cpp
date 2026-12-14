@@ -7,11 +7,11 @@ int main()
 {
   using plf::is_even;
   auto f = 1000.0;
-  auto a = plf::polyfloat(13.0);
-  auto b = plf::polyfloat(1.0e30, 2.0);
-  auto c = plf::poly<double>(1.0e30, 1.0e15, 1.0);
-  auto d = plf::poly<double>(100.0, 12.0, 1.0e-10);
-  auto e = plf::poly<double>(100.0, 12.0);
+  auto a = plf::poly(13.0, 0.0);
+  auto b = plf::poly(1.0e30, 2.0);
+  auto c = plf::poly(1.0e30, 1.0e15, 1.0);
+  auto d = plf::poly(100.0, 12.0, 1.0e-10);
+  auto e = plf::poly(100.0, 12.0);
   std::cout << std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
@@ -26,10 +26,8 @@ int main()
   std::cout << "is_even(d) " << is_even(d) << std::endl;
   std::cout << "is_even(e) " << is_even(e) << std::endl;
 
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>, 2>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>, 2>;
-  pf2_t wb(b, e);
-  pf3_t wc(c, d);
+  auto wb = eve::wide(b, e);
+  auto wc = eve::wide(c, d);
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
   std::cout << "is_even(wb) " << is_even(wb) << std::endl;

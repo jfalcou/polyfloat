@@ -11,22 +11,21 @@
 int main()
 {
   using plf::mul_pi;
-  using d1_t = double;
-  using d2_t = plf::polyfloat<double, 2>;
-  using d3_t = plf::polyfloat<double, 3>;
-  using f1_t = float;
-  using f2_t = plf::polyfloat<float, 2>;
-  using f3_t = plf::polyfloat<float, 3>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
+
   std::cout << std::hexfloat;
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "mul_pi(d1_t(xd)) = " << mul_pi(d1_t(xd)) << std::endl;
-  std::cout << "mul_pi(d2_t(xd)) = " << mul_pi(d2_t(xd)) << std::endl;
-  std::cout << "mul_pi(d3_t(xd)) = " << mul_pi(d3_t(xd)) << std::endl;
-  std::cout << "mul_pi(f1_t(xf)) = " << mul_pi(f1_t(xf)) << std::endl;
-  std::cout << "mul_pi(f2_t(xf)) = " << mul_pi(f2_t(xf)) << std::endl;
-  std::cout << "mul_pi(f3_t(xf)) = " << mul_pi(f3_t(xf)) << std::endl;
+  std::cout << "mul_pi(xd) = " << mul_pi(xd) << std::endl;
+  std::cout << "mul_pi(xd2) = " << mul_pi(xd2) << std::endl;
+  std::cout << "mul_pi(xd3) = " << mul_pi(xd3) << std::endl;
+  std::cout << "mul_pi(xf) = " << mul_pi(xf) << std::endl;
+  std::cout << "mul_pi(xf2) = " << mul_pi(xf2) << std::endl;
+  std::cout << "mul_pi(xf3) = " << mul_pi(xf3) << std::endl;
 };

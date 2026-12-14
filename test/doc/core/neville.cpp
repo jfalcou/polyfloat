@@ -7,12 +7,10 @@
 int main()
 {
   std::cout << std::setprecision(48);
-  using w_t = eve::wide<plf::polyfloat<double, 2>, 4>;
+  auto xd = plf::poly(eve::wide(-0.3, 0.5, 0.0, 2.0), 0.0);
+  auto b = plf::poly(eve::wide(-2.0, 10.5, -4.0, 0.1), 0.0);
 
-  w_t xd = {-0.3, 0.5, 0.0, 2.0};
-  w_t b = {-2, 10.5, -4, 0.1};
-
-  w_t x(0.2);
+  auto x = plf::poly(eve::wide<double, 4>(0.2), 0.0);
 
   std::cout << "---- simd" << '\n'
             << "<- xd                                  = " << xd << '\n'
@@ -21,8 +19,8 @@ int main()
             << "-> neville(0.5, 1, b, 3, -4)           = " << plf::neville(0.5, 1, b, 3, -4) << '\n'
             << "-> neville(x, 1, -2, 3, -4)            = " << plf::neville(x, 1.0, -2.0, 3.0, -4.0) << '\n';
 
-  plf::polyfloat<float, 2> dx(1.0f, 1.0e-10f);
-  plf::polyfloat<float, 3> tx(1.0f, 1.0e-10f);
+  auto dx = plf::poly(1.0f, 1.0e-10f);
+  auto tx = plf::poly(1.0f, 1.0e-10f, 0.0f);
   std::cout << "---- scalar" << '\n'
             << "<- dx                                  = " << dx << '\n'
             << "<- tx                                  = " << tx << '\n'

@@ -9,8 +9,8 @@ int main()
   std::cout << std::setprecision(48);
   using plf::rat;
   auto a = 1.23456;
-  auto b = plf::polyfloat(1.23456, 0.0);
-  auto c = plf::polyfloat(1.23456, 0.0, 0.0);
+  auto b = plf::poly(1.23456, 0.0);
+  auto c = plf::poly(1.23456, 0.0, 0.0);
   std::setprecision(48);
   std::cout << "a  " << a << std::endl;
   std::cout << "b  " << b << std::endl;
@@ -26,12 +26,10 @@ int main()
   //   std::cout << "rat(b) " << rat(b) << std::endl;
   //   std::cout << "rat(c) "<<  rat(c) << std::endl;
 
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>, 2>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>, 2>;
-  auto d = plf::poly<double>(70.0 / 3.0, 0.0);
+  auto d = plf::poly(70.0 / 3.0, 0.0);
 
-  pf2_t wb(b, d);
-  pf3_t wc(c);
+  auto wb = eve::wide(b, d);
+  auto wc = eve::wide(c, c);
   std::cout << "wb      " << wb << std::endl;
   std::cout << "wc      " << wc << std::endl;
   std::cout << "rat(wb) " << rat(wb) << std::endl;

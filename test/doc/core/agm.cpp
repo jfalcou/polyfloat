@@ -10,11 +10,9 @@ int main()
   std::cout << "1/agm(1, sqrt(2)) = 0.83462684167407318628142973279904680899399301349034700244982737010368199270952641"
             << std::endl;
   using plf::agm;
-  using plf2 = plf::polyfloat<double, 2>;
-  using plf3 = plf::polyfloat<double, 3>;
   {
-    plf2 o(1.0);
-    plf2 sqt2 = plf::sqrt_2(eve::as(o));
+    auto o = plf::poly(1.0, 0.0);
+    auto sqt2 = plf::sqrt_2(eve::as(o));
     std::cout << std::setprecision(32);
     std::cout << "o    " << o << std::endl;
     std::cout << "sqt2 " << sqt2 << std::endl;
@@ -22,8 +20,8 @@ int main()
     std::cout << "expected       0.83462684167407318628142973279905" << std::endl;
   }
   {
-    plf3 o(1.0);
-    plf3 sqt2 = plf::sqrt_2(eve::as(o));
+    auto o = plf::poly(1.0, 0.0, 0.0);
+    auto sqt2 = plf::sqrt_2(eve::as(o));
     std::cout << std::setprecision(48);
     std::cout << "o    " << o << std::endl;
     std::cout << "sqt2 " << sqt2 << std::endl;

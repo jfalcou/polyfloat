@@ -12,27 +12,25 @@ int main()
 {
   // The arc secant is defined for |x| at least 1.
   using plf::asec;
-  using d1_t = double;
-  using d2_t = plf::polyfloat<double, 2>;
-  using d3_t = plf::polyfloat<double, 3>;
-  using f1_t = float;
-  using f2_t = plf::polyfloat<float, 2>;
-  using f3_t = plf::polyfloat<float, 3>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
 
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "asec(d1_t(xd)) = " << asec(d1_t(xd)) << std::endl;
-  std::cout << "asec(d2_t(xd)) = " << asec(d2_t(xd)) << std::endl;
-  std::cout << "asec(d3_t(xd)) = " << asec(d3_t(xd)) << std::endl;
-  std::cout << "asec(f1_t(xf)) = " << asec(f1_t(xf)) << std::endl;
-  std::cout << "asec(f2_t(xf)) = " << asec(f2_t(xf)) << std::endl;
-  std::cout << "asec(f3_t(xf)) = " << asec(f3_t(xf)) << std::endl;
+  std::cout << "asec(xd) = " << asec(xd) << std::endl;
+  std::cout << "asec(xd2) = " << asec(xd2) << std::endl;
+  std::cout << "asec(xd3) = " << asec(xd3) << std::endl;
+  std::cout << "asec(xf) = " << asec(xf) << std::endl;
+  std::cout << "asec(xf2) = " << asec(xf2) << std::endl;
+  std::cout << "asec(xf3) = " << asec(xf3) << std::endl;
 
-  using wd2_t = eve::wide<d2_t, 4>;
-  wd2_t wxd2([](auto i, auto) { return d1_t(1.5 + i); });
+  auto wxd2 = plf::poly(eve::wide<double, 4>([](auto i, auto) { return 1.5 + i; }), 0.0);
   std::cout << "wxd2 = " << wxd2 << std::endl;
   std::cout << "asec(wxd2) = " << asec(wxd2) << std::endl;
 }

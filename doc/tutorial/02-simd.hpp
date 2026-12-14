@@ -33,13 +33,12 @@
 //! # Registers of polyfloat values
 //!
 //! `eve::wide<plf::polyfloat<double, 2>>` is a register of polyfloat values, with as many lanes as
-//! `eve::wide<double>`. It is built in the same way, and the functions apply to all its lanes, the
-//! source differing from the scalar case only by the type of the values:
+//! `eve::wide<double>`. plf::poly builds one from registers of `double`, or from a register and
+//! numbers:
 //!
 //! @godbolt{doc/core/tut_simd_wide_plf.cpp}
 //!
-//! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T,N>>`. The type
-//! `plf::polyfloat<eve::wide<T>,N>` is not supported.
+//! @warning The type `plf::polyfloat<eve::wide<double>, 2>` does not compile.
 //!
 //! # Generic code
 //!

@@ -7,9 +7,9 @@ int main()
 {
   std::cout << std::setprecision(48);
 
-  auto a = plf::polyfloat(1.0);
-  auto b = plf::polyfloat(1.0, 1.0e-300);
-  auto c = plf::poly<double>(1.0, 1.0e-10, 1.0e-300);
+  auto a = plf::poly(1.0, 0.0);
+  auto b = plf::poly(1.0, 1.0e-300);
+  auto c = plf::poly(1.0, 1.0e-10, 1.0e-300);
   std::cout << plf::limbs_v<decltype(a)> << std::endl;
   std::cout << plf::limbs_v<decltype(b)> << std::endl;
   std::cout << plf::limbs_v<decltype(c)> << std::endl;

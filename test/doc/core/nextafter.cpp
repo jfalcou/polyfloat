@@ -8,9 +8,9 @@ int main()
   // The second argument, of the same type, gives the direction.
   using plf::nextafter;
   auto f = 1.0;
-  auto a = plf::polyfloat(1.3);
-  auto b = plf::polyfloat(1.0, 1.0e-300);
-  auto c = plf::poly<double>(1.0, 1.0e-10, 1.0e-300);
+  auto a = plf::poly(1.3, 0.0);
+  auto b = plf::poly(1.0, 1.0e-300);
+  auto c = plf::poly(1.0, 1.0e-10, 1.0e-300);
   std::cout << std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
@@ -21,12 +21,11 @@ int main()
   std::cout << "nextafter(b, a) = " << nextafter(b, a) << std::endl;
   std::cout << "nextafter(c, -c) = " << nextafter(c, -c) << std::endl;
 
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>>;
-  pf2_t wb(b);
-  pf3_t wc(c);
+  auto wa = eve::wide(a);
+  auto wb = eve::wide(b);
+  auto wc = eve::wide(c);
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
-  std::cout << "nextafter(wb, pf2_t(a)) = " << nextafter(wb, pf2_t(a)) << std::endl;
+  std::cout << "nextafter(wb, wa) = " << nextafter(wb, wa) << std::endl;
   std::cout << "nextafter(wc, -wc) = " << nextafter(wc, -wc) << std::endl;
 }

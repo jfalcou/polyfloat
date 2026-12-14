@@ -14,8 +14,8 @@ int main()
   std::cout << "d3 + d3   = " << d3 + d3 << "\n";
   std::cout << "rec(d3)   = " << plf::rec(d3) << "\n";
 
-  auto a = plf::polyfloat<double, 3>(1.0e-20);
-  auto b = plf::poly<double>(d1, d1, d1);
+  auto a = plf::poly(1.0e-20, 0.0, 0.0);
+  auto b = plf::poly(d1, d1, d1);
 
   std::cout << "b         = " << b << "\n";
   std::cout << "a / b     = " << a / b << "\n";

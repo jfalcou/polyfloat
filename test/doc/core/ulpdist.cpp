@@ -10,30 +10,24 @@
 
 int main()
 {
-  // The machine ulpilon of each type.
-  using d1_t = double;
-  using d2_t = plf::polyfloat<double, 2>;
-  using d3_t = plf::polyfloat<double, 3>;
-  using f1_t = float;
-  using f2_t = plf::polyfloat<float, 2>;
-  using f3_t = plf::polyfloat<float, 3>;
+  // The distance from 1 to 1 + eps in ulps, for each type.
   using plf::ulpdist;
-  //  std::cout << std::hexfloat;
-  std::cout << "ulpdist(as<d1_t>(1), 1+plf::eps(eve::as<d1_t>())) = " << ulpdist(d1_t(1), 1 + plf::eps(eve::as<d1_t>()))
-            << std::endl;
-  std::cout << "ulpdist(as<d2_t>(1), 1+plf::eps(eve::as<d2_t>())) = " << ulpdist(d2_t(1), 1 + plf::eps(eve::as<d2_t>()))
-            << std::endl;
-  std::cout << "ulpdist(as<d3_t>(1), 1+plf::eps(eve::as<d3_t>())) = " << ulpdist(d3_t(1), 1 + plf::eps(eve::as<d3_t>()))
-            << std::endl;
-  std::cout << "ulpdist(as<f1_t>(1), 1+plf::eps(eve::as<f1_t>())) = " << ulpdist(f1_t(1), 1 + plf::eps(eve::as<f1_t>()))
-            << std::endl;
-  std::cout << "ulpdist(as<f2_t>(1), 1+plf::eps(eve::as<f2_t>())) = " << ulpdist(f2_t(1), 1 + plf::eps(eve::as<f2_t>()))
-            << std::endl;
-  std::cout << "ulpdist(as<f3_t>(1), 1+plf::eps(eve::as<f3_t>())) = " << ulpdist(f3_t(1), 1 + plf::eps(eve::as<f3_t>()))
-            << std::endl;
+  auto d1 = 1.0;
+  auto d2 = plf::poly(1.0, 0.0);
+  auto d3 = plf::poly(1.0, 0.0, 0.0);
+  auto f1 = 1.0f;
+  auto f2 = plf::poly(1.0f, 0.0f);
+  auto f3 = plf::poly(1.0f, 0.0f, 0.0f);
 
-  eve::wide<d2_t, 4> a(1, 2, 3, 4);
-  eve::wide<d2_t, 4> b(a + plf::eps(eve::as(a)));
+  std::cout << "ulpdist(d1, d1 + eps) = " << ulpdist(d1, d1 + plf::eps(eve::as(d1))) << std::endl;
+  std::cout << "ulpdist(d2, d2 + eps) = " << ulpdist(d2, d2 + plf::eps(eve::as(d2))) << std::endl;
+  std::cout << "ulpdist(d3, d3 + eps) = " << ulpdist(d3, d3 + plf::eps(eve::as(d3))) << std::endl;
+  std::cout << "ulpdist(f1, f1 + eps) = " << ulpdist(f1, f1 + plf::eps(eve::as(f1))) << std::endl;
+  std::cout << "ulpdist(f2, f2 + eps) = " << ulpdist(f2, f2 + plf::eps(eve::as(f2))) << std::endl;
+  std::cout << "ulpdist(f3, f3 + eps) = " << ulpdist(f3, f3 + plf::eps(eve::as(f3))) << std::endl;
+
+  auto a = plf::poly(eve::wide(1.0, 2.0, 3.0, 4.0), 0.0);
+  auto b = a + plf::eps(eve::as(a));
   std::cout << "ulpdist(a, b) = " << ulpdist(a, b) << std::endl;
 
   std::cout << "ulpdist(inf, inf) = " << ulpdist(plf::inf(eve::as(a)), plf::inf(eve::as(a))) << std::endl;
