@@ -15,7 +15,8 @@
 //! # Construction and printing
 //!
 //! plf::poly builds a value of two or three parts from the sum of as many numbers, as in
-//! `plf::poly(1.0, 1e-20)`.
+//! `plf::poly(1.0, 1e-20)`. The base type is `float` if one of the numbers is a `float` and none
+//! is a `double`, and `double` otherwise. `plf::poly<float>(x, y)` selects `float`.
 //!
 //! The function plf::from_string reads a decimal or hexadecimal number,
 //! `plf::from_string(eve::as<plf::polyfloat<double, 2>>(), "0.1")`, and returns a NaN when the
