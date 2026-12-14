@@ -96,11 +96,31 @@ namespace plf
     };
   }
 
-  //! @ingroup plf_from_string
-  //! @hideinitializer
+  //====================================================================================================================
+  //! @defgroup plf_separator plf::separator
+  //! @ingroup core
   //! @brief Option of plf::from_string that names the character allowed between two digits, `'` by default and
   //! `'\0'` for none.
+  //! @{
+  //!   @var separator
+  //!   @hideinitializer
+  //!
+  //!   The option takes a `char`, as in `plf::from_string[plf::separator = ' '](target, s)`.
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Example}
+  //!
+  //!   @godbolt{doc/core/from_string.cpp}
+  //====================================================================================================================
   inline constexpr auto separator = rbr::keyword<char>(_::separator_mode{});
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
 
   struct separator_option
   {

@@ -51,24 +51,38 @@ namespace plf::_
 namespace plf
 {
   //====================================================================================================================
-  //! @addtogroup traits
+  //! @defgroup plf_limbs_v plf::limbs_v
+  //! @ingroup traits
+  //! @brief Computes the limbs count of a type.
   //! @{
-  //====================================================================================================================
-
-  //====================================================================================================================
-  //! @brief Obtains the limbs count of a type, the number of its limbs.
+  //!   @var limbs_v
   //!
-  //! If `T` satisfies plf::concepts::polyfloat, evaluates to the number of limbs of a
-  //! poly-float. If `T` is another product type, evaluates to the largest limbs count of its elements.
+  //!   The limbs count is:
   //!
-  //! @tparam T Type to analyze.
+  //!   - `N` for `plf::polyfloat<U, N>` and its registers,
+  //!   - the largest limbs count of the elements for any other product type,
+  //!   - 1 for a real.
+  //!
+  //!   @tparam T Type to analyze.
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Example}
+  //!
+  //!   @godbolt{doc/types/limbs_v.cpp}
   //====================================================================================================================
-
 #if !defined(POLYFLOAT_DOXYGEN_INVOKED)
   template<typename T> inline constexpr unsigned int limbs_v = 1;
 #else
-  template<typename T> inline constexpr unsigned int limbs_v = *implementation - defined*;
+  template<typename T> inline constexpr unsigned int limbs_v = polyfloat_implementation_defined;
 #endif
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
 
   constexpr int max_limbs_v = 3;
 
@@ -103,11 +117,31 @@ namespace plf
   };
 
   //====================================================================================================================
-  //! @brief Compute the real type associated to a Poly-Float-like type
+  //! @defgroup plf_as_component_type_t plf::as_component_type_t
+  //! @ingroup traits
+  //! @brief Computes the base type of a polyfloat type.
+  //! @{
+  //!   @typedef as_component_type_t
   //!
-  //! @tparam T Type to convert to a real type.
+  //!   The result is `U` for `plf::polyfloat<U, N>`, `eve::wide<U, W>` for a register
+  //!   `eve::wide<plf::polyfloat<U, N>, W>`, and `T` for a real.
+  //!
+  //!   @tparam T Polyfloat or real type, or a register of it.
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Example}
+  //!
+  //!   @godbolt{doc/types/as_component_type_t.cpp}
   //====================================================================================================================
   template<typename T> using as_component_type_t = typename as_component_type<T>::type;
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
 
   template<unsigned int Dim, typename... Ts> struct as_polyfloat_n;
 
@@ -149,12 +183,37 @@ namespace plf
 #endif
 
   //====================================================================================================================
-  //! @brief Computes a Poly-Float type of a given limbs_v
+  //! @defgroup plf_as_polyfloat_n_t plf::as_polyfloat_n_t
+  //! @ingroup traits
+  //! @brief Computes the polyfloat type of a given limbs count from a series of types.
+  //! @{
+  //!   @typedef as_polyfloat_n_t
   //!
-  //! @tparam Dim limbs count of the Poly-Float to use.
-  //! @tparam Ts  Types used to compute the Poly-Float underlying type.
+  //!   The result is `plf::polyfloat<E, Dim>`, or a register of it if `Ts` contains a register. The base type `E` is:
+  //!
+  //!   - the base type of the polyfloat types and of the registers, if `Ts` contains any,
+  //!   - the type of the scalar reals otherwise.
+  //!
+  //!   `int` gives `float`, and a 64-bit integer gives `double`. The scalar reals of `Ts` must be of one
+  //!   type, so `int` with `float` does not compile.
+  //!
+  //!   @tparam Dim Limbs count of the result, 2 or 3.
+  //!   @tparam Ts  Types from which the result is computed, none of them a reference.
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Example}
+  //!
+  //!   @godbolt{doc/types/as_polyfloat_n_t.cpp}
   //====================================================================================================================
   template<unsigned int Dim, typename... Ts> using as_polyfloat_n_t = typename as_polyfloat_n<Dim, Ts...>::type;
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
 
   template<typename... Ts>
   requires(requires(Ts... ts) { typename as_polyfloat_n<std::max({limbs_v<Ts>...}), Ts...>::type; })
@@ -171,11 +230,31 @@ namespace plf
   }
 
   //====================================================================================================================
-  //! @brief Computes the best fitting Poly-Float type from a series of types.
+  //! @defgroup plf_as_polyfloat_t plf::as_polyfloat_t
+  //! @ingroup traits
+  //! @brief Computes the common type of a series of real and polyfloat types.
+  //! @{
+  //!   @typedef as_polyfloat_t
   //!
-  //! @tparam Ts  Types used to compute the Poly-Float underlying type.
+  //!   The result is `plf::as_polyfloat_n_t<N, Ts...>`, where `N` is the largest plf::limbs_v of `Ts`, or the
+  //!   common real type of `Ts` if `N` is 1.
+  //!
+  //!   @tparam Ts Types from which the result is computed, none of them a reference.
+  //!
+  //!   @groupheader{Header file}
+  //!
+  //!   @code
+  //!   #include <polyfloat/polyfloat.hpp>
+  //!   @endcode
+  //!
+  //!   @groupheader{Example}
+  //!
+  //!   @godbolt{doc/types/as_polyfloat_t.cpp}
   //====================================================================================================================
   template<typename... Ts> using as_polyfloat_t = typename as_polyfloat<Ts...>::type;
+  //====================================================================================================================
+  //! @}
+  //====================================================================================================================
 
   template<auto Callable, typename... Ts>
   using expected_result_t =
@@ -185,6 +264,7 @@ namespace plf
 
   //====================================================================================================================
   //! @struct as_component
+  //! @ingroup traits
   //! @brief Lightweight type-wrapper of real value type
   //!
   //! Wraps the real type associated to `T` into a constexpr, trivially constructible empty class to optimize passing
@@ -197,9 +277,6 @@ namespace plf
     constexpr as_component() noexcept {}
     explicit constexpr as_component(T const&) noexcept {}
   };
-  //====================================================================================================================
-  //!  @}
-  //====================================================================================================================
 
   //====================================================================================================================
   //! @brief Compute the polyfloat_like type associated to a Poly-Float-like family of types
@@ -228,11 +305,4 @@ namespace plf
   {
   };
   template<typename... Ts> using as_polyfloat_like_t = typename as_polyfloat_like<Ts...>::type;
-
-  //====================================================================================================================
-  //! @brief Compute the polyfloat_like value with one limb less
-  //!
-  //! @param x  polyfloat value to be narrowed.
-  //====================================================================================================================
-
 }

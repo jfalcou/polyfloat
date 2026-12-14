@@ -27,10 +27,11 @@ namespace plf
   };
 
   //================================================================================================
-  //! @addtogroup core_internal
+  //! @defgroup plf_exponent plf::exponent
+  //! @ingroup core
+  //! @brief Computes the unbiased IEEE exponent of the high part of a value.
   //! @{
   //!   @var exponent
-  //!   @brief `elementwise_callable` object computing the integral IEEE exponent of the floating value.
   //!
   //!   @groupheader{Header file}
   //!
@@ -44,29 +45,30 @@ namespace plf
   //!   namespace plf
   //!   {
   //!      // Regular overload
-  //!      constexpr auto exponent(eve::floating_value auto x)       noexcept; // 1
+  //!      template<concepts::polyfloat_like T> auto exponent(T x) noexcept;
   //!
   //!      // Semantic options
-  //!      constexpr auto exponent[raw](eve::floating_value auto x)  noexcept; // 2
+  //!      template<concepts::polyfloat_like T> auto exponent[raw](T x) noexcept;
   //!   }
   //!   @endcode
   //!
   //!   **Parameters**
   //!
-  //!     * `x` :  [argument](@ref eve::floating_value).
+  //!     * `x`: polyfloat, `float`, or `double` value, or a register of them.
   //!
-  //!    **Return value**
+  //!   **Return value**
   //!
-  //!      1. The value of the IEEE exponent is returned. In particular:
-  //!        *  `inf`,  `minf` and `nan` return `maxexponent` plus 1
-  //!        *  zero returns zero
-  //!      2 identical except that results for zero, nan and infinite  inputs are unspecified
+  //!     The exponent of the largest power of two that does not exceed the magnitude of the high part, as a signed
+  //!     integer. The special cases are:
   //!
-  //! @note  The exponent \f$e\f$ and mantissa \f$m\f$ of a floating point entry \f$x\f$ are related by
-  //!       \f$x =  m\times 2^e\f$, with  \f$|m| \in \{0\} \cup [1, 2[\f$.
+  //!     - If the high part is zero, the result is 0.
+  //!     - If the high part is an infinity or a NaN, the result is plf::maxexponentp1.
+  //!     - With the option [raw](@ref eve::raw), the results for these inputs are unspecified.
   //!
   //!  @groupheader{Example}
   //!  @godbolt{doc/core/exponent.cpp}
+  //!
+  //!  @see plf::mantissa, plf::ldexp
   //================================================================================================
   inline constexpr auto exponent = eve::functor<exponent_t>;
   //================================================================================================
