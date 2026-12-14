@@ -14,8 +14,7 @@
 
 //======================================================================================================================
 //! @defgroup traits Traits
-//! @brief Type functions computing the polyfloat type, the limbs count, and the base type of an expression, and the
-//! bases of the callable objects.
+//! @brief Traits of the polyfloat types, and base classes of the callable objects.
 //======================================================================================================================
 
 #include <polyfloat/types/polyfloat.hpp>

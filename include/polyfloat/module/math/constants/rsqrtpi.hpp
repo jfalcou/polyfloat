@@ -48,29 +48,30 @@ namespace plf
     EVE_CALLABLE_OBJECT(rsqrtpi_t, rsqrtpi_);
   };
   //======================================================================================================================
-  //! @addtogroup constants
+  //! @defgroup plf_rsqrtpi plf::rsqrtpi
+  //! @ingroup constants
+  //! @brief return \f$1/\sqrt\pi\f$.
   //! @{
   //!   @var rsqrtpi
-  //!   @brief return the rsqrtpi value.
   //!
   //!   @groupheader{Header file}
   //!
   //!   @code
-  //!   #include <polyfloat/core.hpp>
+  //!   #include <polyfloat/polyfloat.hpp>
   //!   @endcode
   //!
   //!   @groupheader{Callable Signatures}
   //!
   //!   @code
-  //!   namespace polyfloat
+  //!   namespace plf
   //!   {
-  //!      template<polyfloat::concepts::polyfloat_like T> constexpr auto rsqrtpi(T z) noexcept;
+  //!      template<concepts::polyfloat_like T> constexpr auto rsqrtpi(eve::as<T> z) noexcept;
   //!   }
   //!   @endcode
   //!
   //!   **Parameters**
   //!
-  //!     * `z`: Value to process.
+  //!     * `z`: [Type wrapper](@ref eve::as) of the type of the constant.
   //!
   //!   **Return value**
   //!
@@ -78,7 +79,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt_todo{doc/rsqrtpi.cpp}
+  //!  @godbolt{doc/math/rsqrtpi.cpp}
   //======================================================================================================================
 
   inline constexpr auto rsqrtpi = eve::functor<rsqrtpi_t>;
