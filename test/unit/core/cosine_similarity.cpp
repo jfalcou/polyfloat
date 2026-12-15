@@ -23,16 +23,16 @@ TTS_CASE_WITH("Check cosine_similarity two params",
   auto mcosine_similarity = [](auto a, auto b) { return a * b / mpfr::abs(a * b); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly(a0, a1);
+    pv_t pb = plf::poly(a3, a4);
     TTS_ULP_EQUAL(cosine_similarity(pa, pb), tts::mpfr_exec(mcosine_similarity, pa, pb), 0.5);
     TTS_ULP_EQUAL(cosine_similarity(a0, pa), cosine_similarity(pv_t(a0), pa), 0.5);
     TTS_ULP_EQUAL(cosine_similarity(pa, a0), cosine_similarity(pa, pv_t(a0)), 0.5);
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly(a0, a1, a2);
+    pv_t pb = plf::poly(a3, a4, a5);
     TTS_ULP_EQUAL(cosine_similarity(pa, pb), tts::mpfr_exec(mcosine_similarity, pa, pb), 0.5);
     TTS_ULP_EQUAL(cosine_similarity(a0, pa), cosine_similarity(pv_t(a0), pa), 0.5);
     TTS_ULP_EQUAL(cosine_similarity(pa, a0), cosine_similarity(pa, pv_t(a0)), 0.5);
@@ -73,20 +73,20 @@ TTS_CASE_WITH("Check cosine_similarity three params",
   using plf::cosine_similarity;
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
-    pv_t pd(a9, a10);
+    pv_t pa = plf::poly(a0, a1);
+    pv_t pb = plf::poly(a3, a4);
+    pv_t pc = plf::poly(a6, a7);
+    pv_t pd = plf::poly(a9, a10);
     TTS_ULP_EQUAL(cosine_similarity(pa, pb, pc, pd), tts::mpfr_exec(mcosine_similarity, pa, pb, pc, pd), 2.5);
     TTS_ULP_EQUAL(cosine_similarity[eve::kahan](pa, pb, pc, pd), tts::mpfr_exec(mcosine_similarity, pa, pb, pc, pd),
                   2.5);
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
-    pv_t pd(a9, a10, a11);
+    pv_t pa = plf::poly(a0, a1, a2);
+    pv_t pb = plf::poly(a3, a4, a5);
+    pv_t pc = plf::poly(a6, a7, a8);
+    pv_t pd = plf::poly(a9, a10, a11);
     TTS_ULP_EQUAL(cosine_similarity(pa, pb, pc, pd), tts::mpfr_exec(mcosine_similarity, pa, pb, pc, pd), 0.5);
     TTS_ULP_EQUAL(cosine_similarity[eve::kahan](pa, pb, pc, pd), tts::mpfr_exec(mcosine_similarity, pa, pb, pc, pd),
                   0.5);

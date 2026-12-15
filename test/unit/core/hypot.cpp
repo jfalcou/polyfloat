@@ -22,10 +22,10 @@ TTS_CASE_WITH("Check hypot two params",
   using plf::hypot;
   auto mhypot = [](auto a, auto b) { return sqrt(a * a + b * b); };
   {
-    std::cout << plf::showparts << std::endl;
+    std::cout << plf::showlimbs << std::endl;
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
+    pv_t pa = plf::poly(a0, a1);
+    pv_t pb = plf::poly(a3, a4);
     std::cout << (hypot[eve::raw](pa, pb) - tts::mpfr_exec(mhypot, pa, pb)) << std::endl;
     TTS_ULP_EQUAL(hypot[eve::raw](pa, pb), tts::mpfr_exec(mhypot, pa, pb), 0.5);
     TTS_ULP_EQUAL(hypot(pa, pb), tts::mpfr_exec(mhypot, pa, pb), 0.5);
@@ -38,8 +38,8 @@ TTS_CASE_WITH("Check hypot two params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
+    pv_t pa = plf::poly(a0, a1, a2);
+    pv_t pb = plf::poly(a3, a4, a5);
     TTS_ULP_EQUAL(hypot(pa, pb), tts::mpfr_exec(mhypot, pa, pb), 0.5);
     TTS_ULP_EQUAL(hypot(a0, pa), hypot(pv_t(a0), pa), 0.5);
     TTS_ULP_EQUAL(hypot(pa, a0), hypot(pa, pv_t(a0)), 0.5);
@@ -68,9 +68,9 @@ TTS_CASE_WITH("Check hypot three params",
   auto mhypot = [](auto a, auto b, auto c) { return sqrt(a * a + b * b + c * c); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    pv_t pa(a0, a1);
-    pv_t pb(a3, a4);
-    pv_t pc(a6, a7);
+    pv_t pa = plf::poly(a0, a1);
+    pv_t pb = plf::poly(a3, a4);
+    pv_t pc = plf::poly(a6, a7);
     TTS_ULP_EQUAL(hypot(pa, pb, pc), tts::mpfr_exec(mhypot, pa, pb, pc), 0.5);
     TTS_ULP_EQUAL(hypot(a0, pa, pc), hypot(pv_t(a0), pa, pc), 0.5);
     TTS_ULP_EQUAL(hypot(pa, a0, pc), hypot(pa, pv_t(a0), pc), 0.5);
@@ -80,9 +80,9 @@ TTS_CASE_WITH("Check hypot three params",
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
-    pv_t pa(a0, a1, a2);
-    pv_t pb(a3, a4, a5);
-    pv_t pc(a6, a7, a8);
+    pv_t pa = plf::poly(a0, a1, a2);
+    pv_t pb = plf::poly(a3, a4, a5);
+    pv_t pc = plf::poly(a6, a7, a8);
     TTS_ULP_EQUAL(hypot(pa, pb, pc), tts::mpfr_exec(mhypot, pa, pb, pc), 0.5);
     TTS_ULP_EQUAL(hypot(a0, pa, pc), hypot(pv_t(a0), pa, pc), 0.5);
     TTS_ULP_EQUAL(hypot(pa, a0, pc), hypot(pa, pv_t(a0), pc), 0.5);

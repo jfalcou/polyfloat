@@ -23,20 +23,24 @@ TTS_CASE_WITH("Check rsqrt",
       using pv_t = plf::polyfloat<T, 2>;
       pv_t pa = plf::poly<T>(a0, a1);
       TTS_ABSOLUTE_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), tts::epsprec<decltype(pa)>());
-      for (T i = 0; i < 100; i += 1.0)
+      for (T i = 1; i < 100; i += 1.0)
       {
         pv_t pa(i);
         TTS_ULP_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), 1.0);
+        pv_t pb(1 / i);
+        TTS_ULP_EQUAL(rsqrt(pb), tts::mpfr_exec(mrsqrt, pb), 1.0);
       }
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
       pv_t pa = plf::poly<T>(a0, a1, a2);
       TTS_ABSOLUTE_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), tts::epsprec<decltype(pa)>());
-      for (T i = 0; i < 100; i += 1.0)
+      for (T i = 1; i < 100; i += 1.0)
       {
         pv_t pa(i);
         TTS_ULP_EQUAL(rsqrt(pa), tts::mpfr_exec(mrsqrt, pa), 1.0);
+        pv_t pb(1 / i);
+        TTS_ULP_EQUAL(rsqrt(pb), tts::mpfr_exec(mrsqrt, pb), 1.0);
       }
     }
   }
