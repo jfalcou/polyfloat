@@ -93,9 +93,12 @@ namespace plf::_
     static constexpr bool const is_float = sizeof(u_t) == 4;
     static int constexpr taylor_n() noexcept
     {
-      return (lnb == 1 ? (is_float ? 18 : 25) : (lnb == 2 ? (is_float ? 26 : 62) : (is_float ? 50 : 120)));
+      return (lnb == 1 ? (is_float ? 18 : 25) : (lnb == 2 ? (is_float ? 26 : 82) : (is_float ? 50 : 120)));
     };
-    static u_t constexpr x_mid() noexcept { return (is_float ? 1.2f : 1.4); };
+    static u_t constexpr x_mid() noexcept
+    {
+      return (lnb == 1 ? (is_float ? 1.2f : 1.4) : (lnb == 2 ? (is_float ? 2.1f : 3.6) : (is_float ? 1.2f : 1.4)));
+    };
     static int constexpr forwardrec_n() noexcept
     {
       return (lnb == 1 ? (is_float ? 16 : 32) : (lnb == 2 ? (is_float ? 28 : 62) : (is_float ? 42 : 95)));
@@ -127,7 +130,7 @@ namespace plf::_
       auto dx = x - xh;
       auto xh2 = plf::sqr(xh);
       auto rem = dx * (x + xh);
-      return plf::exp(xh2) * plf::exp(rem);
+      return plf::exp[eve::pedantic](xh2) * plf::exp[eve::pedantic](rem);
     };
 
     auto br_taylor = [inv_sqrt_pi, exp_x2](auto x) {

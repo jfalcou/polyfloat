@@ -8,7 +8,8 @@
 #include "test.hpp"
 #include <polyfloat/polyfloat.hpp>
 
-TTS_CASE_WITH("Check exp ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
+TTS_CASE_WITH(
+  "Check exp ", plf::scalar_real_types, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
   using mpfr::mpreal;
@@ -17,17 +18,31 @@ TTS_CASE_WITH("Check exp ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa(a0, a1);
-    TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 128 * tts::epsprec<pv_t>());
+    TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64 * tts::epsprec<pv_t>());
     TTS_ULP_EQUAL(exp[eve::pedantic][eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5);
-    for (double i = 0; i < 700.0; i += 1.0)
+    auto ma = eve::maxlog(eve::as<T>());
+    auto mi = eve::minlog(eve::as<T>());
+    for (T i = mi; i < ma; i += 1.0)
     {
+      std::cout << " ========================== " << i << "\n";
       get<0>(pa) = i;
-      //       std::cout << "pa " << pa << " exp(pa) " << exp(pa) << " ==  " << tts::mpfr_exec(mexp, pa) << std::endl;
-      //       std::cout << "diff " << plf::hi(exp(pa) - tts::mpfr_exec(mexp, pa)) << std::endl << std::endl;
-      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 54.0);
+      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64.0);
+      TTS_ULP_EQUAL(exp[eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5);
+      //        get<0>(pa) = -i;
+      // //      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64.0);
+      //       TTS_ULP_EQUAL(exp[eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5);
+      //       TTS_RELATIVE_EQUAL(exp[eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5*tts::epsprec<T>());
+      //       if (i == 68.0f)
+      //       {
+      //         std::cout << i << "\n";
+      //         std::cout << plf::ulpdist(exp(pa), tts::mpfr_exec(mexp, pa)) << std::endl;
+      //         std::cout <<   std::hexfloat << plf::showlimbs <<          exp(pa)                            << std::endl;
+      //         std::cout <<              tts::mpfr_exec(mexp, pa)            << std::endl;
+      //         exit(1);
+      //       }
     }
     pv_t o(T(1), T(0));
-    TTS_RELATIVE_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 64 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 1.0);
     TTS_ULP_EQUAL(exp[eve::pedantic](o), tts::mpfr_exec(mexp, o), 0.5);
     pv_t z(T(0), T(0));
     auto ez = plf::exp(z);
@@ -42,34 +57,27 @@ TTS_CASE_WITH("Check exp ", double, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1
     TTS_EQUAL(exp(minf), z);
     pv_t maxlogp1(plf::maxlog(eve::as<pv_t>()) + 1);
     TTS_EQUAL(exp(maxlogp1), inf);
-
-    //     pv_t c1 = plf::_::from_pair<double>(0x1.62e4300000000p-1, 0x0.0000000000000p+0);
-    //     pv_t c2 = plf::_::from_pair<double>(-0x1.05c610ca80000p-29, 0x0.0000000000000p+0);
-    //     pv_t c3 = plf::_::from_pair<double>(-0x1.b0e2633fe08p-67, 0.0);
-    //     auto mlog = [](auto a) { return mpfr::log(a); };
-    //     TTS_ULP_EQUAL(c1 + c2 + c3, tts::mpfr_exec(mlog, pv_t(2)), 0.5);
-    //     std::cout << plf::showparts << c1 + c2 + c3 - tts::mpfr_exec(mlog, pv_t(2)) << std::endl;
-    //     std::cout << plf::showparts << std::hexfloat << tts::mpfr_exec(mlog, pv_t(2)) - c1 - c2 << std::endl;
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa(a0, a1, a2);
     TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 1.0);
     //    std::cout << plf::showlimbs << std::endl;
+    auto ma = eve::maxlog(eve::as<T>());
+    auto mi = eve::minlog(eve::as<T>());
 
-    for (double i = 0; i < 700.0; i += 1.0)
+    for (T i = mi; i < ma; i += 1.0)
     {
       get<0>(pa) = i;
-      //       std::cout << "pa " << pa << " exp(pa) " << exp(pa) << " ==  " << tts::mpfr_exec(mexp, pa) << std::endl;
-      //       std::cout << "diff " << plf::hi(exp(pa) - tts::mpfr_exec(mexp, pa)) << std::endl<< std::endl;
-      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64.0);
+      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 10.0);
+      //       get<0>(pa) = -i;
+      //       TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 10.0);
+      TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 10.0 * tts::epsprec<T>());
     }
     pv_t o(T(1), T(0), T(0));
-    //    TTS_RELATIVE_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 3 * tts::epsprec<pv_t>());
-    //    std::cout << exp(o) << " ==  " << tts::mpfr_exec(mexp, o) << std::endl;
     TTS_ULP_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 1.0);
     pv_t z(T(0), T(0), T(0));
-    TTS_RELATIVE_EQUAL(exp(z), o, tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp(z), o, 1.0);
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_EQUAL(exp(inf), inf);
     pv_t nan(plf::nan(eve::as<pv_t>()));
