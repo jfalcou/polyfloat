@@ -131,7 +131,6 @@ namespace plf::_
       auto const epsi = plf::eps(eve::as(x)) * 100;
 
       auto br_taylor = [inv_sqrt_pi](auto x) {
-        //std::cout << "taylor" << std::endl;
         T x2 = plf::sqr(x);
         T term = x;
         T sum = x;
@@ -145,7 +144,6 @@ namespace plf::_
       };
 
       auto br_forwardrec = [inv_sqrt_pi](auto x) {
-        //std::cout << "forwardrec" << std::endl;
         // Forward recurrence for x + (1/2)/(x + 1/(x + (3/2)/(x + ...)))
         T A_prev = T(1), A_curr = x;
         T B_prev = T(0), B_curr = T(1);
@@ -165,7 +163,6 @@ namespace plf::_
       };
 
       auto br_asymp = [inv_sqrt_pi](auto x) {
-        //std::cout << "asymp" << std::endl;
         T inv_x = plf::rec[eve::pedantic](x);
         T neg_t = u_t(-0.5) * plf::sqr(inv_x);
         T term = T(1);
@@ -178,26 +175,19 @@ namespace plf::_
         return (exp(-plf::sqr(x)) * inv_sqrt_pi * inv_x) * sum;
       };
 
-      auto br_z_cutoff = [](auto x) {
-        //std::cout << "cutoff" << std::endl;
-        return T(0);
-      };
+      auto br_z_cutoff = [](auto x) { return T(0); };
 
       if (eve::any(notdone))
       {
         notdone = plf::next_interval(br_z_cutoff, notdone, x >= crossover_erfc<T>::x_max(), r, x);
-        //      //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_max() << std::endl;
         if (eve::any(notdone))
         {
           notdone = plf::next_interval(br_asymp, notdone, x >= crossover_erfc<T>::x_asymp(), r, x);
-          //        //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_asymp() << std::endl;
           if (eve::any(notdone))
           {
             notdone = plf::next_interval(br_forwardrec, notdone, x >= crossover_erfc<T>::x_mid(), r, x);
-            //          //std::cout << notdone <<  " -> " <<  x << " >= " << crossover_erfc<T>::x_mid() << std::endl;
             if (eve::any(notdone))
             {
-              //            //std::cout << notdone <<  std::endl;
               plf::last_interval(br_taylor, notdone, r, x);
             }
           }

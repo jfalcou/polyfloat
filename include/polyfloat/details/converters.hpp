@@ -53,12 +53,9 @@ namespace plf::_
     auto f1 = eve::convert(u, eve::as<float>());
     auto v = u - eve::convert(f1, eve::as<double>());
     auto f2 = eve::convert(v + e, eve::as<float>());
-    //     std::cout << std::endl << "a " << a << std::endl;
     auto r = plf::poly(f0, f1, f2);
-    //    std::cout << "r " << r << std::endl;
     r = if_else(is_pinf(a), plf::inf(eve::as(r)),
                 if_else(is_minf(a), plf::minf(eve::as(r)), if_else(is_nan(a), plf::nan(eve::as(r)), r)));
-    //     std::cout << "rbis " << r << std::endl;
     return r;
   }
 

@@ -78,7 +78,6 @@ namespace plf::_
     // Keep m centered around 1.0 so |ln(m)| <= 0.3466
     using u_t = eve::underlying_type_t<T>;
     k = plf::dec[m_hi < u_t(0.7071067811865475244)](k);
-    //    std::cout << "k " << std::defaultfloat << k << std::endl;
     return kumi::make_tuple(plf::ldexp(x, -k), k);
   }
 
@@ -99,7 +98,7 @@ namespace plf::_
       auto ey = plf::exp[eve::pedantic](y);
       y = y + 2 * ((m - ey) / (m + ey));
     }
-    auto r = plf::fma(k, plf::log_2(as<T>()), y); //plf::add[is_nez(k)](y, k * plf::log_2(as<T>()));
+    auto r = plf::fma(k, plf::log_2(as<T>()), y);
     r = if_else(is_ltz(x) || is_nan(x), eve::nan, r);
     r = if_else(is_infinite(x), plf::inf(as(x)), r);
     r = if_else(is_eqz(x), plf::minf(as(x)), r);
