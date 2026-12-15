@@ -28,9 +28,10 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_erfc plf::erfc
   //! @ingroup special
-  //!   @var erfc
   //!   @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
   //!   \mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
+  //! @{
+  //!   @var erfc
   //!
   //!   @groupheader{Header file}
   //!
@@ -75,7 +76,7 @@ namespace plf
   //!   *  [Wikipedia: Error Function](https://en.wikipedia.org/wiki/Error_function)
   //!
   //!   @groupheader{Example}
-  //!   @godbolt{doc/special/erfc.cpp}
+  //!   @godbolt_todo{doc/special/erfc.cpp}
   //================================================================================================
   inline constexpr auto erfc = eve::functor<erfc_t>;
   //================================================================================================
@@ -114,7 +115,7 @@ namespace plf::_
     static u_t constexpr x_max() noexcept { return (is_float ? 10.06f : 27.23); };
   };
 
-  template<typename T, eve::callable_options O> constexpr auto erfc_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto erfc_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
     if constexpr (O::contains(eve::pedantic))
     {

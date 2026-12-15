@@ -42,6 +42,8 @@ namespace plf
   //! @ingroup core
   //!   @brief Implement the Lentz scheme to evaluate a continued fraction with no leading term:
   //!          \f$\displaystyle \frac{a_0}{b_0+\frac{a_1}{b_1+\frac{a_2}{b_2+\cdots}}}\f$
+  //! @{
+  //!    @var lentz_b
   //!
   //!   **Defined in header**
   //!
@@ -89,7 +91,7 @@ namespace plf
   //!
   //!   @groupheader{Example}
   //!
-  //!   @godbolt{doc/math/lentz_b.cpp}
+  //!   @godbolt_todo{doc/math/lentz_b.cpp}
   //!
   //================================================================================================
   inline constexpr auto lentz_b = eve::functor<lentz_b_t>;
