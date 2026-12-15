@@ -175,11 +175,11 @@ namespace plf::_
         return (exp(-plf::sqr(x)) * inv_sqrt_pi * inv_x) * sum;
       };
 
-      auto br_z_cutoff = [](auto x) { return T(0); };
+      auto br_z_cutoff = []() { return T(0); };
 
       if (eve::any(notdone))
       {
-        notdone = plf::next_interval(br_z_cutoff, notdone, x >= crossover_erfc<T>::x_max(), r, x);
+        notdone = plf::next_interval(br_z_cutoff, notdone, x >= crossover_erfc<T>::x_max(), r);
         if (eve::any(notdone))
         {
           notdone = plf::next_interval(br_asymp, notdone, x >= crossover_erfc<T>::x_asymp(), r, x);
