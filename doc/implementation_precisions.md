@@ -65,3 +65,7 @@ plf::reldist computes, is
 the relative error when \f$\max(|a|, |b|)\f$ exceeds 1, and the absolute error below. A result
 of magnitude below 1 is therefore tested against an absolute bound, and a result of 0
 passes for every reference of magnitude below that bound.
+
+Other tests measure the same distance in units in the last place. plf::ulpdist divides it by
+\f$2^{1 - \text{bits}}\f$, which is twice plf::eps. Each of these tests sets a bound on the
+quotient, 0.5 at the lowest.
