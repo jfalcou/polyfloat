@@ -33,6 +33,7 @@ TTS_CASE_WITH("Check absmax two params",
     using wpv_t = eve::wide<pv_t, 2>;
     wpv_t wpab(pa, pb);
     TTS_RELATIVE_EQUAL(absmax(wpab, wpab), plf::abs(wpab), tts::epsprec<T>());
+    TTS_ULP_EQUAL(absmax(wpab, wpab), plf::abs(wpab), 0.5);
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
@@ -45,5 +46,6 @@ TTS_CASE_WITH("Check absmax two params",
     using wpv_t = eve::wide<pv_t, 2>;
     wpv_t wpab(pa, pb);
     TTS_RELATIVE_EQUAL(absmax(wpab, wpab), plf::abs(wpab), tts::epsprec<T>());
+    TTS_ULP_EQUAL(absmax(wpab, wpab), plf::abs(wpab), 0.5);
   }
 };

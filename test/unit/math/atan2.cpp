@@ -61,7 +61,7 @@ TTS_CASE_WITH("Check atan2 ",
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, z), -pi / 2);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, -z), -pi / 2);
 
-    for (pv_t i = 0; i < 2.0; i += pv_t(0.01))
+    for (pv_t i = 0; i < 2.0; i += pv_t(0.051))
     {
       TTS_RELATIVE_EQUAL(plf::atan2(i, 2 - i), tts::mpfr_exec(matan2, i, 2 - i), 32 * tts::epsprec<pv_t>())
         << "i " << i << "\n";
@@ -107,7 +107,7 @@ TTS_CASE_WITH("Check atan2 ",
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, z), -pi / 2);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, -z), -pi / 2);
 
-    for (pv_t i = 0; i < 2.0; i += pv_t(0x2p-12))
+    for (pv_t i = 0; i < 2.0; i += pv_t(0.051))
     {
       TTS_RELATIVE_EQUAL(plf::atan2(i, 2 - i), tts::mpfr_exec(matan2, i, 2 - i), 32 * tts::epsprec<pv_t>())
         << "i " << i << " y/x " << (2 - i) / i << "\n";

@@ -11,9 +11,6 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/details/hz_device.hpp>
-#include <polyfloat/types/double_real.hpp>
-#include <polyfloat/types/triple_real.hpp>
-#include <polyfloat/types/narrow_enlarge.hpp>
 #include <type_traits>
 
 namespace plf
@@ -31,8 +28,8 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_erfc plf::erfc
   //! @ingroup special
-  //! @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
-  //! \mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
+  //!   @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
+  //!   \mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
   //! @{
   //!   @var erfc
   //!

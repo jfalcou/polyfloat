@@ -73,6 +73,8 @@ namespace plf::_
   {
     auto da02 = plf::dec(plf::sqr(a0));
     auto r = plf::if_else(plf::is_gez(da02), plf::log(a0 + plf::sqrt(da02)), plf::nan(as(da02)));
+    //    auto da0 = plf::dec(a0);
+    //     r =  plf::if_else(da02 < eps(eve::as<T>()),  plf::sqrt(2*da0)*plf::dec(da0/12), r);
     return plf::if_else(plf::is_pinf(a0), a0, r);
   }
 }

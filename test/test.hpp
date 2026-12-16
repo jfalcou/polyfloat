@@ -139,11 +139,7 @@ namespace tts
       return kumi::all_of(kumi::map([](auto a, auto b) { return tts::ieee_check(a, b); }, l, r));
     }
 
-    //   static double ulp(T const& l, T const& r)
-    //   {
-    //     if (ieee(l, r)) return 0.0;
-    //     else return plf::hi(plf::ulpdist(l, r));
-    //   }
+    static double ulp(T const& l, T const& r) { return eve::maximum(plf::hi(plf::ulpdist(l, r))); }
 
     static double relative(T const& l, T const& r)
     {

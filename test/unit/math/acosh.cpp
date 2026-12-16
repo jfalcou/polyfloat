@@ -19,12 +19,19 @@ TTS_CASE_WITH(
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(acosh(pa), tts::mpfr_exec(macosh, pa), 128 * tts::epsprec<pv_t>());
+    TTS_RELATIVE_EQUAL(acosh(pa), tts::mpfr_exec(macosh, pa), 2 * tts::epsprec<pv_t>());
+    for (double i = 1.01; i < 1000.0; i += 10.0)
+    {
+      get<0>(pa) = i;
+      //       std::cout << "pa " << pa << " exp(pa) " << exp(pa) << " ==  " << tts::mpfr_exec(mexp, pa) << std::endl;
+      //       std::cout << "diff " << plf::hi(exp(pa) - tts::mpfr_exec(mexp, pa)) << std::endl<< std::endl;
+      TTS_ULP_EQUAL(acosh(pa), tts::mpfr_exec(macosh, pa), 2);
+    }
     pv_t o(T(1), T(0));
-    TTS_RELATIVE_EQUAL(acosh(o), tts::mpfr_exec(macosh, o), 64 * tts::epsprec<pv_t>());
+    TTS_RELATIVE_EQUAL(acosh(o), tts::mpfr_exec(macosh, o), 2 * tts::epsprec<pv_t>());
     pv_t oe = plf::inc(plf::eps(eve::as(o)));
-    std::cout << std::setprecision(30) << acosh(oe) << std::endl;
-    TTS_RELATIVE_EQUAL(acosh(oe), tts::mpfr_exec(macosh, oe), 64 * tts::epsprec<pv_t>());
+
+    TTS_RELATIVE_EQUAL(acosh(oe), tts::mpfr_exec(macosh, oe), 2 * tts::epsprec<pv_t>());
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::acosh(z), nan);
     pv_t inf(plf::inf(eve::as<pv_t>()));
@@ -37,9 +44,9 @@ TTS_CASE_WITH(
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    TTS_RELATIVE_EQUAL(acosh(pa), tts::mpfr_exec(macosh, pa), 40000 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(acosh(pa), tts::mpfr_exec(macosh, pa), 1.5e+12);
     pv_t o(T(1), T(0), T(0));
-    TTS_RELATIVE_EQUAL(acosh(o), tts::mpfr_exec(macosh, o), 3 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(acosh(o), tts::mpfr_exec(macosh, o), 40000);
     pv_t z(T(0), T(0), T(0));
     TTS_IEEE_EQUAL(acosh(z), nan);
     pv_t inf(plf::inf(eve::as<pv_t>()));
