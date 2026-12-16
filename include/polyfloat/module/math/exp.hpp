@@ -107,7 +107,7 @@ namespace plf::_
         auto r = ((x - k * c1) - k * c2) - k * c3;
         auto u = r * u_t(0.125);
         auto v = plf::sqr(u);
-        // [9/9] Padé Polynomials with exact 53-bit integer coefficients
+        // [9/9] Pade Polynomials with exact 53-bit integer coefficients
         auto E = (((v * 90 + 110880) * v + 30270240) * v + 2075673600) * v + 17643225600.0;
         auto OO = (((v + 3960) * v + 2162160) * v + 302702400) * v + 8821612800.0;
 
