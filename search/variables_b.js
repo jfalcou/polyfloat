@@ -1,6 +1,8 @@
 var searchData=
 [
   ['ldexp_5',['ldexp',['../group__plf__ldexp.html#gaaafb5f51797ebd81c0fdc1011e0275a3',1,'plf::ldexp']]],
+  ['lentz_5fa_8',['lentz_a',['../group__plf__lentz__a.html#gad6f39932fde219ffdd5bdc5853e9335b',1,'plf::lentz_a']]],
+  ['lentz_5fb_9',['lentz_b',['../group__plf__lentz__b.html#gabc0f0417c0ddbedf85e20202cdf08e2f',1,'plf::lentz_b']]],
   ['lerp_10',['lerp',['../group__plf__lerp.html#ga8875d0b61cf3fbeeaa6ed18b29e5ca9f',1,'plf::lerp']]],
   ['limbs_12',['limbs',['../group__plf__limbs.html#ga080143aa1301bf15ff108be49cc07efa',1,'plf']]],
   ['limbs_5fv_13',['limbs_v',['../group__traits.html#gab3b2cf411221199f5e5260e91384e515',1,'plf']]],

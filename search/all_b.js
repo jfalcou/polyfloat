@@ -1,6 +1,8 @@
 var searchData=
 [
   ['ldexp_7',['ldexp',['../group__plf__ldexp.html#gaaafb5f51797ebd81c0fdc1011e0275a3',1,'plf::ldexp']]],
+  ['lentz_5fa_10',['lentz_a',['../group__plf__lentz__a.html#gad6f39932fde219ffdd5bdc5853e9335b',1,'plf::lentz_a']]],
+  ['lentz_5fb_11',['lentz_b',['../group__plf__lentz__b.html#gabc0f0417c0ddbedf85e20202cdf08e2f',1,'plf::lentz_b']]],
   ['lerp_12',['lerp',['../group__plf__lerp.html#ga8875d0b61cf3fbeeaa6ed18b29e5ca9f',1,'plf::lerp']]],
   ['licence_14',['Licence',['../licence.html',1,'']]],
   ['license_15',['License',['../index.html#autotoc_md16',1,'']]],

@@ -7,7 +7,6 @@ var searchData=
   ['erf_16',['erf',['../group__plf__erf.html#ga067627879055d1f895e3a88f130f7f4d',1,'plf::erf']]],
   ['erfc_18',['erfc',['../group__plf__erfc.html#ga563e27594955243fbabe57398545a92f',1,'plf::erfc']]],
   ['euler_21',['euler',['../group__plf__euler.html#ga307c6361163f5ebe3b6a3c7ca0472da8',1,'plf::euler']]],
-  ['exp_22',['exp',['../group__plf__exp.html#gab8e08b05daa3ee86e2ed652a07352d64',1,'plf::exp']]],
   ['exp10_23',['exp10',['../group__plf__exp10.html#gab2d4aa80b5aa4a96f314f3e94932f28c',1,'plf::exp10']]],
   ['exp2_24',['exp2',['../group__plf__exp2.html#gaec8099077dd346085e88919e08513d84',1,'plf::exp2']]],
   ['exp2n_25',['exp2n',['../group__plf__exp2n.html#ga9c7c797f076bcdb2062d2bd3205bb325',1,'plf']]],

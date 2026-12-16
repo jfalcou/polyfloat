@@ -863,13 +863,6 @@
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
-      <name>exp</name>
-      <anchorfile>group__plf__exp.html</anchorfile>
-      <anchor>gab8e08b05daa3ee86e2ed652a07352d64</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr auto</type>
       <name>exp10</name>
       <anchorfile>group__plf__exp10.html</anchorfile>
       <anchor>gab2d4aa80b5aa4a96f314f3e94932f28c</anchor>
@@ -1468,6 +1461,20 @@
       <name>ldexp</name>
       <anchorfile>group__plf__ldexp.html</anchorfile>
       <anchor>gaaafb5f51797ebd81c0fdc1011e0275a3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>lentz_a</name>
+      <anchorfile>group__plf__lentz__a.html</anchorfile>
+      <anchor>gad6f39932fde219ffdd5bdc5853e9335b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>lentz_b</name>
+      <anchorfile>group__plf__lentz__b.html</anchorfile>
+      <anchor>gabc0f0417c0ddbedf85e20202cdf08e2f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -2598,6 +2605,8 @@
     <subgroup>plf_is_unit</subgroup>
     <subgroup>plf_is_unordered</subgroup>
     <subgroup>plf_ldexp</subgroup>
+    <subgroup>plf_lentz_a</subgroup>
+    <subgroup>plf_lentz_b</subgroup>
     <subgroup>plf_lerp</subgroup>
     <subgroup>plf_limbs</subgroup>
     <subgroup>plf_lo</subgroup>
@@ -2687,7 +2696,6 @@
     <subgroup>plf_csc</subgroup>
     <subgroup>plf_csch</subgroup>
     <subgroup>plf_div_180</subgroup>
-    <subgroup>plf_exp</subgroup>
     <subgroup>plf_exp10</subgroup>
     <subgroup>plf_exp2</subgroup>
     <subgroup>plf_expm1</subgroup>
@@ -3490,18 +3498,6 @@
       <name>plf::euler</name>
       <anchorfile>group__plf__euler.html</anchorfile>
       <anchor>ga307c6361163f5ebe3b6a3c7ca0472da8</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_exp</name>
-    <title>plf::exp</title>
-    <filename>group__plf__exp.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exp</name>
-      <anchorfile>group__plf__exp.html</anchorfile>
-      <anchor>gab8e08b05daa3ee86e2ed652a07352d64</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4553,6 +4549,30 @@
       <name>plf::ldexp</name>
       <anchorfile>group__plf__ldexp.html</anchorfile>
       <anchor>gaaafb5f51797ebd81c0fdc1011e0275a3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lentz_a</name>
+    <title>plf::lentz_a</title>
+    <filename>group__plf__lentz__a.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lentz_a</name>
+      <anchorfile>group__plf__lentz__a.html</anchorfile>
+      <anchor>gad6f39932fde219ffdd5bdc5853e9335b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lentz_b</name>
+    <title>plf::lentz_b</title>
+    <filename>group__plf__lentz__b.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lentz_b</name>
+      <anchorfile>group__plf__lentz__b.html</anchorfile>
+      <anchor>gabc0f0417c0ddbedf85e20202cdf08e2f</anchor>
       <arglist></arglist>
     </member>
   </compound>
