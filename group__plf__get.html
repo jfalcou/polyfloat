@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: plf::get</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,10 +137,9 @@ $(function(){initNavTree('group__plf__get.html','',''); });
   <div class="headertitle"><div class="title">plf::get <div class="ingroups"><a class="el" href="group__core.html">Core functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Extracts the <span class="tt">I</span>th part of a value.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Extracts the <span class="tt">I</span>th part of a value. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gac99b788ce730a5741cba803dd48a7cdb" id="r_gac99b788ce730a5741cba803dd48a7cdb"><td class="memTemplParams" colspan="2">template&lt;std::size_t I, typename T, unsigned int N&gt; </td></tr>
@@ -150,9 +149,7 @@ template&lt;std::size_t I, typename T, unsigned int N&gt; </td></tr>
 <tr class="memitem:gaaed374c981c8216c08c3c1f2d633f11c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><b>plf::get</b> (<a class="el" href="structplf_1_1polyfloat.html">polyfloat</a>&lt; T, N &gt; const &amp;v) noexcept</td></tr>
 <tr class="memdesc:gaaed374c981c8216c08c3c1f2d633f11c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts a copy of the <span class="tt">I</span>th part of a value that is not a modifiable lvalue. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Extracts the <span class="tt">I</span>th part of a value. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="gac99b788ce730a5741cba803dd48a7cdb" name="gac99b788ce730a5741cba803dd48a7cdb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gac99b788ce730a5741cba803dd48a7cdb">&#9670;&#160;</a></span>get()</h2>
 
@@ -206,7 +203,7 @@ template&lt;std::size_t I, typename T, unsigned int N&gt; </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// The parts read, then a write that leaves the value unnormalized, and the value rebuilt by plf::poly.</span></div>
-<div class="line">  <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a> c(1.0, 0x1p-60, 0x1p-120);</div>
+<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 0x1p-60, 0x1p-120);</div>
 <div class="line">  std::cout &lt;&lt; std::hexfloat;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c: &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;0&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;1&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;2&gt;</a>(c) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
@@ -214,13 +211,12 @@ template&lt;std::size_t I, typename T, unsigned int N&gt; </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c: &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;0&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;1&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;2&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, normalized &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a>(c)</div>
 <div class="line">            &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  c = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly&lt;double&gt;</a>(<a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;0&gt;</a>(c), <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;1&gt;</a>(c), <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;2&gt;</a>(c));</div>
+<div class="line">  c = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;0&gt;</a>(c), <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;1&gt;</a>(c), <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;2&gt;</a>(c));</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c: &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;0&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;1&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; <a class="code hl_function" href="#gac99b788ce730a5741cba803dd48a7cdb">get&lt;2&gt;</a>(c) &lt;&lt; <span class="stringliteral">&quot;, normalized &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a>(c)</div>
 <div class="line">            &lt;&lt; std::endl;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__is__normalized_html_ga113b95e7d3065357cea2e7278e16b167"><div class="ttname"><a href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a></div><div class="ttdeci">constexpr auto is_normalized</div><div class="ttdef"><b>Definition</b> is_normalized.hpp:69</div></div>
-<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:106</div></div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

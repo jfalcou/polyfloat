@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: Core functions</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,10 +137,11 @@ $(function(){initNavTree('group__core.html','',''); });
   <div class="headertitle"><div class="title">Core functions </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Arithmetic, rounding, comparison, and classification of polyfloat values.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Arithmetic, rounding, comparison, and classification of polyfloat values. </p>
+<p>The core functions involve only arithmetic computations. <a class="el" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a> and <a class="el" href="group__plf__rsqrt.html#ga6b68af3438bb67d5a0ac3634a01fd610">plf::rsqrt</a> are computed using newton-Raphson iterations.</p>
+<dl class="section note"><dt>Note</dt><dd>The predicates of one argument, except <a class="el" href="group__plf__is__even.html#gabfa4b5248f0e3f16859f471e7445a0ec">plf::is_even</a>, <a class="el" href="group__plf__is__odd.html#ga455e06a0df2a0068637f251becfbb944">plf::is_odd</a>, and <a class="el" href="group__plf__is__flint.html#ga72a296047ea9f24dc1438e3a1161e58b">plf::is_flint</a>, only test the high part, and are faster than the predicates of two arguments. </dd></dl>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>
 <tr class="memitem:plf_5Fabs" id="r_plf_5Fabs"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__abs.html">plf::abs</a></td></tr>
@@ -189,6 +190,8 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__epsilon"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the distance from the absolute value of the parameter to the next representable value. <br /></td></tr>
 <tr class="memitem:plf_5Fexp2n" id="r_plf_5Fexp2n"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__exp2n.html">plf::exp2n</a></td></tr>
 <tr class="memdesc:group__plf__exp2n"><td class="mdescLeft">&#160;</td><td class="mdescRight">return \(2^n\) where n is flint or integral. <br /></td></tr>
+<tr class="memitem:plf_5Fexponent" id="r_plf_5Fexponent"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__exponent.html">plf::exponent</a></td></tr>
+<tr class="memdesc:group__plf__exponent"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the unbiased IEEE exponent of the high part of a value. <br /></td></tr>
 <tr class="memitem:plf_5Ffam" id="r_plf_5Ffam"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__fam.html">plf::fam</a></td></tr>
 <tr class="memdesc:group__plf__fam"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the fused add multiply \(x + y z\). <br /></td></tr>
 <tr class="memitem:plf_5Ffloor" id="r_plf_5Ffloor"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__floor.html">plf::floor</a></td></tr>
@@ -399,6 +402,8 @@ Topics</h2></td></tr>
 <tr class="memdesc:group__plf__roundscale"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the value rounded to \(n\) binary digits after the point, \(2^{-n}\mathrm{round}(2^n x)\). <br /></td></tr>
 <tr class="memitem:plf_5Frsqrt" id="r_plf_5Frsqrt"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__rsqrt.html">plf::rsqrt</a></td></tr>
 <tr class="memdesc:group__plf__rsqrt"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the inverse square root value. <br /></td></tr>
+<tr class="memitem:plf_5Fseparator" id="r_plf_5Fseparator"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__separator.html">plf::separator</a></td></tr>
+<tr class="memdesc:group__plf__separator"><td class="mdescLeft">&#160;</td><td class="mdescRight">Option of <a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> that names the character allowed between two digits, <span class="tt">'</span> by default and <span class="tt">'\0'</span> for none. <br /></td></tr>
 <tr class="memitem:plf_5Fsign" id="r_plf_5Fsign"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__sign.html">plf::sign</a></td></tr>
 <tr class="memdesc:group__plf__sign"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the sign value. <br /></td></tr>
 <tr class="memitem:plf_5Fsign_5Falternate" id="r_plf_5Fsign_5Falternate"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__sign__alternate.html">plf::sign_alternate</a></td></tr>
@@ -424,11 +429,7 @@ Topics</h2></td></tr>
 <tr class="memitem:plf_5Fvariance" id="r_plf_5Fvariance"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__variance.html">plf::variance</a></td></tr>
 <tr class="memdesc:group__plf__variance"><td class="mdescLeft">&#160;</td><td class="mdescRight">return the variance of the parameters. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Arithmetic, rounding, comparison, and classification of polyfloat values. </p>
-<p>The core functions involve only arithmetic computations. <a class="el" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a> and <a class="el" href="group__plf__rsqrt.html#ga6b68af3438bb67d5a0ac3634a01fd610">plf::rsqrt</a> are computed using newton-Raphson iterations.</p>
-<dl class="section note"><dt>Note</dt><dd>The predicates of one argument, except <a class="el" href="group__plf__is__even.html#gabfa4b5248f0e3f16859f471e7445a0ec">plf::is_even</a>, <a class="el" href="group__plf__is__odd.html#ga455e06a0df2a0068637f251becfbb944">plf::is_odd</a>, and <a class="el" href="group__plf__is__flint.html#ga72a296047ea9f24dc1438e3a1161e58b">plf::is_flint</a>, only test the high part, and are faster than the predicates of two arguments. </dd></dl>
-</div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

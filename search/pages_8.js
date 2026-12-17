@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['infinities_20and_20nan_0',['Infinities and NaN',['../tutorial-basics.html#autotoc_md3',1,'']]],
-  ['installation_1',['Installation',['../setup.html',1,'Installation'],['../setup.html#autotoc_md28',1,'Installation']]],
+  ['infinities_20and_20nan_0',['Infinities and NaN',['../tutorial-basics.html#tutorial-infinities',1,'Infinities and NaN'],['../tutorial-api.html#autotoc_md13',1,'Infinities and NaN']]],
+  ['inputs_1',['Precision of the inputs',['../tutorial-api.html#autotoc_md7',1,'']]],
 ];

@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: plf::reverse_horner</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,17 +137,14 @@ $(function(){initNavTree('group__plf__reverse__horner.html','',''); });
   <div class="headertitle"><div class="title">plf::reverse_horner <div class="ingroups"><a class="el" href="group__functions.html">Polynomial evaluation</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Implement the reverse_horner scheme to evaluate polynomials with coefficients in decreasing power order.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Implement the reverse_horner scheme to evaluate polynomials with coefficients in decreasing power order. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:gaec0903d03ecaa41fc2f06bd4d9598fbe" id="r_gaec0903d03ecaa41fc2f06bd4d9598fbe"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;reverse_horner_t&gt;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implement the reverse_horner scheme to evaluate polynomials with coefficients in decreasing power order. </p>
-</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gaec0903d03ecaa41fc2f06bd4d9598fbe" name="gaec0903d03ecaa41fc2f06bd4d9598fbe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">&#9670;&#160;</a></span>reverse_horner</h2>
 
@@ -232,14 +229,13 @@ Variables</h2></td></tr>
 <div class="line">{</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  <span class="comment">//   using plf::abs;</span></div>
-<div class="line">  <span class="keyword">using </span>w_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::double_real_t&lt;double&gt;</a>, 4&gt;;</div>
+<div class="line">  <span class="keyword">auto</span> xd = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(-0.3, 0.5, 0.0, 2.0), 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(-2.0, 10.5, -4.0, 0.1), 0.0);</div>
 <div class="line"> </div>
-<div class="line">  w_t xd = {-0.3, 0.5, 0.0, 2.0};</div>
-<div class="line">  w_t b = {-2, 10.5, -4, 0.1};</div>
-<div class="line"> </div>
-<div class="line">  w_t x(0.2);</div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double, 4&gt;</a>(0.2), 0.0);</div>
 <div class="line">  kumi::tuple&lt;float, float, float, float&gt; v{1, -2, 3, -4};</div>
-<div class="line">  kumi::tuple&lt;w_t, w_t, w_t&gt; wv{w_t{1.5, 1, 2, 3}, w_t{4, 5, 6, 7}, w_t{8, 9, 10, 11}};</div>
+<div class="line">  <span class="keyword">auto</span> wv = kumi::tuple{<a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(1.5, 1.0, 2.0, 3.0), 0.0), <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(4.0, 5.0, 6.0, 7.0), 0.0),</div>
+<div class="line">                        <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(8.0, 9.0, 10.0, 11.0), 0.0)};</div>
 <div class="line">  <span class="keyword">auto</span> t = kumi::tuple{1.5f, 4.0f, 8.0f};</div>
 <div class="line"> </div>
 <div class="line">  std::cout</div>
@@ -263,19 +259,20 @@ Variables</h2></td></tr>
 <div class="line">    &lt;&lt; <span class="stringliteral">&quot;-&gt; reverse_horner(1.0f, eve::coefficients(t))       = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a>(1.0f, eve::coefficients(t))</div>
 <div class="line">    &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>;</div>
-<div class="line">  d2_t xs(2.0, 1.0e-30, 1.0e-54);</div>
+<div class="line">  <span class="keyword">auto</span> xs = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(2.0, 1.0e-30, 1.0e-54);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;---- scalar&quot;</span> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;&lt;- xs                          = &quot;</span> &lt;&lt; xs &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; reverse_horner(xs, 1.5, 2.0, 4.0)   = &quot;</span></div>
-<div class="line">            &lt;&lt; <a class="code hl_variable" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a>(xs, d2_t(1.5, 1.0e-18, 1.0e-40), d2_t(2.0), 4.0) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
+<div class="line">            &lt;&lt; <a class="code hl_variable" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a>(xs, <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.5, 1.0e-18, 1.0e-40), <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(2.0, 0.0, 0.0), 4.0) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; reverse_horner(xs, 1.5, 2.0, 4.0)   = &quot;</span></div>
-<div class="line">            &lt;&lt; <a class="code hl_variable" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a>[eve::kahan](xs, d2_t(1.5, 1.0e-18, 1.0e-40), d2_t(2.0), 4.0) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
+<div class="line">            &lt;&lt; <a class="code hl_variable" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a>[eve::kahan](xs, <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.5, 1.0e-18, 1.0e-40), <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(2.0, 0.0, 0.0), 4.0)</div>
+<div class="line">            &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; reverse_horner(xs, kumi::tuple{1.5, 2.0, 4.0}) = &quot;</span></div>
-<div class="line">            &lt;&lt; <a class="code hl_variable" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a>(xs, eve::coefficients(kumi::tuple{d2_t(1.5, 1.0e-18, 1.0e-40), d2_t(2.0), 4.0}))</div>
+<div class="line">            &lt;&lt; <a class="code hl_variable" href="#gaec0903d03ecaa41fc2f06bd4d9598fbe">plf::reverse_horner</a>(</div>
+<div class="line">                 xs, eve::coefficients(kumi::tuple{<a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.5, 1.0e-18, 1.0e-40), <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(2.0, 0.0, 0.0), 4.0}))</div>
 <div class="line">            &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
 <div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 </div><!-- fragment --> 
 </div>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['nan_2',['Infinities and NaN',['../tutorial-basics.html#autotoc_md3',1,'']]],
+  ['nan_2',['NaN',['../tutorial-basics.html#tutorial-infinities',1,'Infinities and NaN'],['../tutorial-api.html#autotoc_md13',1,'Infinities and NaN']]],
   ['nan_3',['nan',['../group__plf__nan.html#gab815a9e20ea8d0c215108a23413f0347',1,'plf::nan']]],
   ['narrow_4',['narrow',['../namespaceplf.html#a7a54f4f0fbdda723c0cef8c5f4efbc7e',1,'plf']]],
   ['nbmantissabits_7',['nbmantissabits',['../group__plf__nbmantissabits.html#ga353f26b1179c82267a8066987951a553',1,'plf::nbmantissabits']]],
@@ -15,8 +15,9 @@ var searchData=
   ['next_18',['next',['../group__plf__next.html#ga60c7f280243a468485f42421a2c06739',1,'plf::next']]],
   ['nextafter_20',['nextafter',['../group__plf__nextafter.html#ga09f396a43b0cf65385e8a586a2b410e9',1,'plf::nextafter']]],
   ['nextint_21',['nextint',['../group__plf__nextint.html#gaf1c232d7bc7f81fc1a42edb3c7b7cd88',1,'plf::nextint']]],
-  ['normalization_28',['Normalization',['../tutorial-basics.html#autotoc_md1',1,'']]],
-  ['noshowlimbs_29',['noshowlimbs',['../structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef',1,'plf::polyfloat::noshowlimbs()'],['../structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef',1,'plf::noshowlimbs()']]],
-  ['nthroot_32',['nthroot',['../group__plf__nthroot.html#ga51f47a92f62d391bf10c55c304a691da',1,'plf::nthroot']]],
-  ['numbers_33',['Polyfloat numbers',['../tutorial-basics.html',1,'']]],
+  ['normalization_28',['Normalization',['../tutorial-basics.html#tutorial-normalization',1,'']]],
+  ['normalized_20values_29',['Normalized values',['../tutorial-api.html#autotoc_md4',1,'']]],
+  ['noshowlimbs_30',['noshowlimbs',['../structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef',1,'plf::polyfloat::noshowlimbs()'],['../structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef',1,'plf::noshowlimbs()']]],
+  ['nthroot_33',['nthroot',['../group__plf__nthroot.html#ga51f47a92f62d391bf10c55c304a691da',1,'plf::nthroot']]],
+  ['numbers_34',['POLYFLOAT numbers',['../tutorial-basics.html',1,'']]],
 ];

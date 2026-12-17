@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: Precision</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -136,11 +136,11 @@ $(function(){initNavTree('implementation_precisions.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2polyfloat_2polyfloat_2doc_2implementation__precisions"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Representation</h1>
 <p>A floating-point expansion of dimension \(N\) represents a real number as the unevaluated sum \(x_0 + x_1 + \cdots + x_{N-1}\) of floating-point numbers of one type <span class="tt">T</span>, of decreasing magnitude, which do not overlap: two successive parts satisfy \(x_k + x_{k+1} = x_k\) in <span class="tt">T</span>, rounded to nearest, which implies \(|x_{k+1}| \le \mathrm{ulp}(x_k)/2\). <a class="el" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a> tests this condition, which is stricter by a factor of 2 than the ulp-nonoverlapping expansions of Joldes, Marty, Muller, and Popescu, \(|x_{k+1}| \le \mathrm{ulp}(x_k)\).</p>
-<p>The expansions of the literature have two, three, four, or more parts, and <b>POLYFLOAT</b> implements those of two and three parts, <a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a> and <a class="el" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102" title="Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...">plf::triple_real_t</a>, over <span class="tt">float</span> and <span class="tt">double</span>. The arithmetic on the parts uses the hardware floating-point operations and the error-free transformations of <a class="el" href="biblio.html" title="Bibliography">Joldes, Marty, Muller, and Popescu</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+<p><b>POLYFLOAT</b> implements the expansions of two and three parts over <span class="tt">float</span> and <span class="tt">double</span>, as <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 2&gt;</span> and <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 3&gt;</span>. The arithmetic on the parts uses the hardware floating-point operations and the <a class="el" href="biblio.html" title="Bibliography">error-free transformations</a> of a sum and of a product.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 Precision</h1>
 <p>An expansion of dimension \(N\) over <span class="tt">T</span> has \(N\) times the mantissa bits of <span class="tt">T</span>, which <a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a> returns. The exponent range is the one of <span class="tt">T</span>. These figures describe the representation, and do not bound the error of an operation.</p>
 <table class="markdownTable">
@@ -151,26 +151,27 @@ Precision</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">float</span>  </td><td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">72  </td><td class="markdownTableBodyNone">\(2.1176 \cdot 10^{-22}\)  </td><td class="markdownTableBodyNone">\(2^{-72}\)  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">double</span>  </td><td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">106  </td><td class="markdownTableBodyNone">\(1.2326 \cdot 10^{-32}\)  </td><td class="markdownTableBodyNone">\(2^{-104}\)  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">double</span>  </td><td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">106  </td><td class="markdownTableBodyNone">\(1.2326 \cdot 10^{-32}\)  </td><td class="markdownTableBodyNone">\(2^{-106}\)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">double</span>  </td><td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">159  </td><td class="markdownTableBodyNone">\(1.3685 \cdot 10^{-48}\)  </td><td class="markdownTableBodyNone">\(2^{-156}\)  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">double</span>  </td><td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">159  </td><td class="markdownTableBodyNone">\(1.3685 \cdot 10^{-48}\)  </td><td class="markdownTableBodyNone">\(2^{-159}\)  </td></tr>
 </table>
-<p>Over <span class="tt">float</span>, an expansion of dimension 3 exceeds the 53 bits of <span class="tt">double</span>, while one of dimension 2 falls short of them, and both keep the exponent range of <span class="tt">float</span>. They extend the precision on a target without <span class="tt">double</span>, or estimate the rounding error of a computation in <span class="tt">float</span>. Over <span class="tt">double</span>, both dimensions exceed the 64 bits of the x87 extended format, while the 113 bits of IEEE binary128, the <span class="tt">long double</span> of some targets, exceed the 106 bits of dimension 2. An expansion also applies to SIMD registers, which <span class="tt">long double</span> does not.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
+<p>Over <span class="tt">float</span>, an expansion of dimension 3 exceeds the 53 bits of <span class="tt">double</span>, while one of dimension 2 falls short of them, and both keep the exponent range of <span class="tt">float</span>. They extend the precision on a target without <span class="tt">double</span>, or serve to estimate the rounding error of a computation in <span class="tt">float</span>. Over <span class="tt">double</span>, both dimensions exceed the 64 bits of the x87 extended format, while the 113 bits of IEEE binary128, the <span class="tt">long double</span> of some targets, exceed the 106 bits of dimension 2. <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, N&gt;&gt;</span> is a SIMD register of expansions, and <a href="https://jfalcou.github.io/eve/">EVE</a> has no register of <span class="tt">long double</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
 Limits</h1>
 <ul>
-<li>Overflow and underflow occur where they occur in <span class="tt">T</span>.</li>
-<li>The low part becomes denormal when the high part falls below about \(2^{-969}\) for a <span class="tt"><a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;double&gt;</span>, and \(2^{-916}\) for a <span class="tt"><a class="el" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102" title="Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...">plf::triple_real_t</a>&lt;double&gt;</span>, and the precision decreases from there. Below the smallest positive normal value of <span class="tt">T</span>, the high part is itself denormal and has fewer bits than <span class="tt">T</span>.</li>
+<li>The high part overflows and underflows where <span class="tt">T</span> does.</li>
+<li>The low part becomes denormal when the high part falls below about \(2^{-969}\) for a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span>, and \(2^{-916}\) for a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 3&gt;</span>, and the precision decreases from there. Below the smallest positive normal value of <span class="tt">T</span>, the high part is itself denormal and has fewer bits than <span class="tt">T</span>.</li>
 <li>The infinities and the quiet NaN are represented in the high part, the other parts being zero.</li>
-<li>The distance from a finite value to the next representable one can be as small as the smallest denormal of <span class="tt">T</span>, so the representable values are not evenly spaced as in <span class="tt">T</span>.</li>
+<li>The distance from a finite value to the next representable one can be as small as the smallest denormal of <span class="tt">T</span>, so the exponent of a value does not fix the spacing around it, while it does in <span class="tt">T</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
 Testing</h1>
-<p>A function is tested against its implementation in <a href="https://www.mpfr.org/">MPFR</a>, when one exists. MPFR evaluates it with ten times the mantissa bits of the tested type, 1060 bits for <span class="tt"><a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;double&gt;</span>. Its result is converted to that type part by part: the high part is the result rounded to <span class="tt">T</span>, and each following part the remainder rounded to <span class="tt">T</span>. The reference carries a rounding error of its own, of the order of \(2^{-\text{bits}}\). The test passes when the distance between the two results is under a multiple of the \(2^{-\text{bits}}\) of the type, set by each test. The distance between \(a\) and \(b\), which <a class="el" href="group__plf__reldist.html#ga46f13916d7af01b5f6c1f880d13e2ed4">plf::reldist</a> computes, is</p>
+<p>A function is tested against its implementation in <a href="https://www.mpfr.org/">MPFR</a>, when one exists. The tests set the precision \(q\) of a type to \(N\) times the 23 or 52 stored bits of the mantissa of <span class="tt">T</span>: 46 and 69 for dimensions 2 and 3 over <span class="tt">float</span>, and 104 and 156 over <span class="tt">double</span>. MPFR evaluates the function with \(10q\) bits, 1040 for <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span>. Its result is converted to the tested type part by part: the high part is the result rounded to <span class="tt">T</span>, and each following part the remainder rounded to <span class="tt">T</span>. The reference carries a rounding error of its own, of the order of \(2^{-\text{bits}}\). The test passes when the distance between the two results is under a multiple of \(2^{-q}\) that each test sets. The distance between \(a\) and \(b\), which <a class="el" href="group__plf__reldist.html#ga46f13916d7af01b5f6c1f880d13e2ed4">plf::reldist</a> computes, is</p>
 <p class="formulaDsp">
 \[ \frac{|a - b|}{\max(|a|, |b|, 1)}, \]
 </p>
-<p>the relative error when \(\max(|a|, |b|)\) exceeds 1, and the absolute error below. A result of magnitude below 1 is therefore tested against an absolute bound, and a result below that bound passes whatever its value. </p>
+<p>the relative error when \(\max(|a|, |b|)\) exceeds 1, and the absolute error below. A result of magnitude below 1 is therefore tested against an absolute bound, and a result of 0 passes for every reference of magnitude below that bound.</p>
+<p>Other tests measure the same distance in units in the last place. <a class="el" href="group__plf__ulpdist.html#ga5bd18a9ff38290ea3898b40b5a212395">plf::ulpdist</a> divides it by \(2^{1 - \text{bits}}\), which is twice <a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a>. Each of these tests sets a bound on the quotient, 0.5 at the lowest. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: Types</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -134,15 +134,13 @@ $(function(){initNavTree('group__types.html','',''); });
 <div class="header">
   <div class="summary">
 <a href="#groups">Topics</a> &#124;
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#typedef-members">Typedefs</a>  </div>
+<a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">Types </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Floating-point expansions of limbs count 2 and 3 over <span class="tt">float</span> and <span class="tt">double</span>.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Floating-point expansions of limbs count 2 and 3 over <span class="tt">float</span> and <span class="tt">double</span>. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>
 <tr class="memitem:plf_5Fpoly" id="r_plf_5Fpoly"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__poly.html">plf::poly</a></td></tr>
@@ -152,21 +150,8 @@ Topics</h2></td></tr>
 Classes</h2></td></tr>
 <tr class="memitem:plf_3A_3Apolyfloat_3C_20Type_2C_20N_20_3E" id="r_plf_3A_3Apolyfloat_3C_20Type_2C_20N_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="structplf_1_1polyfloat.html">plf::polyfloat&lt; Type, N &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Floating-point expansion of <span class="tt">N</span> values of type <span class="tt">Type</span>, of decreasing magnitude and without overlap once normalized.  <a href="structplf_1_1polyfloat.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-Typedefs</h2></td></tr>
-<tr class="memitem:gad8203f72c65a6761f03db03f8ac55c61" id="r_gad8203f72c65a6761f03db03f8ac55c61"><td class="memTemplParams" colspan="2"><a id="gad8203f72c65a6761f03db03f8ac55c61" name="gad8203f72c65a6761f03db03f8ac55c61"></a>
-template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> T&gt; </td></tr>
-<tr class="memitem:gad8203f72c65a6761f03db03f8ac55c61 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>plf::double_real_t</b> = <a class="el" href="group__traits.html#gaa65fa3ada94ae1d661001889062623b4">as_polyfloat_n_t</a>&lt;2, T&gt;</td></tr>
-<tr class="memdesc:gad8203f72c65a6761f03db03f8ac55c61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Floating-point expansion of two values of type <span class="tt">T</span>, <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 2&gt;</span>, and <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;E, 2&gt;&gt;</span> when <span class="tt">T</span> is the register <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;E&gt;</span>. <br /></td></tr>
-<tr class="memitem:ga3150408863a87ad5a78978ea1eebf102" id="r_ga3150408863a87ad5a78978ea1eebf102"><td class="memTemplParams" colspan="2"><a id="ga3150408863a87ad5a78978ea1eebf102" name="ga3150408863a87ad5a78978ea1eebf102"></a>
-template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> T&gt; </td></tr>
-<tr class="memitem:ga3150408863a87ad5a78978ea1eebf102 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>plf::triple_real_t</b> = <a class="el" href="group__traits.html#gaa65fa3ada94ae1d661001889062623b4">as_polyfloat_n_t</a>&lt;3, T&gt;</td></tr>
-<tr class="memdesc:ga3150408863a87ad5a78978ea1eebf102"><td class="mdescLeft">&#160;</td><td class="mdescRight">Floating-point expansion of three values of type <span class="tt">T</span>, <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 3&gt;</span>, and <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;E, 3&gt;&gt;</span> when <span class="tt">T</span> is the register <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;E&gt;</span>. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Floating-point expansions of limbs count 2 and 3 over <span class="tt">float</span> and <span class="tt">double</span>. </p>
-</div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

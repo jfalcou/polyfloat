@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: Traits</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -133,16 +133,25 @@ $(function(){initNavTree('group__traits.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#typedef-members">Typedefs</a> &#124;
-<a href="#var-members">Variables</a>  </div>
+<a href="#groups">Topics</a> &#124;
+<a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">Traits </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Type functions computing the polyfloat type, the limbs count, and the base type of an expression, and the bases of the callable objects.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Traits of the polyfloat types, and base classes of the callable objects. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
+Topics</h2></td></tr>
+<tr class="memitem:plf_5Fas_5Fcomponent_5Ftype_5Ft" id="r_plf_5Fas_5Fcomponent_5Ftype_5Ft"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__as__component__type__t.html">plf::as_component_type_t</a></td></tr>
+<tr class="memdesc:group__plf__as__component__type__t"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the base type of a polyfloat type. <br /></td></tr>
+<tr class="memitem:plf_5Fas_5Fpolyfloat_5Fn_5Ft" id="r_plf_5Fas_5Fpolyfloat_5Fn_5Ft"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__as__polyfloat__n__t.html">plf::as_polyfloat_n_t</a></td></tr>
+<tr class="memdesc:group__plf__as__polyfloat__n__t"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the polyfloat type of a given limbs count from a series of types. <br /></td></tr>
+<tr class="memitem:plf_5Fas_5Fpolyfloat_5Ft" id="r_plf_5Fas_5Fpolyfloat_5Ft"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__as__polyfloat__t.html">plf::as_polyfloat_t</a></td></tr>
+<tr class="memdesc:group__plf__as__polyfloat__t"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the common type of a series of real and polyfloat types. <br /></td></tr>
+<tr class="memitem:plf_5Flimbs_5Fv" id="r_plf_5Flimbs_5Fv"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__limbs__v.html">plf::limbs_v</a></td></tr>
+<tr class="memdesc:group__plf__limbs__v"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the limbs count of a type. <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:plf_3A_3Aas_5Fcomponent_3C_20T_20_3E" id="r_plf_3A_3Aas_5Fcomponent_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structplf_1_1as__component.html">plf::as_component&lt; T &gt;</a></td></tr>
@@ -155,143 +164,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><b>POLYFLOAT</b> counterpart of <a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1elementwise__callable.html">eve::elementwise_callable</a>.  <a href="structplf_1_1elementwise__callable.html#details">More...</a><br /></td></tr>
 <tr class="memitem:plf_3A_3Astrict_5Ftuple_5Fcallable_3C_20Func_2C_20Eve_2C_20OptionsValues_2C_20Options_20_3E" id="r_plf_3A_3Astrict_5Ftuple_5Fcallable_3C_20Func_2C_20Eve_2C_20OptionsValues_2C_20Options_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structplf_1_1strict__tuple__callable.html">plf::strict_tuple_callable&lt; Func, Eve, OptionsValues, Options &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><b>POLYFLOAT</b> counterpart of eve::strict_tuple_callable.  <a href="structplf_1_1strict__tuple__callable.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-Typedefs</h2></td></tr>
-<tr class="memitem:gaa325dcaa3d30c3a89c5333b2800aac54" id="r_gaa325dcaa3d30c3a89c5333b2800aac54"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gaa325dcaa3d30c3a89c5333b2800aac54 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gaa325dcaa3d30c3a89c5333b2800aac54">plf::as_component_type_t</a> = typename as_component_type&lt;T&gt;::type</td></tr>
-<tr class="memdesc:gaa325dcaa3d30c3a89c5333b2800aac54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the real type associated to a Poly-Float-like type.  <br /></td></tr>
-<tr class="memitem:gaa65fa3ada94ae1d661001889062623b4" id="r_gaa65fa3ada94ae1d661001889062623b4"><td class="memTemplParams" colspan="2">template&lt;unsigned int Dim, typename... Ts&gt; </td></tr>
-<tr class="memitem:gaa65fa3ada94ae1d661001889062623b4 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gaa65fa3ada94ae1d661001889062623b4">plf::as_polyfloat_n_t</a> = typename as_polyfloat_n&lt;Dim, Ts...&gt;::type</td></tr>
-<tr class="memdesc:gaa65fa3ada94ae1d661001889062623b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes a Poly-Float type of a given limbs_v.  <br /></td></tr>
-<tr class="memitem:gabb544245c689b7e0ea2f9f6e8feb8594" id="r_gabb544245c689b7e0ea2f9f6e8feb8594"><td class="memTemplParams" colspan="2">template&lt;typename... Ts&gt; </td></tr>
-<tr class="memitem:gabb544245c689b7e0ea2f9f6e8feb8594 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gabb544245c689b7e0ea2f9f6e8feb8594">plf::as_polyfloat_t</a> = typename as_polyfloat&lt;Ts...&gt;::type</td></tr>
-<tr class="memdesc:gabb544245c689b7e0ea2f9f6e8feb8594"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the best fitting Poly-Float type from a series of types.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:gab3b2cf411221199f5e5260e91384e515" id="r_gab3b2cf411221199f5e5260e91384e515"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gab3b2cf411221199f5e5260e91384e515 template"><td class="memItemLeft">constexpr unsigned int&#160;</td><td class="memItemRight"><a class="el" href="#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a> = *implementation - defined*</td></tr>
-<tr class="memdesc:gab3b2cf411221199f5e5260e91384e515"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtains the limbs count of a type, the number of its limbs.  <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Type functions computing the polyfloat type, the limbs count, and the base type of an expression, and the bases of the callable objects. </p>
-</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
-<a id="gaa325dcaa3d30c3a89c5333b2800aac54" name="gaa325dcaa3d30c3a89c5333b2800aac54"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaa325dcaa3d30c3a89c5333b2800aac54">&#9670;&#160;</a></span>as_component_type_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#gaa325dcaa3d30c3a89c5333b2800aac54">plf::as_component_type_t</a> = typename as_component_type&lt;T&gt;::type</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/types/traits.hpp&gt;</code></p>
-
-<p>Compute the real type associated to a Poly-Float-like type. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">T</td><td>Type to convert to a real type. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gaa65fa3ada94ae1d661001889062623b4" name="gaa65fa3ada94ae1d661001889062623b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaa65fa3ada94ae1d661001889062623b4">&#9670;&#160;</a></span>as_polyfloat_n_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;unsigned int Dim, typename... Ts&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#gaa65fa3ada94ae1d661001889062623b4">plf::as_polyfloat_n_t</a> = typename as_polyfloat_n&lt;Dim, Ts...&gt;::type</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/types/traits.hpp&gt;</code></p>
-
-<p>Computes a Poly-Float type of a given limbs_v. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Dim</td><td>limbs count of the Poly-Float to use. </td></tr>
-    <tr><td class="paramname">Ts</td><td>Types used to compute the Poly-Float underlying type. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="gabb544245c689b7e0ea2f9f6e8feb8594" name="gabb544245c689b7e0ea2f9f6e8feb8594"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gabb544245c689b7e0ea2f9f6e8feb8594">&#9670;&#160;</a></span>as_polyfloat_t</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename... Ts&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#gabb544245c689b7e0ea2f9f6e8feb8594">plf::as_polyfloat_t</a> = typename as_polyfloat&lt;Ts...&gt;::type</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/types/traits.hpp&gt;</code></p>
-
-<p>Computes the best fitting Poly-Float type from a series of types. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Ts</td><td>Types used to compute the Poly-Float underlying type. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="gab3b2cf411221199f5e5260e91384e515" name="gab3b2cf411221199f5e5260e91384e515"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gab3b2cf411221199f5e5260e91384e515">&#9670;&#160;</a></span>limbs_v</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">unsigned int plf::limbs_v = *implementation - defined*</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><code>#include &lt;polyfloat/types/traits.hpp&gt;</code></p>
-
-<p>Obtains the limbs count of a type, the number of its limbs. </p>
-<p>If <span class="tt">T</span> satisfies <a class="el" href="conceptplf_1_1concepts_1_1polyfloat.html" title="A polyfloat_like of limbs count 2 or more, which excludes the reals.">plf::concepts::polyfloat</a>, evaluates to the number of limbs of a poly-float. If <span class="tt">T</span> is another product type, evaluates to the largest limbs count of its elements.</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">T</td><td>Type to analyze. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

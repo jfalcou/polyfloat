@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: plf::min</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,17 +137,14 @@ $(function(){initNavTree('group__plf__min.html','',''); });
   <div class="headertitle"><div class="title">plf::min <div class="ingroups"><a class="el" href="group__core.html">Core functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>return the minimum value.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>return the minimum value. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:gaf2ecab0082e8fa1007d5ea49c9fa1a87" id="r_gaf2ecab0082e8fa1007d5ea49c9fa1a87"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">plf::min</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;min_t&gt;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>return the minimum value. </p>
-</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gaf2ecab0082e8fa1007d5ea49c9fa1a87" name="gaf2ecab0082e8fa1007d5ea49c9fa1a87"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">&#9670;&#160;</a></span>min</h2>
 
@@ -196,9 +193,9 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">plf::min</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.3);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.0, 1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly&lt;double&gt;</a>(1.0, 1.0e-10, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1.0e-10, 1.0e-300);</div>
 <div class="line">  std::setprecision(48);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
@@ -216,10 +213,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;min(b, c) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">min</a>(b, c) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;min(b, c) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">min</a>(c, f) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>pf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt;;</div>
-<div class="line">  <span class="keyword">using </span>pf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 2&gt;</a>&gt;;</div>
-<div class="line">  pf2_t wb(b);</div>
-<div class="line">  pf3_t wc(c);</div>
+<div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b);</div>
+<div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb          &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wc          &quot;</span> &lt;&lt; wc &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;min(wb, wb) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">min</a>(wb, wb) &lt;&lt; std::endl;</div>
@@ -227,9 +222,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;min(wc, wb) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">min</a>(wc, wb) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;min(wc, f)  &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gaf2ecab0082e8fa1007d5ea49c9fa1a87">min</a>(wc, f) &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:106</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces limbs count 2 from one value.</div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
+<div class="ttc" id="anamespaceeve_html_a0bb3f9282c17f1734e5606a62b6fdb0f"><div class="ttname"><a href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a></div><div class="ttdeci">wide(S const &amp;) -&gt; wide&lt; S, expected_width_v&lt; S &gt; &gt;</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

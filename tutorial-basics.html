@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,10 +17,10 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
-<title>polyfloat: Polyfloat numbers</title>
+<title>polyfloat: POLYFLOAT numbers</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -132,154 +132,176 @@ $(function(){initNavTree('tutorial-basics.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Polyfloat numbers </div></div>
+  <div class="headertitle"><div class="title">POLYFLOAT numbers </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>A floating-point expansion represents a real number as the unevaluated sum of floating-point numbers of decreasing magnitude, which do not overlap. These numbers are the parts of the expansion, or its limbs, and their number is its limbs count. <b>POLYFLOAT</b> represents an expansion of two parts by <span class="tt"><a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;T&gt;</span>, and one of three parts by <span class="tt"><a class="el" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102" title="Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...">plf::triple_real_t</a>&lt;T&gt;</span>, with <span class="tt">T</span> either <span class="tt">float</span> or <span class="tt">double</span>. About two hundred functions apply to them, in namespace <span class="tt"><a class="el" href="namespaceplf.html" title="Main POLYFLOAT namespace.">plf</a></span>, under the names of their EVE counterparts: the <a class="el" href="group__core.html" title="Core functions">core functions</a>, from the arithmetic to the predicates, and the <a class="el" href="group__math.html" title="Elementary functions">elementary functions</a>. The <a class="el" href="group__constants.html" title="Constants">constants</a>, <a class="el" href="group__plf__pi.html#gab9b05ae205213ff9eb38c22b9f777eb4">plf::pi</a>, <a class="el" href="group__plf__euler.html#ga307c6361163f5ebe3b6a3c7ca0472da8">plf::euler</a> for \(e\), or <a class="el" href="group__plf__sqrt__2.html#ga4242d1daac24e1aa6e29ce62d230d171">plf::sqrt_2</a>, are given at the precision of each type. The special functions are not implemented yet.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-Construction and printing</h1>
-<p>A value is built by the constructor of <a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a> from as many values as its limbs count at most, each converted to its base type and taken as a part, the missing parts zero. The function <a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a> builds a value from the sum of its arguments instead. The default constructor gives zero. A single value of the base type is the high part, the other parts zero. A single value of a wider type is split over the parts, exactly when it is the sum of as many normalized values of the base type, and rounded otherwise, as a <span class="tt">double</span> given to a polyfloat of <span class="tt">float</span>.</p>
-<p>The function <a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> reads a decimal or hexadecimal number exactly, <span class="tt"><a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;double&gt;&gt;(), "0.1")</span>, and returns a NaN when the string is malformed. Spaces before or after the number are not skipped, and make the string malformed. Under plf::pedantic, it returns instead a <a href="https://en.cppreference.com/w/cpp/utility/optional"><span class="tt">std::optional</span></a> that holds no value for a malformed string, which tells it apart from <span class="tt">"nan"</span>. The digit separator <span class="tt">'</span> of C++ may stand between two digits, as in <span class="tt">3'125.256'966</span>, and the option <a class="el" href="group__plf__from__string.html#ga9a96b98b82224fbc30934b00faca9876" title="Option of plf::from_string that names the character allowed between two digits, &#39; by default and &#39;\0&#39;...">plf::separator</a> names another separator, <span class="tt"><a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[<a class="el" href="group__plf__from__string.html#ga9a96b98b82224fbc30934b00faca9876" title="Option of plf::from_string that names the character allowed between two digits, &#39; by default and &#39;\0&#39;...">plf::separator</a> = ' ']</span>, or none with <span class="tt">'\0'</span>. The high part is the number rounded to nearest, ties to even, and each next part is the exact rest that the previous parts leave, rounded in the same way, before the parts are normalized. A <span class="tt">double</span> literal such as <span class="tt">0.1</span> is instead rounded to <span class="tt">double</span> before any part is built.</p>
-<p>A value prints as one number, the exact sum of its parts rounded to nearest, under the precision, the format flags, the locale, and the width of the stream, as a <span class="tt">double</span> prints:</p>
+<div class="toc"><h3>Table of Contents</h3>
 <ul>
-<li><span class="tt">std::setprecision(n)</span> shows n significant digits, or n digits after the point under <span class="tt">std::fixed</span>.</li>
-<li><span class="tt">std::hexfloat</span> shows the value exactly.</li>
-<li><a class="el" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> shows the parts instead, joined by <span class="tt">+</span> or <span class="tt">-</span>, <span class="tt">1.41421 - 9.66729e-17</span> for instance, from the high part to the low part, each with the precision and the format of the stream, until <a class="el" href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef" title="Makes the stream show a polyfloat as one number, the default.">plf::noshowlimbs</a>.</li>
+  <li class="level1">
+    <a href="#autotoc_md0">Properties </a>
+    <ul>
+      <li class="level2">
+        <a href="#tutorial-precision">Precision </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md1">Range </a>
+      </li>
+      <li class="level2">
+        <a href="#tutorial-normalization">Normalization </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md2">Special values </a>
+    <ul>
+      <li class="level2">
+        <a href="#tutorial-infinities">Infinities and NaN </a>
+      </li>
+      <li class="level2">
+        <a href="#tutorial-denormals">Denormal values </a>
+      </li>
+    </ul>
+  </li>
 </ul>
-<p>In EVE and <b>POLYFLOAT</b>, a constant is called with <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;T&gt;()</span>, where <span class="tt">T</span> is the type of the value it returns, so <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a>(<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;double&gt;())</span> is the machine epsilon of <span class="tt">double</span>. A function such as <a class="el" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a> returns a value of the type of its argument, with the precision of that type:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// 2 + eps/2: rounded to 2 in double, exact in double_real_t&lt;double&gt; and in triple_real_t&lt;double&gt; read from a string.</span></div>
-<div class="line">  <span class="keyword">auto</span> half_eps = <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>()) / 2;</div>
-<div class="line">  <span class="keyword">auto</span> z1 = 2.0 + half_eps;</div>
-<div class="line">  <span class="keyword">auto</span> z2 = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>(2.0, half_eps);</div>
-<div class="line">  <span class="keyword">auto</span> z3 =</div>
-<div class="line">    <a class="code hl_variable" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>&gt;(), <span class="stringliteral">&quot;2.00000000000000011102230246251565404236316680908203125&quot;</span>);</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(16) &lt;&lt; <span class="stringliteral">&quot;z1       = &quot;</span> &lt;&lt; z1 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(32) &lt;&lt; <span class="stringliteral">&quot;z2       = &quot;</span> &lt;&lt; z2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(48) &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(16) &lt;&lt; <span class="stringliteral">&quot;sqrt(z1) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(32) &lt;&lt; <span class="stringliteral">&quot;sqrt(z2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(48) &lt;&lt; <span class="stringliteral">&quot;sqrt(z3) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef">plf::noshowlimbs</a> &lt;&lt; std::hexfloat &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__eve__core__constants_html_ga3a08ea3bf1e679ed4ef0576ddffff08a"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a></div><div class="ttdeci">constexpr auto eps</div></div>
-<div class="ttc" id="agroup__plf__from__string_html_gacc79fcee7ef221fd2d596192be90f0f3"><div class="ttname"><a href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a></div><div class="ttdeci">constexpr auto from_string</div><div class="ttdef"><b>Definition</b> from_string.hpp:129</div></div>
-<div class="ttc" id="agroup__plf__sqrt_html_gab25eb1782219136d8368a2a090bcac77"><div class="ttname"><a href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a></div><div class="ttdeci">constexpr auto sqrt</div><div class="ttdef"><b>Definition</b> sqrt.hpp:67</div></div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
-<div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a40e9c58046a0c6a6ea89a42f8af9fb20"><div class="ttname"><a href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::polyfloat::showlimbs</a></div><div class="ttdeci">std::ios_base &amp; showlimbs(std::ios_base &amp;s)</div><div class="ttdef"><b>Definition</b> io.hpp:86</div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a55b8881e4ff8b3c6e7f7d14a1d8fa1ef"><div class="ttname"><a href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef">plf::polyfloat::noshowlimbs</a></div><div class="ttdeci">std::ios_base &amp; noshowlimbs(std::ios_base &amp;s)</div><div class="ttdoc">Makes the stream show a polyfloat as one number, the default.</div><div class="ttdef"><b>Definition</b> io.hpp:93</div></div>
-</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A value whose parts lie far apart, \(1 + 2^{-1000}\) in <span class="tt"><a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;double&gt;</span>, prints as 1 at 32 digits. <span class="tt">std::hexfloat</span> shows it exactly, and <a class="el" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> shows its two parts.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
-Normalization</h1>
-<p>A value is normalized when two successive parts \(x\) and \(y\) satisfy \(x + y = x\) in the base type, two NaN comparing equal. Two parts do not overlap when the lowest nonzero bit of \(x\) lies above the highest bit of \(y\). The condition is stronger than the absence of overlap, which \((1, 0.5)\) satisfies and the condition rejects.</p>
-<p>The function <a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a> returns a normalized expansion of the sum of its arguments, so the parts of its result differ from the arguments when these are not normalized. The constructors take their arguments as the parts, normalized or not, and <a class="el" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a> tests the property:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// plf::poly gives the rounded sum and its error, and the constructor keeps the two values as parts.</span></div>
-<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly&lt;double&gt;</a>(2.123456e49, 2.4527e51);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>(2.123456e49, 2.4527e51);</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a>;</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;z                = &quot;</span> &lt;&lt; z &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_normalized(z) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a>(z) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c                = &quot;</span> &lt;&lt; c &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_normalized(c) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a>(c) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__plf__is__normalized_html_ga113b95e7d3065357cea2e7278e16b167"><div class="ttname"><a href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a></div><div class="ttdeci">constexpr auto is_normalized</div><div class="ttdef"><b>Definition</b> is_normalized.hpp:69</div></div>
-<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:106</div></div>
-</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>The functions can return wrong results without any error on a value that is not normalized. A constructor given parts that are not normalized builds such a value, and so can a write through <a class="el" href="group__plf__get.html#gac99b788ce730a5741cba803dd48a7cdb">plf::get</a>. <a class="el" href="group__plf__get.html#gac99b788ce730a5741cba803dd48a7cdb">plf::get</a> gives write access to a part, the parts in the order of <a class="el" href="group__plf__limbs.html#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a> with the high part at index 0, as in <span class="tt">get&lt;1&gt;(v) = 0.5</span>, which leaves <span class="tt">v</span> unnormalized when its high part is 1. <a class="el" href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">plf::hi</a>, <a class="el" href="group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff">plf::lo</a>, <a class="el" href="group__plf__limbs.html#ga080143aa1301bf15ff108be49cc07efa">plf::limbs</a>, and <a class="el" href="group__plf__lower__limbs.html#ga95a39628608d24f57a1489871005b695">plf::lower_limbs</a> return copies of the parts and give no write access to them.</dd></dl>
+</div>
+<div class="textblock"><p>A floating-point expansion represents a number as an unevaluated sum of floating-point numbers called parts, or limbs. The expansion is nonoverlapping when the lowest nonzero bit of each nonzero part lies above the highest nonzero bit of the next nonzero part. The parts of a normalized <b>POLYFLOAT</b> value satisfy a stronger condition, defined under <a class="el" href="#tutorial-normalization" title="Normalization">Normalization</a>.</p>
+<p><b>POLYFLOAT</b> stores an expansion of two parts in a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 2&gt;</span>, and an expansion of three parts in a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 3&gt;</span>. The base type <span class="tt">T</span> is <span class="tt">float</span> or <span class="tt">double</span>. The limbs count of a type is its number of parts. The limbs count of <span class="tt">float</span> or <span class="tt">double</span> is 1.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+Properties</h1>
+<p>Five constants give the precision and the range of a base type:</p>
+<ul>
+<li><a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a>: the precision \(p\), the number of bits of its significand.</li>
+<li><a class="el" href="group__plf__minexponent.html#ga4647ba96a04ee2f05047b93c70509bd9">plf::minexponent</a>: \(e_{min}\), the exponent of its smallest positive normal value.</li>
+<li><a class="el" href="group__plf__maxexponent.html#ga2657732c3d32e5f7ebf52928cc7e77d2">plf::maxexponent</a>: the exponent of its largest finite value.</li>
+<li><a class="el" href="group__plf__smallestposval.html#ga1089f4e0a6091f3da50a5c7655ec3643">plf::smallestposval</a>: its smallest positive normal value, \(2^{e_{min}}\).</li>
+<li><a class="el" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a>: its smallest positive denormal, \(2^{e_{min} - p + 1}\).</li>
+</ul>
+<table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
+<tr class="markdownTableHead">
+<th>Base type</th><th><code>double</code></th><th><code>float</code></th></tr>
+<tr>
+<td><a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a></td><td>53</td><td>24</td></tr>
+<tr>
+<td><a class="el" href="group__plf__minexponent.html#ga4647ba96a04ee2f05047b93c70509bd9">plf::minexponent</a></td><td>&minus;1022</td><td>&minus;126</td></tr>
+<tr>
+<td><a class="el" href="group__plf__maxexponent.html#ga2657732c3d32e5f7ebf52928cc7e77d2">plf::maxexponent</a></td><td>1023</td><td>127</td></tr>
+<tr>
+<td><a class="el" href="group__plf__smallestposval.html#ga1089f4e0a6091f3da50a5c7655ec3643">plf::smallestposval</a></td><td style="white-space: nowrap">2<sup>&minus;1022</sup> &asymp;&#160;2.2&#160;&times;&#160;10<sup>&minus;308</sup> </td><td style="white-space: nowrap">2<sup>&minus;126</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;38</sup> </td></tr>
+<tr>
+<td><a class="el" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a></td><td style="white-space: nowrap">2<sup>&minus;1074</sup> &asymp;&#160;4.9&#160;&times;&#160;10<sup>&minus;324</sup> </td><td style="white-space: nowrap">2<sup>&minus;149</sup> &asymp;&#160;1.4&#160;&times;&#160;10<sup>&minus;45</sup> </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="tutorial-precision"></a>
+Precision</h2>
+<p>For a type of \(N\) parts:</p>
+<ul>
+<li><b>Precision</b>: \(Np\) bits.<ul>
+<li><a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a> returns \(Np\).</li>
+<li><a class="el" href="group__plf__nbmantissabits.html#ga353f26b1179c82267a8066987951a553">plf::nbmantissabits</a> returns \(N(p - 1)\), the number of bits stored in the parts. The leading bit of a normal part is implicit.</li>
+</ul>
+</li>
+<li><b>Decimal digits</b>: \(Np \log_{10} 2\), the precision expressed as a number of decimal digits. A computed result can have fewer correct digits.</li>
+<li><b><span class="tt">max_digits10</span></b>: \(\lceil 1 + Np \log_{10} 2 \rceil\), the least number of decimal digits at which two distinct numbers of \(Np\) contiguous significant bits print differently.<ul>
+<li>For <span class="tt">float</span> and <span class="tt">double</span>, it is the <a href="https://en.cppreference.com/w/cpp/types/numeric_limits/max_digits10"><span class="tt">max_digits10</span></a> of <span class="tt">std::numeric_limits</span>. <span class="tt">std::numeric_limits</span> has no specialization for a <b>POLYFLOAT</b> type.</li>
+<li>Two values can need more digits than <span class="tt">max_digits10</span> to print differently, since the bits of a value can span more than \(Np\) positions.</li>
+</ul>
+</li>
+<li><b><a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a></b>: \(u^N = 2^{-Np}\) for a type of two or three parts, where \(u = 2^{-p}\) is the unit roundoff of the base type.<ul>
+<li>This value is half the epsilon \(2^{1 - Np}\) of a binary format of \(Np\) bits.</li>
+<li>For <span class="tt">float</span> and <span class="tt">double</span>, <a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a> is the machine epsilon \(2u = 2^{1 - p}\). Relative to the precision of the type, a tolerance of \(k\) times <a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a> is therefore twice as strict for a type of two or three parts.</li>
+</ul>
+</li>
+</ul>
+<table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
+<tr class="markdownTableHead">
+<th style="width: 16em">Type</th><th style="width: 4.5em">Precision</th><th style="width: 7em">Decimal digits</th><th style="width: 6.5em">max_digits10</th><th style="width: 9em"><a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a></th></tr>
+<tr>
+<td><code>double</code></td><td>53</td><td>15.95</td><td>17</td><td style="white-space: nowrap">2<sup>&minus;52</sup> &asymp;&#160;2.2&#160;&times;&#160;10<sup>&minus;16</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</code></td><td>106</td><td>31.91</td><td>33</td><td style="white-space: nowrap">2<sup>&minus;106</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;32</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 3&gt;</code></td><td>159</td><td>47.86</td><td>49</td><td style="white-space: nowrap">2<sup>&minus;159</sup> &asymp;&#160;1.4&#160;&times;&#160;10<sup>&minus;48</sup> </td></tr>
+</table>
+<table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
+<tr class="markdownTableHead">
+<th style="width: 16em">Type</th><th style="width: 4.5em">Precision</th><th style="width: 7em">Decimal digits</th><th style="width: 6.5em">max_digits10</th><th style="width: 9em"><a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a></th></tr>
+<tr>
+<td><code>float</code></td><td>24</td><td>7.22</td><td>9</td><td style="white-space: nowrap">2<sup>&minus;23</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;7</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;float, 2&gt;</code></td><td>48</td><td>14.45</td><td>16</td><td style="white-space: nowrap">2<sup>&minus;48</sup> &asymp;&#160;3.6&#160;&times;&#160;10<sup>&minus;15</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;float, 3&gt;</code></td><td>72</td><td>21.67</td><td>23</td><td style="white-space: nowrap">2<sup>&minus;72</sup> &asymp;&#160;2.1&#160;&times;&#160;10<sup>&minus;22</sup> </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Range</h2>
+<p>For a type of \(N\) parts:</p>
+<ul>
+<li><b>Smallest positive value</b>: \(2^{e_{min} - p + 1}\) for every \(N\), as for the base type.</li>
+<li><b>Smallest positive normal value</b>: \(2^{e_{min}}\) for every \(N\), as for the base type, which <a class="el" href="group__plf__smallestposval.html#ga1089f4e0a6091f3da50a5c7655ec3643">plf::smallestposval</a> returns.</li>
+<li><b>Smallest magnitude at full precision</b>: \(2^{e_{min} + (N - 1)p}\), from which the type represents every number of \(Np\) significant bits. The last bit in a number with \(Np\) significant bits lies \(Np - 1\) positions under the leading bit, and no bit in a part has a weight under \(2^{e_{min} - p + 1}\). This magnitude therefore increases with \(N\).</li>
+<li><b><a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></b>: the largest finite value of the type. With \(v\) the largest finite value of the base type, the parts of <a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a> are:<ul>
+<li>\(v\) and \(2^{-p-1}v\) for a type of two parts,</li>
+<li>\(v\), \(2^{-p-1}v\), and \(2^{-2p-2}v\) for a type of three parts.</li>
+</ul>
+</li>
+<li><b><a class="el" href="group__plf__valmin.html#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a></b>: the negation of <a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>.</li>
+</ul>
+<table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
+<tr class="markdownTableHead">
+<th style="width: 16em">Type</th><th style="width: 14.6em">Smallest positive normal value</th><th style="width: 18.1em"><a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></th></tr>
+<tr>
+<td><code>double</code></td><td style="white-space: nowrap">2<sup>&minus;1022</sup> &asymp;&#160;2.2&#160;&times;&#160;10<sup>&minus;308</sup> </td><td style="white-space: nowrap">2<sup>1024</sup> &minus; 2<sup>971</sup> &asymp;&#160;1.8&#160;&times;&#160;10<sup>308</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</code></td><td style="white-space: nowrap">2<sup>&minus;969</sup> &asymp;&#160;2.0&#160;&times;&#160;10<sup>&minus;292</sup> </td><td style="white-space: nowrap">2<sup>1024</sup> &minus; 2<sup>970</sup> &minus; 2<sup>917</sup> &asymp;&#160;1.8&#160;&times;&#160;10<sup>308</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 3&gt;</code></td><td style="white-space: nowrap">2<sup>&minus;916</sup> &asymp;&#160;1.8&#160;&times;&#160;10<sup>&minus;276</sup> </td><td style="white-space: nowrap">2<sup>1024</sup> &minus; 2<sup>970</sup> &minus; 2<sup>916</sup> &minus; 2<sup>863</sup> &asymp;&#160;1.8&#160;&times;&#160;10<sup>308</sup> </td></tr>
+</table>
+<table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
+<tr class="markdownTableHead">
+<th style="width: 16em">Type</th><th style="width: 14.6em">Smallest positive normal value</th><th style="width: 18.1em"><a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></th></tr>
+<tr>
+<td><code>float</code></td><td style="white-space: nowrap">2<sup>&minus;126</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;38</sup> </td><td style="white-space: nowrap">2<sup>128</sup> &minus; 2<sup>104</sup> &asymp;&#160;3.4&#160;&times;&#160;10<sup>38</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;float, 2&gt;</code></td><td style="white-space: nowrap">2<sup>&minus;102</sup> &asymp;&#160;2.0&#160;&times;&#160;10<sup>&minus;31</sup> </td><td style="white-space: nowrap">2<sup>128</sup> &minus; 2<sup>103</sup> &minus; 2<sup>79</sup> &asymp;&#160;3.4&#160;&times;&#160;10<sup>38</sup> </td></tr>
+<tr>
+<td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;float, 3&gt;</code></td><td style="white-space: nowrap">2<sup>&minus;78</sup> &asymp;&#160;3.3&#160;&times;&#160;10<sup>&minus;24</sup> </td><td style="white-space: nowrap">2<sup>128</sup> &minus; 2<sup>103</sup> &minus; 2<sup>78</sup> &minus; 2<sup>54</sup> &asymp;&#160;3.4&#160;&times;&#160;10<sup>38</sup> </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="tutorial-normalization"></a>
+Normalization</h2>
+<p>A <b>POLYFLOAT</b> value is normalized when every two successive parts \(x\) and \(y\) satisfy</p>
+<p class="formulaDsp">
+\[ \mathrm{RN}(x + y) = x, \]
+</p>
+<p>where \(\mathrm{RN}\) rounds to nearest in the base type, ties to even. For \(x\) a NaN, \(\mathrm{RN}(x + y)\) compares unequal to \(x\), and the condition is taken to hold by convention.</p>
+<p>For \(x\) finite and nonzero, the condition implies</p>
+<p class="formulaDsp">
+\[ |y| \le \frac{\mathrm{ulp}(x)}{2},
+    \qquad \mathrm{ulp}(x) = 2^{\max(e,\, e_{min}) - p + 1} \quad \mbox{for} \quad
+    2^e \le |x| &lt; 2^{e + 1}, \]
+</p>
+<p>so \(y\) lies under the last bit position of \(x\), and the parts do not overlap.</p>
+<p>The parts of the pair \((1, 0.5)\) do not overlap. The pair, however, does not satisfy the condition, since</p>
+<p class="formulaDsp">
+\[ \mathrm{RN}(1 + 0.5) = 1.5 \ne 1. \]
+</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-Mixed limbs count</h1>
-<p>An operation accepts operands of different limbs counts over the same base type, a <span class="tt">double</span> being of limbs count 1, each operand satisfying <a class="el" href="conceptplf_1_1concepts_1_1polyfloat__like.html" title="Any value a POLYFLOAT function accepts: a scalar integer, a floating-point scalar or register,...">plf::concepts::polyfloat_like</a>. The result has the largest limbs count, with zero in the missing parts of the other operands, and <a class="el" href="group__traits.html#gab3b2cf411221199f5e5260e91384e515" title="Obtains the limbs count of a type, the number of its limbs.">plf::limbs_v</a> gives the limbs count of a type:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// A double, a double_real_t&lt;double&gt;, and a triple_real_t&lt;double&gt; in one expression.</span></div>
-<div class="line">  <span class="keywordtype">double</span> x = 0.1;</div>
-<div class="line">  <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a> y(1.0, 1.0e-20);</div>
-<div class="line">  <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a> z(1.0, 1.0e-20, 1.0e-40);</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> r = x + y * z;</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x + y * z   = &quot;</span> &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;limbs count = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__traits.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a>&lt;<span class="keyword">decltype</span>(r)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__traits_html_gab3b2cf411221199f5e5260e91384e515"><div class="ttname"><a href="group__traits.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a></div><div class="ttdeci">constexpr unsigned int limbs_v</div><div class="ttdoc">Obtains the limbs count of a type, the number of its limbs.</div><div class="ttdef"><b>Definition</b> traits.hpp:70</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-Infinities and NaN</h1>
-<p>A polyfloat value represents \(+\infty\), \(-\infty\), and the quiet NaN, whose high part is the special value and whose other parts are zero. The exponent range is the one of the base type, and the arithmetic on the infinities follows IEEE 754. An integer operand is converted to the base type, and can be rounded once its magnitude exceeds \(2^{53}\) for <span class="tt">double</span>. <a class="el" href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a> computes the inverse faster than <span class="tt">1 / y</span>:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// The largest finite value of each type, doubled past the exponent range of double.</span></div>
-<div class="line">  <span class="keyword">auto</span> x1 = <a class="code hl_variable" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>());</div>
-<div class="line">  <span class="keyword">auto</span> x2 = <a class="code hl_variable" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>&gt;());</div>
-<div class="line">  <span class="keyword">auto</span> x3 = <a class="code hl_variable" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>&gt;());</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> y1 = x1 + x1;</div>
-<div class="line">  <span class="keyword">auto</span> y2 = x2 + x2;</div>
-<div class="line">  <span class="keyword">auto</span> y3 = x3 + x3;</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x2        = &quot;</span> &lt;&lt; x2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x3        = &quot;</span> &lt;&lt; x3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y1        = &quot;</span> &lt;&lt; y1 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y2        = &quot;</span> &lt;&lt; y2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y3        = &quot;</span> &lt;&lt; y3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;rec(y2)   = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a>(y2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;1 / y3    = &quot;</span> &lt;&lt; 1 / y3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y2 - y2   = &quot;</span> &lt;&lt; y2 - y2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y3 - y3   = &quot;</span> &lt;&lt; y3 - y3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__plf__rec_html_ga38ee18ae42971becb7275f6596ada180"><div class="ttname"><a href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a></div><div class="ttdeci">constexpr auto rec</div><div class="ttdef"><b>Definition</b> rec.hpp:59</div></div>
-<div class="ttc" id="agroup__plf__valmax_html_ga107149eec536df23c4386d025b854ecf"><div class="ttname"><a href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></div><div class="ttdeci">constexpr auto valmax</div><div class="ttdef"><b>Definition</b> valmax.hpp:77</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
-Denormal values</h1>
-<p>A denormal high part leaves no room below it for the other parts, which are zero. The second part becomes denormal once the magnitude of the high part falls under \(2^{e_{min} + p}\), \(2^{-969}\) for <span class="tt">double</span> and \(2^{-102}\) for <span class="tt">float</span>, and the third part \(2^p\) above, \(p\) being the precision of the base type and \(e_{min}\) its smallest exponent. The extra precision decreases from there, and below the smallest positive normal value the high part has fewer bits than the base type. <a class="el" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a> of a polyfloat type is the smallest denormal of its base type, in the high part:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// The smallest positive denormal of double, then a value built from three denormals.</span></div>
-<div class="line">  <span class="keyword">auto</span> d1 = <a class="code hl_variable" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>());</div>
-<div class="line">  <span class="keyword">auto</span> d3 = <a class="code hl_variable" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>&gt;());</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a>;</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d1        = &quot;</span> &lt;&lt; d1 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d3        = &quot;</span> &lt;&lt; d3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d3 + d3   = &quot;</span> &lt;&lt; d3 + d3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;rec(d3)   = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a>(d3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>(1.0e-20);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly&lt;double&gt;</a>(d1, d1, d1);</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b         = &quot;</span> &lt;&lt; b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a / b     = &quot;</span> &lt;&lt; a / b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__plf__mindenormal_html_ga0a3e5881bfb4a0de7977621996c339a9"><div class="ttname"><a href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a></div><div class="ttdeci">constexpr auto mindenormal</div><div class="ttdef"><b>Definition</b> wrapped.hpp:615</div></div>
-</div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+Special values</h1>
+<h2 class="doxsection"><a class="anchor" id="tutorial-infinities"></a>
+Infinities and NaN</h2>
+<p>The infinities and quiet NaNs are <b>POLYFLOAT</b> values whose high part is the special value and whose other parts are zero. The arithmetic on the infinities follows IEEE 754.</p>
+<h2 class="doxsection"><a class="anchor" id="tutorial-denormals"></a>
+Denormal values</h2>
+<p>A <b>POLYFLOAT</b> value is denormal when its high part is denormal, which <a class="el" href="group__plf__is__denormal.html#ga3b8438957e33ee0ee5b3ab2508aa72ac">plf::is_denormal</a> tests. The other parts of a normalized denormal value are zero.</p>
+<p>The second part and the third part of a normal value are denormal or zero when the magnitude of the high part falls under these bounds:</p>
+<ul>
+<li>\(2^{e_{min} + p}\) for the second part,</li>
+<li>\(2^{e_{min} + 2p}\) for the third part.</li>
+</ul>
+<p>For a type of \(N\) parts, the bound of the last part is \(2^{e_{min} + (N - 1)p}\), the smallest magnitude at full precision. Under this bound, the precision of the type decreases by one bit each time the magnitude of the high part halves. At \(2^{e_{min}}\), the precision has fallen to \(p\) bits. Below \(2^{e_{min}}\), the high part itself has fewer than \(p\) bits.</p>
+<div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="setup.html" title="Installation">Installation</a>  </td><td class="markdownTableBodyRight"><a class="el" href="tutorial-simd.html" title="SIMD support">SIMD support</a>  </td></tr>
+<td class="markdownTableBodyLeft"><a class="el" href="setup.html" title="Setup">Setup</a>  </td><td class="markdownTableBodyRight"><a class="el" href="tutorial-api.html" title="Basic API">Basic API</a>  </td></tr>
 </table>
 </div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->

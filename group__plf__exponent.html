@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,10 +17,10 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
-<title>polyfloat: Core_internal</title>
+<title>polyfloat: plf::exponent</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -106,7 +106,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group__core__internal.html','',''); });
+$(function(){initNavTree('group__plf__exponent.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -134,17 +134,17 @@ $(function(){initNavTree('group__core__internal.html','',''); });
 <div class="header">
   <div class="summary">
 <a href="#var-members">Variables</a>  </div>
-  <div class="headertitle"><div class="title">Core_internal </div></div>
+  <div class="headertitle"><div class="title">plf::exponent <div class="ingroups"><a class="el" href="group__core.html">Core functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Computes the unbiased IEEE exponent of the high part of a value. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga60713c93ccdf574a916e2c96eede7018" id="r_ga60713c93ccdf574a916e2c96eede7018"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga60713c93ccdf574a916e2c96eede7018">plf::exponent</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;exponent_t&gt;</td></tr>
-<tr class="memdesc:ga60713c93ccdf574a916e2c96eede7018"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing the integral IEEE exponent of the floating value.  <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"></div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga60713c93ccdf574a916e2c96eede7018" name="ga60713c93ccdf574a916e2c96eede7018"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga60713c93ccdf574a916e2c96eede7018">&#9670;&#160;</a></span>exponent</h2>
 
@@ -166,39 +166,32 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p><code>#include &lt;polyfloat/module/core/exponent.hpp&gt;</code></p>
-
-<p><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing the integral IEEE exponent of the floating value. </p>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
 <div class="line">   <span class="comment">// Regular overload</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>(<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> <span class="keyword">auto</span> x)       <span class="keyword">noexcept</span>; <span class="comment">// 1</span></div>
+<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">auto</span> <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>(T x) <span class="keyword">noexcept</span>;</div>
 <div class="line"> </div>
 <div class="line">   <span class="comment">// Semantic options</span></div>
-<div class="line">   <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>[raw](<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> <span class="keyword">auto</span> x)  <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
+<div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">auto</span> <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>[raw](T x) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconcepteve_1_1floating__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a></div></div>
-<div class="ttc" id="agroup__core__internal_html_ga60713c93ccdf574a916e2c96eede7018"><div class="ttname"><a href="#ga60713c93ccdf574a916e2c96eede7018">plf::exponent</a></div><div class="ttdeci">constexpr auto exponent</div><div class="ttdoc">elementwise_callable object computing the integral IEEE exponent of the floating value.</div><div class="ttdef"><b>Definition</b> exponent.hpp:71</div></div>
+<div class="ttc" id="agroup__plf__exponent_html_ga60713c93ccdf574a916e2c96eede7018"><div class="ttname"><a href="#ga60713c93ccdf574a916e2c96eede7018">plf::exponent</a></div><div class="ttdeci">constexpr auto exponent</div><div class="ttdef"><b>Definition</b> exponent.hpp:73</div></div>
 <div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:10</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
-<li><span class="tt">x</span> : <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html" title="eve::floating_value">argument</a>.</li>
+<li><span class="tt">x</span>: polyfloat, <span class="tt">float</span>, or <span class="tt">double</span> value, or a register of them.</li>
 </ul>
 <p><b>Return value</b></p>
-<ol type="1">
-<li>The value of the IEEE exponent is returned. In particular:<ul>
-<li><span class="tt"><a class="el" href="group__plf__inf.html#ga17a6561e33fcb9f3bf0be566ca5751f7">inf</a></span>, <span class="tt"><a class="el" href="group__plf__minf.html#ga53eeee70008790007d0da7e69ad152e5">minf</a></span> and <span class="tt"><a class="el" href="group__plf__nan.html#gab815a9e20ea8d0c215108a23413f0347">nan</a></span> return <span class="tt"><a class="el" href="group__plf__maxexponent.html#ga2657732c3d32e5f7ebf52928cc7e77d2">maxexponent</a></span> plus 1</li>
-<li>zero returns zero 2 identical except that results for zero, nan and infinite inputs are unspecified</li>
+<p>The exponent of the largest power of two that does not exceed the magnitude of the high part, as a signed integer. The special cases are:</p>
+<ul>
+<li>If the high part is zero, the result is 0.</li>
+<li>If the high part is an infinity or a NaN, the result is <a class="el" href="group__plf__maxexponentp1.html#ga41487618f4587a15ff32960dd2f94945">plf::maxexponentp1</a>.</li>
+<li>With the option <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__decorators.html#gab99e44220c7f6c31754e4fbadec3403a" title="eve::raw">raw</a>, the results for these inputs are unspecified.</li>
 </ul>
-</li>
-</ol>
-<dl class="section note"><dt>Note</dt><dd>The exponent \(e\) and mantissa \(m\) of a floating point entry \(x\) are related by \(x =  m\times 2^e\), with \(|m| \in \{0\} \cup [1, 2[\).</dd></dl>
 <h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/wide.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;eve/module/math.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -206,11 +199,12 @@ Variables</h2></td></tr>
 <div class="line">{</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">plf::exponent</a>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// The exponent depends on the high part alone, which is 1 in b and -1 + 1e-10 in c</span></div>
 <div class="line">  <span class="keyword">auto</span> f = -1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(-1.3);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat</a>(1.0, -1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly&lt;double&gt;</a>(-1.0, 1.0e-10, -1.0e-300);</div>
-<div class="line">  std::setprecision(48);</div>
+<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(-1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, -1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(-1.0, 1.0e-10, -1.0e-300);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>
@@ -220,19 +214,17 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;exponent(b) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>(b) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;exponent(c) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>(c) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>pf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 3&gt;</a>&gt;;</div>
-<div class="line">  <span class="keyword">using </span>pf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;plf::polyfloat&lt;double, 2&gt;</a>&gt;;</div>
-<div class="line">  pf2_t wb(b);</div>
-<div class="line">  pf3_t wc(c);</div>
+<div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b);</div>
+<div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb      &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wc      &quot;</span> &lt;&lt; wc &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;exponent(wb) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>(wb) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;exponent(wc) &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga60713c93ccdf574a916e2c96eede7018">exponent</a>(wc) &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:106</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces limbs count 2 from one value.</div></div>
-</div><!-- fragment --> 
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
+<div class="ttc" id="anamespaceeve_html_a0bb3f9282c17f1734e5606a62b6fdb0f"><div class="ttname"><a href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a></div><div class="ttdeci">wide(S const &amp;) -&gt; wide&lt; S, expected_width_v&lt; S &gt; &gt;</div></div>
+</div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="group__plf__mantissa.html#ga592c5eb0fdeb82b41dd07a2ddc48dd6e">plf::mantissa</a>, <a class="el" href="group__plf__ldexp.html#gaaafb5f51797ebd81c0fdc1011e0275a3">plf::ldexp</a> </dd></dl>
+
 </div>
 </div>
 </div><!-- contents -->

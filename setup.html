@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,10 +17,10 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
-<title>polyfloat: Installation</title>
+<title>polyfloat: Setup</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -132,91 +132,121 @@ $(function(){initNavTree('setup.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Installation </div></div>
+  <div class="headertitle"><div class="title">Setup </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md__2____w_2polyfloat_2polyfloat_2doc_2setup"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
-Prerequisites</h1>
-<p><b>POLYFLOAT</b> is a header-only C++20 library with the following requirements:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Compiler  </th><th class="markdownTableHeadNone">Minimal version  </th><th class="markdownTableHeadNone">Tested in CI  </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">g++  </td><td class="markdownTableBodyNone">13 or above  </td><td class="markdownTableBodyNone">15  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">clang++  </td><td class="markdownTableBodyNone">16 or above  </td><td class="markdownTableBodyNone">20  </td></tr>
-</table>
-<p>It depends on:</p>
+<div class="toc"><h3>Table of Contents</h3>
 <ul>
-<li><a href="https://github.com/jfalcou/eve">EVE</a>, at compile time, for the SIMD types and the real functions.</li>
-<li>CMake 3.22 or above, for the tests and the documentation only.</li>
+  <li class="level1">
+    <a href="#setup-requirements">Requirements </a>
+  </li>
+  <li class="level1">
+    <a href="#setup-source">With a git clone </a>
+  </li>
+  <li class="level1">
+    <a href="#setup-fetchcontent">With FetchContent </a>
+  </li>
+  <li class="level1">
+    <a href="#setup-cpm">With CPM </a>
+  </li>
+  <li class="level1">
+    <a href="#setup-first">First program </a>
+  </li>
 </ul>
-<p>A consumer has no build step: the include directory of the library and the one of EVE are enough.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
-Installation</h1>
-<p>The target to link is <span class="tt">polyfloat::polyfloat</span>, with <span class="tt">eve::eve</span> beside it. The integration tests build each of the three routes.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
-With CPM</h2>
-<div class="fragment"><div class="line">CPMAddPackage ( NAME polyfloat</div>
+</div>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="setup-requirements"></a>
+Requirements</h1>
+<p><b>POLYFLOAT</b> is a header-only C++20 library, which requires one of the following compilers:</p>
+<ul>
+<li>g++ 13 or newer</li>
+<li>clang 16 or newer</li>
+</ul>
+<p>Installing or fetching <b>POLYFLOAT</b> with CMake requires CMake 3.22 or newer.</p>
+<p><b>POLYFLOAT</b> depends on <a href="https://github.com/jfalcou/eve">EVE</a> for the SIMD types and for the functions on <span class="tt">float</span> and <span class="tt">double</span>.</p>
+<p>Without CMake, give the <span class="tt">include</span> directories of <b>POLYFLOAT</b> and of EVE to the compiler:</p>
+<div class="fragment"><div class="line">$ g++ -std=c++20 -I polyfloat/include -I eve/include main.cpp</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-source"></a>
+With a git clone</h1>
+<p>Clone the source of <b>POLYFLOAT</b> from GitHub:</p>
+<div class="fragment"><div class="line">$ git clone https://github.com/jfalcou/polyfloat.git</div>
+</div><!-- fragment --><p>Run CMake to generate the build system in a <span class="tt">build</span> directory, with the tests turned off. Any generator works in place of Ninja:</p>
+<div class="fragment"><div class="line">$ cmake -S polyfloat -B build -G Ninja -DPOLYFLOAT_BUILD_TEST=OFF</div>
+</div><!-- fragment --><p>Install <b>POLYFLOAT</b> with the <span class="tt">install</span> target. The default destination is <span class="tt">/usr/local</span>, which requires root privileges:</p>
+<div class="fragment"><div class="line">$ sudo cmake --build build --target install</div>
+</div><!-- fragment --><p>Set another destination with the <span class="tt">CMAKE_INSTALL_PREFIX</span> option when configuring:</p>
+<div class="fragment"><div class="line">$ cmake -S polyfloat -B build -G Ninja -DPOLYFLOAT_BUILD_TEST=OFF -DCMAKE_INSTALL_PREFIX=&lt;dir&gt;</div>
+<div class="line">$ cmake --build build --target install</div>
+</div><!-- fragment --><p><b>POLYFLOAT</b> fetches EVE at the configuration, and the installation includes it. In a project, find <b>POLYFLOAT</b> with <span class="tt">find_package</span>, and link the <span class="tt">polyfloat::polyfloat</span> target:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div class="line">project(polyfloat-install LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line">find_package(polyfloat CONFIG REQUIRED)</div>
+<div class="line"> </div>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PUBLIC polyfloat::polyfloat)</div>
+</div><!-- fragment --><p>When <b>POLYFLOAT</b> is installed in another destination, configure the project with <span class="tt">-DCMAKE_PREFIX_PATH=&lt;dir&gt;</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="setup-fetchcontent"></a>
+With FetchContent</h1>
+<p>Declare <b>POLYFLOAT</b> alone with the FetchContent module of CMake, since it fetches EVE, and link the <span class="tt">polyfloat::polyfloat</span> target:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div class="line">project(polyfloat-fetch LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line">include(FetchContent)</div>
+<div class="line">FetchContent_Declare(polyfloat</div>
+<div class="line">                     GIT_REPOSITORY &quot;https://github.com/jfalcou/polyfloat.git&quot;</div>
+<div class="line">                     GIT_TAG main)</div>
+<div class="line">FetchContent_MakeAvailable(polyfloat)</div>
+<div class="line"> </div>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PUBLIC polyfloat::polyfloat)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-cpm"></a>
+With CPM</h1>
+<p>With <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a>, add <b>POLYFLOAT</b> as a package, and link the <span class="tt">polyfloat::polyfloat</span> target:</p>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.22)</div>
+<div class="line">project(polyfloat-cpm LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line"># Setup CPM - See https://github.com/cpm-cmake/CPM.cmake#adding-cpm</div>
+<div class="line">include(cpm.cmake)</div>
+<div class="line"> </div>
+<div class="line">CPMAddPackage ( NAME polyfloat</div>
 <div class="line">                GIT_REPOSITORY &quot;https://github.com/jfalcou/polyfloat.git&quot;</div>
 <div class="line">                GIT_TAG main</div>
 <div class="line">              )</div>
 <div class="line"> </div>
-<div class="line">target_link_libraries(my_app PUBLIC polyfloat::polyfloat eve::eve)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
-With FetchContent</h2>
-<div class="fragment"><div class="line">include(FetchContent)</div>
-<div class="line"> </div>
-<div class="line">FetchContent_Declare(polyfloat GIT_REPOSITORY &quot;https://github.com/jfalcou/polyfloat.git&quot; GIT_TAG main)</div>
-<div class="line">FetchContent_Declare(eve       GIT_REPOSITORY &quot;https://github.com/jfalcou/eve.git&quot;       GIT_TAG main)</div>
-<div class="line"> </div>
-<div class="line">set(EVE_BUILD_TEST          OFF CACHE BOOL &quot;&quot; FORCE)</div>
-<div class="line">set(EVE_BUILD_BENCHMARKS    OFF CACHE BOOL &quot;&quot; FORCE)</div>
-<div class="line">set(EVE_BUILD_DOCUMENTATION OFF CACHE BOOL &quot;&quot; FORCE)</div>
-<div class="line"> </div>
-<div class="line">FetchContent_MakeAvailable(polyfloat)</div>
-<div class="line">FetchContent_MakeAvailable(eve)</div>
-<div class="line"> </div>
-<div class="line">target_link_libraries(my_app PUBLIC polyfloat::polyfloat eve::eve)</div>
-</div><!-- fragment --><p><span class="tt">FetchContent</span> takes no option per package, so the options that EVE reads are set before the call. Without them, EVE adds its own tests to the project.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
-With a git clone</h2>
-<div class="fragment"><div class="line">git clone https://github.com/jfalcou/polyfloat.git</div>
-<div class="line">cmake -S polyfloat -B build -DCMAKE_INSTALL_PREFIX=&lt;prefix&gt;</div>
-<div class="line">cmake --install build</div>
-</div><!-- fragment --><p>then</p>
-<div class="fragment"><div class="line">find_package(polyfloat CONFIG REQUIRED)</div>
-<div class="line">target_link_libraries(my_app PUBLIC polyfloat::polyfloat eve::eve)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PUBLIC polyfloat::polyfloat)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="setup-first"></a>
 First program</h1>
-<p><span class="tt">polyfloat/polyfloat.hpp</span> declares every type and every function of the library, and includes EVE. A program that includes it and links <span class="tt">polyfloat::polyfloat</span> as above compiles and runs:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<p>Include <span class="tt">polyfloat/polyfloat.hpp</span>, which declares every type and every function of <b>POLYFLOAT</b> and includes EVE:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="comment">// Half the machine epsilon of double: 1 + eps/2 rounds to 1 in double, and is kept here.</span></div>
-<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>(1.0, <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>()) / 2);</div>
+<div class="line">  <span class="comment">// 1 + 1e-20 rounds to 1 in double.</span></div>
+<div class="line">  <span class="keyword">auto</span> x = 1.0 + 1.0e-20;</div>
+<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1.0e-20);</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;z        = &quot;</span> &lt;&lt; z &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;|z|      = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__abs.html#ga69b3078b6a64e0467e0595929ca947de">plf::abs</a>(z) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(z)   = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__log.html#ga39d37d0f777a93ba32640c56565e2710">plf::log</a>(z) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt(-z) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(-z) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(33);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x       = &quot;</span> &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;z       = &quot;</span> &lt;&lt; z &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(x)  = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__log.html#ga39d37d0f777a93ba32640c56565e2710">plf::log</a>(x) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;log(z)  = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__log.html#ga39d37d0f777a93ba32640c56565e2710">plf::log</a>(z) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt(x) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(x) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt(z) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__eve__core__constants_html_ga3a08ea3bf1e679ed4ef0576ddffff08a"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a></div><div class="ttdeci">constexpr auto eps</div></div>
-<div class="ttc" id="agroup__plf__abs_html_ga69b3078b6a64e0467e0595929ca947de"><div class="ttname"><a href="group__plf__abs.html#ga69b3078b6a64e0467e0595929ca947de">plf::abs</a></div><div class="ttdeci">constexpr auto abs</div><div class="ttdef"><b>Definition</b> abs.hpp:65</div></div>
 <div class="ttc" id="agroup__plf__log_html_ga39d37d0f777a93ba32640c56565e2710"><div class="ttname"><a href="group__plf__log.html#ga39d37d0f777a93ba32640c56565e2710">plf::log</a></div><div class="ttdeci">constexpr auto log</div><div class="ttdef"><b>Definition</b> log.hpp:66</div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
 <div class="ttc" id="agroup__plf__sqrt_html_gab25eb1782219136d8368a2a090bcac77"><div class="ttname"><a href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a></div><div class="ttdeci">constexpr auto sqrt</div><div class="ttdef"><b>Definition</b> sqrt.hpp:67</div></div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
-Tutorials</h1>
-<ul>
-<li><a class="el" href="tutorial-basics.html" title="Polyfloat numbers">Polyfloat numbers</a></li>
-<li><a class="el" href="tutorial-simd.html" title="SIMD support">SIMD support</a> </li>
-</ul>
-</div></div><!-- contents -->
+</div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyRight"><a class="el" href="tutorial-basics.html" title="POLYFLOAT numbers">POLYFLOAT numbers</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->

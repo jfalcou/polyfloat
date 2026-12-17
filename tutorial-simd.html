@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: SIMD support</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -135,88 +135,118 @@ $(function(){initNavTree('tutorial-simd.html','',''); });
   <div class="headertitle"><div class="title">SIMD support </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><b>POLYFLOAT</b> is built on <a href="https://github.com/jfalcou/eve">EVE</a>, and every function accepts an <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></span> where it accepts a scalar. An <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;</span> is a SIMD register of <span class="tt">T</span>, whose operators apply to every lane as they apply to a scalar. <span class="tt">polyfloat/polyfloat.hpp</span> also includes EVE, so <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></span> and the constants of EVE need no header of their own.</p>
-<dl class="section note"><dt>Note</dt><dd>The <a href="https://jfalcou.github.io/eve/">EVE documentation</a> and its <a href="https://jfalcou.github.io/eve/intro-01.html">tutorials</a> cover SIMD programming: the registers, the masks, the algorithms, and the architectures.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
-Registers of reals</h1>
-<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;</span> holds as many <span class="tt">double</span> as a register of the target machine:</p>
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md15">Registers of floating-point values </a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md16">Registers of POLYFLOAT values </a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md17">Generic code </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p>An <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;</span> is the SIMD register type of <a href="https://github.com/jfalcou/eve">EVE</a>, made of several values of <span class="tt">T</span>. Each value is a lane of the register. The operators of a register apply to every lane as they apply to a scalar.</p>
+<p>The functions of <b>POLYFLOAT</b> accept a register <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;</span> in place of a scalar of type <span class="tt">T</span>, for <span class="tt">T</span> a base type or a <b>POLYFLOAT</b> type.</p>
+<dl class="section note"><dt>Note</dt><dd>The <a href="https://jfalcou.github.io/eve/">EVE documentation</a> and its <a href="https://jfalcou.github.io/eve/intro-01.html">tutorials</a> cover SIMD programming.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Registers of floating-point values</h1>
+<p>The target options of the compiler, such as <span class="tt">-mavx2</span> or <span class="tt">-march=native</span>, select the default number of lanes of <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;</span>:</p>
 <ul>
 <li>two on x86-64 with SSE2,</li>
-<li>four with AVX,</li>
-<li>eight with AVX-512.</li>
+<li>four with AVX or AVX2,</li>
+<li>four with AVX-512, or eight when the macro <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__arch.html#ga186fd8b6a4cc79e27b1fa8d3aab5466d">EVE_AVX512_ENABLE_ZMM</a></span> is defined.</li>
 </ul>
-<p>This width is the default, selected at compile time for the target, and a second argument names another one: <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double, 4&gt;</span> holds four <span class="tt">double</span>.</p>
-<p>A register is built from a function of two arguments, the lane index and the width, called once per lane, or from one value copied into every lane, <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;(2.0)</span>. <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;::size()</span> is the number of <span class="tt">double</span> in the register, <span class="tt">x.get(i)</span> reads lane <span class="tt">i</span>, and <span class="tt">x.set(i, v)</span> writes it. Below, a <a href="https://en.cppreference.com/w/cpp/language/lambda">lambda</a> puts \(-1 + k\) in lane \(k\) and leaves the width unused:</p>
+<p>With a number of lanes as the second template argument, as in <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double, 4&gt;</span>, the register has that many lanes on every target.</p>
+<p>A register is built from:</p>
+<ul>
+<li>a function called once per lane with the lane index and the number of lanes, such as a <a href="https://en.cppreference.com/w/cpp/language/lambda">lambda</a>,</li>
+<li>a value copied into every lane, as in <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;(2.0)</span>,</li>
+<li>one value per lane, as in <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(1.0, 2.0, 3.0, 4.0)</span>, a register of four lanes,</li>
+<li>a pointer <span class="tt">p</span> to the values in memory, as in <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;(p)</span>.</li>
+</ul>
+<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;::size()</span> returns the number of lanes. For a register <span class="tt">x</span>, <span class="tt">x.get(i)</span> reads lane \(i\), and <span class="tt">x.set(i, v)</span> writes it:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="comment">// Lane i holds -1 + i. The second argument of the lambda, the width, is unused.</span></div>
+<div class="line">  <span class="comment">// Lanes are numbered from 0.</span></div>
 <div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a> x = [](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -1.0 + i; };</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size  = &quot;</span> &lt;&lt; <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html#a4c5abb1c30d231b46212e2f7d61855a0">eve::wide&lt;double&gt;::size</a>() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x     = &quot;</span> &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x * x = &quot;</span> &lt;&lt; x * x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size     = &quot;</span> &lt;&lt; <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html#a4c5abb1c30d231b46212e2f7d61855a0">eve::wide&lt;double&gt;::size</a>() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x        = &quot;</span> &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x * x    = &quot;</span> &lt;&lt; x * x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  x.<a class="code hl_functionRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html#adef0e914a96d1fa6636d3fe912bdb9ee">set</a>(0, 10.0);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x.get(0) = &quot;</span> &lt;&lt; x.<a class="code hl_functionRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html#a9e202729c7a7b5cebdc0d3c7774e23ca">get</a>(0) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 <div class="ttc" id="astructeve_1_1wide_html_a4c5abb1c30d231b46212e2f7d61855a0"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html#a4c5abb1c30d231b46212e2f7d61855a0">eve::wide::size</a></div><div class="ttdeci">static constexpr width_type size() noexcept</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
-Registers of polyfloat values</h1>
-<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;double&gt;&gt;</span> is a register of polyfloat values, with as many lanes as <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;</span>. It is built in the same way, and the functions apply to all its lanes, the source differing from the scalar case only by the type of the values:</p>
+<div class="ttc" id="astructeve_1_1wide_html_a9e202729c7a7b5cebdc0d3c7774e23ca"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html#a9e202729c7a7b5cebdc0d3c7774e23ca">eve::wide::get</a></div><div class="ttdeci">Type get(std::size_t i) const noexcept</div></div>
+<div class="ttc" id="astructeve_1_1wide_html_adef0e914a96d1fa6636d3fe912bdb9ee"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html#adef0e914a96d1fa6636d3fe912bdb9ee">eve::wide::set</a></div><div class="ttdeci">void set(std::size_t i, scalar_value auto v) noexcept</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+Registers of POLYFLOAT values</h1>
+<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;&gt;</span> is a register of <b>POLYFLOAT</b> values, with as many lanes as <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;</span>. <a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a> builds one from registers of <span class="tt">double</span>, or from a register and numbers.</p>
+<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__reduction.html#gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37">eve::reduce(x, plf::add)</a></span> adds the lanes of a register:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="comment">// A register of double_real_t&lt;double&gt;, lane i holding -1 + i.</span></div>
-<div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t&gt;</a> x = [](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d2_t(-1.0 + i); };</div>
+<div class="line">  <span class="comment">// Lane i of x is -1 + i.</span></div>
+<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -1.0 + i; }), 0.0);</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size    = &quot;</span> &lt;&lt; <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html#a4c5abb1c30d231b46212e2f7d61855a0">eve::wide&lt;d2_t&gt;::size</a>() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size    = &quot;</span> &lt;&lt; x.<a class="code hl_functionRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html#a4c5abb1c30d231b46212e2f7d61855a0">size</a>() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x       = &quot;</span> &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x * x   = &quot;</span> &lt;&lt; x * x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt(x) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(x) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sum     = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__reduction.html#gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37">eve::reduce</a>(x, <a class="code hl_variable" href="group__plf__add.html#ga4d1ed930ff0fa7d990dddb01882515e6">plf::add</a>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
+<div class="ttc" id="agroup__eve__core__reduction_html_gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__reduction.html#gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37">eve::reduce</a></div><div class="ttdeci">constexpr auto reduce</div></div>
+<div class="ttc" id="agroup__plf__add_html_ga4d1ed930ff0fa7d990dddb01882515e6"><div class="ttname"><a href="group__plf__add.html#ga4d1ed930ff0fa7d990dddb01882515e6">plf::add</a></div><div class="ttdeci">constexpr auto add</div><div class="ttdef"><b>Definition</b> add.hpp:78</div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
 <div class="ttc" id="agroup__plf__sqrt_html_gab25eb1782219136d8368a2a090bcac77"><div class="ttname"><a href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a></div><div class="ttdeci">constexpr auto sqrt</div><div class="ttdef"><b>Definition</b> sqrt.hpp:67</div></div>
-<div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
-</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>A register of polyfloat values is <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T,N&gt;&gt;</span>, the same type as <span class="tt"><a class="el" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61" title="Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...">plf::double_real_t</a>&lt;<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;&gt;</span> or <span class="tt"><a class="el" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102" title="Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...">plf::triple_real_t</a>&lt;<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;&gt;</span>. The type <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;,N&gt;</span> is not supported.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>The base type of a <b>POLYFLOAT</b> type is a scalar, so a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;, N&gt;</span> does not compile. In generic code, where <span class="tt">T</span> is a scalar or a register, <span class="tt"><a class="el" href="group__plf__as__polyfloat__n__t.html#gaa65fa3ada94ae1d661001889062623b4">plf::as_polyfloat_n_t</a>&lt;2, T&gt;</span> is the type of two parts over <span class="tt">T</span>. For the register <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;</span>, it is <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;&gt;</span>.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Generic code</h1>
-<p>A <a href="https://en.cppreference.com/w/cpp/language/function_template">function template</a> accepts scalars and registers of every limbs count with the same body. It is instantiated once for each argument type, and <span class="tt">energy</span> below returns a value of the type of its argument, a scalar or a register, of limbs count 1, 2, or 3, with no code written per width or per limbs count:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<p>A <a href="https://en.cppreference.com/w/cpp/language/function_template">function template</a> written with the functions of <span class="tt"><a class="el" href="namespaceplf.html" title="Main POLYFLOAT namespace.">plf</a></span> accepts scalars and registers, of <span class="tt">float</span>, of <span class="tt">double</span>, or of a <b>POLYFLOAT</b> type:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// One body for a scalar or a register, of any limbs count.</span></div>
-<div class="line"><span class="keyword">auto</span> energy(<span class="keyword">auto</span> z)</div>
+<div class="line"><span class="keyword">auto</span> f(<span class="keyword">auto</span> z)</div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">return</span> <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(z) + plf::exp(z);</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_variable" href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a>(z) + <a class="code hl_variable" href="group__plf__exp.html#gab8e08b05daa3ee86e2ed652a07352d64">plf::exp</a>(z);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>d3_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>;</div>
+<div class="line">  <span class="keyword">auto</span> x1 = 1.0;</div>
+<div class="line">  <span class="keyword">auto</span> x2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(x1, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> x3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(x1, 0.0, 0.0);</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;double            : &quot;</span> &lt;&lt; energy(1.0) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d2_t              : &quot;</span> &lt;&lt; energy(d2_t(1.0)) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d3_t              : &quot;</span> &lt;&lt; energy(d3_t(1.0)) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;f(x1) = &quot;</span> &lt;&lt; f(x1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;f(x2) = &quot;</span> &lt;&lt; f(x2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(49) &lt;&lt; <span class="stringliteral">&quot;f(x3) = &quot;</span> &lt;&lt; f(x3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a> w1 = [](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 1.0 + i; };</div>
-<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t&gt;</a> w2 = [](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d2_t(1.0 + i); };</div>
-<div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d3_t&gt;</a> w3 = [](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d3_t(1.0 + i); };</div>
+<div class="line">  <span class="keyword">auto</span> w2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(w1, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> w3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(w1, 0.0, 0.0);</div>
 <div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wide&lt;double&gt;      : &quot;</span> &lt;&lt; energy(w1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wide&lt;d2_t&gt;        : &quot;</span> &lt;&lt; energy(w2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wide&lt;d3_t&gt;        : &quot;</span> &lt;&lt; energy(w3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;f(w1) = &quot;</span> &lt;&lt; f(w1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;f(w2) = &quot;</span> &lt;&lt; f(w2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(49) &lt;&lt; <span class="stringliteral">&quot;f(w3) = &quot;</span> &lt;&lt; f(w3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__plf__sqr_html_gac72a278d06c43be14dce2cfbd8e67bdf"><div class="ttname"><a href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a></div><div class="ttdeci">constexpr auto sqr</div><div class="ttdef"><b>Definition</b> sqr.hpp:66</div></div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
+<div class="ttc" id="agroup__plf__exp_html_gab8e08b05daa3ee86e2ed652a07352d64"><div class="ttname"><a href="group__plf__exp.html#gab8e08b05daa3ee86e2ed652a07352d64">plf::exp</a></div><div class="ttdeci">constexpr auto exp</div><div class="ttdef"><b>Definition</b> exp.hpp:65</div></div>
+<div class="ttc" id="agroup__plf__sqr_html_gac72a278d06c43be14dce2cfbd8e67bdf"><div class="ttname"><a href="group__plf__sqr.html#gac72a278d06c43be14dce2cfbd8e67bdf">plf::sqr</a></div><div class="ttdeci">constexpr auto sqr</div><div class="ttdef"><b>Definition</b> sqr.hpp:65</div></div>
 </div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="tutorial-basics.html" title="Polyfloat numbers">Polyfloat numbers</a>  </td><td class="markdownTableBodyRight"><a class="el" href="implementation_precisions.html" title="Precision">Precision</a>  </td></tr>
+<td class="markdownTableBodyLeft"><a class="el" href="tutorial-api.html" title="Basic API">Basic API</a>  </td><td class="markdownTableBodyRight"><a class="el" href="implementation_precisions.html" title="Precision">Precision</a>  </td></tr>
 </table>
 </div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->

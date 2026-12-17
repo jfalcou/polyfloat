@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['of_20polyfloat_20values_0',['Registers of polyfloat values',['../tutorial-simd.html#autotoc_md6',1,'']]],
-  ['of_20reals_1',['Registers of reals',['../tutorial-simd.html#autotoc_md5',1,'']]],
-  ['options_4',['Options',['../index.html#autotoc_md12',1,'']]]
+  ['of_20floating_20point_20values_0',['Registers of floating-point values',['../tutorial-simd.html#autotoc_md15',1,'']]],
+  ['of_20polyfloat_20values_1',['Registers of POLYFLOAT values',['../tutorial-simd.html#autotoc_md16',1,'']]],
+  ['of_20the_20inputs_2',['Precision of the inputs',['../tutorial-api.html#autotoc_md7',1,'']]],
+  ['options_5',['Options',['../index.html#autotoc_md22',1,'']]]
 ];

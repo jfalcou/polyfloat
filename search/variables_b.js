@@ -5,7 +5,7 @@ var searchData=
   ['lentz_5fb_9',['lentz_b',['../group__plf__lentz__b.html#gabc0f0417c0ddbedf85e20202cdf08e2f',1,'plf::lentz_b']]],
   ['lerp_10',['lerp',['../group__plf__lerp.html#ga8875d0b61cf3fbeeaa6ed18b29e5ca9f',1,'plf::lerp']]],
   ['limbs_12',['limbs',['../group__plf__limbs.html#ga080143aa1301bf15ff108be49cc07efa',1,'plf']]],
-  ['limbs_5fv_13',['limbs_v',['../group__traits.html#gab3b2cf411221199f5e5260e91384e515',1,'plf']]],
+  ['limbs_5fv_13',['limbs_v',['../group__plf__limbs__v.html#gab3b2cf411221199f5e5260e91384e515',1,'plf']]],
   ['lo_14',['lo',['../group__plf__lo.html#ga986719f5a39d352e01286ab52b9a54ff',1,'plf::lo']]],
   ['log_16',['log',['../group__plf__log.html#ga39d37d0f777a93ba32640c56565e2710',1,'plf::log']]],
   ['log10_17',['log10',['../group__plf__log10.html#gaae901ccc06c7a5efa0242e5fcd654bd4',1,'plf::log10']]],

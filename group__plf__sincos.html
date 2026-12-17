@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: plf::sincos</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,17 +137,14 @@ $(function(){initNavTree('group__plf__sincos.html','',''); });
   <div class="headertitle"><div class="title">plf::sincos <div class="ingroups"><a class="el" href="group__math.html">Elementary functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>return the sine and cosine values.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>return the sine and cosine values. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:gae73a40c7a5d33fd5e75dc8fda06ecbc7" id="r_gae73a40c7a5d33fd5e75dc8fda06ecbc7"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">plf::sincos</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;sincos_t&gt;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>return the sine and cosine values. </p>
-</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gae73a40c7a5d33fd5e75dc8fda06ecbc7" name="gae73a40c7a5d33fd5e75dc8fda06ecbc7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">&#9670;&#160;</a></span>sincos</h2>
 
@@ -198,51 +195,43 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">plf::sincos</a>;</div>
-<div class="line">  <span class="keyword">using </span>d1_t = double;</div>
-<div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>d3_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>f1_t = float;</div>
-<div class="line">  <span class="keyword">using </span>f2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;float&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>f3_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;float&gt;</a>;</div>
 <div class="line"> </div>
-<div class="line">  f1_t xf(0.5f);</div>
-<div class="line">  d1_t xd(0.5);</div>
+<div class="line">  <span class="keyword">auto</span> xf = 0.5f;</div>
+<div class="line">  <span class="keyword">auto</span> xd = 0.5;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> xd2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xd, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> xd3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xd, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> xf2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xf, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> xf3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xf, 0.0f, 0.0f);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;xf &quot;</span> &lt;&lt; xf &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;xd &quot;</span> &lt;&lt; xd &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(d1_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(d1_t(xd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(d2_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(d2_t(xd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(d3_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(d3_t(xd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(f1_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(f1_t(xf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(f2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(f2_t(xf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(f3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(f3_t(xf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(xd) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(xd) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(xd2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(xd2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(xd3) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(xd3) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(xf) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(xf) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(xf2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(xf2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(xf3) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#gae73a40c7a5d33fd5e75dc8fda06ecbc7">sincos</a>(xf3) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>wd1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d1_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wd2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wd3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d3_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f1_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f2_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f3_t, 4&gt;</a>;</div>
-<div class="line"> </div>
-<div class="line">  wf1_t wxf([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> i / 20.0f; });</div>
-<div class="line">  wd1_t wxd([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> i / 20.0; });</div>
+<div class="line">  <span class="keyword">auto</span> wxf = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;float, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> i / 20.0f; });</div>
+<div class="line">  <span class="keyword">auto</span> wxd = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;double, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> i / 20.0; });</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf &quot;</span> &lt;&lt; wxf &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd &quot;</span> &lt;&lt; wxd &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wxf) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wxf) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wxd) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wxd) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  wf2_t wxf2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(i / 20.0f); });</div>
-<div class="line">  wd2_t wxd2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d1_t(i / 20.0f); });</div>
+<div class="line">  <span class="keyword">auto</span> wxf2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxf, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> wxd2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxd, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> wxd3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxd, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> wxf3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxf, 0.0f, 0.0f);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf2 = &quot;</span> &lt;&lt; wxf2 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd2 = &quot;</span> &lt;&lt; wxd2 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wxf2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wxf2) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wxd2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wxd2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wd3_t(xd)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wd3_t(wxd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wf1_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wf1_t(wxf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wf2_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wf2_t(wxf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wf3_t(xf)) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wf3_t(wxf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wxd3) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wxd3) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sincos(wxf3) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">sincos</a>(wxf3) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">using </span>pl2_t = <a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 2&gt;</a>;</div>
 <div class="line">  <span class="keyword">auto</span> x = <a class="code hl_variable" href="group__plf__pio__3.html#ga6474fff2fbfd3debcb1e6c08bc6b8e70">plf::pio_3</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;pl2_t&gt;</a>());</div>
@@ -281,10 +270,9 @@ Variables</h2></td></tr>
 <div class="ttc" id="agroup__eve__math__trig_html_gae52069dae490294ee836af9c366bbbac"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__math__trig.html#gae52069dae490294ee836af9c366bbbac">eve::sincos</a></div><div class="ttdeci">constexpr auto sincos</div></div>
 <div class="ttc" id="agroup__plf__hi_html_ga85fa850c93bf943fe9e434de3552293d"><div class="ttname"><a href="group__plf__hi.html#ga85fa850c93bf943fe9e434de3552293d">plf::hi</a></div><div class="ttdeci">constexpr auto hi</div><div class="ttdef"><b>Definition</b> parts.hpp:64</div></div>
 <div class="ttc" id="agroup__plf__pio__3_html_ga6474fff2fbfd3debcb1e6c08bc6b8e70"><div class="ttname"><a href="group__plf__pio__3.html#ga6474fff2fbfd3debcb1e6c08bc6b8e70">plf::pio_3</a></div><div class="ttdeci">constexpr auto pio_3</div><div class="ttdef"><b>Definition</b> pio_3.hpp:81</div></div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
-<div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
+<div class="ttc" id="anamespaceeve_html_a0bb3f9282c17f1734e5606a62b6fdb0f"><div class="ttname"><a href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a></div><div class="ttdeci">wide(S const &amp;) -&gt; wide&lt; S, expected_width_v&lt; S &gt; &gt;</div></div>
 <div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
 <div class="ttc" id="astructplf_1_1polyfloat_html"><div class="ttname"><a href="structplf_1_1polyfloat.html">plf::polyfloat</a></div><div class="ttdoc">Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...</div><div class="ttdef"><b>Definition</b> polyfloat.hpp:33</div></div>
 </div><!-- fragment --> 
 </div>

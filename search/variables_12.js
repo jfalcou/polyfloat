@@ -2,7 +2,7 @@ var searchData=
 [
   ['sec_6',['sec',['../group__plf__sec.html#ga7df98fd9e56c73c6cfc8ab445879d514',1,'plf::sec']]],
   ['sech_7',['sech',['../group__plf__sech.html#ga682c42c12657647392743320cfde271a',1,'plf::sech']]],
-  ['separator_8',['separator',['../group__plf__from__string.html#ga9a96b98b82224fbc30934b00faca9876',1,'plf']]],
+  ['separator_8',['separator',['../group__plf__separator.html#ga9a96b98b82224fbc30934b00faca9876',1,'plf']]],
   ['sigmoid_12',['sigmoid',['../group__plf__sigmoid.html#gab9a23ada2593afbfcb3adc93c5be697a',1,'plf::sigmoid']]],
   ['sign_13',['sign',['../group__plf__sign.html#ga71f110b670810f9e0e3ee1b5745a37a8',1,'plf::sign']]],
   ['sign_5falternate_14',['sign_alternate',['../group__plf__sign__alternate.html#ga564e4bc99fc8f5704fae107a5f83e847',1,'plf::sign_alternate']]],

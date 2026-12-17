@@ -388,36 +388,22 @@
     <member kind="typedef">
       <type>typename as_component_type&lt; T &gt;::type</type>
       <name>as_component_type_t</name>
-      <anchorfile>group__traits.html</anchorfile>
+      <anchorfile>group__plf__as__component__type__t.html</anchorfile>
       <anchor>gaa325dcaa3d30c3a89c5333b2800aac54</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>typename as_polyfloat_n&lt; Dim, Ts... &gt;::type</type>
       <name>as_polyfloat_n_t</name>
-      <anchorfile>group__traits.html</anchorfile>
+      <anchorfile>group__plf__as__polyfloat__n__t.html</anchorfile>
       <anchor>gaa65fa3ada94ae1d661001889062623b4</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>typename as_polyfloat&lt; Ts... &gt;::type</type>
       <name>as_polyfloat_t</name>
-      <anchorfile>group__traits.html</anchorfile>
+      <anchorfile>group__plf__as__polyfloat__t.html</anchorfile>
       <anchor>gabb544245c689b7e0ea2f9f6e8feb8594</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>as_polyfloat_n_t&lt; 2, T &gt;</type>
-      <name>double_real_t</name>
-      <anchorfile>group__types.html</anchorfile>
-      <anchor>gad8203f72c65a6761f03db03f8ac55c61</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>as_polyfloat_n_t&lt; 3, T &gt;</type>
-      <name>triple_real_t</name>
-      <anchorfile>group__types.html</anchorfile>
-      <anchor>ga3150408863a87ad5a78978ea1eebf102</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -863,6 +849,13 @@
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
+      <name>exp</name>
+      <anchorfile>group__plf__exp.html</anchorfile>
+      <anchor>gab8e08b05daa3ee86e2ed652a07352d64</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
       <name>exp10</name>
       <anchorfile>group__plf__exp10.html</anchorfile>
       <anchor>gab2d4aa80b5aa4a96f314f3e94932f28c</anchor>
@@ -899,7 +892,7 @@
     <member kind="variable">
       <type>constexpr auto</type>
       <name>exponent</name>
-      <anchorfile>group__core__internal.html</anchorfile>
+      <anchorfile>group__plf__exponent.html</anchorfile>
       <anchor>ga60713c93ccdf574a916e2c96eede7018</anchor>
       <arglist></arglist>
     </member>
@@ -1494,7 +1487,7 @@
     <member kind="variable">
       <type>constexpr unsigned int</type>
       <name>limbs_v</name>
-      <anchorfile>group__traits.html</anchorfile>
+      <anchorfile>group__plf__limbs__v.html</anchorfile>
       <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
       <arglist></arglist>
     </member>
@@ -2061,7 +2054,7 @@
     <member kind="variable">
       <type>constexpr auto</type>
       <name>rsqrtpi</name>
-      <anchorfile>group__constants.html</anchorfile>
+      <anchorfile>group__plf__rsqrtpi.html</anchorfile>
       <anchor>ga9deb3e9bd65abbf24df97f1cc4c43e43</anchor>
       <arglist></arglist>
     </member>
@@ -2082,7 +2075,7 @@
     <member kind="variable">
       <type>constexpr auto</type>
       <name>separator</name>
-      <anchorfile>group__plf__from__string.html</anchorfile>
+      <anchorfile>group__plf__separator.html</anchorfile>
       <anchor>ga9a96b98b82224fbc30934b00faca9876</anchor>
       <arglist></arglist>
     </member>
@@ -2496,6 +2489,7 @@
     <subgroup>plf_pio_4</subgroup>
     <subgroup>plf_pio_6</subgroup>
     <subgroup>plf_rad2deg</subgroup>
+    <subgroup>plf_rsqrtpi</subgroup>
     <subgroup>plf_smallestposval</subgroup>
     <subgroup>plf_sqrt_2</subgroup>
     <subgroup>plf_sqrteps</subgroup>
@@ -2505,13 +2499,6 @@
     <subgroup>plf_valmax</subgroup>
     <subgroup>plf_valmin</subgroup>
     <subgroup>plf_zero</subgroup>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::rsqrtpi</name>
-      <anchorfile>group__constants.html</anchorfile>
-      <anchor>ga9deb3e9bd65abbf24df97f1cc4c43e43</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>core</name>
@@ -2540,6 +2527,7 @@
     <subgroup>plf_dot</subgroup>
     <subgroup>plf_epsilon</subgroup>
     <subgroup>plf_exp2n</subgroup>
+    <subgroup>plf_exponent</subgroup>
     <subgroup>plf_fam</subgroup>
     <subgroup>plf_floor</subgroup>
     <subgroup>plf_fma</subgroup>
@@ -2645,6 +2633,7 @@
     <subgroup>plf_round</subgroup>
     <subgroup>plf_roundscale</subgroup>
     <subgroup>plf_rsqrt</subgroup>
+    <subgroup>plf_separator</subgroup>
     <subgroup>plf_sign</subgroup>
     <subgroup>plf_sign_alternate</subgroup>
     <subgroup>plf_signnz</subgroup>
@@ -2657,18 +2646,6 @@
     <subgroup>plf_ulp</subgroup>
     <subgroup>plf_ulpdist</subgroup>
     <subgroup>plf_variance</subgroup>
-  </compound>
-  <compound kind="group">
-    <name>core_internal</name>
-    <title>Core_internal</title>
-    <filename>group__core__internal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exponent</name>
-      <anchorfile>group__core__internal.html</anchorfile>
-      <anchor>ga60713c93ccdf574a916e2c96eede7018</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>math</name>
@@ -2696,6 +2673,7 @@
     <subgroup>plf_csc</subgroup>
     <subgroup>plf_csch</subgroup>
     <subgroup>plf_div_180</subgroup>
+    <subgroup>plf_exp</subgroup>
     <subgroup>plf_exp10</subgroup>
     <subgroup>plf_exp2</subgroup>
     <subgroup>plf_expm1</subgroup>
@@ -2762,39 +2740,15 @@
     <name>traits</name>
     <title>Traits</title>
     <filename>group__traits.html</filename>
+    <subgroup>plf_as_component_type_t</subgroup>
+    <subgroup>plf_as_polyfloat_n_t</subgroup>
+    <subgroup>plf_as_polyfloat_t</subgroup>
+    <subgroup>plf_limbs_v</subgroup>
     <class kind="struct">plf::as_component</class>
     <class kind="struct">plf::callable</class>
     <class kind="struct">plf::constant_callable</class>
     <class kind="struct">plf::elementwise_callable</class>
     <class kind="struct">plf::strict_tuple_callable</class>
-    <member kind="typedef">
-      <type>typename as_component_type&lt; T &gt;::type</type>
-      <name>plf::as_component_type_t</name>
-      <anchorfile>group__traits.html</anchorfile>
-      <anchor>gaa325dcaa3d30c3a89c5333b2800aac54</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>typename as_polyfloat_n&lt; Dim, Ts... &gt;::type</type>
-      <name>plf::as_polyfloat_n_t</name>
-      <anchorfile>group__traits.html</anchorfile>
-      <anchor>gaa65fa3ada94ae1d661001889062623b4</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>typename as_polyfloat&lt; Ts... &gt;::type</type>
-      <name>plf::as_polyfloat_t</name>
-      <anchorfile>group__traits.html</anchorfile>
-      <anchor>gabb544245c689b7e0ea2f9f6e8feb8594</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr unsigned int</type>
-      <name>plf::limbs_v</name>
-      <anchorfile>group__traits.html</anchorfile>
-      <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>types</name>
@@ -2802,20 +2756,6 @@
     <filename>group__types.html</filename>
     <subgroup>plf_poly</subgroup>
     <class kind="class">plf::polyfloat</class>
-    <member kind="typedef">
-      <type>as_polyfloat_n_t&lt; 2, T &gt;</type>
-      <name>plf::double_real_t</name>
-      <anchorfile>group__types.html</anchorfile>
-      <anchor>gad8203f72c65a6761f03db03f8ac55c61</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>as_polyfloat_n_t&lt; 3, T &gt;</type>
-      <name>plf::triple_real_t</name>
-      <anchorfile>group__types.html</anchorfile>
-      <anchor>ga3150408863a87ad5a78978ea1eebf102</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>plf_abs</name>
@@ -2970,6 +2910,42 @@
       <name>plf::arg</name>
       <anchorfile>group__plf__arg.html</anchorfile>
       <anchor>ga071efd467f1094e602acecb0896fd63c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_as_component_type_t</name>
+    <title>plf::as_component_type_t</title>
+    <filename>group__plf__as__component__type__t.html</filename>
+    <member kind="typedef">
+      <type>typename as_component_type&lt; T &gt;::type</type>
+      <name>plf::as_component_type_t</name>
+      <anchorfile>group__plf__as__component__type__t.html</anchorfile>
+      <anchor>gaa325dcaa3d30c3a89c5333b2800aac54</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_as_polyfloat_n_t</name>
+    <title>plf::as_polyfloat_n_t</title>
+    <filename>group__plf__as__polyfloat__n__t.html</filename>
+    <member kind="typedef">
+      <type>typename as_polyfloat_n&lt; Dim, Ts... &gt;::type</type>
+      <name>plf::as_polyfloat_n_t</name>
+      <anchorfile>group__plf__as__polyfloat__n__t.html</anchorfile>
+      <anchor>gaa65fa3ada94ae1d661001889062623b4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_as_polyfloat_t</name>
+    <title>plf::as_polyfloat_t</title>
+    <filename>group__plf__as__polyfloat__t.html</filename>
+    <member kind="typedef">
+      <type>typename as_polyfloat&lt; Ts... &gt;::type</type>
+      <name>plf::as_polyfloat_t</name>
+      <anchorfile>group__plf__as__polyfloat__t.html</anchorfile>
+      <anchor>gabb544245c689b7e0ea2f9f6e8feb8594</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -3502,6 +3478,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>plf_exp</name>
+    <title>plf::exp</title>
+    <filename>group__plf__exp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exp</name>
+      <anchorfile>group__plf__exp.html</anchorfile>
+      <anchor>gab8e08b05daa3ee86e2ed652a07352d64</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>plf_exp10</name>
     <title>plf::exp10</title>
     <filename>group__plf__exp10.html</filename>
@@ -3558,6 +3546,18 @@
       <name>plf::expm1</name>
       <anchorfile>group__plf__expm1.html</anchorfile>
       <anchor>ga6b355641ddbdb7ec0d1daa0bcf7be425</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_exponent</name>
+    <title>plf::exponent</title>
+    <filename>group__plf__exponent.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exponent</name>
+      <anchorfile>group__plf__exponent.html</anchorfile>
+      <anchor>ga60713c93ccdf574a916e2c96eede7018</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -3707,13 +3707,6 @@
       <name>plf::from_string</name>
       <anchorfile>group__plf__from__string.html</anchorfile>
       <anchor>gacc79fcee7ef221fd2d596192be90f0f3</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::separator</name>
-      <anchorfile>group__plf__from__string.html</anchorfile>
-      <anchor>ga9a96b98b82224fbc30934b00faca9876</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4597,6 +4590,18 @@
       <name>plf::limbs</name>
       <anchorfile>group__plf__limbs.html</anchorfile>
       <anchor>ga080143aa1301bf15ff108be49cc07efa</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_limbs_v</name>
+    <title>plf::limbs_v</title>
+    <filename>group__plf__limbs__v.html</filename>
+    <member kind="variable">
+      <type>constexpr unsigned int</type>
+      <name>plf::limbs_v</name>
+      <anchorfile>group__plf__limbs__v.html</anchorfile>
+      <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -5573,6 +5578,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>plf_rsqrtpi</name>
+    <title>plf::rsqrtpi</title>
+    <filename>group__plf__rsqrtpi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rsqrtpi</name>
+      <anchorfile>group__plf__rsqrtpi.html</anchorfile>
+      <anchor>ga9deb3e9bd65abbf24df97f1cc4c43e43</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>plf_sec</name>
     <title>plf::sec</title>
     <filename>group__plf__sec.html</filename>
@@ -5593,6 +5610,18 @@
       <name>plf::sech</name>
       <anchorfile>group__plf__sech.html</anchorfile>
       <anchor>ga682c42c12657647392743320cfde271a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_separator</name>
+    <title>plf::separator</title>
+    <filename>group__plf__separator.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::separator</name>
+      <anchorfile>group__plf__separator.html</anchorfile>
+      <anchor>ga9a96b98b82224fbc30934b00faca9876</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -6028,14 +6057,28 @@
   </compound>
   <compound kind="page">
     <name>setup</name>
-    <title>Installation</title>
+    <title>Setup</title>
     <filename>setup.html</filename>
-    <docanchor file="setup.html" title="/__w/polyfloat/polyfloat/doc/setup.md">md__2____w_2polyfloat_2polyfloat_2doc_2setup</docanchor>
+    <docanchor file="setup.html" title="Requirements">setup-requirements</docanchor>
+    <docanchor file="setup.html" title="With a git clone">setup-source</docanchor>
+    <docanchor file="setup.html" title="With FetchContent">setup-fetchcontent</docanchor>
+    <docanchor file="setup.html" title="With CPM">setup-cpm</docanchor>
+    <docanchor file="setup.html" title="First program">setup-first</docanchor>
   </compound>
   <compound kind="page">
     <name>tutorial-basics</name>
-    <title>Polyfloat numbers</title>
+    <title>POLYFLOAT numbers</title>
     <filename>tutorial-basics.html</filename>
+    <docanchor file="tutorial-basics.html" title="Precision">tutorial-precision</docanchor>
+    <docanchor file="tutorial-basics.html" title="Normalization">tutorial-normalization</docanchor>
+    <docanchor file="tutorial-basics.html" title="Infinities and NaN">tutorial-infinities</docanchor>
+    <docanchor file="tutorial-basics.html" title="Denormal values">tutorial-denormals</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>tutorial-api</name>
+    <title>Basic API</title>
+    <filename>tutorial-api.html</filename>
+    <docanchor file="tutorial-api.html" title="Digits">tutorial-digits</docanchor>
   </compound>
   <compound kind="page">
     <name>tutorial-simd</name>

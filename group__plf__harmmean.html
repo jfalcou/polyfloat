@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: plf::harmmean</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,17 +137,14 @@ $(function(){initNavTree('group__plf__harmmean.html','',''); });
   <div class="headertitle"><div class="title">plf::harmmean <div class="ingroups"><a class="el" href="group__math.html">Elementary functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Callable object computing the harmonic mean of the inputs. \( \frac{n}{\sum \frac1{z_i}} \).  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Callable object computing the harmonic mean of the inputs. \( \frac{n}{\sum \frac1{z_i}} \). </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga1a9ee49f483a6bc0728c30b0ecdb500d" id="r_ga1a9ee49f483a6bc0728c30b0ecdb500d"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">plf::harmmean</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;harmmean_t&gt;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object computing the harmonic mean of the inputs. \( \frac{n}{\sum \frac1{z_i}} \). </p>
-</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga1a9ee49f483a6bc0728c30b0ecdb500d" name="ga1a9ee49f483a6bc0728c30b0ecdb500d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">&#9670;&#160;</a></span>harmmean</h2>
 
@@ -199,44 +196,47 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">plf::harmmean</a>;</div>
-<div class="line">  <span class="keyword">using </span>d1_t = double;</div>
-<div class="line">  <span class="keyword">using </span>d2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;double&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>d3_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;double&gt;</a>;</div>
 <div class="line">  <span class="keyword">using </span>f1_t = float;</div>
-<div class="line">  <span class="keyword">using </span>f2_t = <a class="code hl_typedef" href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t&lt;float&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>f3_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;float&gt;</a>;</div>
 <div class="line"> </div>
-<div class="line">  f1_t xf(1.5f), yf(2.5), zf(3.5);</div>
-<div class="line">  d1_t xd(1.5), yd(2.5), zd(3.5);</div>
+<div class="line">  <span class="keyword">auto</span> xf = 1.5f, yf = 2.5f, zf = 3.5f;</div>
+<div class="line">  <span class="keyword">auto</span> xd = 1.5, yd = 2.5, zd = 3.5;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> xd2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xd, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> yd2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(yd, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> zd2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(zd, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> xd3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xd, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> yd3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(yd, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> zd3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(zd, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> xf2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xf, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> yf2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(yf, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> zf2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(zf, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> xf3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(xf, 0.0f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> yf3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(yf, 0.0f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> zf3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(zf, 0.0f, 0.0f);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;xf &quot;</span> &lt;&lt; xf &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;xd &quot;</span> &lt;&lt; xd &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(d1_t(xd), d1_t(yd), (d1_t(zd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(d1_t(xd), d1_t(yd), d1_t(zd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(d2_t(xd), d2_t(yd), (d2_t(zd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(d2_t(xd), d2_t(yd), d2_t(zd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(d3_t(xd), d3_t(yd), (d3_t(zd)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(d3_t(xd), d3_t(yd), d3_t(zd)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(f1_t(xf), f1_t(yf), (f1_t(zf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(f1_t(xf), f1_t(yf), f1_t(zf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(f2_t(xf), f2_t(yf), (f2_t(zf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(f2_t(xf), f2_t(yf), f2_t(zf)) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(f3_t(xf), f3_t(yf), (f3_t(zf)) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(f3_t(xf), f3_t(yf), f3_t(zf)) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(xd, yd, zd) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(xd, yd, zd) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(xd2, yd2, zd2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(xd2, yd2, zd2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(xd3, yd3, zd3) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(xd3, yd3, zd3) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(xf, yf, zf) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(xf, yf, zf) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(xf2, yf2, zf2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(xf2, yf2, zf2) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(xf3, yf3, zf3) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga1a9ee49f483a6bc0728c30b0ecdb500d">harmmean</a>(xf3, yf3, zf3) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>wd1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d1_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wd2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d2_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf1_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f1_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf2_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f2_t, 4&gt;</a>;</div>
-<div class="line"> </div>
-<div class="line">  wf1_t wxf([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 0.5f + i; });</div>
-<div class="line">  wf1_t wyf([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 2.0f + i; });</div>
-<div class="line">  wd1_t wxd([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 0.5 + i; });</div>
-<div class="line">  wd1_t wyd([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 2.0 + i; });</div>
+<div class="line">  <span class="keyword">auto</span> wxf = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;float, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 0.5f + i; });</div>
+<div class="line">  <span class="keyword">auto</span> wyf = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;float, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 2.0f + i; });</div>
+<div class="line">  <span class="keyword">auto</span> wxd = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;double, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 0.5 + i; });</div>
+<div class="line">  <span class="keyword">auto</span> wyd = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;double, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 2.0 + i; });</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf &quot;</span> &lt;&lt; wxf &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd &quot;</span> &lt;&lt; wxd &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(wxf, wyf) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#ga2873065e807a313ffd23d3a06e2be637">harmmean</a>(wxf, wyf) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(wxd, wyd) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#ga2873065e807a313ffd23d3a06e2be637">harmmean</a>(wxd, wyd) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  wf2_t wxf2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(0.5f + i); });</div>
-<div class="line">  wf1_t wyf2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(2.0f + i); });</div>
-<div class="line">  wd2_t wxd2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d1_t(0.5 + i); });</div>
-<div class="line">  wd2_t wyd2([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d1_t(2.0f + i); });</div>
+<div class="line">  <span class="keyword">auto</span> wxf2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxf, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> wyf2 = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;float, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(2.0f + i); });</div>
+<div class="line">  <span class="keyword">auto</span> wxd2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxd, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> wyd2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wyd, 0.0);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf2 = &quot;</span> &lt;&lt; wxf2 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wyf2 = &quot;</span> &lt;&lt; wyf2 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd2 = &quot;</span> &lt;&lt; wxd2 &lt;&lt; std::endl;</div>
@@ -244,12 +244,10 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(wxf2, wyf2 ) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#ga2873065e807a313ffd23d3a06e2be637">harmmean</a>(wxf2, wyf2) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(wxd2, wyd2 ) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#ga2873065e807a313ffd23d3a06e2be637">harmmean</a>(wxd2, wyd2) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">using </span>wd3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;d3_t, 4&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>wf3_t = <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;f3_t, 4&gt;</a>;</div>
-<div class="line">  wf3_t wxf3([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(0.5f + i); });</div>
-<div class="line">  wf3_t wyf3([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> f1_t(2.0f + i); });</div>
-<div class="line">  wd3_t wxd3([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d1_t(0.5 + i); });</div>
-<div class="line">  wd3_t wyd3([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> d1_t(2.0 + i); });</div>
+<div class="line">  <span class="keyword">auto</span> wxf3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxf, 0.0f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> wyf3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wyf, 0.0f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> wxd3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wxd, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> wyd3 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(wyd, 0.0, 0.0);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf3 = &quot;</span> &lt;&lt; wxf3 &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wyf3 = &quot;</span> &lt;&lt; wyf3 &lt;&lt; std::endl;</div>
@@ -259,9 +257,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;harmmean(wxd3, wyd3 ) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#ga2873065e807a313ffd23d3a06e2be637">harmmean</a>(wxd3, wyd3) &lt;&lt; std::endl;</div>
 <div class="line">};</div>
 <div class="ttc" id="agroup__eve__math__exp_html_ga2873065e807a313ffd23d3a06e2be637"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__math__exp.html#ga2873065e807a313ffd23d3a06e2be637">eve::harmmean</a></div><div class="ttdeci">constexpr auto harmmean</div></div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
-<div class="ttc" id="agroup__types_html_gad8203f72c65a6761f03db03f8ac55c61"><div class="ttname"><a href="group__types.html#gad8203f72c65a6761f03db03f8ac55c61">plf::double_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 2, T &gt; double_real_t</div><div class="ttdoc">Floating-point expansion of two values of type T, plf::polyfloat&lt;T, 2&gt;, and eve::wide&lt;plf::polyfloat&lt;...</div><div class="ttdef"><b>Definition</b> double_real.hpp:27</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
+<div class="ttc" id="anamespaceeve_html_a0bb3f9282c17f1734e5606a62b6fdb0f"><div class="ttname"><a href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a></div><div class="ttdeci">wide(S const &amp;) -&gt; wide&lt; S, expected_width_v&lt; S &gt; &gt;</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

@@ -1,0 +1,406 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Flexible multiprecision types" />
+<link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
+<meta property="og:description" content="Flexible multiprecision types" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
+<meta property="og:image" content="https://jfalcou.github.io/polyfloat/card.png" />
+<meta property="og:site_name" content="POLYFLOAT Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
+<meta name="twitter:description" content="Flexible multiprecision types" />
+<meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
+<title>polyfloat: Basic API</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/polyfloat" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
+   </div>
+   <div id="projectbrief">Floats That Add Up</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('tutorial-api.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Basic API </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md3">Construction </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md4">Normalized values </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md5">Constructors </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md6">Strings </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md7">Precision of the inputs </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md8">Printing </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md9">Stream settings </a>
+      </li>
+      <li class="level2">
+        <a href="#tutorial-digits">Digits </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md10">Functions and constants </a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md11">Arithmetic </a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md12">Special values </a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md13">Infinities and NaN </a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md14">Denormal values </a>
+      </li>
+    </ul>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p>The header <span class="tt">polyfloat/polyfloat.hpp</span> declares the <a class="el" href="tutorial-basics.html" title="POLYFLOAT numbers">types</a> and the functions of <b>POLYFLOAT</b>. It includes EVE, so <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></span>, <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a></span>, and the other names of EVE need no header of their own.</p>
+<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;U&gt;()</span> is an empty object that names a type <span class="tt">U</span>. The functions that return a value of a requested type take this object as an argument.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Construction</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Normalized values</h2>
+<p><a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a> builds a value from the sum of two or three numbers, with as many parts as numbers, as in <span class="tt"><a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1e-20)</span>. The value is always <a class="el" href="tutorial-basics.html#tutorial-normalization" title="Normalization">normalized</a>.</p>
+<p>The base type is <span class="tt">float</span> if one of the numbers is a <span class="tt">float</span> and none is a <span class="tt">double</span>, and <span class="tt">double</span> otherwise. <span class="tt"><a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>&lt;float&gt;(x, y)</span> selects <span class="tt">float</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Constructors</h2>
+<p>The constructors of <a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a> take their arguments as the parts of the value, the high part first, and never <a class="el" href="tutorial-basics.html#tutorial-normalization" title="Normalization">normalize</a> them. Build a value with <a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a> instead.</p>
+<p><a class="el" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a> tests whether a value is normalized, and <a class="el" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> makes the stream print the parts:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// plf::poly gives the rounded sum and its error, and the constructor keeps the two values as parts.</span></div>
+<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(2.123456e49, 2.4527e51);</div>
+<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat&lt;double, 2&gt;</a>(2.123456e49, 2.4527e51);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a>;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;z                = &quot;</span> &lt;&lt; z &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_normalized(z) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a>(z) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c                = &quot;</span> &lt;&lt; c &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_normalized(c) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a>(c) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__plf__is__normalized_html_ga113b95e7d3065357cea2e7278e16b167"><div class="ttname"><a href="group__plf__is__normalized.html#ga113b95e7d3065357cea2e7278e16b167">plf::is_normalized</a></div><div class="ttdeci">constexpr auto is_normalized</div><div class="ttdef"><b>Definition</b> is_normalized.hpp:69</div></div>
+<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
+<div class="ttc" id="astructplf_1_1polyfloat_html_a40e9c58046a0c6a6ea89a42f8af9fb20"><div class="ttname"><a href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::polyfloat::showlimbs</a></div><div class="ttdeci">std::ios_base &amp; showlimbs(std::ios_base &amp;s)</div><div class="ttdef"><b>Definition</b> io.hpp:86</div></div>
+<div class="ttc" id="astructplf_1_1polyfloat_html_a5bc8d3714e201b591e64a8901fdeb667"><div class="ttname"><a href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat::polyfloat</a></div><div class="ttdeci">polyfloat(T0) -&gt; polyfloat&lt; T0, 2u &gt;</div><div class="ttdoc">Deduces limbs count 2 from one value.</div></div>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>The functions of <b>POLYFLOAT</b> return wrong results without any diagnostic on a value that is not normalized. A constructor can build such a value, and so can a write through <a class="el" href="group__plf__get.html#gac99b788ce730a5741cba803dd48a7cdb">plf::get</a>, as <span class="tt">get&lt;1&gt;(v) = 0.5</span> does when the high part of <span class="tt">v</span> is 1.</dd></dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Strings</h2>
+<p><a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> reads a decimal or hexadecimal number to the precision of the type that its first argument names, as in <span class="tt"><a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;&gt;(), "0.1")</span>.</p>
+<ul>
+<li>The strings <span class="tt">"inf"</span>, <span class="tt">"infinity"</span>, and <span class="tt">"nan"</span> are read as well, with an optional sign. A number past the largest finite value is read as an infinity.</li>
+<li>A malformed string gives a NaN. A space before or after the number makes the string malformed.</li>
+<li>With the option plf::pedantic, as in <span class="tt"><a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[plf::pedantic](<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;U&gt;(), s)</span>, the result is a <a href="https://en.cppreference.com/w/cpp/utility/optional"><span class="tt">std::optional</span></a>, which is empty for a malformed string.</li>
+<li>The digit separator <span class="tt">'</span> of C++ is accepted between two digits, as in <span class="tt">3'125.256'966</span>. The option <a class="el" href="group__plf__separator.html#ga9a96b98b82224fbc30934b00faca9876">plf::separator</a> sets another one, as in <span class="tt"><a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>[<a class="el" href="group__plf__separator.html#ga9a96b98b82224fbc30934b00faca9876">plf::separator</a> = ' ']</span>, or none with the value <span class="tt">'\0'</span>.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Precision of the inputs</h2>
+<p>Printed at 33 digits, the value built for 0.1 in <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span> is:</p>
+<ul>
+<li>0.100000001490116119384765625 from the <span class="tt">float</span>, by <span class="tt"><a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(0.1f, 0.0)</span>,</li>
+<li>0.100000000000000005551115123125783 from the <span class="tt">double</span>, by <span class="tt"><a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(0.1, 0.0)</span>,</li>
+<li>0.0999999999999999999999999999999997 from the string <span class="tt">"0.1"</span>, by <a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>.</li>
+</ul>
+<dl class="section warning"><dt>Warning</dt><dd>Do not mix <span class="tt">float</span> and <span class="tt">double</span>. A <span class="tt">float</span> converts exactly to <span class="tt">double</span>, rounding error included, and a <span class="tt">double</span> is rounded when converted to <span class="tt">float</span>. <a class="el" href="group__plf__convert.html#ga3596810b24bfc8fb774e184cf3c2787e">plf::convert</a> changes the base type of a value, part by part, and normalizes the result.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Printing</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+Stream settings</h2>
+<p>A value prints as one number, the exact sum of its parts rounded to the requested digits. The rounding is to nearest, ties to even. The settings of the stream apply as they do to a <span class="tt">double</span>:</p>
+<ul>
+<li><span class="tt">std::setprecision(n)</span> shows at most n significant digits, or n digits after the point under <span class="tt">std::fixed</span> and <span class="tt">std::scientific</span>.</li>
+<li><span class="tt">std::hexfloat</span> shows the value exactly.</li>
+<li>The other format flags, the locale, and the width apply in the same way.</li>
+</ul>
+<p>With <a class="el" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a>, the stream prints the parts from the high part to the low part, as in <span class="tt">1.41421 - 9.66729e-17</span> for \(\sqrt{2}\). The precision and the format of the stream also apply to each part. <a class="el" href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef" title="Makes the stream show a polyfloat as one number, the default.">plf::noshowlimbs</a> restores the printing of one number.</p>
+<h2 class="doxsection"><a class="anchor" id="tutorial-digits"></a>
+Digits</h2>
+<p>The <a class="el" href="tutorial-basics.html#tutorial-precision" title="Precision"><span class="tt">max_digits10</span></a> of a type is 33 for <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span> and 49 for <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 3&gt;</span>.</p>
+<p>The machine epsilon \(\epsilon\) of <span class="tt">double</span> is <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a>(<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;double&gt;())</span>. The number \(2 + \epsilon/2\) rounds to 2 in <span class="tt">double</span>, and is exact in <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span> and <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 3&gt;</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// z1 is 2 + eps/2 rounded to double, which is 2. z2 and z3 are 2 + eps/2 exactly.</span></div>
+<div class="line">  <span class="keyword">auto</span> half_eps = <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>()) / 2;</div>
+<div class="line">  <span class="keyword">auto</span> z1 = 2.0 + half_eps;</div>
+<div class="line">  <span class="keyword">auto</span> z2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(2.0, half_eps);</div>
+<div class="line">  <span class="keyword">auto</span> z3 =</div>
+<div class="line">    <a class="code hl_variable" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 3&gt;</a>&gt;(), <span class="stringliteral">&quot;2.00000000000000011102230246251565404236316680908203125&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;z1       = &quot;</span> &lt;&lt; z1 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;z2       = &quot;</span> &lt;&lt; z2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(49) &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;sqrt(z1) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;sqrt(z2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; std::setprecision(49) &lt;&lt; <span class="stringliteral">&quot;sqrt(z3) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef">plf::noshowlimbs</a> &lt;&lt; std::hexfloat &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__eve__core__constants_html_ga3a08ea3bf1e679ed4ef0576ddffff08a"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a></div><div class="ttdeci">constexpr auto eps</div></div>
+<div class="ttc" id="agroup__plf__from__string_html_gacc79fcee7ef221fd2d596192be90f0f3"><div class="ttname"><a href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a></div><div class="ttdeci">constexpr auto from_string</div><div class="ttdef"><b>Definition</b> from_string.hpp:129</div></div>
+<div class="ttc" id="agroup__plf__sqrt_html_gab25eb1782219136d8368a2a090bcac77"><div class="ttname"><a href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a></div><div class="ttdeci">constexpr auto sqrt</div><div class="ttdef"><b>Definition</b> sqrt.hpp:67</div></div>
+<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
+<div class="ttc" id="astructplf_1_1polyfloat_html"><div class="ttname"><a href="structplf_1_1polyfloat.html">plf::polyfloat</a></div><div class="ttdoc">Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...</div><div class="ttdef"><b>Definition</b> polyfloat.hpp:33</div></div>
+<div class="ttc" id="astructplf_1_1polyfloat_html_a55b8881e4ff8b3c6e7f7d14a1d8fa1ef"><div class="ttname"><a href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef">plf::polyfloat::noshowlimbs</a></div><div class="ttdeci">std::ios_base &amp; noshowlimbs(std::ios_base &amp;s)</div><div class="ttdoc">Makes the stream show a polyfloat as one number, the default.</div><div class="ttdef"><b>Definition</b> io.hpp:93</div></div>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>The value \(1 + 2^{-1000}\) of <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span> spans 1001 bit positions, with zeros between its two parts. It prints as 1 at 33 digits, since \(2^{-1000}\) is under half a unit of the 33rd digit. <span class="tt">std::hexfloat</span> shows it exactly, and <a class="el" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> shows its two parts.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+Functions and constants</h1>
+<p>The namespace <span class="tt"><a class="el" href="namespaceplf.html" title="Main POLYFLOAT namespace.">plf</a></span> contains the functions and the constants of the <b>POLYFLOAT</b> types:</p>
+<ul>
+<li><b>Functions</b>:<ul>
+<li>The <a class="el" href="group__core.html" title="Core functions">core functions</a> and the <a class="el" href="group__math.html" title="Elementary functions">elementary functions</a> have the names of their EVE counterparts, as <a class="el" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a> does.</li>
+<li>The only special functions are <a class="el" href="group__plf__erf.html#ga067627879055d1f895e3a88f130f7f4d">plf::erf</a> and <a class="el" href="group__plf__erfc.html#ga563e27594955243fbabe57398545a92f">plf::erfc</a>. The gamma function and the Bessel functions are not implemented yet.</li>
+</ul>
+</li>
+<li><b>Constants</b>:<ul>
+<li>The <a class="el" href="group__constants.html" title="Constants">constants</a>, such as <a class="el" href="group__plf__pi.html#gab9b05ae205213ff9eb38c22b9f777eb4">plf::pi</a>, are given at the precision of each type.</li>
+<li><span class="tt"><a class="el" href="group__plf__pi.html#gab9b05ae205213ff9eb38c22b9f777eb4">plf::pi</a>(<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;&gt;())</span> returns \(\pi\) in that type.</li>
+<li><a class="el" href="group__plf__euler.html#ga307c6361163f5ebe3b6a3c7ca0472da8">plf::euler</a> is \(e\), and <a class="el" href="group__plf__egamma.html#gab41420b093b23cbda01fe8617f29e5cb">plf::egamma</a> is the Euler-Mascheroni constant \(\gamma\).</li>
+</ul>
+</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Arithmetic</h1>
+<p>The arithmetic operators <span class="tt">+</span>, <span class="tt">-</span>, <span class="tt">*</span>, and <span class="tt">/</span> apply to <b>POLYFLOAT</b> values:</p>
+<ul>
+<li>Their operands can have different limbs counts over the same base type. A <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span> and a <span class="tt">float</span> do not combine.</li>
+<li>The result has the largest limbs count of its operands, and the missing parts of the other operands are zero.</li>
+</ul>
+<p>The functions of several arguments, such as <a class="el" href="group__plf__add.html#ga4d1ed930ff0fa7d990dddb01882515e6">plf::add</a>, follow the same two rules.</p>
+<p>Integer operands are converted to the base type. An integer wider than the precision of the base type, 24 or 53 bits, is rounded. <a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> reads it from a string to the precision of the type.</p>
+<p>Expressions of <span class="tt">double</span> values, such as <span class="tt">1.0 / 3</span>, are computed in <span class="tt">double</span> before their result is combined with a <b>POLYFLOAT</b> value. With one operand built first by <a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>, as in <span class="tt"><a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 0.0) / 3</span>, the division is computed in <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span>:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// 1 + 1e-20 rounds to 1 in double. y keeps the double nearest 1e-20 as a part,</span></div>
+<div class="line">  <span class="comment">// and z keeps the doubles nearest 1e-20 and 1e-40.</span></div>
+<div class="line">  <span class="keywordtype">double</span> x = 0.5;</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1.0e-20);</div>
+<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1.0e-20, 1.0e-40);</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> r = x + y * z;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> &lt;&lt; <span class="stringliteral">&quot;x + y * z   = &quot;</span> &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;limbs count = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__limbs__v.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a>&lt;<span class="keyword">decltype</span>(r)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;r / 3       = &quot;</span> &lt;&lt; r / 3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__plf__limbs__v_html_gab3b2cf411221199f5e5260e91384e515"><div class="ttname"><a href="group__plf__limbs__v.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a></div><div class="ttdeci">constexpr unsigned int limbs_v</div><div class="ttdef"><b>Definition</b> traits.hpp:81</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Special values</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Infinities and NaN</h2>
+<p>Twice the largest finite value is an <a class="el" href="tutorial-basics.html#tutorial-infinities" title="Infinities and NaN">infinity</a>, the reciprocal of an infinity is zero, and the difference of two infinities is a NaN:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// x1, x2, and x3 are the largest finite value of each type. Doubling them overflows.</span></div>
+<div class="line">  <span class="keyword">auto</span> x1 = <a class="code hl_variable" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>());</div>
+<div class="line">  <span class="keyword">auto</span> x2 = <a class="code hl_variable" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 2&gt;</a>&gt;());</div>
+<div class="line">  <span class="keyword">auto</span> x3 = <a class="code hl_variable" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 3&gt;</a>&gt;());</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> y1 = x1 + x1;</div>
+<div class="line">  <span class="keyword">auto</span> y2 = x2 + x2;</div>
+<div class="line">  <span class="keyword">auto</span> y3 = x3 + x3;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x2        = &quot;</span> &lt;&lt; x2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x3        = &quot;</span> &lt;&lt; x3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y1        = &quot;</span> &lt;&lt; y1 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y2        = &quot;</span> &lt;&lt; y2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y3        = &quot;</span> &lt;&lt; y3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;rec(y2)   = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a>(y2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;1 / y3    = &quot;</span> &lt;&lt; 1 / y3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y2 - y2   = &quot;</span> &lt;&lt; y2 - y2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;y3 - y3   = &quot;</span> &lt;&lt; y3 - y3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__plf__rec_html_ga38ee18ae42971becb7275f6596ada180"><div class="ttname"><a href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a></div><div class="ttdeci">constexpr auto rec</div><div class="ttdef"><b>Definition</b> rec.hpp:59</div></div>
+<div class="ttc" id="agroup__plf__valmax_html_ga107149eec536df23c4386d025b854ecf"><div class="ttname"><a href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></div><div class="ttdeci">constexpr auto valmax</div><div class="ttdef"><b>Definition</b> valmax.hpp:77</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Denormal values</h2>
+<p>For a <b>POLYFLOAT</b> type, <a class="el" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a> has the smallest <a class="el" href="tutorial-basics.html#tutorial-denormals" title="Denormal values">denormal</a> of the base type as its high part, and zero in its other parts.</p>
+<p><a class="el" href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a> returns an infinity for a denormal argument, while a division by a denormal can be finite:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="comment">// d1 is the smallest positive denormal of double, and the high part of d3.</span></div>
+<div class="line">  <span class="keyword">auto</span> d1 = <a class="code hl_variable" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>());</div>
+<div class="line">  <span class="keyword">auto</span> d3 = <a class="code hl_variable" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 3&gt;</a>&gt;());</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a>;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d1        = &quot;</span> &lt;&lt; d1 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d3        = &quot;</span> &lt;&lt; d3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d3 + d3   = &quot;</span> &lt;&lt; d3 + d3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;rec(d3)   = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__rec.html#ga38ee18ae42971becb7275f6596ada180">plf::rec</a>(d3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0e-20, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(d1, d1, d1);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b         = &quot;</span> &lt;&lt; b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a / b     = &quot;</span> &lt;&lt; a / b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__plf__mindenormal_html_ga0a3e5881bfb4a0de7977621996c339a9"><div class="ttname"><a href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a></div><div class="ttdeci">constexpr auto mindenormal</div><div class="ttdef"><b>Definition</b> wrapped.hpp:615</div></div>
+</div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><a class="el" href="tutorial-basics.html" title="POLYFLOAT numbers">POLYFLOAT numbers</a>  </td><td class="markdownTableBodyRight"><a class="el" href="tutorial-simd.html" title="SIMD support">SIMD support</a>  </td></tr>
+</table>
+</div><div class="section_buttons"></div> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

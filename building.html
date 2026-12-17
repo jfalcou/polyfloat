@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: Building for Testing</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -136,8 +136,8 @@ $(function(){initNavTree('building.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2polyfloat_2polyfloat_2doc_2building"></a></p>
-<p>The tests and the documentation of <b>POLYFLOAT</b> are built from a clone of its repository. A project that uses the library builds neither, and installs it as in <a class="el" href="setup.html" title="Installation">Installation</a>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<p>The tests and the documentation of <b>POLYFLOAT</b> are built from a clone of its repository. A project that uses the library builds neither, and installs it as in <a class="el" href="setup.html" title="Setup">Setup</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 CMake setup</h1>
 <p><span class="tt">CMakePresets.json</span> holds the configurations of the CI, and a preset reproduces one of them:</p>
 <table class="markdownTable">
@@ -166,7 +166,7 @@ CMake setup</h1>
 <div class="fragment"><div class="line">cmake -S . -B build -G Ninja \</div>
 <div class="line">      -DCMAKE_CXX_COMPILER=g++ \</div>
 <div class="line">      -DCMAKE_CXX_FLAGS=&quot;-O0 -DEVE_NO_FORCEINLINE&quot;</div>
-</div><!-- fragment --><p><span class="tt">EVE_NO_FORCEINLINE</span> removes the forced inlining of the functions of EVE, which the tests do not need and which dominates their compilation time otherwise. <span class="tt">clang++</span> replaces <span class="tt">g++</span>, in any version that meets the requirements of <a class="el" href="setup.html" title="Installation">Installation</a>.</p>
+</div><!-- fragment --><p><span class="tt">EVE_NO_FORCEINLINE</span> removes the forced inlining of the functions of EVE, which the tests do not need and which dominates their compilation time otherwise. <span class="tt">clang++</span> replaces <span class="tt">g++</span>, in any version that meets the requirements of <a class="el" href="setup.html" title="Setup">Setup</a>.</p>
 <p>Seven options select the targets, and the presets set them:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -186,7 +186,7 @@ CMake setup</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">POLYFLOAT_COMPILE_COST</span>  </td><td class="markdownTableBodyNone"><span class="tt">OFF</span>  </td><td class="markdownTableBodyNone">measure the compilation of every test unit  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Compiling the tests</h1>
 <p>The tests are named targets outside of <span class="tt">all</span>, so <span class="tt">--target all</span> builds nothing. The whole suite is <span class="tt">polyfloat-test</span>, and every directory of <span class="tt">test/</span> has a target of its own, named after its path with the separators replaced by dots:</p>
 <table class="markdownTable">
@@ -216,14 +216,14 @@ Compiling the tests</h1>
 <p>The unit test of <a class="el" href="group__plf__acos.html#ga16bd93f50121516a6f2321aec146b4c1">plf::acos</a> is one file, compiled by its own target:</p>
 <div class="fragment"><div class="line">ninja -C build unit.math.acos.exe</div>
 </div><!-- fragment --><p><span class="tt">unit.exe</span> and <span class="tt">polyfloat-test</span> compile hundreds of units, while the target of one function compiles one.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Running the tests</h1>
 <p>The executables are written to <span class="tt">build/unit</span>, and each one runs on its own:</p>
 <div class="fragment"><div class="line">./build/unit/unit.math.acos.exe</div>
 </div><!-- fragment --><p><span class="tt">ctest</span> runs them all, with the build directory or with the preset of the build:</p>
 <div class="fragment"><div class="line">ctest --test-dir build</div>
 <div class="line">ctest --preset=gcc</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Building the documentation</h1>
 <div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DPOLYFLOAT_BUILD_TEST=OFF -DPOLYFLOAT_BUILD_DOCUMENTATION=ON</div>
 <div class="line">cmake --build build --target polyfloat-doxygen</div>

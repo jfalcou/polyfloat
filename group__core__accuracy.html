@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: Error-free transformations</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,10 +137,10 @@ $(function(){initNavTree('group__core__accuracy.html','',''); });
   <div class="headertitle"><div class="title">Error-free transformations </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Sums, products, quotients, and fma returned with their rounding errors, and the splitting of a value.  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Sums, products, quotients, and fma returned with their rounding errors, and the splitting of a value. </p>
+<p>Each function returns a pair or a triple: the rounded result of the operation, then the corrections whose exact sum with it is the exact result, or, for the functions ending in <span class="tt">_approx</span>, a more accurate result. With <a class="el" href="group__plf__fma.html#gafe2539e930df632442830952eafe983f">plf::fma</a>, they implement the arithmetic of the polyfloat values. Each entry cites the paper of its algorithm. </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>
 <tr class="memitem:plf_5Fdekker_5Fprod" id="r_plf_5Fdekker_5Fprod"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__dekker__prod.html">plf::dekker_prod</a></td></tr>
@@ -160,10 +160,7 @@ Topics</h2></td></tr>
 <tr class="memitem:plf_5Ftwo_5Fsplit" id="r_plf_5Ftwo_5Fsplit"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__plf__two__split.html">plf::two_split</a></td></tr>
 <tr class="memdesc:group__plf__two__split"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the pair of the high and low parts of a value, by splitting its significand. <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Sums, products, quotients, and fma returned with their rounding errors, and the splitting of a value. </p>
-<p>Each function returns a pair or a triple: the rounded result of the operation, then the corrections whose exact sum with it is the exact result, or, for the functions ending in <span class="tt">_approx</span>, a more accurate result. With <a class="el" href="group__plf__fma.html#gafe2539e930df632442830952eafe983f">plf::fma</a>, they implement the arithmetic of the polyfloat values. Each entry cites the paper of its algorithm. </p>
-</div></div><!-- contents -->
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

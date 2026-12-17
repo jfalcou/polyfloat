@@ -9,7 +9,7 @@
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<meta property="og:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="POLYFLOAT Documentation" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="POLYFLOAT - Flexible Multiprecision Types" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: plf::lpnorm</title>
@@ -71,7 +71,7 @@ MathJax.Hub.Config({
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Flexible Multiprecision Types</div>
+   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -137,17 +137,14 @@ $(function(){initNavTree('group__plf__lpnorm.html','',''); });
   <div class="headertitle"><div class="title">plf::lpnorm <div class="ingroups"><a class="el" href="group__math.html">Elementary functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>object computing the lpnorm operation \( \left(\sum_{i = 0}^n  |x_i|^p\right)^{\frac1p} \).  
-<a href="#details">More...</a></p>
-<table class="memberdecls">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>object computing the lpnorm operation \( \left(\sum_{i = 0}^n  |x_i|^p\right)^{\frac1p} \). </p>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:ga0b35ba464177d39b675aebaae393d1e6" id="r_ga0b35ba464177d39b675aebaae393d1e6"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#ga0b35ba464177d39b675aebaae393d1e6">plf::lpnorm</a> = <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__extensions.html#ga406269d77123b31f9bc18b38b78c8e25">eve::functor</a>&lt;lpnorm_t&gt;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>object computing the lpnorm operation \( \left(\sum_{i = 0}^n  |x_i|^p\right)^{\frac1p} \). </p>
-</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga0b35ba464177d39b675aebaae393d1e6" name="ga0b35ba464177d39b675aebaae393d1e6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0b35ba464177d39b675aebaae393d1e6">&#9670;&#160;</a></span>lpnorm</h2>
 
@@ -190,7 +187,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">using </span>pv_t = <a class="code hl_typedef" href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t&lt;float&gt;</a>;</div>
+<div class="line"><span class="keyword">using </span>pv_t = <a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;float, 3&gt;</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
@@ -208,7 +205,7 @@ Variables</h2></td></tr>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; lpnorm(pf, xf, yf, zf)           = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga0b35ba464177d39b675aebaae393d1e6">plf::lpnorm</a>(pf, xf, yf, zf) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; lpnorm[pedantic](pf, xf, yf, zf) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga0b35ba464177d39b675aebaae393d1e6">plf::lpnorm</a>[plf::pedantic](pf, xf, yf, zf) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__types_html_ga3150408863a87ad5a78978ea1eebf102"><div class="ttname"><a href="group__types.html#ga3150408863a87ad5a78978ea1eebf102">plf::triple_real_t</a></div><div class="ttdeci">as_polyfloat_n_t&lt; 3, T &gt; triple_real_t</div><div class="ttdoc">Floating-point expansion of three values of type T, plf::polyfloat&lt;T, 3&gt;, and eve::wide&lt;plf::polyfloa...</div><div class="ttdef"><b>Definition</b> triple_real.hpp:27</div></div>
+<div class="ttc" id="astructplf_1_1polyfloat_html"><div class="ttname"><a href="structplf_1_1polyfloat.html">plf::polyfloat</a></div><div class="ttdoc">Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...</div><div class="ttdef"><b>Definition</b> polyfloat.hpp:33</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

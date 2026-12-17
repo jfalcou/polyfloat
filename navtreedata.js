@@ -27,8 +27,9 @@ var NAVTREE =
   [ "polyfloat", "index.html", [
     [ "SIMD-Aware Extended Precision Floating-Point", "index.html", "index" ],
     [ "Getting Started", "setup.html", [
-      [ "Installation", "setup.html", null ],
-      [ "Polyfloat numbers", "tutorial-basics.html", null ],
+      [ "Setup", "setup.html", null ],
+      [ "POLYFLOAT numbers", "tutorial-basics.html", null ],
+      [ "Basic API", "tutorial-api.html", null ],
       [ "SIMD support", "tutorial-simd.html", null ]
     ] ],
     [ "Reference Documentation", "group__types.html", [

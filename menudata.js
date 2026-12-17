@@ -25,8 +25,9 @@
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
 {text:"Getting Started",url:"setup.html",children:[
-{text:"Installation",url:"setup.html"},
-{text:"Polyfloat numbers",url:"tutorial-basics.html"},
+{text:"Setup",url:"setup.html"},
+{text:"POLYFLOAT numbers",url:"tutorial-basics.html"},
+{text:"Basic API",url:"tutorial-api.html"},
 {text:"SIMD support",url:"tutorial-simd.html"}]},
 {text:"Reference Documentation",url:"group__types.html",children:[
 {text:"Types",url:"group__types.html"},
