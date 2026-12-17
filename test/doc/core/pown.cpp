@@ -9,9 +9,9 @@ int main()
   std::cout << std::setprecision(48);
   using plf::pown;
   auto f = -2.0;
-  auto a = plf::polyfloat(-1.3);
-  auto b = plf::polyfloat(2.0, -1.0e-55);
-  auto c = plf::polyfloat(2.0, -1.0e-55, 0.0);
+  auto a = plf::poly(-1.3, 0.0);
+  auto b = plf::poly(2.0, -1.0e-55);
+  auto c = plf::poly(2.0, -1.0e-55, 0.0);
   auto n = 2;
   std::setprecision(48);
   std::cout << "f  " << f << std::endl;
@@ -23,15 +23,13 @@ int main()
   std::cout << "pown(b, n) " << pown(b, n) << std::endl;
   std::cout << "pown(c, n) " << pown(c, n) << std::endl;
 
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>>;
-  pf2_t wb(b);
-  pf3_t wc(c);
+  auto wb = eve::wide(b);
+  auto wc = eve::wide(c);
   std::cout << "wb      " << wb << std::endl;
   std::cout << "wc      " << wc << std::endl;
   std::cout << "pown(wb, 2.0) " << pown(wb, 2.0) << std::endl;
   std::cout << "pown(wc, 2.0) " << pown(wc, 2.0) << std::endl;
-  pf3_t m([](auto i, auto) { return plf::polyfloat<double, 3>(i); });
+  auto m = plf::poly(eve::wide<double>([](auto i, auto) { return i; }), 0.0, 0.0);
   std::cout << "m           " << m << std::endl;
   std::cout << "pown(wc, m) " << pown(wc, m) << std::endl;
 }

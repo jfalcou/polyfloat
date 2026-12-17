@@ -11,49 +11,41 @@
 int main()
 {
   using plf::arg;
-  using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
-  using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
 
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "arg(d1_t(xd)) = " << arg(d1_t(xd)) << std::endl;
-  std::cout << "arg(d2_t(xd)) = " << arg(d2_t(xd)) << std::endl;
-  std::cout << "arg(d3_t(xd)) = " << arg(d3_t(xd)) << std::endl;
-  std::cout << "arg(f1_t(xf)) = " << arg(f1_t(xf)) << std::endl;
-  std::cout << "arg(f2_t(xf)) = " << arg(f2_t(xf)) << std::endl;
-  std::cout << "arg(f3_t(xf)) = " << arg(f3_t(xf)) << std::endl;
+  std::cout << "arg(xd) = " << arg(xd) << std::endl;
+  std::cout << "arg(xd2) = " << arg(xd2) << std::endl;
+  std::cout << "arg(xd3) = " << arg(xd3) << std::endl;
+  std::cout << "arg(xf) = " << arg(xf) << std::endl;
+  std::cout << "arg(xf2) = " << arg(xf2) << std::endl;
+  std::cout << "arg(xf3) = " << arg(xf3) << std::endl;
 
-  using wd1_t = eve::wide<d1_t, 4>;
-  using wd2_t = eve::wide<d2_t, 4>;
-  using wd3_t = eve::wide<d3_t, 4>;
-  using wf1_t = eve::wide<f1_t, 4>;
-  using wf2_t = eve::wide<f2_t, 4>;
-  using wf3_t = eve::wide<f3_t, 4>;
-
-  wf1_t wxf([](auto i, auto) { return -0.5f + i; });
-  wd1_t wxd([](auto i, auto) { return -0.5 + i; });
+  auto wxf = eve::wide<float, 4>([](auto i, auto) { return -0.5f + i; });
+  auto wxd = eve::wide<double, 4>([](auto i, auto) { return -0.5 + i; });
 
   std::cout << "wxf " << wxf << std::endl;
   std::cout << "wxd " << wxd << std::endl;
   std::cout << "arg(wxf) = " << arg(wxf) << std::endl;
   std::cout << "arg(wxd) = " << arg(wxd) << std::endl;
 
-  wf2_t wxf2([](auto i, auto) { return f1_t(-0.5f + i); });
-  wd2_t wxd2([](auto i, auto) { return d1_t(-0.5 + i); });
+  auto wxf2 = plf::poly(wxf, 0.0f);
+  auto wxd2 = plf::poly(wxd, 0.0);
+  auto wxd3 = plf::poly(wxd, 0.0, 0.0);
+  auto wxf3 = plf::poly(wxf, 0.0f, 0.0f);
 
   std::cout << "wxf2 = " << wxf2 << std::endl;
   std::cout << "wxd2 = " << wxd2 << std::endl;
   std::cout << "arg(wxf2) = " << arg(wxf2) << std::endl;
   std::cout << "arg(wxd2) = " << arg(wxd2) << std::endl;
-  std::cout << "arg(wd3_t(xd)) = " << arg(wd3_t(wxd)) << std::endl;
-  std::cout << "arg(wf1_t(xf)) = " << arg(wf1_t(wxf)) << std::endl;
-  std::cout << "arg(wf2_t(xf)) = " << arg(wf2_t(wxf)) << std::endl;
-  std::cout << "arg(wf3_t(xf)) = " << arg(wf3_t(wxf)) << std::endl;
+  std::cout << "arg(wxd3) = " << arg(wxd3) << std::endl;
+  std::cout << "arg(wxf3) = " << arg(wxf3) << std::endl;
 };

@@ -11,22 +11,21 @@
 int main()
 {
   using plf::div_180;
-  using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
-  using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
+
   std::cout << std::hexfloat;
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "div_180(d1_t(xd)) = " << div_180(d1_t(xd)) << std::endl;
-  std::cout << "div_180(d2_t(xd)) = " << div_180(d2_t(xd)) << std::endl;
-  std::cout << "div_180(d3_t(xd)) = " << div_180(d3_t(xd)) << std::endl;
-  std::cout << "div_180(f1_t(xf)) = " << div_180(f1_t(xf)) << std::endl;
-  std::cout << "div_180(f2_t(xf)) = " << div_180(f2_t(xf)) << std::endl;
-  std::cout << "div_180(f3_t(xf)) = " << div_180(f3_t(xf)) << std::endl;
+  std::cout << "div_180(xd) = " << div_180(xd) << std::endl;
+  std::cout << "div_180(xd2) = " << div_180(xd2) << std::endl;
+  std::cout << "div_180(xd3) = " << div_180(xd3) << std::endl;
+  std::cout << "div_180(xf) = " << div_180(xf) << std::endl;
+  std::cout << "div_180(xf2) = " << div_180(xf2) << std::endl;
+  std::cout << "div_180(xf3) = " << div_180(xf3) << std::endl;
 };

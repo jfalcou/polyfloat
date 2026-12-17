@@ -10,22 +10,23 @@
 
 int main()
 {
-  // The machine ulpilon of each type.
-  using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
-  using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
+  // The unit in the last place of 1, in each type.
   using plf::ulp;
-  std::cout << std::hexfloat;
-  std::cout << "ulp(as<d1_t>(1)) = " << ulp(d1_t(1)) << std::endl;
-  std::cout << "ulp(as<d2_t>(1)) = " << ulp(d2_t(1)) << std::endl;
-  std::cout << "ulp(as<d3_t>(1)) = " << ulp(d3_t(1)) << std::endl;
-  std::cout << "ulp(as<f1_t>(1)) = " << ulp(f1_t(1.0f)) << std::endl;
-  std::cout << "ulp(as<f2_t>(1)) = " << ulp(f2_t(1.0f)) << std::endl;
-  std::cout << "ulp(as<f3_t>(1)) = " << ulp(f3_t(1.0f)) << std::endl;
+  auto d1 = 1.0;
+  auto d2 = plf::poly(1.0, 0.0);
+  auto d3 = plf::poly(1.0, 0.0, 0.0);
+  auto f1 = 1.0f;
+  auto f2 = plf::poly(1.0f, 0.0f);
+  auto f3 = plf::poly(1.0f, 0.0f, 0.0f);
 
-  eve::wide<d2_t, 4> a(1, 2, 3, 4);
+  std::cout << std::hexfloat;
+  std::cout << "ulp(d1) = " << ulp(d1) << std::endl;
+  std::cout << "ulp(d2) = " << ulp(d2) << std::endl;
+  std::cout << "ulp(d3) = " << ulp(d3) << std::endl;
+  std::cout << "ulp(f1) = " << ulp(f1) << std::endl;
+  std::cout << "ulp(f2) = " << ulp(f2) << std::endl;
+  std::cout << "ulp(f3) = " << ulp(f3) << std::endl;
+
+  auto a = plf::poly(eve::wide(1.0, 2.0, 3.0, 4.0), 0.0);
   std::cout << "ulp(a) = " << ulp(a) << std::endl;
 }

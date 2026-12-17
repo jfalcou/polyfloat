@@ -3,9 +3,9 @@
 
 int main()
 {
-  // The smallest positive denormal of double, then a value built from three denormals.
+  // d1 is the smallest positive denormal of double, and the high part of d3.
   auto d1 = plf::mindenormal(eve::as<double>());
-  auto d3 = plf::mindenormal(eve::as<plf::triple_real_t<double>>());
+  auto d3 = plf::mindenormal(eve::as<plf::polyfloat<double, 3>>());
 
   std::cout << plf::showlimbs;
 
@@ -14,8 +14,8 @@ int main()
   std::cout << "d3 + d3   = " << d3 + d3 << "\n";
   std::cout << "rec(d3)   = " << plf::rec(d3) << "\n";
 
-  auto a = plf::triple_real_t<double>(1.0e-20);
-  auto b = plf::poly<double>(d1, d1, d1);
+  auto a = plf::poly(1.0e-20, 0.0, 0.0);
+  auto b = plf::poly(d1, d1, d1);
 
   std::cout << "b         = " << b << "\n";
   std::cout << "a / b     = " << a / b << "\n";

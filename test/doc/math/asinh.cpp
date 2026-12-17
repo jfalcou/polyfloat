@@ -11,49 +11,41 @@
 int main()
 {
   using plf::asinh;
-  using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
-  using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
 
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "asinh(d1_t(xd)) = " << asinh(d1_t(xd)) << std::endl;
-  std::cout << "asinh(d2_t(xd)) = " << asinh(d2_t(xd)) << std::endl;
-  std::cout << "asinh(d3_t(xd)) = " << asinh(d3_t(xd)) << std::endl;
-  std::cout << "asinh(f1_t(xf)) = " << asinh(f1_t(xf)) << std::endl;
-  std::cout << "asinh(f2_t(xf)) = " << asinh(f2_t(xf)) << std::endl;
-  std::cout << "asinh(f3_t(xf)) = " << asinh(f3_t(xf)) << std::endl;
+  std::cout << "asinh(xd) = " << asinh(xd) << std::endl;
+  std::cout << "asinh(xd2) = " << asinh(xd2) << std::endl;
+  std::cout << "asinh(xd3) = " << asinh(xd3) << std::endl;
+  std::cout << "asinh(xf) = " << asinh(xf) << std::endl;
+  std::cout << "asinh(xf2) = " << asinh(xf2) << std::endl;
+  std::cout << "asinh(xf3) = " << asinh(xf3) << std::endl;
 
-  using wd1_t = eve::wide<d1_t, 4>;
-  using wd2_t = eve::wide<d2_t, 4>;
-  using wd3_t = eve::wide<d3_t, 4>;
-  using wf1_t = eve::wide<f1_t, 4>;
-  using wf2_t = eve::wide<f2_t, 4>;
-  using wf3_t = eve::wide<f3_t, 4>;
-
-  wf1_t wxf([](auto i, auto) { return -0.5f + i; });
-  wd1_t wxd([](auto i, auto) { return -0.5 + i; });
+  auto wxf = eve::wide<float, 4>([](auto i, auto) { return -0.5f + i; });
+  auto wxd = eve::wide<double, 4>([](auto i, auto) { return -0.5 + i; });
 
   std::cout << "wxf " << wxf << std::endl;
   std::cout << "wxd " << wxd << std::endl;
   std::cout << "asinh(wxf) = " << asinh(wxf) << std::endl;
   std::cout << "asinh(wxd) = " << asinh(wxd) << std::endl;
 
-  wf2_t wxf2([](auto i, auto) { return f1_t(-0.5f + i); });
-  wd2_t wxd2([](auto i, auto) { return d1_t(-0.5 + i); });
+  auto wxf2 = plf::poly(wxf, 0.0f);
+  auto wxd2 = plf::poly(wxd, 0.0);
+  auto wxd3 = plf::poly(wxd, 0.0, 0.0);
+  auto wxf3 = plf::poly(wxf, 0.0f, 0.0f);
 
   std::cout << "wxf2 = " << wxf2 << std::endl;
   std::cout << "wxd2 = " << wxd2 << std::endl;
   std::cout << "asinh(wxf2) = " << asinh(wxf2) << std::endl;
   std::cout << "asinh(wxd2) = " << asinh(wxd2) << std::endl;
-  std::cout << "asinh(wd3_t(xd)) = " << asinh(wd3_t(wxd)) << std::endl;
-  std::cout << "asinh(wf1_t(xf)) = " << asinh(wf1_t(wxf)) << std::endl;
-  std::cout << "asinh(wf2_t(xf)) = " << asinh(wf2_t(wxf)) << std::endl;
-  std::cout << "asinh(wf3_t(xf)) = " << asinh(wf3_t(wxf)) << std::endl;
+  std::cout << "asinh(wxd3) = " << asinh(wxd3) << std::endl;
+  std::cout << "asinh(wxf3) = " << asinh(wxf3) << std::endl;
 };

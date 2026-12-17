@@ -3,10 +3,13 @@
 
 int main()
 {
-  // Lane i holds -1 + i. The second argument of the lambda, the width, is unused.
+  // Lanes are numbered from 0.
   eve::wide<double> x = [](auto i, auto) { return -1.0 + i; };
 
-  std::cout << "size  = " << eve::wide<double>::size() << "\n";
-  std::cout << "x     = " << x << "\n";
-  std::cout << "x * x = " << x * x << "\n";
+  std::cout << "size     = " << eve::wide<double>::size() << "\n";
+  std::cout << "x        = " << x << "\n";
+  std::cout << "x * x    = " << x * x << "\n";
+
+  x.set(0, 10.0);
+  std::cout << "x.get(0) = " << x.get(0) << "\n";
 }

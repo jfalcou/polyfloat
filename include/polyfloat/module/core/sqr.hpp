@@ -13,8 +13,7 @@
 #include <type_traits>
 #include <polyfloat/module/core/minus.hpp>
 #include <polyfloat/module/core/is_negative.hpp>
-#include <polyfloat/types/triple_real.hpp>
-#include <polyfloat/types/double_real.hpp>
+#include <polyfloat/types/polyfloat.hpp>
 
 namespace plf
 {

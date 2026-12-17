@@ -11,22 +11,21 @@
 int main()
 {
   using plf::radindeg;
-  using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
-  using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
+
   std::cout << std::hexfloat;
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "radindeg(d1_t(xd)) = " << radindeg(d1_t(xd)) << std::endl;
-  std::cout << "radindeg(d2_t(xd)) = " << radindeg(d2_t(xd)) << std::endl;
-  std::cout << "radindeg(d3_t(xd)) = " << radindeg(d3_t(xd)) << std::endl;
-  std::cout << "radindeg(f1_t(xf)) = " << radindeg(f1_t(xf)) << std::endl;
-  std::cout << "radindeg(f2_t(xf)) = " << radindeg(f2_t(xf)) << std::endl;
-  std::cout << "radindeg(f3_t(xf)) = " << radindeg(f3_t(xf)) << std::endl;
+  std::cout << "radindeg(xd) = " << radindeg(xd) << std::endl;
+  std::cout << "radindeg(xd2) = " << radindeg(xd2) << std::endl;
+  std::cout << "radindeg(xd3) = " << radindeg(xd3) << std::endl;
+  std::cout << "radindeg(xf) = " << radindeg(xf) << std::endl;
+  std::cout << "radindeg(xf2) = " << radindeg(xf2) << std::endl;
+  std::cout << "radindeg(xf3) = " << radindeg(xf3) << std::endl;
 };

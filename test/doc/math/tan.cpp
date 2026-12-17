@@ -12,8 +12,8 @@ int main()
 {
   using plf::tan;
   using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using d3_t = plf::polyfloat<double, 3>;
   auto a = plf::pio_6(eve::as<double>());
   std::cout << a << std::endl;
   std::cout << "d1_t " << plf::tan[eve::medium](d1_t(a)) << std::endl;

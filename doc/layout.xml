@@ -4,8 +4,9 @@
   <navindex>
     <tab type="mainpage" visible="yes" title=""/>
     <tab type="usergroup" visible="yes" title="Getting Started" url="@ref setup">
-      <tab type="user" url="@ref setup"           title="Installation"/>
-      <tab type="user" url="@ref tutorial-basics" title="Polyfloat numbers"/>
+      <tab type="user" url="@ref setup"           title="Setup"/>
+      <tab type="user" url="@ref tutorial-basics" title="POLYFLOAT numbers"/>
+      <tab type="user" url="@ref tutorial-api"    title="Basic API"/>
       <tab type="user" url="@ref tutorial-simd"   title="SIMD support"/>
     </tab>
     <tab type="usergroup" visible="yes" title="Reference Documentation" url="@ref types">
@@ -29,7 +30,7 @@
 
   <!-- Layout definition for a class page -->
   <class>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
     <includes visible="$SHOW_HEADERFILE"/>
     <detaileddescription title=""/>
     <memberdecl>
@@ -86,7 +87,7 @@
 
   <!-- Layout definition for a namespace page -->
   <namespace>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
     <detaileddescription title=""/>
     <memberdecl>
       <nestednamespaces visible="yes" title=""/>
@@ -118,7 +119,7 @@
 
   <!-- Layout definition for a concept page -->
   <concept>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
     <includes visible="$SHOW_HEADERFILE"/>
     <detaileddescription title=""/>
     <definition visible="yes" title=""/>
@@ -164,7 +165,8 @@
   </file>
   <!-- Layout definition for a group page -->
   <group>
-    <briefdescription visible="yes"/>
+    <briefdescription visible="no"/>
+    <detaileddescription title=""/>
     <groupgraph visible="$GROUP_GRAPHS"/>
     <memberdecl>
       <nestedgroups visible="yes" title=""/>
@@ -180,7 +182,6 @@
       <variables title=""/>
       <membergroups visible="yes"/>
     </memberdecl>
-    <detaileddescription title=""/>
     <memberdef>
       <pagedocs/>
       <inlineclasses title=""/>

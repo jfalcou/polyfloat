@@ -15,19 +15,42 @@
 
 namespace plf::_
 {
+  template<typename E> using poly_element_t = std::conditional_t<std::integral<E>, double, E>;
+
   template<typename T, typename... Ts> struct poly_base
+  {
+  };
+
+  template<eve::plain_scalar_value... Ts>
+  requires(requires { (std::declval<Ts>() + ...); })
+  struct poly_base<void, Ts...>
+  {
+    using type = poly_element_t<decltype((std::declval<Ts>() + ...))>;
+  };
+
+  template<typename... Ts>
+  requires(eve::simd_value<Ts> || ...) && (requires { typename eve::common_value_t<sema_t<Ts>...>; })
+  struct poly_base<void, Ts...>
+  {
+    using type = widen<poly_element_t<eve::element_type_t<eve::common_value_t<sema_t<Ts>...>>>, Ts...>;
+  };
+
+  template<eve::floating_scalar_value T, typename... Ts> struct poly_base<T, Ts...>
+  {
+    using type = widen<T, Ts...>;
+  };
+
+  template<eve::floating_simd_value T, typename... Ts> struct poly_base<T, Ts...>
   {
     using type = T;
   };
 
-  template<typename... Ts>
-  requires(requires { typename as_polyfloat_n_t<sizeof...(Ts), Ts...>; })
-  struct poly_base<void, Ts...>
-  {
-    using type = as_component_type_t<as_polyfloat_n_t<sizeof...(Ts), Ts...>>;
-  };
-
   template<typename T, typename... Ts> using poly_base_t = typename poly_base<T, Ts...>::type;
+
+  template<typename T, typename Base> inline constexpr bool is_poly_argument_v = std::constructible_from<Base, T>;
+
+  template<eve::plain_simd_value T, typename Base>
+  inline constexpr bool is_poly_argument_v<T, Base> = eve::simd_value<Base> && eve::width_v<T> == eve::width_v<Base>;
 
   template<typename T, typename... Ts> struct poly_result;
 
@@ -50,19 +73,16 @@ namespace plf
   //====================================================================================================================
 
   //====================================================================================================================
-  //!   `plf::poly<T>(xs...)` computes the sum of its arguments, converted to `T`, as a normalized expansion whose
-  //!   limbs count is the number of arguments. For two values whose rounded sum is finite, the high part is the sum
-  //!   rounded to nearest and the low part its exact rest.
+  //!   The limbs count of the result is the number of arguments. The arguments are converted to the base
+  //!   type of the result, which is:
   //!
-  //!   Called without `T`, `plf::poly(xs...)` takes as base type the component type of
-  //!   `plf::as_polyfloat_n_t<N, Ts...>`, where `N` is the number of arguments. A real given with a register is
-  //!   converted to the element type of the register, and integers alone give the floating-point type of their size,
-  //!   `float` for `int`. The call does not compile for reals of different types without a register, as a `double`
-  //!   and an `int`, nor for registers of different element types or widths.
+  //!   - `double` if an argument is a `double`, as in `plf::poly(1.0, 0)`,
+  //!   - `float` if an argument is a `float` and none is a `double`, as in `plf::poly(1.0f, 0)`,
+  //!   - `double` if all the arguments are integers, as in `plf::poly(1, 2)`.
   //!
-  //!   When `T` is a register `eve::wide<E>`, the result is an `eve::wide<plf::polyfloat<E, N>>`, normalized lane by
-  //!   lane. A value built by a constructor from the same values has them as its parts, without normalization:
-  //!   `plf::polyfloat<E, N>(xs...)` from reals, and `eve::wide<plf::polyfloat<E, N>>(xs...)` from registers of `E`.
+  //!   With a register, the base type is the element type of the register, or `double` for a register of integers.
+  //!
+  //!   `plf::poly<T>(xs...)` sets the base type to `T`, whatever the arguments.
   //!
   //!   @groupheader{Header file}
   //!
@@ -75,26 +95,27 @@ namespace plf
   //!   @code
   //!   namespace plf
   //!   {
-  //!     template<eve::floating_value T, typename... Ts>
-  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 3 && (std::constructible_from<T, Ts> && ...))
-  //!     as_polyfloat_n_t<sizeof...(Ts), T> poly(Ts... xs) noexcept;
-  //!
   //!     template<typename... Ts>
   //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 3)
-  //!     as_polyfloat_n_t<sizeof...(Ts), Ts...> poly(Ts... xs) noexcept;
+  //!     auto poly(Ts... xs) noexcept;
+  //!
+  //!     template<eve::floating_value T, typename... Ts>
+  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 3)
+  //!     auto poly(Ts... xs) noexcept;
   //!   }
   //!   @endcode
   //!
   //!   **Template Parameter**
-  //!     * `T`: base type, a real or a register of reals, deduced from the types of `xs` when omitted.
+  //!     * `T`: base type, or a register of it.
   //!
   //!   **Parameters**
-  //!     * `xs`: 2 or 3 values, each a real or a value of type `T`, or a register of reals when `T` is omitted.
+  //!     * `xs`: 2 or 3 numbers or registers. The registers have the same width, and the same element type when `T` is
+  //!       omitted.
   //!
   //!   **Return value**
   //!
-  //!   The normalized expansion of the sum of `xs...`, of type `plf::polyfloat<T, sizeof...(xs)>` for a real `T`, and
-  //!   `plf::as_polyfloat_n_t<sizeof...(xs), Ts...>` without `T`.
+  //!   The sum of the arguments as a normalized `plf::polyfloat<E, sizeof...(xs)>`, or a register of it, where `E` is
+  //!   the base type. With two arguments, the high part is the rounded sum, and the low part its rounding error.
   //!
   //!  @groupheader{Example}
   //!
@@ -102,12 +123,16 @@ namespace plf
   //====================================================================================================================
   template<typename T = void, typename... Ts>
   requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>> &&
-           (std::constructible_from<_::poly_base_t<T, Ts...>, Ts> && ...))
+           (_::is_poly_argument_v<Ts, _::poly_base_t<T, Ts...>> && ...))
   _::poly_result_t<T, Ts...> poly(Ts... xs) noexcept
   {
     using b_t = _::poly_base_t<T, Ts...>;
     using r_t = _::poly_result_t<T, Ts...>;
-    auto const v = kumi::tuple{static_cast<b_t>(xs)...};
+    auto const to_base = []<typename X>(X const& x) {
+      if constexpr (eve::simd_value<X>) return eve::convert(x, eve::as<eve::element_type_t<b_t>>{});
+      else return static_cast<b_t>(x);
+    };
+    auto const v = kumi::tuple{to_base(xs)...};
     auto const build = [](auto const&... p) { return r_t(p...); };
     if constexpr (sizeof...(Ts) == 2)
       return kumi::apply(build, eve::two_add[pedantic](kumi::get<0>(v), kumi::get<1>(v)));

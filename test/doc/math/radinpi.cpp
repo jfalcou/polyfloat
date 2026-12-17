@@ -11,22 +11,21 @@
 int main()
 {
   using plf::radinpi;
-  using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
-  using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
+
   std::cout << std::hexfloat;
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "radinpi(d1_t(xd)) = " << radinpi(d1_t(xd)) << std::endl;
-  std::cout << "radinpi(d2_t(xd)) = " << radinpi(d2_t(xd)) << std::endl;
-  std::cout << "radinpi(d3_t(xd)) = " << radinpi(d3_t(xd)) << std::endl;
-  std::cout << "radinpi(f1_t(xf)) = " << radinpi(f1_t(xf)) << std::endl;
-  std::cout << "radinpi(f2_t(xf)) = " << radinpi(f2_t(xf)) << std::endl;
-  std::cout << "radinpi(f3_t(xf)) = " << radinpi(f3_t(xf)) << std::endl;
+  std::cout << "radinpi(xd) = " << radinpi(xd) << std::endl;
+  std::cout << "radinpi(xd2) = " << radinpi(xd2) << std::endl;
+  std::cout << "radinpi(xd3) = " << radinpi(xd3) << std::endl;
+  std::cout << "radinpi(xf) = " << radinpi(xf) << std::endl;
+  std::cout << "radinpi(xf2) = " << radinpi(xf2) << std::endl;
+  std::cout << "radinpi(xf3) = " << radinpi(xf3) << std::endl;
 };

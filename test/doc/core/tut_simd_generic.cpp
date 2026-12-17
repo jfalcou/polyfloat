@@ -1,26 +1,27 @@
+#include <iomanip>
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
-// One body for a scalar or a register, of any limbs count.
-auto energy(auto z)
+auto f(auto z)
 {
   return plf::sqr(z) + plf::exp(z);
 }
 
 int main()
 {
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
+  auto x1 = 1.0;
+  auto x2 = plf::poly(x1, 0.0);
+  auto x3 = plf::poly(x1, 0.0, 0.0);
 
-  std::cout << "double            : " << energy(1.0) << "\n";
-  std::cout << "d2_t              : " << energy(d2_t(1.0)) << "\n";
-  std::cout << "d3_t              : " << energy(d3_t(1.0)) << "\n";
+  std::cout << std::setprecision(17) << "f(x1) = " << f(x1) << "\n";
+  std::cout << std::setprecision(33) << "f(x2) = " << f(x2) << "\n";
+  std::cout << std::setprecision(49) << "f(x3) = " << f(x3) << "\n";
 
   eve::wide<double> w1 = [](auto i, auto) { return 1.0 + i; };
-  eve::wide<d2_t> w2 = [](auto i, auto) { return d2_t(1.0 + i); };
-  eve::wide<d3_t> w3 = [](auto i, auto) { return d3_t(1.0 + i); };
+  auto w2 = plf::poly(w1, 0.0);
+  auto w3 = plf::poly(w1, 0.0, 0.0);
 
-  std::cout << "wide<double>      : " << energy(w1) << "\n";
-  std::cout << "wide<d2_t>        : " << energy(w2) << "\n";
-  std::cout << "wide<d3_t>        : " << energy(w3) << "\n";
+  std::cout << std::setprecision(17) << "f(w1) = " << f(w1) << "\n";
+  std::cout << std::setprecision(33) << "f(w2) = " << f(w2) << "\n";
+  std::cout << std::setprecision(49) << "f(w3) = " << f(w3) << "\n";
 }

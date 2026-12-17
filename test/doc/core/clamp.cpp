@@ -8,13 +8,11 @@ int main()
 {
   std::cout << std::setprecision(32);
   using plf::clamp;
-  using dd = plf::double_real_t<double>;
-  using wdd = eve::wide<dd, 4>;
   eve::wide lo = {2.0, 4.0, -10.0, 0.0};
   eve::wide hi = {4.0, 8.0, 0.0, 5.0};
-  dd x(2.0, 2.0e-25);
-  wdd wlo(lo);
-  wdd whi(hi);
+  auto x = plf::poly(2.0, 2.0e-25);
+  auto wlo = plf::poly(lo, 0.0);
+  auto whi = plf::poly(hi, 0.0);
   std::cout << " <- x                       = " << x << '\n';
   std::cout << " <- lo                      = " << lo << '\n';
   std::cout << " <- hi                      = " << hi << '\n';

@@ -91,15 +91,15 @@ namespace plf::_
           if constexpr (plf::limbs_v<T> == 3)
           {
             return kumi::make_tuple(
-              plf::triple_real_t<double>(0x1.62e42fefa39efp-1, 0x1.abc9e3b398000p-56, 0x0.0p+0),
-              plf::triple_real_t<double>(0x1.f97b57a079a19p-103, 0x0.0p+0, 0x0.0p+0),
-              plf::triple_real_t<double>(0x1.9ca62d8b62834p-158, 0x1.75b8baafa2be8p-212, -0x1.1e277e48514dap-266));
+              plf::polyfloat<double, 3>(0x1.62e42fefa39efp-1, 0x1.abc9e3b398000p-56, 0x0.0p+0),
+              plf::polyfloat<double, 3>(0x1.f97b57a079a19p-103, 0x0.0p+0, 0x0.0p+0),
+              plf::polyfloat<double, 3>(0x1.9ca62d8b62834p-158, 0x1.75b8baafa2be8p-212, -0x1.1e277e48514dap-266));
           }
           else if constexpr (plf::limbs_v<T> == 2)
           {
-            return kumi::make_tuple(plf::double_real_t<double>(0x1.62e4300000000p-1, 0x0.0000000000000p+0),
-                                    plf::double_real_t<double>(-0x1.05c610ca80000p-29, 0x0.0000000000000p+0),
-                                    plf::double_real_t<double>(-0x1.b0e2633fe08p-67, 0x0p+0));
+            return kumi::make_tuple(plf::polyfloat<double, 2>(0x1.62e4300000000p-1, 0x0.0000000000000p+0),
+                                    plf::polyfloat<double, 2>(-0x1.05c610ca80000p-29, 0x0.0000000000000p+0),
+                                    plf::polyfloat<double, 2>(-0x1.b0e2633fe08p-67, 0x0p+0));
           }
         };
         auto [c1, c2, c3] = coefs();
@@ -107,7 +107,7 @@ namespace plf::_
         auto r = ((x - k * c1) - k * c2) - k * c3;
         auto u = r * u_t(0.125);
         auto v = plf::sqr(u);
-        // [9/9] Padé Polynomials with exact 53-bit integer coefficients
+        // [9/9] Pade Polynomials with exact 53-bit integer coefficients
         auto E = (((v * 90 + 110880) * v + 30270240) * v + 2075673600) * v + 17643225600.0;
         auto OO = (((v + 3960) * v + 2162160) * v + 302702400) * v + 8821612800.0;
 

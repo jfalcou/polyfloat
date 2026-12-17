@@ -11,8 +11,8 @@
 int main()
 {
   // Each constant takes the type of its result, here a value of limbs count 2 and a register of limbs count 3.
-  using d2_t = plf::double_real_t<double>;
-  using wf3_t = eve::wide<plf::triple_real_t<float>>;
+  using d2_t = plf::polyfloat<double, 2>;
+  using wf3_t = eve::wide<plf::polyfloat<float, 3>>;
   std::cout << std::hexfloat;
   std::cout << "allbits        " << plf::allbits(eve::as<d2_t>()) << std::endl;
   std::cout << "bitincrement   " << plf::bitincrement(eve::as<d2_t>()) << std::endl;

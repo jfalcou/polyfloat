@@ -7,9 +7,9 @@ int main()
 {
   using plf::is_unordered;
   auto f = eve::nan(eve::as<double>());
-  auto a = plf::polyfloat(1.3);
-  auto b = plf::poly<double>(f, 1.0e-300);
-  auto c = plf::polyfloat(1.0, 1.0e-300, 0.0);
+  auto a = plf::poly(1.3, 0.0);
+  auto b = plf::poly(f, 1.0e-300);
+  auto c = plf::poly(1.0, 1.0e-300, 0.0);
   std::cout << std::setprecision(48) << std::hexfloat;
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
@@ -26,10 +26,8 @@ int main()
   std::cout << "is_unordered(a, b) " << is_unordered(a, b) << std::endl;
   std::cout << "is_unordered(b, c) " << is_unordered(b, c) << std::endl;
 
-  using pf3_t = eve::wide<plf::polyfloat<double, 3>>;
-  using pf2_t = eve::wide<plf::polyfloat<double, 2>>;
-  pf2_t wb(b);
-  pf3_t wc(c);
+  auto wb = eve::wide(b);
+  auto wc = eve::wide(c);
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
   std::cout << "is_unordered(wb, wb) " << is_unordered(wb, wb) << std::endl;

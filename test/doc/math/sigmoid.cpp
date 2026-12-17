@@ -11,22 +11,21 @@
 int main()
 {
   using plf::sigmoid;
-  using d1_t = double;
-  using d2_t = plf::double_real_t<double>;
-  using d3_t = plf::triple_real_t<double>;
-  using f1_t = float;
-  using f2_t = plf::double_real_t<float>;
-  using f3_t = plf::triple_real_t<float>;
 
-  f1_t xf(1.5f);
-  d1_t xd(1.5);
+  auto xf = 1.5f;
+  auto xd = 1.5;
+  auto xd2 = plf::poly(xd, 0.0);
+  auto xd3 = plf::poly(xd, 0.0, 0.0);
+  auto xf2 = plf::poly(xf, 0.0f);
+  auto xf3 = plf::poly(xf, 0.0f, 0.0f);
+
   std::cout << std::hexfloat;
   std::cout << "xf " << xf << std::endl;
   std::cout << "xd " << xd << std::endl;
-  std::cout << "sigmoid(d1_t(xd)) = " << sigmoid(d1_t(xd)) << std::endl;
-  std::cout << "sigmoid(d2_t(xd)) = " << sigmoid(d2_t(xd)) << std::endl;
-  std::cout << "sigmoid(d3_t(xd)) = " << sigmoid(d3_t(xd)) << std::endl;
-  std::cout << "sigmoid(f1_t(xf)) = " << sigmoid(f1_t(xf)) << std::endl;
-  std::cout << "sigmoid(f2_t(xf)) = " << sigmoid(f2_t(xf)) << std::endl;
-  std::cout << "sigmoid(f3_t(xf)) = " << sigmoid(f3_t(xf)) << std::endl;
+  std::cout << "sigmoid(xd) = " << sigmoid(xd) << std::endl;
+  std::cout << "sigmoid(xd2) = " << sigmoid(xd2) << std::endl;
+  std::cout << "sigmoid(xd3) = " << sigmoid(xd3) << std::endl;
+  std::cout << "sigmoid(xf) = " << sigmoid(xf) << std::endl;
+  std::cout << "sigmoid(xf2) = " << sigmoid(xf2) << std::endl;
+  std::cout << "sigmoid(xf3) = " << sigmoid(xf3) << std::endl;
 };

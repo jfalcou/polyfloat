@@ -35,7 +35,7 @@ TTS_CASE_WITH(
 };
 
 TTS_CASE_WITH("Check ceil ", plf::scalar_real_types, tts::randoms(-1000, 1000))
-<typename T>(T const&){{using dd_t = plf::double_real_t<T>;
+<typename T>(T const&){{using dd_t = plf::polyfloat<T, 2>;
 auto mx = eve::maxflint(eve::as<double>());
 dd_t x2(mx);
 auto cx2 = plf::ceil(x2);
@@ -50,7 +50,7 @@ auto cpx2 = plf::ceil(px2);
 TTS_EQUAL(x2, cpx2);
 }
 {
-  using ddd_t = plf::triple_real_t<T>;
+  using ddd_t = plf::polyfloat<T, 3>;
   auto mx = eve::maxflint(eve::as<double>());
   ddd_t x2(mx);
   auto cx2 = plf::ceil(x2);
