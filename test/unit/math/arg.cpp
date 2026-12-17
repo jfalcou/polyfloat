@@ -26,7 +26,7 @@ TTS_CASE_WITH(
     TTS_IEEE_EQUAL(plf::arg(z), z);
     TTS_IEEE_EQUAL(plf::arg(-z), plf::pi(eve::as(z)));
 
-    for (pv_t i = pv_t(0.01); i < 1; i += pv_t(0.01))
+    for (pv_t i = pv_t(-1); i < 1; i += pv_t(0.01))
     {
       TTS_RELATIVE_EQUAL(plf::arg(i), tts::mpfr_exec(marg, i), fac * tts::epsprec<pv_t>()) << "i " << i << "\n";
     }
@@ -42,7 +42,7 @@ TTS_CASE_WITH(
     TTS_IEEE_EQUAL(plf::arg(z), z);
     TTS_IEEE_EQUAL(plf::arg(-z), plf::pi(eve::as(z)));
 
-    for (pv_t i = pv_t(0.01); i < 1; i += pv_t(0.01))
+    for (pv_t i = pv_t(-1); i < 1; i += pv_t(0.01))
     {
       TTS_RELATIVE_EQUAL(plf::arg(i), tts::mpfr_exec(marg, i), fac * tts::epsprec<pv_t>()) << "i " << i << "\n";
     }
