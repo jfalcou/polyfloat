@@ -161,7 +161,11 @@ namespace tts
     static text render(T const& v)
     {
       std::ostringstream ss;
-      if constexpr (plf::concepts::polyfloat<T>) ss << std::setprecision(17 * plf::limbs_v<T>);
+      if constexpr (plf::concepts::polyfloat<T>)
+      {
+        using base_t = plf::as_component_type_t<eve::element_type_t<T>>;
+        ss << plf::showlimbs << std::setprecision(std::numeric_limits<base_t>::max_digits10);
+      }
       ss << v;
       return text(ss.str().c_str());
     }
