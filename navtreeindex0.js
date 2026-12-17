@@ -33,7 +33,7 @@ var NAVTREEINDEX0 =
 "index.html#autotoc_md24":[0,1],
 "index.html#autotoc_md25":[0,2],
 "index.html#autotoc_md26":[0,3],
-"licence.html":[3,4],
+"license.html":[3,4],
 "pages.html":[],
 "setup.html":[1],
 "setup.html":[1,0],

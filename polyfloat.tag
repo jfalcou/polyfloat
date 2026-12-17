@@ -6050,12 +6050,6 @@
     <docanchor file="changelog.html" title="/__w/polyfloat/polyfloat/doc/changelog.md">md__2____w_2polyfloat_2polyfloat_2doc_2changelog</docanchor>
   </compound>
   <compound kind="page">
-    <name>licence</name>
-    <title>Licence</title>
-    <filename>licence.html</filename>
-    <docanchor file="licence.html" title="/__w/polyfloat/polyfloat/doc/licence.md">md__2____w_2polyfloat_2polyfloat_2doc_2licence</docanchor>
-  </compound>
-  <compound kind="page">
     <name>setup</name>
     <title>Setup</title>
     <filename>setup.html</filename>
@@ -6102,6 +6096,12 @@
     <title>Precision</title>
     <filename>implementation_precisions.html</filename>
     <docanchor file="implementation_precisions.html" title="/__w/polyfloat/polyfloat/doc/implementation_precisions.md">md__2____w_2polyfloat_2polyfloat_2doc_2implementation__precisions</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>license</name>
+    <title>License</title>
+    <filename>license.html</filename>
+    <docanchor file="license.html" title="/__w/polyfloat/polyfloat/doc/license.md">md__2____w_2polyfloat_2polyfloat_2doc_2license</docanchor>
   </compound>
   <compound kind="page">
     <name>index</name>

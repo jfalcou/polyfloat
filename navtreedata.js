@@ -47,7 +47,7 @@ var NAVTREE =
       [ "Bibliography", "biblio.html", null ],
       [ "Building for Testing", "building.html", null ],
       [ "Changelog", "changelog.html", null ],
-      [ "Licence", "licence.html", null ]
+      [ "License", "license.html", null ]
     ] ]
   ] ]
 ];

@@ -181,7 +181,7 @@ Variables</h2></td></tr>
 </ul>
 <p><b>Return value</b></p>
 <p>Returns the fused multiply add of the arguments.</p>
-<dl class="section note"><dt>Note</dt><dd>contrarily to <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__fma__family.html#gae79b56378eacf4c4f3b3d7e128facb07">eve::fma</a></span>, <span class="tt"><a class="el" href="#gafe2539e930df632442830952eafe983f">plf::fma</a></span> garanties the correct fused multiply add rounding behaviour, even if it has to be emulated.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Unlike <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__fma__family.html#gae79b56378eacf4c4f3b3d7e128facb07">eve::fma</a></span>, <span class="tt"><a class="el" href="#gafe2539e930df632442830952eafe983f">plf::fma</a></span> rounds the fused operation correctly, even when it is emulated.</dd></dl>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/wide.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>

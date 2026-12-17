@@ -43,4 +43,4 @@ var menudata={children:[
 {text:"Bibliography",url:"biblio.html"},
 {text:"Building for Testing",url:"building.html"},
 {text:"Changelog",url:"changelog.html"},
-{text:"Licence",url:"licence.html"}]}]}
+{text:"License",url:"license.html"}]}]}

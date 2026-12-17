@@ -181,7 +181,7 @@ Variables</h2></td></tr>
 </ul>
 <p><b>Return value</b></p>
 <p>Returns the fused add multiply of the arguments, <span class="tt">z1+z2*z3</span>.</p>
-<dl class="section note"><dt>Note</dt><dd>contrarily to <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__fma__family.html#gad4cb975104900d0011e273b1c0cd8015">eve::fam</a></span>, <span class="tt"><a class="el" href="#ga901d4b061ed59463f25ab684e7707f35">plf::fam</a></span> garanties the correct fused multiply add rounding behaviour, even if it has to be emulated.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Unlike <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__fma__family.html#gad4cb975104900d0011e273b1c0cd8015">eve::fam</a></span>, <span class="tt"><a class="el" href="#ga901d4b061ed59463f25ab684e7707f35">plf::fam</a></span> rounds the fused operation correctly, even when it is emulated.</dd></dl>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;eve/wide.hpp&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
