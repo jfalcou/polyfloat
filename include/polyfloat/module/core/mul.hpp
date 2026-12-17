@@ -72,7 +72,7 @@ namespace plf
     return plf::one;
   }
 
-  // Required for optimisation detections
+  // Required for optimization detections
   using callable_mul_ = eve::tag_t<mul>;
 
 }

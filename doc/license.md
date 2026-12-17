@@ -1,4 +1,4 @@
-Licence {#licence}
+License {#license}
 =======
 
 This library is licensed under the [Boost Software License 1.0 License](https://spdx.org/licenses/BSL-1.0.html):

@@ -60,7 +60,7 @@ namespace plf
   //!
   //!     Returns the fused subtract multiply of the arguments, `-z1+z2*z3`.
   //!
-  //! @note contrarily to `eve::fsm`,  `plf::fsm` garanties the correct fused multiply add rounding behaviour,  even if it has to be emulated.
+  //! @note Unlike `eve::fsm`, `plf::fsm` rounds the fused operation correctly, even when it is emulated.
   //!
   //!  @groupheader{Example}
   //!

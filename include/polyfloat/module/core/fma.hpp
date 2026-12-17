@@ -63,7 +63,7 @@ namespace plf
   //!
   //!     Returns the fused multiply add of the arguments.
   //!
-  //! @note contrarily to `eve::fma`,  `plf::fma` garanties the correct fused multiply add rounding behaviour,  even if it has to be emulated.
+  //! @note Unlike `eve::fma`, `plf::fma` rounds the fused operation correctly, even when it is emulated.
   //!
   //!  @groupheader{Example}
   //!

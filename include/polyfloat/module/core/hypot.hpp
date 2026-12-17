@@ -87,7 +87,7 @@ namespace plf
     return plf::zero;
   }
 
-  // Required for optimisation detections
+  // Required for optimization detections
   using callable_hypot_ = eve::tag_t<hypot>;
 
 }

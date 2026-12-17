@@ -72,4 +72,4 @@
 //!
 //! # License
 //!
-//! **POLYFLOAT** is distributed under the @ref licence "Boost Software License 1.0".
+//! **POLYFLOAT** is distributed under the @ref license "Boost Software License 1.0".

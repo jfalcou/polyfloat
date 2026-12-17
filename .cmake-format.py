@@ -81,7 +81,7 @@ with section("format"):
   tab_size = 2
 
 with section("markup"):
-  # The formatter reflows a comment block into a paragraph, which would run the three lines of the licence header
+  # The formatter reflows a comment block into a paragraph, which would run the three lines of the license header
   # into one and take SPDX-License-Identifier out of the first column, where the scanners look for it.
   enable_markup = False
   canonicalize_hashrulers = False

@@ -61,7 +61,7 @@ namespace plf
   //!
   //!     Returns the fused add multiply of the arguments, `z1+z2*z3`.
   //!
-  //! @note contrarily to `eve::fam`,  `plf::fam` garanties the correct fused multiply add rounding behaviour,  even if it has to be emulated.
+  //! @note Unlike `eve::fam`, `plf::fam` rounds the fused operation correctly, even when it is emulated.
   //!
   //!  @groupheader{Example}
   //!

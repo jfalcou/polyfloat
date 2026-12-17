@@ -24,7 +24,7 @@
       <tab type="user" url="@ref biblio"                    title="Bibliography"/>
       <tab type="user" url="@ref building"                  title="Building for Testing"/>
       <tab type="user" url="@ref changelog"                 title="Changelog"/>
-      <tab type="user" url="@ref licence"                   title="Licence"/>
+      <tab type="user" url="@ref license"                   title="License"/>
     </tab>
   </navindex>
 

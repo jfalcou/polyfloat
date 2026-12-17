@@ -85,7 +85,7 @@ namespace plf
     return plf::zero;
   }
 
-  // Required for optimisation detections
+  // Required for optimization detections
   using callable_add_ = eve::tag_t<add>;
 
 }
