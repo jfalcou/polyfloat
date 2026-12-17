@@ -26,8 +26,15 @@ int main()
 
   auto wb = eve::wide(b);
   auto wc = eve::wide(c);
-  std::cout << "wb          " << wb << std::endl;
-  std::cout << "wc          " << wc << std::endl;
+  std::cout << "wb           " << wb << std::endl;
+  std::cout << "wc           " << wc << std::endl;
   std::cout << "is_normalized(wb) = " << is_normalized(wb) << std::endl;
   std::cout << "is_normalized(wc) = " << is_normalized(wc) << std::endl;
+
+  auto n1 = plf::poly(eve::nan(eve::as<double>()), 0.0);
+  auto n2 = plf::polyfloat<double, 2>(eve::nan(eve::as<double>()), eve::nan(eve::as<double>()));
+  std::cout << plf::showlimbs << "n1  " << n1 << std::endl;
+  std::cout << "n2  " << n2 << std::endl;
+  std::cout << "is_normalized(n1) = " << is_normalized(n1) << std::endl;
+  std::cout << "is_normalized(n2) = " << is_normalized(n2) << std::endl;
 }

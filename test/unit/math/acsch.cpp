@@ -36,6 +36,11 @@ TTS_CASE_WITH("Check acsch ",
     TTS_IEEE_EQUAL(acsch(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_IEEE_EQUAL(acsch(minf), z);
+
+    for (pv_t i = plf::eps(eve::as<pv_t>()); i < 1; i += pv_t(0.01))
+    {
+      TTS_ULP_EQUAL(plf::acsch(i), tts::mpfr_exec(macsch, i), 2.0) << "i " << i << "\n";
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
@@ -52,5 +57,9 @@ TTS_CASE_WITH("Check acsch ",
     TTS_IEEE_EQUAL(acsch(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_IEEE_EQUAL(acsch(minf), z);
+    for (pv_t i = 100 * plf::eps(eve::as<pv_t>()); i < 1; i += pv_t(0.01))
+    {
+      TTS_ULP_EQUAL(plf::acsch(i), tts::mpfr_exec(macsch, i), 8.0) << "i " << i << "\n";
+    }
   }
 };

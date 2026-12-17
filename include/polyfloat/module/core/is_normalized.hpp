@@ -77,7 +77,7 @@ namespace plf::_
   template<typename Z, eve::callable_options O>
   constexpr auto is_normalized_(POLYFLOAT_DELAY(), O const&, Z const& z) noexcept
   {
-    auto eqnum = eve::is_equal[eve::numeric];
+    auto eq = eve::is_equal;
     if constexpr (plf::limbs_v<Z> == 1)
     {
       return eve::true_(eve::as(z));
@@ -85,12 +85,12 @@ namespace plf::_
     else if constexpr (plf::limbs_v<Z> == 2)
     {
       auto [h, l] = z;
-      return eqnum(h + l, h);
+      return eq(h + l, h) || (eve::is_nan(h) && eve::is_eqz(l));
     }
     else if constexpr (plf::limbs_v<Z> == 3)
     {
       auto [h, m, l] = z;
-      return eqnum(h + m, h) && eqnum(m + l, m);
+      return (eq(h + m, h) && eq(m + l, m)) || (eve::is_nan(h) && eve::is_eqz(m) && eve::is_eqz(l));
     }
   }
 }
