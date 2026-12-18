@@ -12,6 +12,7 @@
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
 #include <polyfloat/module/math/atan2.hpp>
+#include <polyfloat/details/converters.hpp>
 
 namespace plf
 {
@@ -83,7 +84,37 @@ namespace plf::_
 {
   template<typename T, eve::callable_options O> constexpr auto asin_(POLYFLOAT_DELAY(), O const& o, T a0) noexcept
   {
-    return plf::atan2[o](a0, plf::sqrt(oneminus(plf::sqr(a0))));
+    using u_t = eve::underlying_type_t<T>;
+    auto near_one = [](auto x) {
+      std::cout << "icitte " << x << std::endl;
+      constexpr int lnb = plf::limbs_v<T>;
+      constexpr bool fl = sizeof(u_t) == 4;
+      constexpr int n = lnb == 1 ? (fl ? 6 : 12) : lnb == 2 ? (fl ? 11 : 24) : (fl ? 16 : 36);
+
+      auto z = plf::oneminus(x) * u_t(0.5); // exact for x in [0.5, 1]
+      auto s = plf::sqrt(z);
+
+      // P(z) = 1 + a1 z (1 + a2 z (1 + ...)),  a_k = (2k-1)^2 / (2k(2k+1)) = c_k / c_{k-1}
+      T p(1.0f);
+      for (int k = n; k >= 1; --k)
+        p = T(1) +
+            ((p * z) * T(u_t((2 * k - 1) * (2 * k - 1)))) / (u_t(2 * k * (2 * k + 1))); // integers are exact in u_t
+
+      return plf::pio_2(eve::as(x)) - (s + s) * p;
+    };
+
+    if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 2))
+    {
+      return plf::atan2[o](a0, plf::sqrt(oneminus(plf::sqr(a0))));
+    }
+    else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
+    {
+      T r;
+      if constexpr (plf::limbs_v<T> >= 3) r = _::convd2f3(plf::asin(_::convf3d2(a0)));
+      else r = _::convd1f2(plf::asin[eve::pedantic](_::convf2d1(a0)));
+      if (eve::none(a0 > 0.9)) return r;
+      else return plf::if_else(a0 < 0.9, r, near_one(a0));
+    }
   }
 
   constexpr auto asind = plf::asin[eve::deg];

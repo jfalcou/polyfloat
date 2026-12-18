@@ -72,6 +72,25 @@ namespace plf::_
 
   template<typename T, eve::callable_options O> constexpr auto acsc_(POLYFLOAT_DELAY(), O const& o, T a0) noexcept
   {
-    return plf::asin[o](plf::rec(a0));
+    using u_t = eve::underlying_type_t<T>;
+    auto near_one = [](auto a) {
+      std::cout << "icitte " << a << std::endl;
+      constexpr int lnb = plf::limbs_v<T>;
+      constexpr bool fl = sizeof(u_t) == 4;
+      constexpr int n = lnb == 1 ? (fl ? 4 : 7) : lnb == 2 ? (fl ? 6 : 14) : (fl ? 9 : 21);
+
+      T z = plf::dec(a) / (a + a); // a - 1 exact, one division
+      T s = plf::sqrt(z);
+
+      // P(z) = 1 + a1 z (1 + a2 z (1 + ...)),  a_k = (2k-1)^2 / (2k(2k+1))
+      T p(1.0f);
+      for (int k = n; k >= 1; --k)
+        p = T(1) + ((p * z) * T(u_t((2 * k - 1) * (2 * k - 1)))) / (u_t(2 * k * (2 * k + 1)));
+
+      return plf::pio_2(eve::as(a)) - (s + s) * p;
+    };
+    auto r = plf::asin[o](plf::rec(a0));
+    if (eve::none(a0 < 1.01)) return r;
+    else return plf::if_else(a0 < 1.01, near_one(a0), r);
   }
 }
