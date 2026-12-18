@@ -97,8 +97,8 @@ namespace plf::_
       // P(z) = 1 + a1 z (1 + a2 z (1 + ...)),  a_k = (2k-1)^2 / (2k(2k+1)) = c_k / c_{k-1}
       T p(1.0f);
       for (int k = n; k >= 1; --k)
-        p = T(1) +
-            ((p * z) * T(u_t((2 * k - 1) * (2 * k - 1)))) / (u_t(2 * k * (2 * k + 1))); // integers are exact in u_t
+        p =
+          T(1) + ((p * z) * (u_t((2 * k - 1) * (2 * k - 1)))) / (u_t(2 * k * (2 * k + 1))); // integers are exact in u_t
 
       return plf::pio_2(eve::as(x)) - (s + s) * p;
     };
