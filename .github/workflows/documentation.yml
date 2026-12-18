@@ -19,7 +19,7 @@ jobs:
   documentation:
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       project: polyfloat
       coverage: true
