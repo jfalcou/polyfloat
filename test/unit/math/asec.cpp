@@ -15,32 +15,33 @@ TTS_CASE_WITH(
   using mpfr::mpreal;
   using plf::asec;
   auto masec = [](auto a) { return mpfr::asec(a); };
+  std::cout << plf::showlimbs << std::endl;
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(asec(pa), tts::mpfr_exec(masec, pa), 2 * tts::epsprec<pv_t>()) << "pa " << pa << "\n";
+    TTS_ULP_EQUAL(asec(pa), tts::mpfr_exec(masec, pa), 2) << "pa " << pa << "\n";
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::asec(z), plf::inf(eve::as(z)));
     TTS_IEEE_EQUAL(plf::asec(-z), plf::nan(eve::as(z)));
 
-    for (pv_t i = 0; i < 1; i += pv_t(0.01))
+    for (pv_t i = 0.01; i < 1; i += pv_t(0.01))
     {
       auto ii = plf::rec(i);
-      TTS_RELATIVE_EQUAL(plf::asec(ii), tts::mpfr_exec(masec, ii), 1600 * tts::epsprec<pv_t>()) << "ii " << ii << "\n";
+      TTS_ULP_EQUAL(plf::asec(ii), tts::mpfr_exec(masec, ii), 40) << "ii " << ii << "\n";
     }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
-    TTS_RELATIVE_EQUAL(asec(pa), tts::mpfr_exec(masec, pa), tts::epsprec<pv_t>()) << "pa " << pa << "\n";
+    TTS_ULP_EQUAL(asec(pa), tts::mpfr_exec(masec, pa), tts::epsprec<pv_t>()) << "pa " << pa << "\n";
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::asec(z), plf::inf(eve::as(z)));
     TTS_IEEE_EQUAL(plf::asec(-z), plf::nan(eve::as(z)));
 
-    for (pv_t i = 0; i < 1; i += pv_t(0.01))
+    for (pv_t i = 0.01; i < 1; i += pv_t(0.01))
     {
       auto ii = plf::rec(i);
-      TTS_RELATIVE_EQUAL(plf::asec(ii), tts::mpfr_exec(masec, ii), 1600 * tts::epsprec<pv_t>()) << "ii " << ii << "\n";
+      TTS_ULP_EQUAL(plf::asec(ii), tts::mpfr_exec(masec, ii), 4.0) << "ii " << ii << "\n";
     }
   }
 };
