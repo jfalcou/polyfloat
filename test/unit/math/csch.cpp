@@ -18,9 +18,9 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(csch(pa), tts::mpfr_exec(mcsch, pa), 128 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(csch(pa), tts::mpfr_exec(mcsch, pa), 0.5);
     pv_t o(T(1), T(0));
-    TTS_RELATIVE_EQUAL(csch(o), tts::mpfr_exec(mcsch, o), 64 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(csch(o), tts::mpfr_exec(mcsch, o), 0.5);
     pv_t z(T(0), T(0));
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_EQUAL(plf::csch(z), inf);
@@ -29,13 +29,17 @@ TTS_CASE_WITH(
     TTS_EQUAL(csch(-inf), z);
     pv_t nan(plf::nan(eve::as<pv_t>()));
     TTS_IEEE_EQUAL(csch(nan), nan);
+    for (pv_t i = plf::eps(eve::as<pv_t>()); i < 80.0; i += pv_t(1.1))
+    {
+      TTS_ULP_EQUAL(plf::csch(i), tts::mpfr_exec(mcsch, i), 0.5) << "i " << i << "\n";
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
-    TTS_RELATIVE_EQUAL(csch(pa), tts::mpfr_exec(mcsch, pa), 80000 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(csch(pa), tts::mpfr_exec(mcsch, pa), 0.5);
     pv_t o(T(1), T(0), T(0));
-    TTS_RELATIVE_EQUAL(csch(o), tts::mpfr_exec(mcsch, o), 3 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(csch(o), tts::mpfr_exec(mcsch, o), 1.0);
     pv_t z(T(0), T(0), T(0));
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_EQUAL(plf::csch(z), inf);
@@ -44,5 +48,9 @@ TTS_CASE_WITH(
     TTS_EQUAL(csch(-inf), z);
     pv_t nan(plf::nan(eve::as<pv_t>()));
     TTS_IEEE_EQUAL(csch(nan), nan);
+    for (pv_t i = plf::eps(eve::as<pv_t>()); i < 80.0; i += pv_t(1.1))
+    {
+      TTS_ULP_EQUAL(plf::csch(i), tts::mpfr_exec(mcsch, i), 0.5) << "i " << i << "\n";
+    }
   }
 };
