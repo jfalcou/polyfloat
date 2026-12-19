@@ -34,6 +34,10 @@ TTS_CASE_WITH("Check cos[eve::deg] ",
     TTS_IEEE_EQUAL(cos[eve::deg][eve::medium](nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_IEEE_EQUAL(cos[eve::deg][eve::medium](minf), nan);
+    for (pv_t i = 0; i < 360; i += pv_t(1))
+    {
+      TTS_ULP_EQUAL(plf::cosd(i), tts::mpfr_exec(mcosdeg, i), 2.0) << "i " << i << "\n";
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
@@ -51,5 +55,9 @@ TTS_CASE_WITH("Check cos[eve::deg] ",
     TTS_IEEE_EQUAL(cos[eve::deg][eve::medium](inf), nan);
     TTS_IEEE_EQUAL(cos[eve::deg][eve::medium](nan), nan);
     TTS_IEEE_EQUAL(cos[eve::deg][eve::medium](minf), nan);
+    for (pv_t i = 0; i < 360; i += pv_t(1))
+    {
+      TTS_ULP_EQUAL(plf::cosd(i), tts::mpfr_exec(mcosdeg, i), 1.0) << "i " << i << "\n";
+    }
   }
 };
