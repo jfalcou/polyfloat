@@ -17,12 +17,12 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   {
     using pv_t = float;
     pv_t pa(a0);
-    TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 2 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 0.5);
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = 0; i < pio4; i += pv_t(0.05))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 2 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 0.5);
     }
     pv_t z(0.0);
     TTS_EQUAL(cot[eve::medium](z), plf::inf(eve::as<pv_t>()));
@@ -31,12 +31,12 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   {
     using pv_t = double;
     pv_t pa(a0);
-    TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 4 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 4 * tts::epsprec<pv_t>());
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = 0; i < pio4; i += pv_t(0.05))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 2 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 0.5);
     }
     pv_t z(0.0);
     TTS_EQUAL(cot[eve::medium](z), plf::inf(eve::as<pv_t>()));
@@ -45,13 +45,12 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   {
     using pv_t = plf::polyfloat<float, 2>;
     pv_t pa = plf::poly<float>(a0, a1);
-    std::cout << pa << std::endl;
-    TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 2 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 0.5);
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = pv_t(0.05); i < pio4; i += pv_t(0.05))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 8 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 1.6);
     }
     pv_t z(0.0);
     TTS_EQUAL(cot[eve::medium](z), plf::inf(eve::as<pv_t>()));
@@ -60,13 +59,12 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   {
     using pv_t = plf::polyfloat<double, 2>;
     pv_t pa = plf::poly<double>(a0, a1);
-    std::cout << pa << std::endl;
-    TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 4 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 0.5);
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = pv_t(0.05); i < pio4; i += pv_t(0.05))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 4 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 1.5);
     }
     pv_t z(0.0);
     TTS_EQUAL(cot[eve::medium](z), plf::inf(eve::as<pv_t>()));
@@ -75,13 +73,12 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   {
     using pv_t = plf::polyfloat<float, 3>;
     pv_t pa = plf::poly<float>(a0, a1, a2);
-    std::cout << pa << std::endl;
-    TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 2 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 0.5);
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = pv_t(0.05); i < pio4; i += pv_t(0.0051))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 4 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 1.5);
     }
     pv_t z(0.0);
     TTS_EQUAL(cot[eve::medium](z), plf::inf(eve::as<pv_t>()));
@@ -90,13 +87,12 @@ TTS_CASE_WITH("Check cot ", float, tts::randoms(50.0, 100.0), tts::randoms(0.0, 
   {
     using pv_t = plf::polyfloat<double, 3>;
     pv_t pa = plf::poly<double>(a0, a1, a2);
-    std::cout << pa << std::endl;
-    TTS_RELATIVE_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 2 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cot[eve::medium](pa), tts::mpfr_exec(mcot, pa), 0.5);
     auto pio4 = plf::pio_4(eve::as<pv_t>());
     for (pv_t i = pv_t(0.05); i < pio4; i += pv_t(0.005))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 4 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cot[eve::medium](x), tts::mpfr_exec(mcot, x), 1.5);
     }
     pv_t z(0.0);
     TTS_EQUAL(cot[eve::medium](z), plf::inf(eve::as<pv_t>()));
