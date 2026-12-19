@@ -25,7 +25,7 @@ TTS_CASE_WITH("Check asech ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(asech(pa), tts::mpfr_exec(masech, pa), 512 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(asech(pa), tts::mpfr_exec(masech, pa), 0.5);
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));
     pv_t inf(plf::inf(eve::as<pv_t>()));
@@ -40,7 +40,7 @@ TTS_CASE_WITH("Check asech ",
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    TTS_RELATIVE_EQUAL(asech(pa), tts::mpfr_exec(masech, pa), 200000 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(asech(pa), tts::mpfr_exec(masech, pa), 0.5);
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));
     pv_t inf(plf::inf(eve::as<pv_t>()));
