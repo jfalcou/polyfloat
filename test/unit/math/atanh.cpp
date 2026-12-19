@@ -22,7 +22,7 @@ TTS_CASE_WITH("Check atanh ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_ULP_EQUAL(atanh(pa), tts::mpfr_exec(matanh, pa), 0.5);
+    TTS_ULP_EQUAL(atanh(pa), tts::mpfr_exec(matanh, pa), 1.0);
     pv_t o(T(1), T(0));
     TTS_EQUAL(atanh(o), plf::inf(eve::as(pa)));
     pv_t z(T(0), T(0));

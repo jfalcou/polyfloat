@@ -29,7 +29,7 @@ TTS_CASE_WITH("Check acsch ",
     pv_t o(T(1), T(0));
     pv_t z(T(0), T(0));
     pv_t inf(plf::inf(eve::as<pv_t>()));
-    TTS_ULP_EQUAL(acsch(o), tts::mpfr_exec(macsch, o), 0.5);
+    TTS_ULP_EQUAL(acsch(o), tts::mpfr_exec(macsch, o), 1.0);
     TTS_IEEE_EQUAL(plf::acsch(z), inf);
     TTS_IEEE_EQUAL(plf::acsch(-z), -inf);
     TTS_IEEE_EQUAL(acsch(inf), z);

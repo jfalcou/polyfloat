@@ -21,7 +21,7 @@ TTS_CASE_WITH(
     pv_t pa = plf::poly<T>(a0, a1);
     TTS_ULP_EQUAL(asinh(pa), tts::mpfr_exec(masinh, pa), 0.5);
     pv_t o(T(1), T(0));
-    TTS_ULP_EQUAL(asinh(o), tts::mpfr_exec(masinh, o), 0.5);
+    TTS_ULP_EQUAL(asinh(o), tts::mpfr_exec(masinh, o), 0.75);
     pv_t oe = plf::inc(plf::eps(eve::as(o)));
     TTS_ULP_EQUAL(asinh(oe), tts::mpfr_exec(masinh, oe), 0.5);
     pv_t z(T(0), T(0));

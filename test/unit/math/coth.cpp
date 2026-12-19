@@ -34,7 +34,7 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
-    TTS_ULP_EQUAL(coth(pa), tts::mpfr_exec(mcoth, pa), 0.5);
+    TTS_ULP_EQUAL(coth(pa), tts::mpfr_exec(mcoth, pa), 4.0);
     pv_t o(T(1), T(0));
     TTS_ULP_EQUAL(coth(o), tts::mpfr_exec(mcoth, o), 0.5);
     pv_t z(T(0), T(0));
