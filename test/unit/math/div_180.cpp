@@ -22,12 +22,24 @@ TTS_CASE_WITH("Check div_180",
     {
       using pv_t = plf::polyfloat<T, 2>;
       pv_t pa = plf::poly<T>(a0, a1);
-      TTS_RELATIVE_EQUAL(div_180(pa), tts::mpfr_exec(mdiv_180, pa), 128 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(div_180(pa), tts::mpfr_exec(mdiv_180, pa), 0.5);
+      for (pv_t i = 1; i < 1000; i += pv_t(1.0))
+      {
+        auto ii = plf::rec(i);
+        TTS_ULP_EQUAL(plf::div_180(ii), tts::mpfr_exec(mdiv_180, ii), 0.5) << "ii " << ii << "\n";
+        TTS_ULP_EQUAL(plf::div_180(i), tts::mpfr_exec(mdiv_180, i), 0.5) << "ii " << ii << "\n";
+      }
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
       pv_t pa = plf::poly<T>(a0, a1, a2);
-      TTS_RELATIVE_EQUAL(div_180(pa), tts::mpfr_exec(mdiv_180, pa), 128 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(div_180(pa), tts::mpfr_exec(mdiv_180, pa), 0.5);
+      for (pv_t i = 1; i < 1000; i += pv_t(1.0))
+      {
+        auto ii = plf::rec(i);
+        TTS_ULP_EQUAL(plf::div_180(ii), tts::mpfr_exec(mdiv_180, ii), 0.5) << "ii " << ii << "\n";
+        TTS_ULP_EQUAL(plf::div_180(i), tts::mpfr_exec(mdiv_180, i), 0.5) << "ii " << ii << "\n";
+      }
     }
   }
 };
