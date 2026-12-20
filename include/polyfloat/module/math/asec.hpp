@@ -72,6 +72,23 @@ namespace plf::_
 
   template<typename T, eve::callable_options O> constexpr auto asec_(POLYFLOAT_DELAY(), O const&, T a0) noexcept
   {
-    return if_else(plf::is_eqpz(a0), plf::inf(eve::as(a0)), plf::acos(plf::rec(a0)));
+    using u_t = eve::underlying_type_t<T>;
+    if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 2))
+    {
+      return if_else(plf::is_eqpz(a0), plf::inf(eve::as(a0)), plf::acos(plf::rec(a0)));
+    }
+    else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
+    {
+      if constexpr (plf::limbs_v<T> >= 3)
+      {
+        auto r = _::convd2f3(plf::asec(_::convf3d2(a0)));
+        return if_else(is_eqpz(a0), plf::inf(eve::as(a0)), if_else(is_eqmz(a0), plf::nan(eve::as(a0)), r));
+      }
+      else
+      {
+        auto r = _::convd1f2(plf::asec[eve::pedantic](_::convf2d1(a0)));
+        return if_else(is_eqpz(a0), plf::inf(eve::as(a0)), if_else(is_eqmz(a0), plf::nan(eve::as(a0)), r));
+      }
+    }
   }
 }

@@ -12,6 +12,7 @@
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
 #include <polyfloat/module/math/asinh.hpp>
+#include <iostream>
 
 namespace plf
 {
@@ -72,7 +73,10 @@ namespace plf::_
 
   template<typename T, eve::callable_options O> constexpr auto acsch_(POLYFLOAT_DELAY(), O const&, T a0) noexcept
   {
-    auto r = if_else(plf::is_eqz(a0), plf::signnz[eve::pedantic](a0) * inf(eve::as(a0)), plf::asinh(plf::rec(a0)));
+    auto ax = plf::abs(a0);
+    auto r = plf::if_else(ax < plf::eps(eve::as(ax)) * 1000, plf::sign(a0) * plf::log[eve::pedantic](2 / ax),
+                          plf::asinh(plf::rec(a0)));
+    r = if_else(plf::is_eqz(a0), plf::signnz[eve::pedantic](a0) * inf(eve::as(a0)), r);
     r = if_else(plf::is_infinite(a0), plf::signnz[eve::pedantic](a0) * zero(eve::as(a0)), r);
     return r;
   }

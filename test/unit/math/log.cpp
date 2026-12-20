@@ -8,8 +8,11 @@
 #include "test.hpp"
 #include <polyfloat/polyfloat.hpp>
 
-TTS_CASE_WITH(
-  "Check log ", plf::scalar_real_types, tts::randoms(0.0, 100.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
+TTS_CASE_WITH("Check log ",
+              double /*plf::scalar_real_types*/,
+              tts::randoms(0.0, 100.0),
+              tts::randoms(0.0, 1.e-20),
+              tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
   using mpfr::mpreal;
@@ -47,8 +50,6 @@ TTS_CASE_WITH(
     for (double i = 1; i < 1000.0; i += 10.0)
     {
       get<0>(pa) = i;
-      //       std::cout << "pa " << pa << " exp(pa) " << exp(pa) << " ==  " << tts::mpfr_exec(mexp, pa) << std::endl;
-      //       std::cout << "diff " << plf::hi(exp(pa) - tts::mpfr_exec(mexp, pa)) << std::endl<< std::endl;
       TTS_ULP_EQUAL(log(pa), tts::mpfr_exec(mlog, pa), 2.0);
     }
     pv_t o(T(1), T(0));

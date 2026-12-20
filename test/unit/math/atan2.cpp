@@ -25,8 +25,7 @@ TTS_CASE_WITH("Check atan2 ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
     pv_t pb = plf::poly<T>(a3, a4);
-    TTS_RELATIVE_EQUAL(atan2(pa, pb), tts::mpfr_exec(matan2, pa, pb), 2 * tts::epsprec<pv_t>())
-      << "pa " << pa << "pb " << pb << "\n";
+    TTS_ULP_EQUAL(atan2(pa, pb), tts::mpfr_exec(matan2, pa, pb), 0.5) << "pa " << pa << "pb " << pb << "\n";
     pv_t z = plf::zero(eve::as(a0));
     pv_t o = plf::one(eve::as(a0));
     pv_t inf = plf::inf(eve::as(a0));
@@ -53,9 +52,9 @@ TTS_CASE_WITH("Check atan2 ",
     TTS_IEEE_EQUAL(plf::atan2(-o, inf), -z);
 
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](inf, inf), pi / 4);
-    TTS_RELATIVE_EQUAL(plf::atan2[eve::pedantic](inf, minf), tp4, tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(plf::atan2[eve::pedantic](inf, minf), tp4, 0.5);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, inf), -pi / 4);
-    TTS_RELATIVE_EQUAL(plf::atan2[eve::pedantic](minf, minf), -tp4, tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(plf::atan2[eve::pedantic](minf, minf), -tp4, 0.5);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](inf, z), pi / 2);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](inf, -z), pi / 2);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, z), -pi / 2);
@@ -63,16 +62,20 @@ TTS_CASE_WITH("Check atan2 ",
 
     for (pv_t i = 0; i < 2.0; i += pv_t(0.051))
     {
-      TTS_RELATIVE_EQUAL(plf::atan2(i, 2 - i), tts::mpfr_exec(matan2, i, 2 - i), 32 * tts::epsprec<pv_t>())
-        << "i " << i << "\n";
+      for (pv_t j = 0; j < 2.0; j += pv_t(0.051))
+      {
+        if (plf::is_nez(i) || plf::is_nez(j))
+          TTS_ULP_EQUAL(plf::atan2(i, j), tts::mpfr_exec(matan2, i, j), 1.5) << "i " << i << " j " << j << "\n";
+        TTS_ULP_EQUAL(plf::atan2[eve::pedantic](i, j), tts::mpfr_exec(matan2, i, j), 1.5)
+          << "i " << i << " j " << j << "\n";
+      }
     }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t pb = plf::poly<T>(a3, a4, a5);
-    TTS_RELATIVE_EQUAL(atan2(pa, pb), tts::mpfr_exec(matan2, pa, pb), 2 * tts::epsprec<pv_t>())
-      << "pa " << pa << "pb " << pb << "\n";
+    TTS_ULP_EQUAL(atan2(pa, pb), tts::mpfr_exec(matan2, pa, pb), 0.5) << "pa " << pa << "pb " << pb << "\n";
     pv_t z = plf::zero(eve::as(a0));
     pv_t o = plf::one(eve::as(a0));
     pv_t inf = plf::inf(eve::as(a0));
@@ -99,9 +102,9 @@ TTS_CASE_WITH("Check atan2 ",
     TTS_IEEE_EQUAL(plf::atan2(-o, inf), -z);
     std::cout << std::hexfloat;
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](inf, inf), pi / 4);
-    TTS_RELATIVE_EQUAL(plf::atan2[eve::pedantic](inf, minf), tp4, tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(plf::atan2[eve::pedantic](inf, minf), tp4, 0.5);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, inf), -pi / 4);
-    TTS_RELATIVE_EQUAL(plf::atan2[eve::pedantic](minf, minf), -tp4, tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(plf::atan2[eve::pedantic](minf, minf), -tp4, 0.5);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](inf, z), pi / 2);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](inf, -z), pi / 2);
     TTS_IEEE_EQUAL(plf::atan2[eve::pedantic](minf, z), -pi / 2);
@@ -109,8 +112,13 @@ TTS_CASE_WITH("Check atan2 ",
 
     for (pv_t i = 0; i < 2.0; i += pv_t(0.051))
     {
-      TTS_RELATIVE_EQUAL(plf::atan2(i, 2 - i), tts::mpfr_exec(matan2, i, 2 - i), 32 * tts::epsprec<pv_t>())
-        << "i " << i << " y/x " << (2 - i) / i << "\n";
+      for (pv_t j = 0; j < 2.0; j += pv_t(0.051))
+      {
+        if (plf::is_nez(i) || plf::is_nez(j))
+          TTS_ULP_EQUAL(plf::atan2(i, j), tts::mpfr_exec(matan2, i, j), 1.5) << "i " << i << " j " << j << "\n";
+        TTS_ULP_EQUAL(plf::atan2[eve::pedantic](i, j), tts::mpfr_exec(matan2, i, j), 1.5)
+          << "i " << i << " j " << j << "\n";
+      }
     }
   }
 };

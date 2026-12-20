@@ -18,12 +18,12 @@ TTS_CASE_WITH(
   {
     using pv_t = float;
     pv_t pa(a0);
-    TTS_RELATIVE_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 256 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 0.5);
     auto quarter = pv_t(45);
     for (pv_t i = pv_t(0.51); i < quarter; i += pv_t(0.51))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 256 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 1.0);
     }
     pv_t z(0.0);
     TTS_BIT_EQUAL(cotd[eve::medium](z), plf::inf(eve::as<pv_t>()));
@@ -32,12 +32,12 @@ TTS_CASE_WITH(
   {
     using pv_t = double;
     pv_t pa(a0);
-    TTS_RELATIVE_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 256 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 0.5);
     auto quarter = pv_t(45);
     for (pv_t i = pv_t(0.51); i < quarter; i += pv_t(0.51))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 4 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 1.0);
     }
     pv_t z(0.0);
     TTS_BIT_EQUAL(cotd[eve::medium](z), plf::inf(eve::as<pv_t>()));
@@ -46,12 +46,12 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<float, 2>;
     pv_t pa = plf::poly<float>(a0, a1);
-    TTS_RELATIVE_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 256 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 0.5);
     auto quarter = pv_t(45);
     for (pv_t i = pv_t(0.51); i < quarter; i += pv_t(0.51))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 512 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 2.0);
     }
     pv_t z(0.0f, 0.0f);
     TTS_BIT_EQUAL(plf::hi(cotd[eve::medium](z)), plf::hi(plf::inf(eve::as<pv_t>())));
@@ -60,12 +60,12 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<double, 2>;
     pv_t pa = plf::poly<double>(a0, a1);
-    TTS_RELATIVE_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 256 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 3.0);
     auto quarter = pv_t(45);
     for (pv_t i = pv_t(0.51); i < quarter; i += pv_t(0.51))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 256 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 3.0);
     }
     pv_t z(0.0, 0.0);
     TTS_BIT_EQUAL(plf::hi(cotd[eve::medium](z)), plf::hi(plf::inf(eve::as<pv_t>())));
@@ -74,12 +74,12 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<float, 3>;
     pv_t pa = plf::poly<float>(a0, a1, a2);
-    TTS_RELATIVE_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 256 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 0.5);
     auto quarter = pv_t(45);
     for (pv_t i = pv_t(0.51); i < quarter; i += pv_t(0.51))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 256 * tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 1.5);
     }
     pv_t z(0.0);
     TTS_BIT_EQUAL(plf::hi(cotd[eve::medium](z)), plf::hi(plf::inf(eve::as<pv_t>())));
@@ -88,13 +88,12 @@ TTS_CASE_WITH(
   {
     using pv_t = plf::polyfloat<double, 3>;
     pv_t pa = plf::poly<double>(a0, a1, a2);
-    TTS_RELATIVE_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 256 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cotd[eve::medium](pa), tts::mpfr_exec(mcotd, pa), 0.5);
     auto quarter = pv_t(45);
     for (pv_t i = pv_t(0.51); i < quarter; i += pv_t(0.51))
     {
       pv_t x(i);
-      TTS_RELATIVE_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 256 * tts::epsprec<pv_t>())
-        << "i " << i << "\n";
+      TTS_ULP_EQUAL(cotd[eve::medium](x), tts::mpfr_exec(mcotd, x), 1.0) << "i " << i << "\n";
     }
     pv_t z(0.0);
     TTS_BIT_EQUAL(plf::hi(cotd[eve::medium](z)), plf::hi(plf::inf(eve::as<pv_t>())));

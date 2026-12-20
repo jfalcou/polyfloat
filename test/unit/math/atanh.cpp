@@ -22,7 +22,7 @@ TTS_CASE_WITH("Check atanh ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(atanh(pa), tts::mpfr_exec(matanh, pa), 12800 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(atanh(pa), tts::mpfr_exec(matanh, pa), 1.0);
     pv_t o(T(1), T(0));
     TTS_EQUAL(atanh(o), plf::inf(eve::as(pa)));
     pv_t z(T(0), T(0));
@@ -34,12 +34,17 @@ TTS_CASE_WITH("Check atanh ",
     TTS_IEEE_EQUAL(atanh(minf), nan);
     pv_t two(2);
     TTS_IEEE_EQUAL(atanh(two), nan);
+
+    for (pv_t i = 0; i < 1; i += pv_t(0.01))
+    {
+      TTS_ULP_EQUAL(plf::atanh(i), tts::mpfr_exec(matanh, i), 1.0) << "i " << i << "\n";
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
     pv_t nan(plf::nan(eve::as<pv_t>()));
-    TTS_RELATIVE_EQUAL(atanh(pa), tts::mpfr_exec(matanh, pa), 20000 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(atanh(pa), tts::mpfr_exec(matanh, pa), 0.5);
     pv_t o(T(1), T(0));
     TTS_EQUAL(atanh(o), plf::inf(eve::as(pa)));
     pv_t z(T(0), T(0));
@@ -51,5 +56,10 @@ TTS_CASE_WITH("Check atanh ",
     TTS_IEEE_EQUAL(atanh(minf), nan);
     pv_t two(2);
     TTS_IEEE_EQUAL(atanh(two), nan);
+
+    for (pv_t i = 0; i < 1; i += pv_t(0.01))
+    {
+      TTS_ULP_EQUAL(plf::atanh(i), tts::mpfr_exec(matanh, i), 3.0) << "i " << i << "\n";
+    }
   }
 };

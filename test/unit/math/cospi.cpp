@@ -22,11 +22,11 @@ TTS_CASE_WITH("Check cos[eve::radpi] ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t nan(plf::nan(eve::as<pv_t>()));
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(cos[eve::radpi][eve::medium](pa), tts::mpfr_exec(mcospi, pa), tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cos[eve::radpi][eve::medium](pa), tts::mpfr_exec(mcospi, pa), 0.5);
     pv_t o(T(1.0) / 3, T(0));
-    TTS_RELATIVE_EQUAL(cos[eve::radpi][eve::medium](o), tts::mpfr_exec(mcospi, o), tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cos[eve::radpi][eve::medium](o), tts::mpfr_exec(mcospi, o), 0.5);
     pv_t oe = plf::inc(plf::eps(eve::as(o)));
-    TTS_RELATIVE_EQUAL(cos[eve::radpi][eve::medium](oe), tts::mpfr_exec(mcospi, oe), tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cos[eve::radpi][eve::medium](oe), tts::mpfr_exec(mcospi, oe), 0.5);
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::cos[eve::radpi][eve::medium](z), plf::one(eve::as(z)));
     pv_t inf(plf::inf(eve::as<pv_t>()));
@@ -34,6 +34,10 @@ TTS_CASE_WITH("Check cos[eve::radpi] ",
     TTS_IEEE_EQUAL(cos[eve::radpi][eve::medium](nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_IEEE_EQUAL(cos[eve::radpi][eve::medium](minf), nan);
+    for (pv_t i = 0; i < 10; i += pv_t(0.1))
+    {
+      TTS_ULP_EQUAL(plf::cospi(i), tts::mpfr_exec(mcospi, i), 1.0) << "i " << i << "\n";
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
@@ -42,13 +46,17 @@ TTS_CASE_WITH("Check cos[eve::radpi] ",
     pv_t minf(plf::minf(eve::as<pv_t>()));
     pv_t pa = plf::poly<T>(a0, a1, a2);
     //    pv_t nan(plf::nan(eve::as<pv_t>()));
-    TTS_RELATIVE_EQUAL(cos[eve::radpi][eve::medium](pa), tts::mpfr_exec(mcospi, pa), tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cos[eve::radpi][eve::medium](pa), tts::mpfr_exec(mcospi, pa), 0.5);
     pv_t o(T(1.0) / 3, T(0), T(0));
-    TTS_RELATIVE_EQUAL(cos[eve::radpi][eve::medium](o), tts::mpfr_exec(mcospi, o), tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cos[eve::radpi][eve::medium](o), tts::mpfr_exec(mcospi, o), 0.5);
     pv_t z(T(0), T(0), T(0));
     TTS_IEEE_EQUAL(plf::cos[eve::radpi][eve::medium](z), plf::one(eve::as(z)));
     TTS_IEEE_EQUAL(cos[eve::radpi][eve::medium](inf), nan);
     TTS_IEEE_EQUAL(cos[eve::radpi][eve::medium](nan), nan);
     TTS_IEEE_EQUAL(cos[eve::radpi][eve::medium](minf), nan);
+    for (pv_t i = 0; i < 10; i += pv_t(0.1))
+    {
+      TTS_ULP_EQUAL(plf::cospi(i), tts::mpfr_exec(mcospi, i), 1.0) << "i " << i << "\n";
+    }
   }
 };
