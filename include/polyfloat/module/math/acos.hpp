@@ -88,10 +88,6 @@ namespace plf::_
     using u_t = eve::underlying_type_t<T>;
     if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 2))
     {
-      //       auto oma0 = plf::oneminus(a0);
-      //       //  auto rsmall = plf::sqrt(2*oma0)*(plf::inc(oma0/12)); //+3*plf::sqr(oma0)/160);
-      //       auto rsmall = 2*plf::asin(plf::sqrt(oma0)*2);
-      //       return if_else((oma0 <= plf::sqrt(plf::eps(eve::as(a0)))), rsmall, plf::atan2[o](plf::sqrt(oneminus(plf::sqr(a0))), a0));
       return plf::atan2[o](plf::sqrt(oneminus(plf::sqr(a0))), a0);
     }
     else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))

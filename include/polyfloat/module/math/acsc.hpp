@@ -74,7 +74,6 @@ namespace plf::_
   {
     using u_t = eve::underlying_type_t<T>;
     auto near_one = [](auto a) {
-      std::cout << "icitte " << a << std::endl;
       constexpr int lnb = plf::limbs_v<T>;
       constexpr bool fl = sizeof(u_t) == 4;
       constexpr int n = lnb == 1 ? (fl ? 4 : 7) : lnb == 2 ? (fl ? 6 : 14) : (fl ? 9 : 21);
