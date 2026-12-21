@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1330,
-    "branch_percent": 80.3,
-    "branch_total": 1656,
+    "branch_covered": 1334,
+    "branch_percent": 80.4,
+    "branch_total": 1660,
     "files": [
         {
             "branch_covered": 0,
@@ -76,9 +76,9 @@
             "line_total": 92
         },
         {
-            "branch_covered": 1,
+            "branch_covered": 2,
             "branch_percent": 100.0,
-            "branch_total": 1,
+            "branch_total": 2,
             "filename": "include/polyfloat/details/decorators.hpp",
             "function_covered": 7,
             "function_percent": 100.0,
@@ -772,9 +772,9 @@
             "line_total": 10
         },
         {
-            "branch_covered": 124,
-            "branch_percent": 62.3,
-            "branch_total": 199,
+            "branch_covered": 125,
+            "branch_percent": 62.5,
+            "branch_total": 200,
             "filename": "include/polyfloat/module/core/from_string.hpp",
             "function_covered": 82,
             "function_percent": 100.0,
@@ -820,9 +820,9 @@
             "line_total": 28
         },
         {
-            "branch_covered": 0,
-            "branch_percent": null,
-            "branch_total": 0,
+            "branch_covered": 2,
+            "branch_percent": 100.0,
+            "branch_total": 2,
             "filename": "include/polyfloat/module/core/hypot.hpp",
             "function_covered": 137,
             "function_percent": 100.0,
