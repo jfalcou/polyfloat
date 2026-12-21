@@ -24,22 +24,9 @@ TTS_CASE_WITH(
     auto mi = eve::minlog(eve::as<T>());
     for (T i = mi; i < ma; i += 1.0)
     {
-      std::cout << " ========================== " << i << "\n";
       get<0>(pa) = i;
       TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64.0);
       TTS_ULP_EQUAL(exp[eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5);
-      //        get<0>(pa) = -i;
-      // //      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64.0);
-      //       TTS_ULP_EQUAL(exp[eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5);
-      //       TTS_RELATIVE_EQUAL(exp[eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5*tts::epsprec<T>());
-      //       if (i == 68.0f)
-      //       {
-      //         std::cout << i << "\n";
-      //         std::cout << plf::ulpdist(exp(pa), tts::mpfr_exec(mexp, pa)) << std::endl;
-      //         std::cout <<   std::hexfloat << plf::showlimbs <<          exp(pa)                            << std::endl;
-      //         std::cout <<              tts::mpfr_exec(mexp, pa)            << std::endl;
-      //         exit(1);
-      //       }
     }
     pv_t o(T(1), T(0));
     TTS_ULP_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 1.0);
@@ -62,17 +49,13 @@ TTS_CASE_WITH(
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa(a0, a1, a2);
     TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 1.0);
-    //    std::cout << plf::showlimbs << std::endl;
     auto ma = eve::maxlog(eve::as<T>());
     auto mi = eve::minlog(eve::as<T>());
 
     for (T i = mi; i < ma; i += 1.0)
     {
       get<0>(pa) = i;
-      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 10.0);
-      //       get<0>(pa) = -i;
-      //       TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 10.0);
-      TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 10.0 * tts::epsprec<T>());
+      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 8.0);
     }
     pv_t o(T(1), T(0), T(0));
     TTS_ULP_EQUAL(exp(o), tts::mpfr_exec(mexp, o), 1.0);

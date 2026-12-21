@@ -17,11 +17,10 @@ TTS_CASE_WITH(
   auto mexp10 = [](auto a) { return mpfr::exp(mpfr::log(10) * a); };
   {
     using pv_t = plf::polyfloat<T, 2>;
-    std::cout << plf::exp(plf::log_10(eve::as<pv_t>())) << std::endl;
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 128 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 0.5);
     pv_t o(T(1), T(0));
-    TTS_RELATIVE_EQUAL(exp10(o), tts::mpfr_exec(mexp10, o), 128 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp10(o), tts::mpfr_exec(mexp10, o), 0.5);
     pv_t z(T(0), T(0));
     auto ez = plf::exp10(z);
     TTS_EQUAL(get<0>(ez), T(1));
@@ -33,25 +32,38 @@ TTS_CASE_WITH(
     TTS_IEEE_EQUAL(exp10(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_EQUAL(exp10(minf), z);
-    pv_t maxlogp1(plf::maxlog(eve::as<pv_t>()) + 1);
-    TTS_EQUAL(exp10(maxlogp1), inf);
+    pv_t maxlog10p1(eve::maxlog10(eve::as<T>()) + 1);
+    TTS_EQUAL(exp10[eve::pedantic](maxlog10p1), inf);
+    auto ma = eve::maxlog10(eve::as<T>());
+    auto mi = eve::minlog10(eve::as<T>());
+    for (T i = mi; i < ma; i += 1.0)
+    {
+      get<0>(pa) = i;
+      TTS_ULP_EQUAL(exp10[eve::pedantic](pa), tts::mpfr_exec(mexp10, pa), 8.0);
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
-    std::cout << plf::exp(plf::log_10(eve::as<pv_t>())) << std::endl;
-    TTS_RELATIVE_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 80000 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 0.5);
     pv_t o(T(1), T(0), T(0));
-    TTS_RELATIVE_EQUAL(exp10(o), tts::mpfr_exec(mexp10, o), 8 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp10(o), tts::mpfr_exec(mexp10, o), 0.5);
     pv_t z(T(0), T(0), T(0));
-    TTS_RELATIVE_EQUAL(exp10(z), o, tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp10(z), o, tts::epsprec<pv_t>());
     pv_t inf(plf::inf(eve::as<pv_t>()));
     TTS_EQUAL(exp10(inf), inf);
     pv_t nan(plf::nan(eve::as<pv_t>()));
     TTS_IEEE_EQUAL(exp10(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_EQUAL(exp10(minf), z);
-    pv_t maxlogp1(plf::maxlog(eve::as<pv_t>()) + 1);
-    TTS_EQUAL(exp10(maxlogp1), inf);
+    pv_t maxlogp1(eve::maxlog10(eve::as<T>()) + 1);
+    TTS_EQUAL(exp10[eve::pedantic](maxlogp1), inf);
+    auto ma = eve::maxlog10(eve::as<T>());
+    auto mi = eve::minlog10(eve::as<T>());
+    for (T i = mi; i < ma; i += 1.0)
+    {
+      get<0>(pa) = i;
+      TTS_ULP_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 64.0);
+    }
   }
 };
