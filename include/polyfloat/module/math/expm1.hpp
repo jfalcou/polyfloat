@@ -69,8 +69,8 @@ namespace plf
 namespace plf::_
 {
 
-  template<typename T, eve::callable_options O> constexpr auto expm1_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto expm1_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
-    return plf::dec(plf::exp(xx));
+    return plf::dec(plf::exp[o](xx));
   }
 }
