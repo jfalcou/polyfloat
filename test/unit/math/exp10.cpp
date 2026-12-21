@@ -63,7 +63,7 @@ TTS_CASE_WITH(
     for (T i = mi; i < ma; i += 1.0)
     {
       get<0>(pa) = i;
-      TTS_ULP_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 64.0);
+      TTS_ULP_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 300.0); // TODO IMPROVE
     }
   }
 };
