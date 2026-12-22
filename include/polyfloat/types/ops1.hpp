@@ -84,9 +84,10 @@ namespace plf
     if constexpr (limbs_v<T1> > limbs_v<T2>) return b == a;
     else
     {
+      using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
       auto [ha, llsa] = limbs(a);
       auto [hb, llsb] = limbs(b);
-      auto r = ha == hb;
+      r_t r = ha == hb;
       for (size_t i = 0; i < llsa.size(); ++i) r = r && llsa[i] == llsb[i];
       for (size_t i = llsa.size(); i < llsb.size(); ++i) r = r && eve::is_eqz(llsb[i]);
       return r;
@@ -100,9 +101,10 @@ namespace plf
     if constexpr (limbs_v<T1> > limbs_v<T2>) return b != a;
     else
     {
+      using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
       auto [ha, llsa] = limbs(a);
       auto [hb, llsb] = limbs(b);
-      auto r = ha != hb;
+      r_t r = ha != hb;
       for (size_t i = 0; i < llsa.size(); ++i) r = r || llsa[i] != llsb[i];
       for (size_t i = llsa.size(); i < llsb.size(); ++i) r = r || eve::is_nez(llsb[i]);
       return r;

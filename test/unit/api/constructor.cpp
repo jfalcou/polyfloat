@@ -71,6 +71,25 @@ TTS_CASE_TPL("Check constructors", plf::scalar_real_types)
     TTS_EXPECT(eve::all(plf::is_nan(wpv_t3(wT(nan), wT(zero)))));
     TTS_EXPECT(plf::is_pinf(plf::poly<T>(inf, zero, inf)));
   }
+  {
+    using pv_t4 = plf::polyfloat<T, 4>;
+    using wpv_t4 = eve::wide<plf::polyfloat<T, 4>, 2>;
+    using wT = eve::wide<T, 2>;
+    wpv_t4 wa4(wT(1.0), wT(0.1));
+    TTS_IEEE_EQUAL(wa4, wpv_t4(parts(T(1.0), T(0.1), zero)));
+    TTS_IEEE_EQUAL(plf::poly<wT>(wT(1.0), wT(0.1), zero, zero), wpv_t4(parts(s, e, zero)));
+    TTS_EXPR_IS(plf::poly<T>(T(1.0), T(0.1), zero, zero), pv_t4);
+
+    TTS_EXPECT(plf::is_pinf(pv_t4(inf)));
+    TTS_EXPECT(plf::is_nan(pv_t4(nan)));
+    TTS_EXPECT(eve::all(plf::is_pinf(wpv_t4(inf))));
+    TTS_EXPECT(eve::all(plf::is_nan(wpv_t4(nan))));
+    TTS_EXPECT(plf::is_pinf(pv_t4(inf, zero)));
+    TTS_EXPECT(plf::is_nan(pv_t4(nan, zero)));
+    TTS_EXPECT(eve::all(plf::is_pinf(wpv_t4(wT(inf), wT(zero)))));
+    TTS_EXPECT(eve::all(plf::is_nan(wpv_t4(wT(nan), wT(zero)))));
+    TTS_EXPECT(plf::is_pinf(plf::poly<T>(inf, zero, inf)));
+  }
 };
 
 TTS_CASE_WITH("Check plf::poly for normalization",
