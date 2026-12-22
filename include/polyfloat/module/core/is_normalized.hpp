@@ -91,5 +91,18 @@ namespace plf::_
       auto [h, m, l] = z;
       return (eq(h + m, h) && eq(m + l, m)) || (eve::is_nan(h) && eve::is_eqz(m) && eve::is_eqz(l));
     }
+    else if constexpr (plf::limbs_v<Z> == 4)
+    {
+      auto [h, lls] = limbs(z);
+      auto n = eve::is_nan(h);
+      auto m = eve::true_(eve::as(h));
+      for (size_t i = 0; i < lls.size(); ++i)
+      {
+        m = m && eq(h + lls[i], h);
+        h = lls[i];
+      }
+      for (size_t i = 0; i < lls.size(); ++i) n = n && eve::is_eqz(lls[i]);
+      return m || n;
+    }
   }
 }

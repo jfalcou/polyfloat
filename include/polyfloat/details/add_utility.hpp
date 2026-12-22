@@ -11,6 +11,7 @@
 */
 //======================================================================================================================
 #pragma once
+#include <polyfloat/types/io.hpp>
 
 namespace plf::_
 {
@@ -51,4 +52,9 @@ namespace plf::_
     return self;
   }
 
+  template<typename T1, typename T2, typename T3, typename T4> POLYFLOAT_ABI T1 a41(T1 a, T2 b, T3 c, T4 d) noexcept
+  {
+    using r_t = plf::as_polyfloat_t<T1, T1, T2, T4>;
+    return (((r_t(a) + b) + c) + d);
+  }
 }

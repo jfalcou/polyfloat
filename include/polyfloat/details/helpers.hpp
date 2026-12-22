@@ -8,7 +8,7 @@
 
 namespace plf::_
 {
-  constexpr unsigned int MAX_N = 3;
+  constexpr unsigned int MAX_N = 4;
 
   template<typename T> constexpr auto three_add_pedantic(T a, T b, T c) noexcept
   {

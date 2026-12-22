@@ -35,6 +35,12 @@ namespace tts
         auto l = u_t(mpa - (mu_t(h) + mu_t(m)));
         return plf::poly<u_t>(h, m, l);
       }
+      else if constexpr (plf::limbs_v<T> == 4)
+      {
+        auto l = u_t(mpa - (mu_t(h) + mu_t(m)));
+        auto l2 = u_t(mpa - (mu_t(h) + mu_t(m) + mu_t(l)));
+        return plf::poly<u_t>(h, m, l, l2);
+      }
     }
   }
 
@@ -42,8 +48,9 @@ namespace tts
   {
     using u_t = decltype(plf::hi(T()));
     if constexpr (plf::limbs_v<T> == 1) return (sizeof(u_t) == 8 ? 53 : 24);
-    if constexpr (plf::limbs_v<T> == 2) return (sizeof(u_t) == 8 ? 104 : 46);
+    else if constexpr (plf::limbs_v<T> == 2) return (sizeof(u_t) == 8 ? 104 : 46);
     else if constexpr (plf::limbs_v<T> == 3) return (sizeof(u_t) == 8 ? 156 : 69);
+    else if constexpr (plf::limbs_v<T> == 4) return (sizeof(u_t) == 8 ? 208 : 92);
   }
 
   template<typename T> auto to_mpreal(T a)
@@ -53,6 +60,8 @@ namespace tts
     if constexpr (plf::limbs_v<T> == 1) return mpreal(a);
     else if constexpr (plf::limbs_v<T> == 2) return mpreal(get<0>(a)) + mpreal(get<1>(a));
     else if constexpr (plf::limbs_v<T> == 3) return mpreal(get<0>(a)) + mpreal(get<1>(a)) + mpreal(get<2>(a));
+    else if constexpr (plf::limbs_v<T> == 4)
+      return mpreal(get<0>(a)) + mpreal(get<1>(a)) + mpreal(get<2>(a)) + mpreal(get<3>(a));
   }
 
   template<typename T> constexpr auto epsprec()

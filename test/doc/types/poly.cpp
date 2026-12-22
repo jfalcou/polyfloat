@@ -20,6 +20,9 @@ int main()
   std::cout << "three parts: " << get<0>(t) << " " << get<1>(t) << " " << get<2>(t)
             << '\n';
 
+  auto q = plf::poly(1.0, 0x1p-60, 0x1p-60, 0x1p-60);
+  std::cout << "four parts: " << get<0>(q) << " " << get<1>(q) << " " << get<2>(q) << " " << get<3>(q) << '\n';
+
   // The base type is float, and 0.1 is rounded to it
   auto f = plf::poly<float>(0.1, 0);
   std::cout << "float      : " << get<0>(f) << " " << get<1>(f) << '\n';
