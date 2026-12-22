@@ -602,9 +602,9 @@ namespace plf
   //! @}
 
   // Direct reuse
-  using eve::false_;
-  using eve::true_;
-  using eve::zero;
+  inline constexpr auto false_ = eve::false_;
+  inline constexpr auto true_ = eve::true_;
+  inline constexpr auto zero = eve::zero;
 
   // Wrapping required
   // from eve::core
