@@ -74,8 +74,8 @@ namespace plf
         a = eve::if_else(eve::is_denormal(hi(a)), T(hi(a) * eve::zero(as(hi(a)))), a);
         auto correct = [&a](auto x) {
           auto a0 = plf::hi(a);
-          x = plf::if_else(eve::is_infinite(a0), plf::signnz(x) * eve::inf(eve::as(a0)), x);
-          return plf::if_else(eve::is_eqz(a0), plf::signnz(x) * eve::inf(eve::as(a0)), x);
+          x = plf::if_else(eve::is_infinite(a0), eve::signnz(a0) * eve::zero(eve::as(a0)), x);
+          return plf::if_else(eve::is_eqz(a0), eve::signnz(a0) * eve::inf(eve::as(a0)), x);
         };
         using u_t = eve::element_type_t<T>;
         constexpr u_t t(2);
@@ -91,9 +91,7 @@ namespace plf
         {
           auto a0 = plf::as_polyfloat_n_t<2, as_component_type_t<T>>(get<0>(a), get<1>(a));
           auto x0 = plf::_::rec(a0);
-          auto r = plf::oneminus(a * x0);
-          auto r2 = plf::as_polyfloat_n_t<2, as_component_type_t<T>>(get<0>(r), get<1>(r)); // 2 is enough
-          auto x1 = x0 + x0 * r2;
+          auto x1 = x0 * (t - a * x0);
           return correct(x1);
         }
         else if constexpr (limbs_v<T> == 4)
