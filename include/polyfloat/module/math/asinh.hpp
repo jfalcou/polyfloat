@@ -73,7 +73,8 @@ namespace plf::_
 
   template<typename T, eve::callable_options O> constexpr auto asinh_(POLYFLOAT_DELAY(), O const&, T a0) noexcept
   {
-    auto r = plf::log(a0 + plf::sqrt(plf::inc(plf::sqr(a0))));
-    return if_else(is_pinf(a0), a0, r);
+    auto x = plf::abs(a0);
+    auto r = plf::log(x + plf::sqrt(plf::inc(plf::sqr(x))));
+    return plf::copysign(if_else(is_pinf(x), x, r), a0);
   }
 }
