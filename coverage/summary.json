@@ -20,9 +20,9 @@
             "branch_percent": 100.0,
             "branch_total": 4,
             "filename": "include/polyfloat/details/callable.hpp",
-            "function_covered": 1858,
+            "function_covered": 1870,
             "function_percent": 96.4,
-            "function_total": 1927,
+            "function_total": 1939,
             "line_covered": 6,
             "line_percent": 100.0,
             "line_total": 6
@@ -2804,21 +2804,21 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/math/exp10.hpp",
-            "function_covered": 28,
+            "function_covered": 40,
             "function_percent": 100.0,
-            "function_total": 28,
-            "line_covered": 6,
+            "function_total": 40,
+            "line_covered": 10,
             "line_percent": 100.0,
-            "line_total": 6
+            "line_total": 10
         },
         {
             "branch_covered": 0,
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/math/exp.hpp",
-            "function_covered": 76,
+            "function_covered": 84,
             "function_percent": 100.0,
-            "function_total": 76,
+            "function_total": 84,
             "line_covered": 36,
             "line_percent": 100.0,
             "line_total": 36
@@ -2828,9 +2828,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/math/expm1.hpp",
-            "function_covered": 44,
+            "function_covered": 56,
             "function_percent": 100.0,
-            "function_total": 44,
+            "function_total": 56,
             "line_covered": 5,
             "line_percent": 100.0,
             "line_total": 5
@@ -3224,9 +3224,9 @@
             "branch_percent": 100.0,
             "branch_total": 34,
             "filename": "include/polyfloat/types/compounds.hpp",
-            "function_covered": 141,
+            "function_covered": 140,
             "function_percent": 100.0,
-            "function_total": 141,
+            "function_total": 140,
             "line_covered": 31,
             "line_percent": 100.0,
             "line_total": 31
@@ -3316,12 +3316,12 @@
             "line_total": 1
         }
     ],
-    "function_covered": 14074,
+    "function_covered": 14117,
     "function_percent": 97.7,
-    "function_total": 14406,
+    "function_total": 14449,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 3159,
+    "line_covered": 3163,
     "line_percent": 98.9,
-    "line_total": 3193,
+    "line_total": 3197,
     "root": "../../.."
 }
