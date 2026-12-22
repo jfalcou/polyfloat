@@ -96,11 +96,11 @@ namespace plf
   //!   namespace plf
   //!   {
   //!     template<typename... Ts>
-  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 3)
+  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 4)
   //!     auto poly(Ts... xs) noexcept;
   //!
   //!     template<eve::floating_value T, typename... Ts>
-  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 3)
+  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 4)
   //!     auto poly(Ts... xs) noexcept;
   //!   }
   //!   @endcode
@@ -109,7 +109,7 @@ namespace plf
   //!     * `T`: base type, or a register of it.
   //!
   //!   **Parameters**
-  //!     * `xs`: 2 or 3 numbers or registers. The registers have the same width, and the same element type when `T` is
+  //!     * `xs`: 2 to 4 numbers or registers. The registers have the same width, and the same element type when `T` is
   //!       omitted.
   //!
   //!   **Return value**
@@ -136,10 +136,15 @@ namespace plf
     auto const build = [](auto const&... p) { return r_t(p...); };
     if constexpr (sizeof...(Ts) == 2)
       return kumi::apply(build, eve::two_add[pedantic](kumi::get<0>(v), kumi::get<1>(v)));
-    else
+    else if constexpr (sizeof...(Ts) == 3)
     {
       auto s = _::a31(kumi::tuple{kumi::get<0>(v), b_t(0), b_t(0)}, kumi::get<1>(v));
       return kumi::apply(build, _::a31(s, kumi::get<2>(v)));
+    }
+    else if constexpr (sizeof...(Ts) == 4)
+    {
+      auto s = _::a41<r_t>(xs...);
+      return kumi::apply(build, s);
     }
   }
   //====================================================================================================================

@@ -124,4 +124,178 @@ namespace plf::_
     return self;
   }
 
+  template<typename T1, typename T2>
+  POLYFLOAT_ABI T1& mul_equal(T1& self, T2 other) noexcept
+  requires(limbs_v<T1> == 4u) && (limbs_v<T2> == 4u)
+  {
+    auto [x0, x1, x2, x3] = self;
+    auto [y0, y1, y2, y3] = other;
+    auto [a, b] = eve::two_prod(x0, y0);
+    auto aa = a;
+    auto [c, e] = eve::two_prod(x0, y1);
+    auto [d, f] = eve::two_prod(x1, y0);
+    auto [g, j] = eve::two_prod(x0, y2);
+    auto [h, k] = eve::two_prod(x1, y1);
+    auto [i, l] = eve::two_prod(x2, y0);
+    auto m = x0 * y3;
+    auto n = x1 * y2;
+    auto o = x2 * y1;
+    auto p = x3 * y0;
+    twoadd(c, d, c, d);
+    twoadd(e, f, e, f);
+    twoadd(g, i, g, i);
+    j = j + l;
+    m = m + p;
+    n = n + o;
+    twoadd(b, c, b, c);
+    twoadd(e, h, e, h);
+    f = f + j;
+    i = i + k;
+    m = m + n;
+    fasttwoadd(a, b, a, b);
+    fasttwoadd(c, d, c, d);
+    twoadd(e, g, e, g);
+    f = f + m;
+    h = h + i;
+    twoadd(c, e, c, e);
+    d = d + h;
+    f = f + g;
+    d = d + e;
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    d = d + f;
+    fasttwoadd(a, b, a, b);
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    fasttwoadd(c, d, c, d);
+    auto test = eve::is_not_finite(a + b + c + d);
+    self = plf::if_else(test, T1(aa), T1(a, b, c, d));
+    EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of *= is not normalized");
+    return self;
+  }
+
+  // 4 x 3 : y3 = 0  (m = x0*y3 = 0, so m + p becomes p)
+  template<typename T1, typename T2>
+  POLYFLOAT_ABI T1& mul_equal(T1& self, T2 other) noexcept
+  requires(limbs_v<T1> == 4u) && (limbs_v<T2> == 3u)
+  {
+    auto [x0, x1, x2, x3] = self;
+    auto [y0, y1, y2] = other;
+    auto [a, b] = eve::two_prod(x0, y0);
+    auto aa = a;
+    auto [c, e] = eve::two_prod(x0, y1);
+    auto [d, f] = eve::two_prod(x1, y0);
+    auto [g, j] = eve::two_prod(x0, y2);
+    auto [h, k] = eve::two_prod(x1, y1);
+    auto [i, l] = eve::two_prod(x2, y0);
+    auto n = x1 * y2;
+    auto o = x2 * y1;
+    auto m = x3 * y0; // m = 0 + p
+    twoadd(c, d, c, d);
+    twoadd(e, f, e, f);
+    twoadd(g, i, g, i);
+    j = j + l;
+    n = n + o;
+    twoadd(b, c, b, c);
+    twoadd(e, h, e, h);
+    f = f + j;
+    i = i + k;
+    m = m + n;
+    fasttwoadd(a, b, a, b);
+    fasttwoadd(c, d, c, d);
+    twoadd(e, g, e, g);
+    f = f + m;
+    h = h + i;
+    twoadd(c, e, c, e);
+    d = d + h;
+    f = f + g;
+    d = d + e;
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    d = d + f;
+    fasttwoadd(a, b, a, b);
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    fasttwoadd(c, d, c, d);
+    auto test = eve::is_not_finite(a + b + c + d);
+    self = plf::if_else(test, T1(aa), T1(a, b, c, d));
+    EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of *= is not normalized");
+    return self;
+  }
+
+  // 4 x 2 : y2 = y3 = 0  (g = x0*y2 = 0, j = 0, n = 0, m = 0)
+  template<typename T1, typename T2>
+  POLYFLOAT_ABI T1& mul_equal(T1& self, T2 other) noexcept
+  requires(limbs_v<T1> == 4u) && (limbs_v<T2> == 2u)
+  {
+    auto [x0, x1, x2, x3] = self;
+    auto [y0, y1] = other;
+    auto [a, b] = eve::two_prod(x0, y0);
+    auto aa = a;
+    auto [c, e] = eve::two_prod(x0, y1);
+    auto [d, f] = eve::two_prod(x1, y0);
+    auto [h, k] = eve::two_prod(x1, y1);
+    auto [g, l] = eve::two_prod(x2, y0); // g = i0 (twoadd(0, i0) = (i0, 0)), l = l0
+    auto o = x2 * y1;
+    auto p = x3 * y0;
+    twoadd(c, d, c, d);
+    twoadd(e, f, e, f);
+    twoadd(b, c, b, c);
+    twoadd(e, h, e, h);
+    f = f + l;      // f + j with j = l
+    auto m = p + o; // (0 + p) + (0 + o)
+    fasttwoadd(a, b, a, b);
+    fasttwoadd(c, d, c, d);
+    twoadd(e, g, e, g);
+    f = f + m;
+    h = h + k; // i = 0 + k
+    twoadd(c, e, c, e);
+    d = d + h;
+    f = f + g;
+    d = d + e;
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    d = d + f;
+    fasttwoadd(a, b, a, b);
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    fasttwoadd(c, d, c, d);
+    auto test = eve::is_not_finite(a + b + c + d);
+    self = plf::if_else(test, T1(aa), T1(a, b, c, d));
+    EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of *= is not normalized");
+    return self;
+  }
+
+  // 4 x 1 : y1 = y2 = y3 = 0
+  template<typename T1, typename T2>
+  POLYFLOAT_ABI T1& mul_equal(T1& self, T2 other) noexcept
+  requires(limbs_v<T1> == 4u) && (limbs_v<T2> == 1u)
+  {
+    auto [x0, x1, x2, x3] = self;
+    auto [a, b] = eve::two_prod(x0, other);
+    auto aa = a;
+    auto [c, e] = eve::two_prod(x1, other); // c = d0, e = f0 (twoadd with zeros is trivial)
+    auto [g, l] = eve::two_prod(x2, other); // g = i0, l = l0
+    auto p = x3 * other;
+    twoadd(b, c, b, c);
+    auto f = l; // f + j with j = l
+    fasttwoadd(a, b, a, b);
+    twoadd(e, g, e, g);
+    f = f + p; // f + m with m = p
+    twoadd(c, e, c, e);
+    f = f + g;
+    auto d = e; // d + e with d = 0
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    d = d + f;
+    fasttwoadd(a, b, a, b);
+    twoadd(c, d, c, d);
+    twoadd(b, c, b, c);
+    fasttwoadd(c, d, c, d);
+    auto test = eve::is_not_finite(a + b + c + d);
+    self = plf::if_else(test, T1(aa), T1(a, b, c, d));
+    EVE_ASSERT(eve::all(plf::is_normalized(self)), "output of *= is not normalized");
+    return self;
+  }
+
 }

@@ -82,42 +82,32 @@ namespace plf
   //! @related polyfloat
   template<concepts::polyfloat_like T1, concepts::polyfloat_like T2> constexpr auto operator==(T1 const& a, T2 b)
   {
-    using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
     if constexpr (limbs_v<T1> > limbs_v<T2>) return b == a;
-    else if constexpr (limbs_v<T1> == 1)
+    else
     {
-      if constexpr (limbs_v<T2> == 1) return r_t(a == b);
-      else if constexpr (limbs_v<T2> >= 2) return r_t(a == get<0>(b)) && eve::is_eqz(get<1>(b));
+      auto [ha, llsa] = limbs(a);
+      auto [hb, llsb] = limbs(b);
+      auto r = ha == hb;
+      for (size_t i = 0; i < llsa.size(); ++i) r = r && llsa[i] == llsb[i];
+      for (size_t i = llsa.size(); i < llsb.size(); ++i) r = r && eve::is_eqz(llsb[i]);
+      return r;
     }
-    else if constexpr (limbs_v<T1> == 2)
-    {
-      if constexpr (limbs_v<T2> == 2) return r_t((get<0>(a) == get<0>(b)) && (get<1>(a) == get<1>(b)));
-      else if constexpr (limbs_v<T2> == 3)
-        return r_t((get<0>(a) == b) && (get<1>(a) == get<1>(b)) && eve::is_eqz(get<2>(b)));
-    }
-    else if constexpr (limbs_v<T1> == 3)
-      return r_t((get<0>(a) == get<0>(b)) && (get<1>(a) == get<1>(b)) && (get<2>(a) == get<2>(b)));
   }
 
   //! @brief Compares two polyfloat_like for inequality
   //! @related polyfloat
   template<concepts::polyfloat_like T1, concepts::polyfloat_like T2> constexpr auto operator!=(T1 const& a, T2 b)
   {
-    using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
     if constexpr (limbs_v<T1> > limbs_v<T2>) return b != a;
-    else if constexpr (limbs_v<T1> == 1) //now limbs_v<T1> <=  limbs_v<T2>
+    else
     {
-      if constexpr (limbs_v<T2> == 1) return r_t(a != b);
-      else if constexpr (limbs_v<T2> >= 2) return r_t(a != get<0>(b)) || eve::is_nez(get<1>(b));
+      auto [ha, llsa] = limbs(a);
+      auto [hb, llsb] = limbs(b);
+      auto r = ha != hb;
+      for (size_t i = 0; i < llsa.size(); ++i) r = r || llsa[i] != llsb[i];
+      for (size_t i = llsa.size(); i < llsb.size(); ++i) r = r || eve::is_nez(llsb[i]);
+      return r;
     }
-    else if constexpr (limbs_v<T1> == 2)
-    {
-      if constexpr (limbs_v<T2> == 2) return r_t((get<0>(a) != get<0>(b)) || (get<1>(a) != get<1>(b)));
-      else if constexpr (limbs_v<T2> == 3)
-        return r_t((get<0>(a) != b) || (get<1>(a) != get<1>(b)) || eve::is_nez(get<2>(b)));
-    }
-    else if constexpr (limbs_v<T1> == 3)
-      return r_t((get<0>(a) != get<0>(b)) || (get<1>(a) != get<1>(b)) || (get<2>(a) != get<2>(b)));
   }
 
   //====================================================================================================================
@@ -146,6 +136,13 @@ namespace plf
     {
       return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
                  ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb))));
+    }
+    else if constexpr (limbs_v<type> == 4)
+    {
+      return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
+                 ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb)))) ||
+             ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) == get<2>(bb)) &&
+              (get<3>(aa) < get<3>(bb)));
     }
   }
 

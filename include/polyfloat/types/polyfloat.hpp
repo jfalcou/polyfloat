@@ -85,18 +85,10 @@ namespace plf
     //==================================================================================================================
 
     //! Pre-incrementation operator
-    POLYFLOAT_ABI auto& operator++() noexcept
-    {
-      contents = _::a31(contents, Type(1));
-      return *this;
-    };
+    POLYFLOAT_ABI auto& operator++() noexcept;
 
     //! Pre-decrementation operator
-    POLYFLOAT_ABI auto& operator--() noexcept
-    {
-      contents = _::a31(contents, Type(-1));
-      return *this;
-    }
+    POLYFLOAT_ABI auto& operator--() noexcept;
 
     //! Post-incrementation operator
     POLYFLOAT_ABI auto operator++(int) noexcept
@@ -224,3 +216,21 @@ template<typename T, unsigned int N, std::size_t I> struct std::tuple_element<I,
 #include <polyfloat/module/core/parts.hpp>
 #include <polyfloat/types/io.hpp>
 #include <polyfloat/types/compounds.hpp>
+
+namespace plf
+{
+  template<eve::floating_scalar_value Type, unsigned int N>
+  requires(N > 1 && N <= _::MAX_N)
+  POLYFLOAT_ABI auto& polyfloat<Type, N>::operator++() noexcept
+  {
+    contents += Type(1);
+    return *this;
+  };
+  template<eve::floating_scalar_value Type, unsigned int N>
+  requires(N > 1 && N <= _::MAX_N)
+  POLYFLOAT_ABI auto& polyfloat<Type, N>::operator--() noexcept
+  {
+    contents += Type(-1);
+    return *this;
+  };
+}
