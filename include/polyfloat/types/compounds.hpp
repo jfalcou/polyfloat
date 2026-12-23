@@ -15,6 +15,7 @@
 #include <polyfloat/types/polyfloat.hpp>
 #include <polyfloat/details/plus_equal.hpp>
 #include <polyfloat/details/mul_equal.hpp>
+#include <polyfloat/types/narrow_enlarge.hpp>
 
 namespace plf
 {
@@ -80,7 +81,6 @@ namespace plf
         };
         using u_t = eve::element_type_t<T>;
         constexpr u_t t(2);
-
         if constexpr (limbs_v<T> == 2)
         {
           auto a0 = plf::hi(a);
@@ -88,20 +88,11 @@ namespace plf
           auto x1 = x0 * (t - a * x0);
           return correct(x1);
         }
-        else if constexpr (limbs_v<T> == 3)
+        else
         {
-          auto a0 = plf::as_polyfloat_n_t<2, as_component_type_t<T>>(get<0>(a), get<1>(a));
+          auto a0 = plf::narrow(a);
           auto x0 = plf::_::rec(a0);
           auto x1 = x0 * (t - a * x0);
-          return correct(x1);
-        }
-        else if constexpr (limbs_v<T> == 4)
-        {
-          auto a0 = plf::as_polyfloat_n_t<3, as_component_type_t<T>>(get<0>(a), get<1>(a), get<2>(a));
-          auto x0 = plf::_::rec(a0);
-          auto r = plf::oneminus(a * x0);
-          auto r2 = plf::as_polyfloat_n_t<2, as_component_type_t<T>>(get<0>(r), get<1>(r)); // 2 is enough
-          auto x1 = x0 + x0 * r2;
           return correct(x1);
         }
       }

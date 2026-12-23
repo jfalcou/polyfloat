@@ -25,7 +25,9 @@ namespace plf
 
   template<concepts::polyfloat U> auto narrow(U x) noexcept
   {
-    if constexpr (plf::limbs_v<U> == 3)
+    if constexpr (plf::limbs_v<U> == 4)
+      return plf::as_polyfloat_n_t<3, plf::as_component_type_t<U>>(get<0>(x), get<1>(x), get<2>(x));
+    else if constexpr (plf::limbs_v<U> == 3)
       return plf::as_polyfloat_n_t<2, plf::as_component_type_t<U>>(get<0>(x), get<1>(x));
     else return hi(x);
   }
@@ -40,8 +42,8 @@ namespace plf
   {
     if constexpr (plf::limbs_v<U> == max_limbs_v) return x;
     else if constexpr (plf::limbs_v<U> == 2)
-      return plf::as_polyfloat_n_t<3, plf::as_component_type_t<U>>(get<0>(x), get<1>(x), plf::zero(eve::as(hi(x))));
-    else return plf::as_polyfloat_n_t<2, plf::as_component_type_t<U>>(hi(x), plf::zero(eve::as(hi(x))));
+      return plf::as_polyfloat_n_t<3, plf::as_component_type_t<U>>(get<0>(x), get<1>(x), eve::zero(eve::as(hi(x))));
+    else return plf::as_polyfloat_n_t<2, plf::as_component_type_t<U>>(hi(x), eve::zero(eve::as(hi(x))));
   }
 
 }
