@@ -18,6 +18,7 @@ TTS_CASE_TPL("Check types", plf::scalar_real_types)
   TTS_EXPR_IS((plf::as_polyfloat_n_t<3, T>()), (plf::polyfloat<T, 3>));
   TTS_EXPR_IS((plf::as_polyfloat_n_t<2, wT>()), (eve::wide<plf::polyfloat<T, 2>>));
   TTS_EXPR_IS((plf::as_polyfloat_n_t<3, wT>()), (eve::wide<plf::polyfloat<T, 3>>));
+  TTS_EXPR_IS((plf::as_polyfloat_n_t<4, wT>()), (eve::wide<plf::polyfloat<T, 4>>));
 };
 
 TTS_CASE_TPL("Check the width of the types computed from reals", plf::scalar_real_types)
