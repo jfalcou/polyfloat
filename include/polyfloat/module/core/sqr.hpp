@@ -81,57 +81,73 @@ namespace plf::_
       e00 = eve::fma(xh, xl + xl, e00);
       auto [p, e] = eve::two_add[raw](p00, e00);
       auto test = eve::is_not_finite(p + e);
-      return plf::if_else(test, Z(p0), Z(p, e));
-
-      //      auto [zhi, zlo] = z;
-      //       auto [p1, p2] = eve::two_prod(zhi, zhi);
-      //       p2 += 2 * zhi * zlo;
-      //       p2 += eve::sqr(zlo);
-      //       auto [l, h] = eve::two_add[eve::raw](p1, p2);
-      //       return Z(l, h);
+      auto z1 = plf::if_else(test, Z(p0), Z(p, e));
+      EVE_ASSERT(eve::all(plf::is_normalized(z1)), "output of sqr is not normalized");
+      return z1;
     }
     else if constexpr (limbs_v<Z> == 3)
     {
-      auto [xh, xm, xl] = z;
-      auto [p00, e00] = eve::two_prod(xh, xh);
-      auto p = p00;
-      auto [p01, e01] = eve::two_prod(xh, xm + xm);
-      auto [a1, b1] = eve::two_add(e00, p01);
-      e00 = a1;
-      p01 = b1;
-      auto [a2, b2] = eve::two_add[eve::raw](p00, e00);
-      p00 = a2;
-      e00 = b2;
-      p01 += e01 + eve::fma(xh, 2 * xl, eve::sqr(xm));
-      auto [a3, b3] = eve::two_add(e00, p01);
-      e00 = a3;
-      p01 = b3;
-      auto [a4, b4] = eve::two_add[eve::raw](p00, e00);
-      p00 = a4;
-      e00 = b4;
-      auto [a5, b5] = eve::two_add[eve::raw](e00, p01);
-      e00 = a5;
-      p01 = b5;
-      auto [a6, b6] = eve::two_add[eve::raw](p00, e00);
-      p00 = a6;
-      e00 = b6;
-      auto test = eve::is_not_finite(p00 + e00 + p01);
-      return plf::if_else(test, Z(p), Z(p00, e00, p01));
-
-      //       auto [ahi, amd, alo] = z;
-      //       auto [hi, t1] = eve::two_prod(ahi, ahi);
-      //       auto [t2, t3] = eve::two_prod(ahi, amd);
-      //       auto [t6, t7] = eve::two_prod(amd, amd);
-      //       auto t8 = ahi * alo;
-      //       auto t10 = amd * alo;
-      //       auto [t14, t15] = eve::two_add[eve::raw](t1, t6);
-      //       auto t16 = t7 + t15;
-      //       auto t17 = 2 * (t8 + t10);
-      //       auto t18 = t16 + t17;
-      //       auto [t19, t20] = eve::two_add[eve::raw](t14, t18);
-      //       auto [t21, t22] = eve::two_add(2 * t2, 2 * t3);
-      //       auto [md, lo] = _::four_add1(t21, t22, t19, t20);
-      //       return Z(hi, md, lo);
+      auto [x0, x1, x2] = z;
+      auto [a, b] = eve::two_prod(x0, x0);
+      auto aa = a;
+      auto [c, e] = eve::two_prod(x0, x1);
+      auto g = x0 * x2;
+      auto h = x1 * x1;
+      c = c + c;
+      e = e + e;
+      g = g + g;              // exact doublings of the cross terms
+      twoadd(b, c, b, c);     // (b2, c2)
+      g = g + h;              // g2
+      fasttwoadd(a, b, a, b); // (a3, b3)
+      e = e + g;              // e3
+      c = c + e;              // c4  (c3 = c2, since d1 = 0)
+      fasttwoadd(b, c, b, c); // (b5, c5)
+      fasttwoadd(a, b, a, b); // (c[0], b6)
+      fasttwoadd(b, c, b, c); // (c[1], c[2])
+      auto test = eve::is_not_finite(a + b + c);
+      auto z1 = plf::if_else(test, Z(aa), Z(a, b, c));
+      EVE_ASSERT(eve::all(plf::is_normalized(z1)), "output of sqr is not normalized");
+      return z1;
+    }
+    else if constexpr (limbs_v<Z> == 4)
+    {
+      auto [x0, x1, x2, x3] = z;
+      auto [a, b] = eve::two_prod(x0, x0);
+      auto aa = a;
+      auto [c, e] = eve::two_prod(x0, x1);
+      auto [g, j] = eve::two_prod(x0, x2);
+      auto [h, k] = eve::two_prod(x1, x1);
+      auto m = x0 * x3;
+      auto n = x1 * x2;
+      c = c + c;
+      e = e + e;
+      g = g + g;
+      j = j + j; // exact doublings of the cross terms
+      m = m + m;
+      n = n + n;
+      twoadd(b, c, b, c);
+      twoadd(e, h, e, h);
+      auto f = j; // f + j with f = 0
+      m = m + n;
+      fasttwoadd(a, b, a, b);
+      twoadd(e, g, e, g);
+      f = f + m;
+      h = h + k; // h + i with i = k
+      twoadd(c, e, c, e);
+      auto d = h; // d + h with d = 0
+      f = f + g;
+      d = d + e;
+      twoadd(c, d, c, d);
+      twoadd(b, c, b, c);
+      d = d + f;
+      fasttwoadd(a, b, a, b);
+      twoadd(c, d, c, d);
+      twoadd(b, c, b, c);
+      fasttwoadd(c, d, c, d);
+      auto test = eve::is_not_finite(a + b + c + d);
+      auto z1 = plf::if_else(test, Z(aa), Z(a, b, c, d));
+      EVE_ASSERT(eve::all(plf::is_normalized(z1)), "output of sqr is not normalized");
+      return z1;
     }
   }
 }
