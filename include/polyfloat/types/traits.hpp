@@ -83,7 +83,7 @@ namespace plf
   //! @}
   //====================================================================================================================
 
-  constexpr int max_limbs_v = 3;
+  constexpr int max_limbs_v = 4;
 
   template<concepts::polyfloat T>
   inline constexpr auto limbs_v<T> = eve::element_type_t<std::remove_cvref_t<T>>::static_dimension;
