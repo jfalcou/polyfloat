@@ -74,6 +74,6 @@ namespace plf::_
   template<typename Z1, typename Z2, eve::callable_options O>
   constexpr auto is_greater_(POLYFLOAT_DELAY(), O const&, Z1 const& z1, Z2 const& z2) noexcept
   {
-    return z1 > z2;
+    return is_less(z2, z1);
   }
 }

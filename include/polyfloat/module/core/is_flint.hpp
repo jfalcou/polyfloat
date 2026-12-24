@@ -88,8 +88,12 @@ namespace plf::_
   template<typename Z, eve::callable_options O>
   constexpr auto is_flint_(POLYFLOAT_DELAY(), O const&, Z const& z) noexcept
   {
+    //    return eve::all(kumi::apply(eve::is_flint, plf::limbs(z)));
     if constexpr (limbs_v<Z> == 2) return eve::is_flint(get<1>(z)) && eve::is_flint(get<0>(z));
     else if constexpr (limbs_v<Z> == 3)
       return eve::is_flint(get<2>(z)) && eve::is_flint(get<1>(z)) && (eve::is_flint(get<0>(z)));
+    else if constexpr (limbs_v<Z> == 4)
+      return eve::is_flint(get<3>(z)) && eve::is_flint(get<2>(z)) && eve::is_flint(get<1>(z)) &&
+             (eve::is_flint(get<0>(z)));
   }
 }

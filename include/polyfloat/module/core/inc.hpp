@@ -72,6 +72,6 @@ namespace plf::_
 {
   template<typename Z, eve::callable_options O> constexpr auto inc_(POLYFLOAT_DELAY(), O const&, Z const& z) noexcept
   {
-    return z + eve::one(eve::as(hi(z)));
+    return z + plf::one(eve::as(hi(z)));
   }
 }
