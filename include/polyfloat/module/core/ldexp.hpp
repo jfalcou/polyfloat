@@ -105,6 +105,11 @@ namespace plf::_
       auto h = eve::ldexp[o](zh, n);
       auto l = eve::ldexp[o](zl, n);
       auto r = plf::poly<decltype(h)>(h, l);
+      if (!eve::all(is_normalized(r)))
+      {
+        std::cout << "r " << std::hexfloat << plf::showlimbs << r << std::endl;
+        exit(1);
+      }
       EVE_ASSERT(eve::all(is_normalized(r)), "output of ldexp is not normalized");
       return r;
     }
@@ -115,6 +120,17 @@ namespace plf::_
       auto m = eve::ldexp[o](zm, n);
       auto l = eve::ldexp[o](zl, n);
       auto r = plf::poly<decltype(h)>(h, m, l);
+      EVE_ASSERT(eve::all(is_normalized(r)), "output of ldexp is not normalized");
+      return r;
+    }
+    else if constexpr (limbs_v<Z> == 4)
+    {
+      auto [zh, zm, zl, zl1] = z;
+      auto h = eve::ldexp[o](zh, n);
+      auto m = eve::ldexp[o](zm, n);
+      auto l = eve::ldexp[o](zl, n);
+      auto l1 = eve::ldexp[o](zl1, n);
+      auto r = plf::poly<decltype(h)>(h, m, l, l1);
       EVE_ASSERT(eve::all(is_normalized(r)), "output of ldexp is not normalized");
       return r;
     }

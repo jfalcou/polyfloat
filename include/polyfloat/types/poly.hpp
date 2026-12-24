@@ -123,7 +123,7 @@ namespace plf
   template<typename T = void, typename... Ts>
   requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>> &&
            (_::is_poly_argument_v<Ts, _::poly_base_t<T, Ts...>> && ...))
-  _::poly_result_t<T, Ts...> poly(Ts... xs) noexcept
+  _::poly_result_t<T, Ts...> poly_old(Ts... xs) noexcept
   {
     using b_t = _::poly_base_t<T, Ts...>;
     using r_t = _::poly_result_t<T, Ts...>;
@@ -145,6 +145,37 @@ namespace plf
       auto s = _::a41<r_t>(xs...);
       return kumi::apply(build, s);
     }
+  }
+
+  template<typename T = void, typename... Ts>
+  requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>> &&
+           (_::is_poly_argument_v<Ts, _::poly_base_t<T, Ts...>> && ...))
+  _::poly_result_t<T, Ts...> poly(Ts... xs) noexcept
+  {
+    using b_t = _::poly_base_t<T, Ts...>;
+    using R = _::poly_result_t<T, Ts...>;
+    auto const to_base = []<typename X>(X const& x) {
+      if constexpr (eve::simd_value<X>) return eve::convert(x, eve::as<eve::element_type_t<b_t>>{});
+      else return static_cast<b_t>(x);
+    };
+
+    constexpr std::size_t N = sizeof...(Ts);
+    std::array<b_t, N> x{to_base(xs)...};
+
+    // 1) distillation: N-1 bottom-up passes of TwoSum (exact, no ordering needed)
+    for (std::size_t k = 0; k + 1 < N; ++k)
+      for (std::size_t i = N - 1; i > k; --i) plf::_::twoadd(x[i - 1], x[i], x[i - 1], x[i]);
+
+    // 2) top-down sweeps of TwoSum to make the limbs strictly normalized
+    constexpr std::size_t sweeps = N > 3 ? N - 2 : 1;
+    for (std::size_t s = 0; s < sweeps; ++s)
+      for (std::size_t i = 0; i + 1 < N; ++i) plf::_::twoadd(x[i], x[i + 1], x[i], x[i + 1]);
+
+    auto r = [&]<std::size_t... I>(std::index_sequence<I...>) {
+      return R(to_base(x[I])...);
+    }(std::make_index_sequence<N>{});
+
+    return eve::if_else(eve::is_not_finite(hi(r)), R(hi(r)), r); // inf / nan: leading limb only, others 0
   }
   //====================================================================================================================
   //! @}

@@ -9,14 +9,14 @@
 
 TTS_CASE_WITH("Check absmin two params",
               plf::scalar_real_types,
-              tts::randoms(eve::valmin, eve::valmin),
-              tts::randoms(eve::valmin, eve::valmin),
-              tts::randoms(eve::valmin, eve::valmin),
-              tts::randoms(eve::valmin, eve::valmin),
-              tts::randoms(eve::valmin, eve::valmin),
-              tts::randoms(eve::valmin, eve::valmin),
-              tts::randoms(eve::valmin, eve::valmin),
-              tts::randoms(eve::valmin, eve::valmin))
+              tts::randoms(-1000, 1000),
+              tts::randoms(-1000, 1000),
+              tts::randoms(-1000, 1000),
+              tts::randoms(-1000, 1000),
+              tts::randoms(-1000, 1000),
+              tts::randoms(-1000, 1000),
+              tts::randoms(-1000, 1000),
+              tts::randoms(-1000, 1000))
 <typename T>(T const& a0, T const& a1, T const& a2, T const& a3, T const& a4, T const& a5, T const& a6, T const& a7)
 {
   using mpfr::mpreal;
@@ -52,7 +52,7 @@ TTS_CASE_WITH("Check absmin two params",
     pv_t pa = plf::poly<T>(a0, a1, a2, a3);
     pv_t pb = plf::poly<T>(a4, a5, a6, a7);
     TTS_EQUAL(absmin(pa, pb), tts::mpfr_exec(mabsmin, pa, pb));
-    TTS_EQUAL(absmin(pa, pb), plf::if_else(pa < pb, abs(pb), abs(pa)));
+    TTS_EQUAL(absmin(pa, pb), plf::if_else(plf::is_greater(pa, pb), abs(pb), abs(pa)));
     TTS_EQUAL(absmin(a0, pa), absmin(pv_t(a0), pa));
     TTS_EQUAL(absmin(pa, a0), absmin(pa, pv_t(a0)));
     using wpv_t = eve::wide<pv_t, 2>;
