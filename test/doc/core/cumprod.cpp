@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <iomanip>
 #include <polyfloat/polyfloat.hpp>
@@ -39,5 +40,7 @@ int main()
   std::cout << "cumprod(wb, wb) " << cumprod(wb, wb) << std::endl;
   std::cout << "cumprod(wc, wc) " << cumprod(wc, wc) << std::endl;
   std::cout << "cumprod(wc, wb) " << cumprod(wc, wb) << std::endl;
-  std::cout << "cumprod(wb, wb, wb, b, c, 1) " << cumprod(wb, wb, wb, b, c, 1) << std::endl;
+  std::cout << "cumprod(wb, wb, wb, b, c, 1) " << cumprod(wb, wb, wb, b, c, 1)
+            << std::endl;
 }
+//! [snippet]

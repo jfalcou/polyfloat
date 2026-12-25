@@ -35,8 +35,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(acos_t, acos_);
   };
   //======================================================================================================================
-  //! @defgroup plf_acos plf::acos
-  //! @ingroup math
+  //! @defgroup plf_acos acos
+  //! @ingroup plf_math
   //! @brief return the arc cosine value.
   //! @{
   //!   @var acos
@@ -71,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/acos.cpp}
+  //!  @godbolt{doc/math/acos.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto acos = eve::functor<acos_t>;

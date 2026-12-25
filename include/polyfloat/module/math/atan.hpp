@@ -33,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(atan_t, atan_);
   };
   //======================================================================================================================
-  //! @defgroup plf_atan plf::atan
-  //! @ingroup math
+  //! @defgroup plf_atan atan
+  //! @ingroup plf_math
   //! @brief return the arctangent value.
   //! @{
   //!   @var atan
@@ -64,7 +64,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/atan.cpp}
+  //!  @godbolt{doc/math/atan.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto atan = eve::functor<atan_t>;

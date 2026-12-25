@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(asec_t, asec_);
   };
   //======================================================================================================================
-  //! @defgroup plf_asec plf::asec
-  //! @ingroup math
+  //! @defgroup plf_asec asec
+  //! @ingroup plf_math
   //! @brief return the arc secant value.
   //! @{
   //!   @var asec
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/asec.cpp}
+  //!  @godbolt{doc/math/asec.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto asec = eve::functor<asec_t>;

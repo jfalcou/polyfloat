@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -37,3 +38,4 @@ int main()
   std::cout << "oneminus(wb) = " << oneminus(wb) << std::endl;
   std::cout << "oneminus(wc) = " << oneminus(wc) << std::endl;
 }
+//! [snippet]

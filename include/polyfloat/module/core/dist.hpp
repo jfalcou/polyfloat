@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(dist_t, dist_);
   };
   //======================================================================================================================
-  //! @defgroup plf_dist plf::dist
-  //! @ingroup core
+  //! @defgroup plf_dist dist
+  //! @ingroup plf_core
   //! @brief return the distance \f$|x - y|\f$.
   //! @{
   //!   @var dist
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/dist.cpp}
+  //!  @godbolt{doc/core/dist.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto dist = eve::functor<dist_t>;

@@ -25,8 +25,8 @@ namespace plf
   };
 
   //====================================================================================================================
-  //! @defgroup plf_hi plf::hi
-  //! @ingroup core
+  //! @defgroup plf_hi hi
+  //! @ingroup plf_core
   //! @brief Returns the high part of a value, its first part, the largest in magnitude when the value is normalized
   //! and not a NaN.
   //! @{
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/hi.cpp}
+  //!  @godbolt{doc/core/hi.cpp,snippet}
   //====================================================================================================================
   inline constexpr auto hi = eve::functor<hi_t>;
   //====================================================================================================================
@@ -76,8 +76,8 @@ namespace plf
   };
 
   //====================================================================================================================
-  //! @defgroup plf_lo plf::lo
-  //! @ingroup core
+  //! @defgroup plf_lo lo
+  //! @ingroup plf_core
   //! @brief Returns the low part of a value, zero for a real and otherwise its last part, the smallest in magnitude
   //! when the value is normalized and not a NaN.
   //! @{
@@ -109,7 +109,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/lo.cpp}
+  //!  @godbolt{doc/core/lo.cpp,snippet}
   //====================================================================================================================
   inline constexpr auto lo = eve::functor<lo_t>;
   //====================================================================================================================
@@ -129,8 +129,8 @@ namespace plf
   };
 
   //====================================================================================================================
-  //! @defgroup plf_lower_limbs plf::lower_limbs
-  //! @ingroup core
+  //! @defgroup plf_lower_limbs lower_limbs
+  //! @ingroup plf_core
   //! @brief Returns the lower limbs of a value, its parts below the high part, as an array.
   //! @{
   //!   @var lower_limbs
@@ -163,7 +163,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/lower_limbs.cpp}
+  //!  @godbolt{doc/core/lower_limbs.cpp,snippet}
   //====================================================================================================================
   inline constexpr auto lower_limbs = eve::functor<lower_limbs_t>;
   //====================================================================================================================
@@ -179,8 +179,8 @@ namespace plf
   };
 
   //====================================================================================================================
-  //! @defgroup plf_limbs plf::limbs
-  //! @ingroup core
+  //! @defgroup plf_limbs limbs
+  //! @ingroup plf_core
   //! @brief Returns the limbs of a value, as its high part and an array of its other parts.
   //! @{
   //!   @var limbs
@@ -215,7 +215,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/limbs.cpp}
+  //!  @godbolt{doc/core/limbs.cpp,snippet}
   //====================================================================================================================
   inline constexpr auto limbs = eve::functor<limbs_t>;
   //====================================================================================================================

@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(floor_t, floor_);
   };
   //======================================================================================================================
-  //! @defgroup plf_floor plf::floor
-  //! @ingroup core
+  //! @defgroup plf_floor floor
+  //! @ingroup plf_core
   //! @brief return the floor value.
   //! @{
   //!   @var floor
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/floor.cpp}
+  //!  @godbolt{doc/core/floor.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto floor = eve::functor<floor_t>;

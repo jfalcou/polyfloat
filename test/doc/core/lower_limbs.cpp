@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
@@ -27,3 +28,4 @@ int main()
   auto lw = plf::lower_limbs(wc);
   std::cout << "wc: middle part " << lw[0] << ", low part " << lw[1] << std::endl;
 }
+//! [snippet]

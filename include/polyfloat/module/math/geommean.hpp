@@ -39,8 +39,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(geommean_t, geommean_);
   };
   //======================================================================================================================
-  //! @defgroup plf_geommean plf::geommean
-  //! @ingroup math
+  //! @defgroup plf_geommean geommean
+  //! @ingroup plf_math
   //! @brief  Callable object computing the geometric mean of the inputs \f$\left(\prod_{i = 1}^n z_i\right)^{\frac1n}\f$.
   //! @{
   //!   @var geommean
@@ -70,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/geommean.cpp}
+  //!  @godbolt{doc/math/geommean.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto geommean = eve::functor<geommean_t>;

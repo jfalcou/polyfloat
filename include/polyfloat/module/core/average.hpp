@@ -42,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(average_t, average_);
   };
   //======================================================================================================================
-  //! @defgroup plf_average plf::average
-  //! @ingroup core
+  //! @defgroup plf_average average
+  //! @ingroup plf_core
   //! @brief return the mean value.
   //! @{
   //!   @var average
@@ -73,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/average.cpp}
+  //!  @godbolt{doc/core/average.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto average = eve::functor<average_t>;

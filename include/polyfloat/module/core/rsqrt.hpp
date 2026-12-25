@@ -31,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(rsqrt_t, rsqrt_);
   };
   //======================================================================================================================
-  //! @defgroup plf_rsqrt plf::rsqrt
-  //! @ingroup core
+  //! @defgroup plf_rsqrt rsqrt
+  //! @ingroup plf_core
   //! @brief return the inverse square root value.
   //! @{
   //!   @var rsqrt
@@ -63,7 +63,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/rsqrt.cpp}
+  //!  @godbolt{doc/core/rsqrt.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto rsqrt = eve::functor<rsqrt_t>;

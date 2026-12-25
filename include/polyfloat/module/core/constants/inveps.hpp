@@ -48,8 +48,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(inveps_t, inveps_);
   };
   //======================================================================================================================
-  //! @defgroup plf_inveps plf::inveps
-  //! @ingroup constants
+  //! @defgroup plf_inveps inveps
+  //! @ingroup plf_constants
   //! @brief return the inverse of the eps value.
   //! @{
   //!   @var inveps
@@ -76,7 +76,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/inveps.cpp}
+  //!  @godbolt{doc/core/inveps.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto inveps = eve::functor<inveps_t>;

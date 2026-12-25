@@ -46,8 +46,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(three_pio_4_t, three_pio_4_);
   };
   //======================================================================================================================
-  //! @defgroup plf_three_pio_4 plf::three_pio_4
-  //! @ingroup constants
+  //! @defgroup plf_three_pio_4 three_pio_4
+  //! @ingroup plf_constants
   //! @brief return \f$3\pi/4\f$.
   //! @{
   //!   @var three_pio_4
@@ -77,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/three_pio_4.cpp}
+  //!  @godbolt{doc/math/three_pio_4.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto three_pio_4 = eve::functor<three_pio_4_t>;

@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_not_equal_t, is_not_equal_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_not_equal plf::is_not_equal
-  //! @ingroup core
+  //! @defgroup plf_is_not_equal is_not_equal
+  //! @ingroup plf_core
   //! @brief test the parameters for inequality.
   //! @{
   //!   @var is_not_equal
@@ -60,7 +60,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_not_equal.cpp}
+  //!  @godbolt{doc/core/is_not_equal.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_not_equal = eve::functor<is_not_equal_t>;

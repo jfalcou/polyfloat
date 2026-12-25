@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_gez_t, is_gez_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_gez plf::is_gez
-  //! @ingroup core
+  //! @defgroup plf_is_gez is_gez
+  //! @ingroup plf_core
   //! @brief test the parameter for greater or equal to zero.
   //! @{
   //!   @var is_gez
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_gez.cpp}
+  //!  @godbolt{doc/core/is_gez.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_gez = eve::functor<is_gez_t>;

@@ -43,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cosh_1_t, cosh_1_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cosh_1 plf::cosh_1
-  //! @ingroup constants
+  //! @defgroup plf_cosh_1 cosh_1
+  //! @ingroup plf_constants
   //! @brief return \f$\cosh 1\f$.
   //! @{
   //!   @var cosh_1
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/cosh_1.cpp}
+  //!  @godbolt{doc/math/cosh_1.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto cosh_1 = eve::functor<cosh_1_t>;

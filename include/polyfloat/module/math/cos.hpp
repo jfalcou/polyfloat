@@ -43,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cos_t, cos_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cos plf::cos
-  //! @ingroup math
+  //! @defgroup plf_cos cos
+  //! @ingroup plf_math
   //! @brief return the cosine value.
   //! @{
   //!   @var cos
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/cos.cpp}
+  //!  @godbolt{doc/math/cos.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto cos = eve::functor<cos_t>;

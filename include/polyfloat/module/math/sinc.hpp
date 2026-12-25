@@ -39,8 +39,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sinc_t, sinc_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sinc plf::sinc
-  //! @ingroup math
+  //! @defgroup plf_sinc sinc
+  //! @ingroup plf_math
   //! @brief return the sine cardinal \f$\sin(x)/x\f$.
   //! @{
   //!   @var sinc
@@ -70,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sinc.cpp}
+  //!  @godbolt{doc/math/sinc.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sinc = eve::functor<sinc_t>;

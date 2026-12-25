@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -18,7 +19,6 @@ int main()
   auto a = plf::poly(1.3, 0.0);
   auto b = plf::poly(1.0, 1.0e-300);
   auto c = plf::poly(1.0, 1.0e-10, 1.0e-300);
-  std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
   std::cout << "b  " << b << std::endl;
@@ -32,3 +32,4 @@ int main()
   std::cout << "ldexpc,-1) " << ldexp(c, -1) << std::endl;
   std::cout << "ldexpf,-1) " << ldexp(f, -1) << std::endl;
 }
+//! [snippet]

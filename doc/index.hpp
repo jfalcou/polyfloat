@@ -1,75 +1,113 @@
-#error This file is for documentation only - DO NOT INCLUDE
-//! \mainpage SIMD-Aware Extended Precision Floating-Point
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! @mainpage Introduction
 //!
-//! **POLYFLOAT** is a C++20 library of floating-point expansions. An expansion is the unevaluated
-//! sum of two or three parts, or limbs, of one base type. The base type is `float` or `double`, and
-//! the expansion has two or three times its @ref implementation_precisions "mantissa bits", within
-//! the same exponent range.
-//! About two hundred arithmetic and elementary functions apply to expansions, and each one accepts
-//! a scalar or a SIMD register.
+//! **POLYFLOAT** is a C++20 library of floating-point expansions. An expansion is the unevaluated sum of two or three
+//! parts of one base type, `float` or `double`. A part is also called a limb. An expansion has two or three times the
+//! @ref implementation_precisions "mantissa bits" of its base type, and the same exponent range. About two hundred
+//! arithmetic and elementary functions apply to expansions, and each one accepts a scalar or a SIMD register.
 //!
-//! @warning The library is a work in progress, and plf::erf and plf::erfc are the only special
-//! functions implemented so far.
+//! @warning The library is a work in progress, and plf::erf and plf::erfc are the only special functions implemented so
+//! far.
 //!
 //! # Features
 //!
-//! ## Precision
+//! - **Precision**: `plf::polyfloat<T, N>` has `N` times the @ref implementation_precisions "precision" of `T`, from 48
+//!   bits for two `float` to 159 bits for three `double`.
+//! - **Functions**: the arithmetic and elementary functions have the names of their
+//!   [EVE](https://jfalcou.github.io/eve/) counterparts, in the namespace `plf`.
+//! - **SIMD registers**: a function accepts an `eve::wide` where it accepts a scalar.
+//! - **Mixed limb counts**: an operation on operands of different limb counts returns a value of the largest one, and
+//!   the missing parts are zero.
+//! - **Construction**: plf::poly builds a value from the sum of two or three numbers, and plf::from_string from a
+//!   string.
+//! - **Constants**: plf::pi and the other mathematical constants are given at the precision of each type.
+//! - **Options**: an option between brackets, as in `plf::cos[plf::radpi](x)`, selects another behavior of a function:
+//!   - [pedantic](@ref eve::pedantic) and [raw](@ref eve::raw): EVE options, which leave the result of most functions
+//!     unchanged.
+//!   - `plf::radpi`: angles in multiples of \f$\pi\f$ instead of radians.
+//! - **Concepts**: plf::concepts::real, plf::concepts::polyfloat, and plf::concepts::polyfloat_like constrain a
+//!   template to the base types, the expansions, or both.
+//! - **Single include**: the header `<polyfloat/polyfloat.hpp>` declares the whole library, and the CMake target
+//!   `polyfloat::polyfloat` sets the include path, the C++20 standard, and the EVE dependency.
 //!
-//! plf::poly builds a plf::polyfloat value from two or three numbers, and plf::from_string from a
-//! string. The functions have the names of their [EVE](https://jfalcou.github.io/eve/)
-//! counterparts, in namespace `plf`.
+//! # Example
 //!
-//! @godbolt{doc/core/tut_polyfloat_basics.cpp}
+//! The operators `+` and `*` accept a `double` and values of two and three parts together:
 //!
-//! ## Mixed limbs count
+//! @godbolt{doc/core/tut_polyfloat_mixed.cpp,snippet}
 //!
-//! An operation accepts polyfloat values of different limbs counts over one base type, and a scalar
-//! of that base type. The result has the largest limbs count of the operands, and the parts that an
-//! operand lacks are taken as zero.
+//! # Installation
 //!
-//! @godbolt{doc/core/tut_polyfloat_mixed.cpp}
+//! With [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake):
 //!
-//! ## SIMD registers
+//! @code{.cmake}
+//! CPMAddPackage(NAME polyfloat GIT_REPOSITORY "https://github.com/jfalcou/polyfloat.git" GIT_TAG main)
+//! add_executable(my_app main.cpp)
+//! target_link_libraries(my_app PRIVATE polyfloat::polyfloat)
+//! @endcode
 //!
-//! The same functions apply to an `eve::wide` of values.
+//! **POLYFLOAT** can also be fetched by @ref setup-fetchcontent "FetchContent" or @ref setup-git-clone "cloned with Git".
 //!
-//! @godbolt{doc/core/tut_simd_wide_plf.cpp}
+//! # Supported Compilers
 //!
-//! ## Options
+//! **POLYFLOAT** compiles as C++20 with one of these compilers:
 //!
-//! An option is given between brackets, as in `plf::sqrt[plf::pedantic](x)`. The options of EVE,
-//! such as eve::pedantic and eve::raw, have the same names in namespace `plf`. Most functions give
-//! the same result with these two options and without them.
+//! | Compiler | Minimum version |
+//! |---|---|
+//! | GCC | 13 |
+//! | Clang | 16 |
+//! | Apple Clang | macOS 15 default |
 //!
-//! ## Half-turns
+//! # Documentation
 //!
-//! With the option `plf::radpi`, as in `plf::cos[plf::radpi](x)`, the functions on angles take and
-//! return multiples of \f$\pi\f$ instead of radians, so half a turn is the exact value 1.
+//! Every **POLYFLOAT** entity is in the namespace @ref plf.
 //!
-//! # Types
+//! # Building and Testing
 //!
-//! A value of type `plf::polyfloat<T, N>` has `N` parts of the base type `T`.
+//! @code{.sh}
+//! cmake --preset gcc
+//! cmake --build --preset gcc
+//! ctest --preset gcc
+//! @endcode
 //!
-//! @warning A register of polyfloat values is `eve::wide<plf::polyfloat<T, N>>`. The type
-//! `plf::polyfloat<eve::wide<T>, N>` does not compile.
+//! The build takes @ref testing-options "CMake options", such as `POLYFLOAT_ENABLE_SANITIZERS`.
 //!
-//! Three concepts classify the operands:
+//! # Contributing
 //!
-//! - plf::concepts::real holds for the integers, `float`, `double`, and the registers of `float`
-//!   and `double`.
-//! - plf::concepts::polyfloat holds for the polyfloat types and their registers.
-//! - plf::concepts::polyfloat_like holds for all of them.
-//!
-//! # References
-//!
-//! The representation and the algorithms come from these @ref biblio "works":
-//!
-//! - the QD library of Hida, Li, and Bailey,
-//! - the arithmetic of Joldes, Marty, Muller, and Popescu on expansions of any length,
-//! - the branch-free arithmetic of Zhang and Aiken,
-//! - the error-free transformations of the Handbook of Floating-Point Arithmetic,
-//! - the algorithms of Graillat and Muller for the correctly rounded sum of three numbers.
+//! Bug reports and feature requests are filed as [issues](https://github.com/jfalcou/polyfloat/issues).
+//! Changes are submitted as pull requests, under the rules of the [contribution guide](@ref contributing).
 //!
 //! # License
 //!
-//! **POLYFLOAT** is distributed under the @ref license "Boost Software License 1.0".
+//! **POLYFLOAT** is distributed under the [Boost Software License,
+//! Version 1.0](https://opensource.org/licenses/BSL-1.0):
+//!
+//! ```text
+//! Boost Software License - Version 1.0 - August 17th, 2003
+//!
+//! Copyright : POLYFLOAT Project Contributors
+//!
+//! Permission is hereby granted, free of charge, to any person or organization obtaining a copy of
+//! the software and accompanying documentation covered by this license (the "Software") to use,
+//! reproduce, display, distribute, execute, and transmit the Software, and to prepare derivative
+//! works of the Software, and to permit third-parties to whom the Software is furnished to do so,
+//! all subject to the following:
+//!
+//! The copyright notices in the Software and this entire statement, including the above license
+//! grant, this restriction and the following disclaimer, must be included in all copies of the
+//! Software, in whole or in part, and all derivative works of the Software, unless such copies or
+//! derivative works are solely in the form of machine-executable object code generated by a source
+//! language processor.
+//!
+//! THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+//! BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE
+//! AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE
+//! SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+//! ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+//! SOFTWARE.
+//! ```

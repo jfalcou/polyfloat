@@ -40,8 +40,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sin_t, sin_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sin plf::sin
-  //! @ingroup math
+  //! @defgroup plf_sin sin
+  //! @ingroup plf_math
   //! @brief return the sine value.
   //! @{
   //!   @var sin
@@ -71,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sin.cpp}
+  //!  @godbolt{doc/math/sin.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sin = eve::functor<sin_t>;

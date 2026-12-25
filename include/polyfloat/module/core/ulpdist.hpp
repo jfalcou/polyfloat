@@ -31,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(ulpdist_t, ulpdist_);
   };
   //======================================================================================================================
-  //! @defgroup plf_ulpdist plf::ulpdist
-  //! @ingroup core
+  //! @defgroup plf_ulpdist ulpdist
+  //! @ingroup plf_core
   //! @brief return the distance between the values in effective units in the last place.
   //! @{
   //!   @var ulpdist
@@ -40,7 +40,7 @@ namespace plf
   //!   @groupheader{Header file}
   //!
   //!   @code
-  //!   #include <polyfloat/module/core/ulpdist.hpp>
+  //!   #include <polyfloat/polyfloat.hpp>
   //!   @endcode
   //!
   //!   @groupheader{Callable Signatures}
@@ -58,11 +58,13 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!     Returns the distance between `z1` and `z2` in units in the last place.
+  //!     Returns:
+  //!       * The result of eve::ulpdist, for two real arguments.
+  //!       * The result of plf::reldist divided by twice the plf::eps of the common type, otherwise.
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt_todo{doc/core/ulpdist.cpp}
+  //!  @godbolt{doc/core/ulpdist.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto ulpdist = eve::functor<ulpdist_t>;

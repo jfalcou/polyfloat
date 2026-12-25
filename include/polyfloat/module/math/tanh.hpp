@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(tanh_t, tanh_);
   };
   //======================================================================================================================
-  //! @defgroup plf_tanh plf::tanh
-  //! @ingroup math
+  //! @defgroup plf_tanh tanh
+  //! @ingroup plf_math
   //! @brief return the hyperbolic tangent value.
   //! @{
   //!   @var tanh
@@ -59,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/tanh.cpp}
+  //!  @godbolt{doc/math/tanh.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto tanh = eve::functor<tanh_t>;

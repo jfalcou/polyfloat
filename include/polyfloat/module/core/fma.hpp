@@ -33,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(fma_t, fma_);
   };
   //======================================================================================================================
-  //! @defgroup plf_fma plf::fma
-  //! @ingroup core
+  //! @defgroup plf_fma fma
+  //! @ingroup plf_core
   //! @brief return the fused multiply add of the parameters.
   //! @{
   //!   @var fma
@@ -66,7 +66,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/fma.cpp}
+  //!  @godbolt{doc/core/fma.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto fma = eve::functor<fma_t>;

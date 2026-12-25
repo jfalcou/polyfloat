@@ -43,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(egamma_t, egamma_);
   };
   //======================================================================================================================
-  //! @defgroup plf_egamma plf::egamma
-  //! @ingroup constants
+  //! @defgroup plf_egamma egamma
+  //! @ingroup plf_constants
   //! @brief the Euler-Mascheroni constant, \f$\gamma = \lim_{n\to\infty}\left(\sum_{k = 1}^n \frac1k - \log n\right)\f$.
   //! @{
   //!   @var egamma
@@ -70,12 +70,12 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!      The call `eve::egamma(as<T>())` returns  \f$\gamma =
-  //!      \lim_{n\to\infty}\left( \sum_{k = 0}^n \frac1k - \log n\right )\f$. γ is an alias.
+  //!      The call `plf::egamma(eve::as<T>())` returns  \f$\gamma =
+  //!      \lim_{n\to\infty}\left( \sum_{k = 1}^n \frac1k - \log n\right )\f$. γ is an alias.
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/egamma.cpp}
+  //!  @godbolt{doc/math/egamma.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto egamma = eve::functor<egamma_t>;

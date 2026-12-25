@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -53,32 +54,49 @@ int main()
   auto hx = plf::hi(x);
   std::cout << std::hexfloat;
   std::cout << "x " << x << std::endl;
-  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x) << std::endl;
-  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x) << std::endl;
+  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x) << std::endl;
-  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x) << std::endl;
+  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x) << std::endl;
-  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x) << std::endl;
+  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x) << std::endl;
-  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx) << std::endl;
-  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x) << std::endl;
+  std::cout << "eve::csc[eve::medium](x) = " << eve::csc[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](x) = " << plf::csc[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::csc[eve::medium](-x) = " << eve::csc[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::csc[eve::medium](-x) = " << plf::csc[eve::medium](-x)
+            << std::endl;
 };
+//! [snippet]

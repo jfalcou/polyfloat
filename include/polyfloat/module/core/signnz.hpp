@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(signnz_t, signnz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_signnz plf::signnz
-  //! @ingroup core
+  //! @defgroup plf_signnz signnz
+  //! @ingroup plf_core
   //! @brief return the never zero sign value.
   //! @{
   //!   @var signnz
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/signnz.cpp}
+  //!  @godbolt{doc/core/signnz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto signnz = eve::functor<signnz_t>;

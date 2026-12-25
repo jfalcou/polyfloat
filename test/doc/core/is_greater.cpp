@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -11,7 +12,7 @@
 
 int main()
 {
-  // Each pair compares values of the same or of different limbs counts.
+  // Each pair compares values of the same or of different limb counts.
   using plf::is_greater;
   auto f = 1.0;
   auto a = plf::poly(1.3, 0.0);
@@ -41,3 +42,4 @@ int main()
   std::cout << "is_greater(wc, wc) = " << is_greater(wc, wc) << std::endl;
   std::cout << "is_greater(wc, wb) = " << is_greater(wc, wb) << std::endl;
 }
+//! [snippet]

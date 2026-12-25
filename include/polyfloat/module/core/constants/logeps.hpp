@@ -46,8 +46,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(logeps_t, logeps_);
   };
   //======================================================================================================================
-  //! @defgroup plf_logeps plf::logeps
-  //! @ingroup constants
+  //! @defgroup plf_logeps logeps
+  //! @ingroup plf_constants
   //! @brief the natural logarithm of plf::eps.
   //! @{
   //!   @var logeps
@@ -77,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/logeps.cpp}
+  //!  @godbolt{doc/core/logeps.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto logeps = eve::functor<logeps_t>;

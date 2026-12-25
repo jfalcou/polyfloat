@@ -33,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(quadrant_t, quadrant_);
   };
   //======================================================================================================================
-  //! @defgroup plf_quadrant plf::quadrant
-  //! @ingroup core
+  //! @defgroup plf_quadrant quadrant
+  //! @ingroup plf_core
   //! @brief return the integral part of the value modulo 4.
   //! @{
   //!   @var quadrant
@@ -65,7 +65,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/quadrant.cpp}
+  //!  @godbolt{doc/core/quadrant.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto quadrant = eve::functor<quadrant_t>;

@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_infinite_t, is_infinite_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_infinite plf::is_infinite
-  //! @ingroup core
+  //! @defgroup plf_is_infinite is_infinite
+  //! @ingroup plf_core
   //! @brief test the parameter for being infinite.
   //! @{
   //!   @var is_infinite
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_infinite.cpp}
+  //!  @godbolt{doc/core/is_infinite.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_infinite = eve::functor<is_infinite_t>;

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
@@ -18,3 +19,4 @@ int main()
   std::cout << "sqrt(x) = " << plf::sqrt(x) << "\n";
   std::cout << "sum     = " << eve::reduce(x, plf::add) << "\n";
 }
+//! [snippet]

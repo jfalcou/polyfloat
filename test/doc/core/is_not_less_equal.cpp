@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -11,7 +12,7 @@
 
 int main()
 {
-  // Each pair compares values of the same or of different limbs counts.
+  // Each pair compares values of the same or of different limb counts.
   using plf::is_not_less_equal;
   auto f = 1.0;
   auto a = plf::poly(1.3, 0.0);
@@ -37,7 +38,11 @@ int main()
   auto wc = eve::wide(c);
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
-  std::cout << "is_not_less_equal(wb, wb) = " << is_not_less_equal(wb, wb) << std::endl;
-  std::cout << "is_not_less_equal(wc, wc) = " << is_not_less_equal(wc, wc) << std::endl;
-  std::cout << "is_not_less_equal(wc, wb) = " << is_not_less_equal(wc, wb) << std::endl;
+  std::cout << "is_not_less_equal(wb, wb) = " << is_not_less_equal(wb, wb)
+            << std::endl;
+  std::cout << "is_not_less_equal(wc, wc) = " << is_not_less_equal(wc, wc)
+            << std::endl;
+  std::cout << "is_not_less_equal(wc, wb) = " << is_not_less_equal(wc, wb)
+            << std::endl;
 }
+//! [snippet]

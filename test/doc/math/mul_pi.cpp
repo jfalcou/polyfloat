@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -28,3 +29,4 @@ int main()
   std::cout << "mul_pi(xf2) = " << mul_pi(xf2) << std::endl;
   std::cout << "mul_pi(xf3) = " << mul_pi(xf3) << std::endl;
 };
+//! [snippet]

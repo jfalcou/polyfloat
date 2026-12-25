@@ -32,8 +32,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(heaviside_t, heaviside_);
   };
   //======================================================================================================================
-  //! @defgroup plf_heaviside plf::heaviside
-  //! @ingroup core
+  //! @defgroup plf_heaviside heaviside
+  //! @ingroup plf_core
   //! @brief  return  1 or 0 according to strict positiveness of the input value.
   //! @{
   //!   @var heaviside
@@ -70,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/heaviside.cpp}
+  //!  @godbolt{doc/core/heaviside.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto heaviside = eve::functor<heaviside_t>;

@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_not_greater_t, is_not_greater_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_not_greater plf::is_not_greater
-  //! @ingroup core
+  //! @defgroup plf_is_not_greater is_not_greater
+  //! @ingroup plf_core
   //! @brief return true iff !(z1 > z2)
   //! @{
   //!   @var is_not_greater
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_not_greater.cpp}
+  //!  @godbolt{doc/core/is_not_greater.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_not_greater = eve::functor<is_not_greater_t>;

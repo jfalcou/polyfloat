@@ -34,8 +34,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(roundscale_t, roundscale_);
   };
   //======================================================================================================================
-  //! @defgroup plf_roundscale plf::roundscale
-  //! @ingroup core
+  //! @defgroup plf_roundscale roundscale
+  //! @ingroup plf_core
   //! @brief return the value rounded to \f$n\f$ binary digits after the point, \f$2^{-n}\mathrm{round}(2^n x)\f$.
   //! @{
   //!   @var roundscale

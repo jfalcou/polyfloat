@@ -43,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(inv_pi_t, inv_pi_);
   };
   //======================================================================================================================
-  //! @defgroup plf_inv_pi plf::inv_pi
-  //! @ingroup constants
+  //! @defgroup plf_inv_pi inv_pi
+  //! @ingroup plf_constants
   //! @brief return \f$1/\pi\f$.
   //! @{
   //!   @var inv_pi
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/inv_pi.cpp}
+  //!  @godbolt{doc/math/inv_pi.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto inv_pi = eve::functor<inv_pi_t>;

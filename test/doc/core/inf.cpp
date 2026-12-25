@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -37,3 +38,4 @@ int main()
   std::cout << "inf(<as<wf2_t>()) = " << inf(eve::as<wf2_t>()) << std::endl;
   std::cout << "inf(<as<wf3_t>()) = " << inf(eve::as<wf3_t>()) << std::endl;
 };
+//! [snippet]

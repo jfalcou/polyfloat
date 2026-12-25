@@ -34,8 +34,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(next_t, next_);
   };
   //======================================================================================================================
-  //! @defgroup plf_next plf::next
-  //! @ingroup core
+  //! @defgroup plf_next next
+  //! @ingroup plf_core
   //! @brief return the next representable value.
   //! @{
   //!   @var next
@@ -67,7 +67,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/next.cpp}
+  //!  @godbolt{doc/core/next.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto next = eve::functor<next_t>;

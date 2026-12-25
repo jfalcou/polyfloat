@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <iomanip>
 #include <polyfloat/polyfloat.hpp>
@@ -34,3 +35,4 @@ int main()
   std::cout << "exponent(wb) " << exponent(wb) << std::endl;
   std::cout << "exponent(wc) " << exponent(wc) << std::endl;
 }
+//! [snippet]

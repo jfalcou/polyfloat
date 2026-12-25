@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -37,3 +38,4 @@ int main()
   std::cout << "sign_alternate(wb) = " << sign_alternate(wb) << std::endl;
   std::cout << "sign_alternate(wc) = " << sign_alternate(wc) << std::endl;
 }
+//! [snippet]

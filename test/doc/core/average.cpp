@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -69,3 +70,4 @@ int main()
   std::cout << "average(wxf3, wyf3 ) = " << average(wxf3, wyf3) << std::endl;
   std::cout << "average(wxd3, wyd3 ) = " << average(wxd3, wyd3) << std::endl;
 };
+//! [snippet]

@@ -45,9 +45,9 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(eps_t, eps_);
   };
   //======================================================================================================================
-  //! @defgroup plf_eps plf::eps
-  //! @ingroup constants
-  //! @brief the machine epsilon of the type.
+  //! @defgroup plf_eps eps
+  //! @ingroup plf_constants
+  //! @brief the relative precision of the type.
   //! @{
   //!   @var eps
   //!
@@ -72,11 +72,13 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!     Returns the machine epsilon of the type of the constant.
+  //!     With \f$p\f$ the value of plf::effective_mantissa_bits for the type of the constant, returns:
+  //!       * The machine epsilon \f$2^{1 - p}\f$ for `float` and `double`.
+  //!       * The value \f$2^{-p}\f$ for a type of two or three parts.
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/eps.cpp}
+  //!  @godbolt{doc/core/eps.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto eps = eve::functor<eps_t>;

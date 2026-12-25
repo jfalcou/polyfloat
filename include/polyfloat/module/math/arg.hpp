@@ -33,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(arg_t, arg_);
   };
   //======================================================================================================================
-  //! @defgroup plf_arg plf::arg
-  //! @ingroup math
+  //! @defgroup plf_arg arg
+  //! @ingroup plf_math
   //! @brief return the phase angle, in radians.
   //! @{
   //!   @var arg
@@ -85,7 +85,7 @@ namespace plf
   //!  @groupheader{External references}
   //!   *  [C++ standard reference](https://en.cppreference.com/w/cpp/numeric/complex/arg)
   //!
-  //!  @godbolt{doc/math/arg.cpp}
+  //!  @godbolt{doc/math/arg.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto arg = eve::functor<arg_t>;

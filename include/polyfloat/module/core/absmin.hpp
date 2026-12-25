@@ -42,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(absmin_t, absmin_);
   };
   //======================================================================================================================
-  //! @defgroup plf_absmin plf::absmin
-  //! @ingroup core
+  //! @defgroup plf_absmin absmin
+  //! @ingroup plf_core
   //! @brief return the absolute value of the minimum of the parameters.
   //! @{
   //!   @var absmin
@@ -73,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/absmin.cpp}
+  //!  @godbolt{doc/core/absmin.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto absmin = eve::functor<absmin_t>;

@@ -33,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(rat_t, rat_);
   };
   //======================================================================================================================
-  //! @defgroup plf_rat plf::rat
-  //! @ingroup core
+  //! @defgroup plf_rat rat
+  //! @ingroup plf_core
   //! @brief return a rational approximation of the value, as a numerator and a denominator.
   //! @{
   //!   @var rat
@@ -68,7 +68,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/rat.cpp}
+  //!  @godbolt{doc/core/rat.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto rat = eve::functor<rat_t>;

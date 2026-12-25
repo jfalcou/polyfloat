@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(kolmmean_t, kolmmean_);
   };
   //======================================================================================================================
-  //! @defgroup plf_kolmmean plf::kolmmean
-  //! @ingroup math
+  //! @defgroup plf_kolmmean kolmmean
+  //! @ingroup plf_math
   //! @brief  computes \f$g\left(\frac1n \sum f(x_i)\right)\f$, the Kolmogorov-Nagumo-de Finetti mean when \f$g\f$ is the inverse of \f$f\f$.
   //! @{
   //!   @var kolmmean
@@ -67,7 +67,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/kolmmean.cpp}
+  //!  @godbolt{doc/math/kolmmean.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto kolmmean = eve::functor<kolmmean_t>;

@@ -44,8 +44,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(four_minus_pi_t, four_minus_pi_);
   };
   //======================================================================================================================
-  //! @defgroup plf_four_minus_pi plf::four_minus_pi
-  //! @ingroup constants
+  //! @defgroup plf_four_minus_pi four_minus_pi
+  //! @ingroup plf_constants
   //! @brief return \f$4 - \pi\f$.
   //! @{
   //!   @var four_minus_pi
@@ -75,7 +75,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/four_minus_pi.cpp}
+  //!  @godbolt{doc/math/four_minus_pi.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto four_minus_pi = eve::functor<four_minus_pi_t>;

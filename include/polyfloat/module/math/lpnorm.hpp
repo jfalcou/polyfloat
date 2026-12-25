@@ -42,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(lpnorm_t, lpnorm_);
   };
   //======================================================================================================================
-  //! @defgroup plf_lpnorm plf::lpnorm
-  //! @ingroup math
+  //! @defgroup plf_lpnorm lpnorm
+  //! @ingroup plf_math
   //! @brief object computing the lpnorm operation \f$ \left(\sum_{i = 0}^n  |x_i|^p\right)^{\frac1p} \f$.
   //! @{
   //!   @var lpnorm
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/lpnorm.cpp}
+  //!  @godbolt{doc/math/lpnorm.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto lpnorm = eve::functor<lpnorm_t>;

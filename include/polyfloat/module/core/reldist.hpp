@@ -30,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(reldist_t, reldist_);
   };
   //======================================================================================================================
-  //! @defgroup plf_reldist plf::reldist
-  //! @ingroup core
+  //! @defgroup plf_reldist reldist
+  //! @ingroup plf_core
   //! @brief return the relative distance value.
   //! @{
   //!   @var reldist
@@ -62,7 +62,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/reldist.cpp}
+  //!  @godbolt{doc/core/reldist.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto reldist = eve::functor<reldist_t>;

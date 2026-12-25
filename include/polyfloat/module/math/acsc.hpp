@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(acsc_t, acsc_);
   };
   //======================================================================================================================
-  //! @defgroup plf_acsc plf::acsc
-  //! @ingroup math
+  //! @defgroup plf_acsc acsc
+  //! @ingroup plf_math
   //! @brief return the arc cosecant value.
   //! @{
   //!   @var acsc
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/acsc.cpp}
+  //!  @godbolt{doc/math/acsc.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto acsc = eve::functor<acsc_t>;

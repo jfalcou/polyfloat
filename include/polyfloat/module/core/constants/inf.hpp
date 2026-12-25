@@ -29,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(inf_t, inf_);
   };
   //======================================================================================================================
-  //! @defgroup plf_inf plf::inf
-  //! @ingroup constants
+  //! @defgroup plf_inf inf
+  //! @ingroup plf_constants
   //! @brief return the infinite value.
   //! @{
   //!   @var inf
@@ -60,7 +60,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/inf.cpp}
+  //!  @godbolt{doc/core/inf.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto inf = eve::functor<inf_t>;

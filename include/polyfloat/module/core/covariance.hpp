@@ -41,8 +41,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(covariance_t, covariance_);
   };
   //======================================================================================================================
-  //! @defgroup plf_covariance plf::covariance
-  //! @ingroup core
+  //! @defgroup plf_covariance covariance
+  //! @ingroup plf_core
   //! @brief return the covariance of the vector of the first half of the parameters and the vector of the second half.
   //! @{
   //!   @var covariance
@@ -82,7 +82,7 @@ namespace plf
   //!  @see `welford_covariance` for incremental or parallel covariance and averages computations.
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/covariance.cpp}
+  //!  @godbolt{doc/core/covariance.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto covariance = eve::functor<covariance_t>;

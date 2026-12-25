@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -40,3 +41,4 @@ int main()
   std::cout << "is_pow2(wb) = " << is_pow2(wb) << std::endl;
   std::cout << "is_pow2(wc) = " << is_pow2(wc) << std::endl;
 }
+//! [snippet]

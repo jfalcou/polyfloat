@@ -39,8 +39,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cumfun_t, cumfun_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cumfun plf::cumfun
-  //! @ingroup core
+  //! @defgroup plf_cumfun cumfun
+  //! @ingroup plf_core
   //! @brief computes the running results of a function of two arguments over its arguments.
   //! @{
   //!   @var cumfun
@@ -80,7 +80,7 @@ namespace plf
   //!     2. Same as 1., on the elements of `tup`.
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/cumfun.cpp}
+  //!  @godbolt{doc/core/cumfun.cpp,snippet}
   //================================================================================================
   inline constexpr auto cumfun = eve::functor<cumfun_t>;
   //================================================================================================

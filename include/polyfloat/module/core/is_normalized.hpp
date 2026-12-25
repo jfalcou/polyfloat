@@ -29,8 +29,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_is_normalized plf::is_normalized
-  //! @ingroup core
+  //! @defgroup plf_is_normalized is_normalized
+  //! @ingroup plf_core
   //! @brief returns a logical true if and only if two successive parts \f$x\f$ and \f$y\f$ of the value satisfy \f$x + y = x\f$ in the base type, two NaN comparing equal.
   //! @{
   //!   @var is_normalized
@@ -63,7 +63,7 @@ namespace plf
   //!     the polyfloat returned MUST satisfy is_normalized.
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/is_normalized.cpp}
+  //!  @godbolt{doc/core/is_normalized.cpp,snippet}
   //================================================================================================
   inline constexpr auto is_normalized = eve::functor<is_normalized_t>;
   //======================================================================================================================

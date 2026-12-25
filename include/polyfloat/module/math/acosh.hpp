@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(acosh_t, acosh_);
   };
   //======================================================================================================================
-  //! @defgroup plf_acosh plf::acosh
-  //! @ingroup math
+  //! @defgroup plf_acosh acosh
+  //! @ingroup plf_math
   //! @brief return the inverse hyperbolic cosine value.
   //! @{
   //!   @var acosh
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/acosh.cpp}
+  //!  @godbolt{doc/math/acosh.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto acosh = eve::functor<acosh_t>;

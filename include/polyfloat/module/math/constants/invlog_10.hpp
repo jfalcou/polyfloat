@@ -43,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(invlog_10_t, invlog_10_);
   };
   //======================================================================================================================
-  //! @defgroup plf_invlog_10 plf::invlog_10
-  //! @ingroup constants
+  //! @defgroup plf_invlog_10 invlog_10
+  //! @ingroup plf_constants
   //! @brief return the inverse of \f$\log 10\f$.
   //! @{
   //!   @var invlog_10
@@ -71,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/invlog_10.cpp}
+  //!  @godbolt{doc/math/invlog_10.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto invlog_10 = eve::functor<invlog_10_t>;

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -33,3 +34,4 @@ int main()
   std::cout << "is_gtz(wb) " << is_gtz(wb) << std::endl;
   std::cout << "is_gtz(wc) " << is_gtz(wc) << std::endl;
 }
+//! [snippet]

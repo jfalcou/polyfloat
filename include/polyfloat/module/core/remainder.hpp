@@ -29,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(remainder_t, remainder_);
   };
   //======================================================================================================================
-  //! @defgroup plf_remainder plf::remainder
-  //! @ingroup core
+  //! @defgroup plf_remainder remainder
+  //! @ingroup plf_core
   //! @brief return \f$x - n y\f$, where \f$n\f$ is \f$x/y\f$ rounded to the nearest integer, as `std::remainder`.
   //! @{
   //!   @var remainder
@@ -61,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/remainder.cpp}
+  //!  @godbolt{doc/core/remainder.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto remainder = eve::functor<remainder_t>;

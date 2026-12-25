@@ -31,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(lerp_t, lerp_);
   };
   //======================================================================================================================
-  //! @defgroup plf_lerp plf::lerp
-  //! @ingroup core
+  //! @defgroup plf_lerp lerp
+  //! @ingroup plf_core
   //! @brief return the linear interpolation \f$x + t(y - x)\f$.
   //! @{
   //!   @var lerp
@@ -64,7 +64,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/lerp.cpp}
+  //!  @godbolt{doc/core/lerp.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto lerp = eve::functor<lerp_t>;

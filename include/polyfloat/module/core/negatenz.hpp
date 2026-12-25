@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(negatenz_t, negatenz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_negatenz plf::negatenz
-  //! @ingroup core
+  //! @defgroup plf_negatenz negatenz
+  //! @ingroup plf_core
   //! @brief return the first parameter multiplied by the never zero sign of the second.
   //! @{
   //!   @var negatenz
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/negatenz.cpp}
+  //!  @godbolt{doc/core/negatenz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto negatenz = eve::functor<negatenz_t>;

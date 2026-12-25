@@ -55,8 +55,8 @@ namespace plf
   };
 
   //======================================================================================================================
-  //! @defgroup plf_from_string plf::from_string
-  //! @ingroup core
+  //! @defgroup plf_from_string from_string
+  //! @ingroup plf_core
   //! @brief Converts a string to a polyfloat value or to a real, each part rounded to nearest in turn.
   //! @{
   //!   @var from_string
@@ -122,7 +122,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/from_string.cpp}
+  //!  @godbolt{doc/core/from_string.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto from_string = eve::functor<from_string_t>;

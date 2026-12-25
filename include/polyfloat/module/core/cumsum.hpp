@@ -39,8 +39,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cumsum_t, cumsum_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cumsum plf::cumsum
-  //! @ingroup core
+  //! @defgroup plf_cumsum cumsum
+  //! @ingroup plf_core
   //! @brief computes the running sums of its arguments.
   //! @{
   //!   @var cumsum
@@ -77,7 +77,7 @@ namespace plf
   //!     2. Same as 1., on the elements of `tup`.
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/cumsum.cpp}
+  //!  @godbolt{doc/core/cumsum.cpp,snippet}
   //================================================================================================
   inline constexpr auto cumsum = eve::functor<cumsum_t>;
   //================================================================================================

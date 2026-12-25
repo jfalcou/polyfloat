@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_nepz_t, is_nepz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_nepz plf::is_nepz
-  //! @ingroup core
+  //! @defgroup plf_is_nepz is_nepz
+  //! @ingroup plf_core
   //! @brief test the parameter for not equality to positive zero.
   //! @{
   //!   @var is_nepz
@@ -59,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_nepz.cpp}
+  //!  @godbolt{doc/core/is_nepz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_nepz = eve::functor<is_nepz_t>;

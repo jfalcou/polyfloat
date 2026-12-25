@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -17,10 +18,17 @@ int main()
   using f3_t = plf::polyfloat<float, 3>;
   using plf::invcbrt_pi;
   std::cout << std::hexfloat;
-  std::cout << "invcbrt_pi(<as<d1_t>()) = " << invcbrt_pi(eve::as<d1_t>()) << std::endl;
-  std::cout << "invcbrt_pi(<as<d2_t>()) = " << invcbrt_pi(eve::as<d2_t>()) << std::endl;
-  std::cout << "invcbrt_pi(<as<d3_t>()) = " << invcbrt_pi(eve::as<d3_t>()) << std::endl;
-  std::cout << "invcbrt_pi(<as<f1_t>()) = " << invcbrt_pi(eve::as<f1_t>()) << std::endl;
-  std::cout << "invcbrt_pi(<as<f2_t>()) = " << invcbrt_pi(eve::as<f2_t>()) << std::endl;
-  std::cout << "invcbrt_pi(<as<f3_t>()) = " << invcbrt_pi(eve::as<f3_t>()) << std::endl;
+  std::cout << "invcbrt_pi(<as<d1_t>()) = " << invcbrt_pi(eve::as<d1_t>())
+            << std::endl;
+  std::cout << "invcbrt_pi(<as<d2_t>()) = " << invcbrt_pi(eve::as<d2_t>())
+            << std::endl;
+  std::cout << "invcbrt_pi(<as<d3_t>()) = " << invcbrt_pi(eve::as<d3_t>())
+            << std::endl;
+  std::cout << "invcbrt_pi(<as<f1_t>()) = " << invcbrt_pi(eve::as<f1_t>())
+            << std::endl;
+  std::cout << "invcbrt_pi(<as<f2_t>()) = " << invcbrt_pi(eve::as<f2_t>())
+            << std::endl;
+  std::cout << "invcbrt_pi(<as<f3_t>()) = " << invcbrt_pi(eve::as<f3_t>())
+            << std::endl;
 };
+//! [snippet]

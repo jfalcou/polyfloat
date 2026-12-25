@@ -38,8 +38,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(agm_t, agm_);
   };
   //======================================================================================================================
-  //! @defgroup plf_agm plf::agm
-  //! @ingroup core
+  //! @defgroup plf_agm agm
+  //! @ingroup plf_core
   //! @brief return the arithmetic-geometric mean.
   //! @{
   //!   @var agm
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/agm.cpp}
+  //!  @godbolt{doc/core/agm.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto agm = eve::functor<agm_t>;

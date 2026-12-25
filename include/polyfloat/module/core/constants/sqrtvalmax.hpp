@@ -41,8 +41,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sqrtvalmax_t, sqrtvalmax_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sqrtvalmax plf::sqrtvalmax
-  //! @ingroup constants
+  //! @defgroup plf_sqrtvalmax sqrtvalmax
+  //! @ingroup plf_constants
   //! @brief return the sqrt of the maximal representable value.
   //! @{
   //!   @var sqrtvalmax
@@ -72,7 +72,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sqrtvalmax.cpp}
+  //!  @godbolt{doc/core/sqrtvalmax.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sqrtvalmax = eve::functor<sqrtvalmax_t>;

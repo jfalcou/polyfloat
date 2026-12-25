@@ -41,8 +41,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(convert_t, convert_);
   };
   //======================================================================================================================
-  //! @defgroup plf_convert plf::convert
-  //! @ingroup core
+  //! @defgroup plf_convert convert
+  //! @ingroup plf_core
   //! @brief convert to a target type
   //! @{
   //!   @var convert
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/convert.cpp}
+  //!  @godbolt{doc/core/convert.cpp,snippet}
   //======================================================================================================================
   inline constexpr auto convert = eve::functor<convert_t>;
   //======================================================================================================================

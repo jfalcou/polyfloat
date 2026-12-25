@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sqrt_t, sqrt_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sqrt plf::sqrt
-  //! @ingroup core
+  //! @defgroup plf_sqrt sqrt
+  //! @ingroup plf_core
   //! @brief return the square root value.
   //! @{
   //!   @var sqrt
@@ -60,7 +60,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sqrt.cpp}
+  //!  @godbolt{doc/core/sqrt.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sqrt = eve::functor<sqrt_t>;

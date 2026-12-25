@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(csch_t, csch_);
   };
   //======================================================================================================================
-  //! @defgroup plf_csch plf::csch
-  //! @ingroup math
+  //! @defgroup plf_csch csch
+  //! @ingroup plf_math
   //! @brief return the hyperbolic cosecant value.
   //! @{
   //!   @var csch
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/csch.cpp}
+  //!  @godbolt{doc/math/csch.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto csch = eve::functor<csch_t>;

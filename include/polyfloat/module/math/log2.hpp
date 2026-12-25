@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(log2_t, log2_);
   };
   //======================================================================================================================
-  //! @defgroup plf_log2 plf::log2
-  //! @ingroup math
+  //! @defgroup plf_log2 log2
+  //! @ingroup plf_math
   //! @brief return the base 2 logarithm value.
   //! @{
   //!   @var log2
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/log2.cpp}
+  //!  @godbolt{doc/math/log2.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto log2 = eve::functor<log2_t>;

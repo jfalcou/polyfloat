@@ -96,8 +96,8 @@ namespace plf
   }
 
   //====================================================================================================================
-  //! @defgroup plf_separator plf::separator
-  //! @ingroup core
+  //! @defgroup plf_separator separator
+  //! @ingroup plf_core
   //! @brief Option of plf::from_string that names the character allowed between two digits, `'` by default and
   //! `'\0'` for none.
   //! @{
@@ -114,7 +114,7 @@ namespace plf
   //!
   //!   @groupheader{Example}
   //!
-  //!   @godbolt{doc/core/from_string.cpp}
+  //!   @godbolt{doc/core/from_string.cpp,snippet}
   //====================================================================================================================
   inline constexpr auto separator = rbr::keyword(_::separator_mode{}, rbr::only<char>);
   //====================================================================================================================

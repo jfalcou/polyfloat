@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_eqz_t, is_eqz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_eqz plf::is_eqz
-  //! @ingroup core
+  //! @defgroup plf_is_eqz is_eqz
+  //! @ingroup plf_core
   //! @brief test the parameter for equality to zero.
   //! @{
   //!   @var is_eqz
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_eqz.cpp}
+  //!  @godbolt{doc/core/is_eqz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_eqz = eve::functor<is_eqz_t>;

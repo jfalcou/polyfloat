@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(negate_t, negate_);
   };
   //======================================================================================================================
-  //! @defgroup plf_negate plf::negate
-  //! @ingroup core
+  //! @defgroup plf_negate negate
+  //! @ingroup plf_core
   //! @brief return the first parameter multiplied by the sign of the second.
   //! @{
   //!   @var negate
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/negate.cpp}
+  //!  @godbolt{doc/core/negate.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto negate = eve::functor<negate_t>;

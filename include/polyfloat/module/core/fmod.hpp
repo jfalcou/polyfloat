@@ -29,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(fmod_t, fmod_);
   };
   //======================================================================================================================
-  //! @defgroup plf_fmod plf::fmod
-  //! @ingroup core
+  //! @defgroup plf_fmod fmod
+  //! @ingroup plf_core
   //! @brief return \f$x - n y\f$, where \f$n\f$ is \f$x/y\f$ rounded toward zero, as `std::fmod`.
   //! @{
   //!   @var fmod
@@ -77,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/fmod.cpp}
+  //!  @godbolt{doc/core/fmod.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto fmod = eve::functor<fmod_t>;

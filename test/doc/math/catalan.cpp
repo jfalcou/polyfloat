@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -24,3 +25,4 @@ int main()
   std::cout << "catalan(<as<f2_t>()) = " << catalan(eve::as<f2_t>()) << std::endl;
   std::cout << "catalan(<as<f3_t>()) = " << catalan(eve::as<f3_t>()) << std::endl;
 };
+//! [snippet]

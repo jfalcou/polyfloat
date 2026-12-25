@@ -37,8 +37,8 @@ namespace plf
   };
 
   //======================================================================================================================
-  //! @defgroup plf_lentz_b plf::lentz_b
-  //! @ingroup core
+  //! @defgroup plf_lentz_b lentz_b
+  //! @ingroup plf_core
   //!   @brief Implement the Lentz scheme to evaluate a continued fraction with no leading term:
   //!          \f$\displaystyle \frac{a_0}{b_0+\frac{a_1}{b_1+\frac{a_2}{b_2+\cdots}}}\f$
   //! @{
@@ -47,14 +47,14 @@ namespace plf
   //!   **Defined in header**
   //!
   //!   @code
-  //!   #include <eve/module/math.hpp>
+  //!   #include <polyfloat/polyfloat.hpp>
   //!   @endcode
   //!
   //!   @groupheader{Callable Signatures}
   //!
   //!
   //!   @code
-  //!   namespace eve
+  //!   namespace plf
   //!   {
   //!     template< typename Gen, polyfloat_like_t T> auto lentz_b(Gen g, const T& tol, size_t & max_terms) noexcept;
   //!   }

@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_nltz_t, is_nltz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_nltz plf::is_nltz
-  //! @ingroup core
+  //! @defgroup plf_is_nltz is_nltz
+  //! @ingroup plf_core
   //! @brief test the parameter for not less than zero.
   //! @{
   //!   @var is_nltz
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_nltz.cpp}
+  //!  @godbolt{doc/core/is_nltz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_nltz = eve::functor<is_nltz_t>;

@@ -33,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(prev_t, prev_);
   };
   //======================================================================================================================
-  //! @defgroup plf_prev plf::prev
-  //! @ingroup core
+  //! @defgroup plf_prev prev
+  //! @ingroup plf_core
   //! @brief return the previous representable value.
   //! @{
   //!   @var prev
@@ -66,7 +66,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/prev.cpp}
+  //!  @godbolt{doc/core/prev.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto prev = eve::functor<prev_t>;

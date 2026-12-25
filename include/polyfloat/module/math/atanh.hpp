@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(atanh_t, atanh_);
   };
   //======================================================================================================================
-  //! @defgroup plf_atanh plf::atanh
-  //! @ingroup math
+  //! @defgroup plf_atanh atanh
+  //! @ingroup plf_math
   //! @brief return the inverse hyperbolic tangent value.
   //! @{
   //!   @var atanh
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/atanh.cpp}
+  //!  @godbolt{doc/math/atanh.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto atanh = eve::functor<atanh_t>;

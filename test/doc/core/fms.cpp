@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -11,7 +12,7 @@
 
 int main()
 {
-  // The three arguments mix the limbs counts 1, 2, and 3.
+  // The three arguments mix the limb counts 1, 2, and 3.
   using plf::fms;
   auto f = 1.0;
   auto a = plf::poly(1.3, 0.0);
@@ -35,3 +36,4 @@ int main()
   std::cout << "fms(wb, wc, wb) = " << fms(wb, wc, wb) << std::endl;
   std::cout << "fms(wc, wb, f) = " << fms(wc, wb, f) << std::endl;
 }
+//! [snippet]

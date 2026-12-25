@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(two_add_t, two_add_);
   };
   //================================================================================================
-  //! @defgroup plf_two_add plf::two_add
-  //! @ingroup core_accuracy
+  //! @defgroup plf_two_add two_add
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the [elementwise](@ref glossary_elementwise) pair of the rounded sum of two values and its rounding error.
   //! @{
   //!   @var two_add
@@ -73,7 +73,7 @@ namespace plf
   //!   *  [J.-M. Muller et al., Handbook of Floating-Point Arithmetic, 2nd edition](https://doi.org/10.1007/978-3-319-76526-6)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/two_add.cpp}
+  //!  @godbolt{doc/core/two_add.cpp,snippet}
   //================================================================================================
   inline constexpr auto two_add = eve::functor<two_add_t>;
   //================================================================================================

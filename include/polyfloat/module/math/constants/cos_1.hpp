@@ -43,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cos_1_t, cos_1_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cos_1 plf::cos_1
-  //! @ingroup constants
+  //! @defgroup plf_cos_1 cos_1
+  //! @ingroup plf_constants
   //! @brief return \f$\cos 1\f$.
   //! @{
   //!   @var cos_1
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/cos_1.cpp}
+  //!  @godbolt{doc/math/cos_1.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto cos_1 = eve::functor<cos_1_t>;

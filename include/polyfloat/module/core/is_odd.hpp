@@ -27,8 +27,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_is_odd plf::is_odd
-  //! @ingroup core
+  //! @defgroup plf_is_odd is_odd
+  //! @ingroup plf_core
   //! @brief returns a logical true if and only if the element value is a floating value representing an odd integer.
   //! @{
   //!   @var is_odd
@@ -58,7 +58,7 @@ namespace plf
   //!     1. returns true if and only if x represent an odd number
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/is_odd.cpp}
+  //!  @godbolt{doc/core/is_odd.cpp,snippet}
   //================================================================================================
   inline constexpr auto is_odd = eve::functor<is_odd_t>;
   //======================================================================================================================

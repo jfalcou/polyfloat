@@ -29,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(maxlog2_t, maxlog2_);
   };
   //======================================================================================================================
-  //! @defgroup plf_maxlog2 plf::maxlog2
-  //! @ingroup constants
+  //! @defgroup plf_maxlog2 maxlog2
+  //! @ingroup plf_constants
   //! @brief return the largest value whose base 2 exponential is finite.
   //! @{
   //!   @var maxlog2
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/maxlog2.cpp}
+  //!  @godbolt{doc/math/maxlog2.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto maxlog2 = eve::functor<maxlog2_t>;

@@ -46,8 +46,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sqrteps_t, sqrteps_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sqrteps plf::sqrteps
-  //! @ingroup constants
+  //! @defgroup plf_sqrteps sqrteps
+  //! @ingroup plf_constants
   //! @brief the square root of plf::eps.
   //! @{
   //!   @var sqrteps
@@ -77,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sqrteps.cpp}
+  //!  @godbolt{doc/core/sqrteps.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sqrteps = eve::functor<sqrteps_t>;

@@ -30,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(dekker_prod_t, dekker_prod_);
   };
   //================================================================================================
-  //! @defgroup plf_dekker_prod plf::dekker_prod
-  //! @ingroup core_accuracy
+  //! @defgroup plf_dekker_prod dekker_prod
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the pair of the rounded product of two values and its rounding error, without an fma.
   //! @{
   //!   @var dekker_prod
@@ -70,7 +70,7 @@ namespace plf
   //!   *  [T. J. Dekker, A floating-point technique for extending the available precision](https://doi.org/10.1007/BF01397083)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/dekker_prod.cpp}
+  //!  @godbolt{doc/core/dekker_prod.cpp,snippet}
   //================================================================================================
   inline constexpr auto dekker_prod = eve::functor<dekker_prod_t>;
   //================================================================================================

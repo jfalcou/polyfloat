@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(exp10_t, exp10_);
   };
   //======================================================================================================================
-  //! @defgroup plf_exp10 plf::exp10
-  //! @ingroup math
+  //! @defgroup plf_exp10 exp10
+  //! @ingroup plf_math
   //! @brief return \f$10^x\f$.
   //! @{
   //!   @var exp10
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/exp10.cpp}
+  //!  @godbolt{doc/math/exp10.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto exp10 = eve::functor<exp10_t>;

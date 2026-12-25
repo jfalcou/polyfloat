@@ -34,8 +34,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(asin_t, asin_);
   };
   //======================================================================================================================
-  //! @defgroup plf_asin plf::asin
-  //! @ingroup math
+  //! @defgroup plf_asin asin
+  //! @ingroup plf_math
   //! @brief return the arcsine value.
   //! @{
   //!   @var asin
@@ -70,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/asin.cpp}
+  //!  @godbolt{doc/math/asin.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto asin = eve::functor<asin_t>;

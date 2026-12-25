@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(oneminus_t, oneminus_);
   };
   //======================================================================================================================
-  //! @defgroup plf_oneminus plf::oneminus
-  //! @ingroup core
+  //! @defgroup plf_oneminus oneminus
+  //! @ingroup plf_core
   //! @brief return one minus the value.
   //! @{
   //!   @var oneminus
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/oneminus.cpp}
+  //!  @godbolt{doc/core/oneminus.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto oneminus = eve::functor<oneminus_t>;

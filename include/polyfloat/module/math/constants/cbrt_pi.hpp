@@ -43,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cbrt_pi_t, cbrt_pi_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cbrt_pi plf::cbrt_pi
-  //! @ingroup constants
+  //! @defgroup plf_cbrt_pi cbrt_pi
+  //! @ingroup plf_constants
   //! @brief return \f$\sqrt[3]\pi\f$.
   //! @{
   //!   @var cbrt_pi
@@ -74,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/cbrt_pi.cpp}
+  //!  @godbolt{doc/math/cbrt_pi.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto cbrt_pi = eve::functor<cbrt_pi_t>;

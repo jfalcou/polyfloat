@@ -46,8 +46,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(oneosqrteps_t, oneosqrteps_);
   };
   //======================================================================================================================
-  //! @defgroup plf_oneosqrteps plf::oneosqrteps
-  //! @ingroup constants
+  //! @defgroup plf_oneosqrteps oneosqrteps
+  //! @ingroup plf_constants
   //! @brief return the inverse of sqrteps value.
   //! @{
   //!   @var oneosqrteps
@@ -77,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/oneosqrteps.cpp}
+  //!  @godbolt{doc/core/oneosqrteps.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto oneosqrteps = eve::functor<oneosqrteps_t>;

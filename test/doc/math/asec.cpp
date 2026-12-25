@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -29,7 +30,9 @@ int main()
   std::cout << "asec(xf2) = " << asec(xf2) << std::endl;
   std::cout << "asec(xf3) = " << asec(xf3) << std::endl;
 
-  auto wxd2 = plf::poly(eve::wide<double, 4>([](auto i, auto) { return 1.5 + i; }), 0.0);
+  auto wxd2 =
+    plf::poly(eve::wide<double, 4>([](auto i, auto) { return 1.5 + i; }), 0.0);
   std::cout << "wxd2 = " << wxd2 << std::endl;
   std::cout << "asec(wxd2) = " << asec(wxd2) << std::endl;
 }
+//! [snippet]

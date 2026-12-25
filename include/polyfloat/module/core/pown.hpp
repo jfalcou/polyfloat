@@ -33,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(pown_t, pown_);
   };
   //======================================================================================================================
-  //! @defgroup plf_pown plf::pown
-  //! @ingroup core
+  //! @defgroup plf_pown pown
+  //! @ingroup plf_core
   //! @brief return the integral power \f$x^n\f$.
   //! @{
   //!   @var pown
@@ -65,7 +65,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/pown.cpp}
+  //!  @godbolt{doc/core/pown.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto pown = eve::functor<pown_t>;

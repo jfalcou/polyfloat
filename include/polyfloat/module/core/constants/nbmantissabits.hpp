@@ -30,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(nbmantissabits_t, nbmantissabits_);
   };
   //======================================================================================================================
-  //! @defgroup plf_nbmantissabits plf::nbmantissabits
-  //! @ingroup constants
+  //! @defgroup plf_nbmantissabits nbmantissabits
+  //! @ingroup plf_constants
   //! @brief return the number of stored mantissa bits of the type, the implicit bit of each part excluded.
   //! @{
   //!   @var nbmantissabits
@@ -61,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/nbmantissabits.cpp}
+  //!  @godbolt{doc/core/nbmantissabits.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto nbmantissabits = eve::functor<nbmantissabits_t>;

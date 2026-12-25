@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <iomanip>
 #include <polyfloat/polyfloat.hpp>
@@ -39,5 +40,7 @@ int main()
   std::cout << "cumsum(wb, wb) " << cumsum(wb, wb) << std::endl;
   std::cout << "cumsum(wc, wc) " << cumsum(wc, wc) << std::endl;
   std::cout << "cumsum(wc, wb) " << cumsum(wc, wb) << std::endl;
-  std::cout << "cumsum(wb, wb, wb, b, c, 1) " << cumsum(wb, wb, wb, b, c, 1) << std::endl;
+  std::cout << "cumsum(wb, wb, wb, b, c, 1) " << cumsum(wb, wb, wb, b, c, 1)
+            << std::endl;
 }
+//! [snippet]

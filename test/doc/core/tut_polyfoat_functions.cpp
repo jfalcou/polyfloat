@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
@@ -29,3 +30,4 @@ int main()
   std::cout << "sqrt(z2)    = " << plf::sqrt(z2) << "\n";
   std::cout << "sqrt(z3)    = " << plf::sqrt(z3) << "\n";
 }
+//! [snippet]

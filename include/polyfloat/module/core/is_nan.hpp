@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_nan_t, is_nan_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_nan plf::is_nan
-  //! @ingroup core
+  //! @defgroup plf_is_nan is_nan
+  //! @ingroup plf_core
   //! @brief returns a logical true if the element
   //!   is a Nan
   //! @{
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_nan.cpp}
+  //!  @godbolt{doc/core/is_nan.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_nan = eve::functor<is_nan_t>;

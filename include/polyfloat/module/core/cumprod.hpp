@@ -39,8 +39,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cumprod_t, cumprod_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cumprod plf::cumprod
-  //! @ingroup core
+  //! @defgroup plf_cumprod cumprod
+  //! @ingroup plf_core
   //! @brief computes the running products of its arguments.
   //! @{
   //!   @var cumprod
@@ -77,7 +77,7 @@ namespace plf
   //!     2. Same as 1., on the elements of `tup`.
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/cumprod.cpp}
+  //!  @godbolt{doc/core/cumprod.cpp,snippet}
   //================================================================================================
   inline constexpr auto cumprod = eve::functor<cumprod_t>;
   //================================================================================================

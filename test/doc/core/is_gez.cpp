@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -44,3 +45,4 @@ int main()
   std::cout << "is_gez(wb) = " << is_gez(wb) << std::endl;
   std::cout << "is_gez(wc) = " << is_gez(wc) << std::endl;
 }
+//! [snippet]

@@ -37,8 +37,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(div_t, div_);
   };
   //======================================================================================================================
-  //! @defgroup plf_div plf::div
-  //! @ingroup core
+  //! @defgroup plf_div div
+  //! @ingroup plf_core
   //! @brief return the ratio of the values.
   //! @{
   //!   @var div
@@ -71,15 +71,15 @@ namespace plf
   //!   **Return value**
   //!
   //!    1. Returns the ratio of the arguments.
-  //!    2. Pproduces:
-  //!       * `eve::trunc(div(x, z))`, if `d` is `toward_zero`.
-  //!       * `eve::floor(div(x, z))`, if `d` is `downward`.
-  //!       * `eve::ceil(div(x,  z))`, if `d` is `upward`.
-  //!       * `eve::nearest(div(x, z))`, if `d` is `to_nearest`.
+  //!    2. Returns the ratio rounded to an integer:
+  //!       * `plf::trunc(div(z1, z2))` with `toward_zero`.
+  //!       * `plf::floor(div(z1, z2))` with `downward`.
+  //!       * `plf::ceil(div(z1, z2))` with `upward`.
+  //!       * `plf::nearest(div(z1, z2))` with `to_nearest`.
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/div.cpp}
+  //!  @godbolt{doc/core/div.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto div = eve::functor<div_t>;

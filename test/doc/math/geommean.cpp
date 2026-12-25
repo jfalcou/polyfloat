@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -70,3 +71,4 @@ int main()
   std::cout << "geommean(wxf3, wyf3 ) = " << geommean(wxf3, wyf3) << std::endl;
   std::cout << "geommean(wxd3, wyd3 ) = " << geommean(wxd3, wyd3) << std::endl;
 };
+//! [snippet]

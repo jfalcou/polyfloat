@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -20,3 +21,4 @@ int main()
   std::cout << plf::limbs_v<decltype(b)> << std::endl;
   std::cout << plf::limbs_v<decltype(c)> << std::endl;
 }
+//! [snippet]

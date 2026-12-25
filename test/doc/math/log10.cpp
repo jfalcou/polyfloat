@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -48,3 +49,4 @@ int main()
   std::cout << "log10(wxd3) = " << log10(wxd3) << std::endl;
   std::cout << "log10(wxf3) = " << log10(wxf3) << std::endl;
 };
+//! [snippet]

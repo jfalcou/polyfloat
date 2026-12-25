@@ -27,8 +27,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_is_denormal plf::is_denormal
-  //! @ingroup core
+  //! @defgroup plf_is_denormal is_denormal
+  //! @ingroup plf_core
   //! @brief returns a logical true  if and only if the element value is a denormal floating value
   //! @{
   //!   @var is_denormal
@@ -58,7 +58,7 @@ namespace plf
   //!     returns true if and only if x is a denormal number
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/is_denormal.cpp}
+  //!  @godbolt{doc/core/is_denormal.cpp,snippet}
   //================================================================================================
   inline constexpr auto is_denormal = eve::functor<is_denormal_t>;
   //======================================================================================================================

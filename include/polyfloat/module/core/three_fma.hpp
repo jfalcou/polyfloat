@@ -29,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(three_fma_t, three_fma_);
   };
   //======================================================================================================================
-  //! @defgroup plf_three_fma plf::three_fma
-  //! @ingroup core_accuracy
+  //! @defgroup plf_three_fma three_fma
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the triple of the rounded fma of three values and its two error terms.
   //! @{
   //!   @var three_fma
@@ -66,7 +66,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/three_fma.cpp}
+  //!  @godbolt{doc/core/three_fma.cpp,snippet}
   //======================================================================================================================
   inline constexpr auto three_fma = eve::functor<three_fma_t>;
   //======================================================================================================================

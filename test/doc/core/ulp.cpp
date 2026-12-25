@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -29,3 +30,4 @@ int main()
   auto a = plf::poly(eve::wide(1.0, 2.0, 3.0, 4.0), 0.0);
   std::cout << "ulp(a) = " << ulp(a) << std::endl;
 }
+//! [snippet]

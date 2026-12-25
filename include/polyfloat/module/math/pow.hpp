@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(pow_t, pow_);
   };
   //======================================================================================================================
-  //! @defgroup plf_pow plf::pow
-  //! @ingroup math
+  //! @defgroup plf_pow pow
+  //! @ingroup plf_math
   //! @brief return \f$x^y\f$.
   //! @{
   //!   @var pow
@@ -82,7 +82,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/pow.cpp}
+  //!  @godbolt{doc/math/pow.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto pow = eve::functor<pow_t>;

@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(exp_t, exp_);
   };
   //======================================================================================================================
-  //! @defgroup plf_exp plf::exp
-  //! @ingroup math
+  //! @defgroup plf_exp exp
+  //! @ingroup plf_math
   //! @brief return the exponential value.
   //! @{
   //!   @var exp
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/exp.cpp}
+  //!  @godbolt{doc/math/exp.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto exp = eve::functor<exp_t>;

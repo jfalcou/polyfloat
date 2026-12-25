@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -24,3 +25,4 @@ int main()
   std::cout << "rad2deg(<as<f2_t>()) = " << rad2deg(eve::as<f2_t>()) << std::endl;
   std::cout << "rad2deg(<as<f3_t>()) = " << rad2deg(eve::as<f3_t>()) << std::endl;
 };
+//! [snippet]

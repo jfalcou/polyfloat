@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -39,3 +40,4 @@ int main()
   std::cout << "is_even(wb) " << is_even(wb) << std::endl;
   std::cout << "is_even(wc) " << is_even(wc) << std::endl;
 }
+//! [snippet]

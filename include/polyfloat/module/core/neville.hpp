@@ -34,8 +34,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(neville_t, neville_);
   };
   //======================================================================================================================
-  //! @defgroup plf_neville plf::neville
-  //! @ingroup functions
+  //! @defgroup plf_neville neville
+  //! @ingroup plf_polynomials
   //! @brief `callable` computing the value of the interpolation polynomial \f$p\f$ of degree n, satisfying:
   //!   \f$p(x_i) = y_i\f$ for \f$i = 0..n\f$
   //! @{
@@ -73,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/neville.cpp}
+  //!  @godbolt{doc/core/neville.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto neville = eve::functor<neville_t>;

@@ -30,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_bit_equal_t, is_bit_equal_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_bit_equal plf::is_bit_equal
-  //! @ingroup core
+  //! @defgroup plf_is_bit_equal is_bit_equal
+  //! @ingroup plf_core
   //! @brief returns a logical true  if and only if the element bits are all equal.
   //! @{
   //!   @var is_bit_equal
@@ -61,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_bit_equal.cpp}
+  //!  @godbolt{doc/core/is_bit_equal.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_bit_equal = eve::functor<is_bit_equal_t>;

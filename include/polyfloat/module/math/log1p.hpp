@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(log1p_t, log1p_);
   };
   //======================================================================================================================
-  //! @defgroup plf_log1p plf::log1p
-  //! @ingroup math
+  //! @defgroup plf_log1p log1p
+  //! @ingroup plf_math
   //! @brief return the natural logarithm value of one plus the argument.
   //! @{
   //!   @var log1p
@@ -59,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/log1p.cpp}
+  //!  @godbolt{doc/math/log1p.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto log1p = eve::functor<log1p_t>;

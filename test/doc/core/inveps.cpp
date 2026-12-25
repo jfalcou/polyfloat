@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -25,3 +26,4 @@ int main()
   std::cout << "inveps(as<f2_t>()) = " << inveps(eve::as<f2_t>()) << std::endl;
   std::cout << "inveps(as<f3_t>()) = " << inveps(eve::as<f3_t>()) << std::endl;
 }
+//! [snippet]

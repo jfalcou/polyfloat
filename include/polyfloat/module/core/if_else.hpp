@@ -35,8 +35,8 @@ namespace plf
   };
 
   //======================================================================================================================
-  //! @defgroup plf_if_else plf::if_else
-  //! @ingroup core
+  //! @defgroup plf_if_else if_else
+  //! @ingroup plf_core
   //! @brief Select a value between two arguments based on a logical mask
   //! @{
   //!   @var if_else
@@ -67,7 +67,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/if_else.cpp}
+  //!  @godbolt{doc/core/if_else.cpp,snippet}
   //======================================================================================================================
   inline constexpr auto if_else = eve::functor<if_else_t>;
   //======================================================================================================================

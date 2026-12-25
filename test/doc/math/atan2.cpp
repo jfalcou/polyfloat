@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -64,3 +65,4 @@ int main()
   std::cout << "atan2(wyd3, wxd3) = " << atan2(wyd3, wxd3) << std::endl;
   std::cout << "atan2(wyf3, wxf3) = " << atan2(wyf3, wxf3) << std::endl;
 };
+//! [snippet]

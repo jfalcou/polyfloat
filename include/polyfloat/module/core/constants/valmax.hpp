@@ -39,8 +39,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(valmax_t, valmax_);
   };
   //======================================================================================================================
-  //! @defgroup plf_valmax plf::valmax
-  //! @ingroup constants
+  //! @defgroup plf_valmax valmax
+  //! @ingroup plf_constants
   //! @brief the largest finite value of the type.
   //! @{
   //!   @var valmax
@@ -70,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/valmax.cpp}
+  //!  @godbolt{doc/core/valmax.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto valmax = eve::functor<valmax_t>;

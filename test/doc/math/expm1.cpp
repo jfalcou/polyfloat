@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -48,3 +49,4 @@ int main()
   std::cout << "expm1(wxd3) = " << expm1(wxd3) << std::endl;
   std::cout << "expm1(wxf3) = " << expm1(wxf3) << std::endl;
 };
+//! [snippet]

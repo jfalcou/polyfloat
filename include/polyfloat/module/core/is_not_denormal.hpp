@@ -27,8 +27,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_is_not_denormal plf::is_not_denormal
-  //! @ingroup core
+  //! @defgroup plf_is_not_denormal is_not_denormal
+  //! @ingroup plf_core
   //! @brief returns a logical true  if and only if the element value
   //!   is not a denormal value
   //! @{
@@ -59,7 +59,7 @@ namespace plf
   //!     returns true if and only if x is not a denormal number
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/is_not_denormal.cpp}
+  //!  @godbolt{doc/core/is_not_denormal.cpp,snippet}
   //================================================================================================
   inline constexpr auto is_not_denormal = eve::functor<is_not_denormal_t>;
   //======================================================================================================================

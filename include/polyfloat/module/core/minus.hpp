@@ -24,8 +24,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(minus_t, minus_);
   };
   //======================================================================================================================
-  //! @defgroup plf_minus plf::minus
-  //! @ingroup core
+  //! @defgroup plf_minus minus
+  //! @ingroup plf_core
   //! @brief return the opposite value.
   //! @{
   //!   @var minus
@@ -55,7 +55,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/minus.cpp}
+  //!  @godbolt{doc/core/minus.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto minus = eve::functor<minus_t>;

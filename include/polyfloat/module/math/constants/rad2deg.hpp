@@ -46,8 +46,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(rad2deg_t, rad2deg_);
   };
   //======================================================================================================================
-  //! @defgroup plf_rad2deg plf::rad2deg
-  //! @ingroup constants
+  //! @defgroup plf_rad2deg rad2deg
+  //! @ingroup plf_constants
   //! @brief return \f$180/\pi\f$, the number of degrees in a radian.
   //! @{
   //!   @var rad2deg
@@ -77,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/rad2deg.cpp}
+  //!  @godbolt{doc/math/rad2deg.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto rad2deg = eve::functor<rad2deg_t>;

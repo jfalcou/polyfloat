@@ -31,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(fam_t, fam_);
   };
   //======================================================================================================================
-  //! @defgroup plf_fam plf::fam
-  //! @ingroup core
+  //! @defgroup plf_fam fam
+  //! @ingroup plf_core
   //! @brief return the fused add multiply \f$x + y z\f$.
   //! @{
   //!   @var fam
@@ -64,7 +64,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/fam.cpp}
+  //!  @godbolt{doc/core/fam.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto fam = eve::functor<fam_t>;

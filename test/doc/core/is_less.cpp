@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -41,3 +42,4 @@ int main()
   std::cout << "is_less(wc, wb) " << is_less(wc, wb) << std::endl;
   std::cout << "is_less(wc, wb) " << (wc < wb) << std::endl;
 }
+//! [snippet]

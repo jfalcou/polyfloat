@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cbrt_t, cbrt_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cbrt plf::cbrt
-  //! @ingroup math
+  //! @defgroup plf_cbrt cbrt
+  //! @ingroup plf_math
   //! @brief return the cube root.
   //! @{
   //!   @var cbrt
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/cbrt.cpp}
+  //!  @godbolt{doc/math/cbrt.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto cbrt = eve::functor<cbrt_t>;

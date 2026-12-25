@@ -41,8 +41,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sqrt_2_t, sqrt_2_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sqrt_2 plf::sqrt_2
-  //! @ingroup constants
+  //! @defgroup plf_sqrt_2 sqrt_2
+  //! @ingroup plf_constants
   //! @brief return the sqrt of 2.
   //! @{
   //!   @var sqrt_2
@@ -72,7 +72,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sqrt_2.cpp}
+  //!  @godbolt{doc/core/sqrt_2.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sqrt_2 = eve::functor<sqrt_2_t>;

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -53,32 +54,49 @@ int main()
   auto hx = plf::hi(x);
   //  std::cout << std::hexfloat;
   std::cout << "x " << x << std::endl;
-  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x) << std::endl;
-  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x) << std::endl;
+  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x) << std::endl;
-  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x) << std::endl;
+  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x) << std::endl;
-  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x) << std::endl;
+  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x) << std::endl;
-  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x) << std::endl;
+  std::cout << "eve::sincos[eve::medium](x) = " << eve::sincos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](x) = " << plf::sincos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::sincos[eve::medium](-x) = " << eve::sincos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::sincos[eve::medium](-x) = " << plf::sincos[eve::medium](-x)
+            << std::endl;
 };
+//! [snippet]

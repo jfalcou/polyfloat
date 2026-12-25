@@ -50,10 +50,10 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(reverse_horner_t, reverse_horner_);
   };
   //======================================================================================================================
-  //! @defgroup plf_reverse_horner plf::reverse_horner
-  //! @ingroup functions
-  //! @brief Implement the reverse_horner scheme to evaluate polynomials with coefficients
-  //!   in decreasing power order
+  //! @defgroup plf_reverse_horner reverse_horner
+  //! @ingroup plf_polynomials
+  //! @brief Implement the Horner scheme to evaluate polynomials with coefficients
+  //!   in increasing power order
   //! @{
   //!   @var reverse_horner
   //!
@@ -61,13 +61,6 @@ namespace plf
   //!
   //!   @code
   //!   #include <polyfloat/polyfloat.hpp>
-  //!   @endcode
-  //!
-  //!   @groupheader{Callable Signatures}
-  //!
-  //!   @code
-  //!   namespace plf
-  //!   {
   //!   @endcode
   //!
   //!   @groupheader{Callable Signatures}
@@ -92,9 +85,8 @@ namespace plf
   //!   **Parameters**
   //!
   //!    * `x`: [evaluation point floating value](@ref eve::floating_value) arguments.
-  //!    * `ci...`: [floating values](@ref eve::floating_value) polynom coefficients in decreasing power order,
-  //!        Note that the values of the `ci` are not necessarily floating but the non floating ones
-  //!        are to be scalar
+  //!    * `ci...`: [floating values](@ref eve::floating_value) polynomial coefficients in increasing power order,
+  //!        which can also be scalar integers
   //!    * `tci`: eve::coefficients is a specialization of `product_type` of floating values,
   //!             used to avoid possible ambiguities
   //!    * `c`: `conditional_expr` masking the operation.
@@ -102,11 +94,11 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!     If \f$(c_i)_{0\le i\le n-1}\f$ denotes the coefficients of the polynomial by decreasing
-  //!     power order,  the Reverse_Horner scheme evaluates the polynom \f$p\f$ at \f$x\f$ by :
-  //!     \f$\qquad\qquad\displaystyle p(x) = (((c_0x+c_1)x+ ... )x + c_{n-1})\f$
+  //!     If \f$(c_i)_{0\le i\le n-1}\f$ denotes the coefficients of the polynomial in increasing
+  //!     power order,  the Horner scheme evaluates the polynomial \f$p\f$ at \f$x\f$ by
+  //!     \f$\qquad\qquad\displaystyle p(x) = (((c_{n-1}x+c_{n-2})x+ ... )x + c_0)\f$
   //!
-  //!     1. The value of the polynom at  `x` is returned.
+  //!     1. The value of the polynomial at  `x` is returned.
   //!     2. Same as the call with the elements of the tuple.
   //!     3. [The operation is performed conditionnaly](@ref conditional).
   //!     4. `fma[pedantic]` instead of `fma` is used in internal computations.
@@ -118,12 +110,12 @@ namespace plf
   //!        *  If x is simd, the nth polynomial is computed on the nth value of x
   //!
   //!  @groupheader{External references}
-  //!   *  [Wikipedia](https://en.wikipedia.org/wiki/Reverse_Horner's_method)
+  //!   *  [Wikipedia](https://en.wikipedia.org/wiki/Horner's_method)
   //!
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/reverse_horner.cpp}
+  //!  @godbolt{doc/core/reverse_horner.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto reverse_horner = eve::functor<reverse_horner_t>;

@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(nearest_t, nearest_);
   };
   //======================================================================================================================
-  //! @defgroup plf_nearest plf::nearest
-  //! @ingroup core
+  //! @defgroup plf_nearest nearest
+  //! @ingroup plf_core
   //! @brief return the nearest integral value.
   //! @{
   //!   @var nearest
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/nearest.cpp}
+  //!  @godbolt{doc/core/nearest.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto nearest = eve::functor<nearest_t>;

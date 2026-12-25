@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cosh_t, cosh_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cosh plf::cosh
-  //! @ingroup math
+  //! @defgroup plf_cosh cosh
+  //! @ingroup plf_math
   //! @brief return the hyperbolic cosine value.
   //! @{
   //!   @var cosh
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/cosh.cpp}
+  //!  @godbolt{doc/math/cosh.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto cosh = eve::functor<cosh_t>;

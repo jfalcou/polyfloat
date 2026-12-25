@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(acsch_t, acsch_);
   };
   //======================================================================================================================
-  //! @defgroup plf_acsch plf::acsch
-  //! @ingroup math
+  //! @defgroup plf_acsch acsch
+  //! @ingroup plf_math
   //! @brief return the inverse hyperbolic cosecant value.
   //! @{
   //!   @var acsch
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/acsch.cpp}
+  //!  @godbolt{doc/math/acsch.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto acsch = eve::functor<acsch_t>;

@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(two_div_approx_t, two_div_approx_);
   };
   //================================================================================================
-  //! @defgroup plf_two_div_approx plf::two_div_approx
-  //! @ingroup core_accuracy
+  //! @defgroup plf_two_div_approx two_div_approx
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the [elementwise](@ref glossary_elementwise) pair of the rounded quotient of two values and an approximation of its rounding error.
   //! @{
   //!   @var two_div_approx
@@ -68,7 +68,7 @@ namespace plf
   //!   *  [J.-M. Muller et al., Handbook of Floating-Point Arithmetic, 2nd edition](https://doi.org/10.1007/978-3-319-76526-6)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/two_div_approx.cpp}
+  //!  @godbolt{doc/core/two_div_approx.cpp,snippet}
   //================================================================================================
   inline constexpr auto two_div_approx = eve::functor<two_div_approx_t>;
   //================================================================================================

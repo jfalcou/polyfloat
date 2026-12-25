@@ -41,8 +41,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(horner_t, horner_);
   };
   //======================================================================================================================
-  //! @defgroup plf_horner plf::horner
-  //! @ingroup functions
+  //! @defgroup plf_horner horner
+  //! @ingroup plf_polynomials
   //! @brief Implement the horner scheme to evaluate polynomials with coefficients
   //!   in decreasing power order
   //! @{
@@ -52,13 +52,6 @@ namespace plf
   //!
   //!   @code
   //!   #include <polyfloat/polyfloat.hpp>
-  //!   @endcode
-  //!
-  //!   @groupheader{Callable Signatures}
-  //!
-  //!   @code
-  //!   namespace plf
-  //!   {
   //!   @endcode
   //!
   //!   @groupheader{Callable Signatures}
@@ -114,7 +107,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/horner.cpp}
+  //!  @godbolt{doc/core/horner.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto horner = eve::functor<horner_t>;

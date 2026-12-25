@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -29,5 +30,7 @@ int main()
   auto wc = eve::wide(c);
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
-  std::cout << "if_else(wb > wc, wb, wc) = " << if_else(wb > wc, wb, wc) << std::endl;
+  std::cout << "if_else(wb > wc, wb, wc) = " << if_else(wb > wc, wb, wc)
+            << std::endl;
 }
+//! [snippet]

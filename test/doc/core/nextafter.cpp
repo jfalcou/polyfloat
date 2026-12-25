@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -35,3 +36,4 @@ int main()
   std::cout << "nextafter(wb, wa) = " << nextafter(wb, wa) << std::endl;
   std::cout << "nextafter(wc, -wc) = " << nextafter(wc, -wc) << std::endl;
 }
+//! [snippet]

@@ -27,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(asinh_t, asinh_);
   };
   //======================================================================================================================
-  //! @defgroup plf_asinh plf::asinh
-  //! @ingroup math
+  //! @defgroup plf_asinh asinh
+  //! @ingroup plf_math
   //! @brief return the inverse hyperbolic sine value.
   //! @{
   //!   @var asinh
@@ -58,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/asinh.cpp}
+  //!  @godbolt{doc/math/asinh.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto asinh = eve::functor<asinh_t>;

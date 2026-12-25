@@ -37,8 +37,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(atan2_t, atan2_);
   };
   //======================================================================================================================
-  //! @defgroup plf_atan2 plf::atan2
-  //! @ingroup math
+  //! @defgroup plf_atan2 atan2
+  //! @ingroup plf_math
   //! @brief return the arctangent of \f$y/x\f$, in the quadrant of the point \f$(x, y)\f$.
   //! @{
   //!   @var atan2
@@ -92,7 +92,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/atan2.cpp}
+  //!  @godbolt{doc/math/atan2.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto atan2 = eve::functor<atan2_t>;

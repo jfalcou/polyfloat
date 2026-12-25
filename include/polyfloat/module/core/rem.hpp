@@ -37,8 +37,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(rem_t, rem_);
   };
   //======================================================================================================================
-  //! @defgroup plf_rem plf::rem
-  //! @ingroup core
+  //! @defgroup plf_rem rem
+  //! @ingroup plf_core
   //! @brief return \f$x - n y\f$, where \f$n\f$ is \f$x/y\f$ rounded toward zero, or as the option rounds it.
   //! @{
   //!   @var rem
@@ -77,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/rem.cpp}
+  //!  @godbolt{doc/core/rem.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto rem = eve::functor<rem_t>;

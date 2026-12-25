@@ -27,8 +27,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_is_flint plf::is_flint
-  //! @ingroup core
+  //! @defgroup plf_is_flint is_flint
+  //! @ingroup plf_core
   //! @brief  returns a logical true  if and only if the element value is a floating value
   //!   representing an integer
   //! @{
@@ -74,7 +74,7 @@ namespace plf
   //!        largest consecutive integer in the element type of `x` (`maxflint(as(x))`).
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/is_flint.cpp}
+  //!  @godbolt{doc/core/is_flint.cpp,snippet}
   //================================================================================================
   inline constexpr auto is_flint = eve::functor<is_flint_t>;
   //======================================================================================================================

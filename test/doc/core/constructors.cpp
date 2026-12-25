@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/module/math.hpp>
 #include <iostream>
 #include <iomanip>
@@ -45,3 +46,4 @@ int main()
     std::cout << rpi - pi << std::endl;
   }
 }
+//! [snippet]

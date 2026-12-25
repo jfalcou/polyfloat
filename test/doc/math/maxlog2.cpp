@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -25,3 +26,4 @@ int main()
   std::cout << "maxlog2(as<f2_t>()) = " << maxlog2(eve::as<f2_t>()) << std::endl;
   std::cout << "maxlog2(as<f3_t>()) = " << maxlog2(eve::as<f3_t>()) << std::endl;
 }
+//! [snippet]

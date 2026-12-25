@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(powm1_t, powm1_);
   };
   //======================================================================================================================
-  //! @defgroup plf_powm1 plf::powm1
-  //! @ingroup math
+  //! @defgroup plf_powm1 powm1
+  //! @ingroup plf_math
   //! @brief return \f$x^y-1\f$.
   //! @{
   //!   @var powm1
@@ -70,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/powm1.cpp}
+  //!  @godbolt{doc/math/powm1.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto powm1 = eve::functor<powm1_t>;

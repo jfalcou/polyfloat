@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -48,3 +49,4 @@ int main()
   std::cout << "coth(wxd3) = " << coth(wxd3) << std::endl;
   std::cout << "coth(wxf3) = " << coth(wxf3) << std::endl;
 };
+//! [snippet]

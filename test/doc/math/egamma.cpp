@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -24,3 +25,4 @@ int main()
   std::cout << "egamma(<as<f2_t>()) = " << egamma(eve::as<f2_t>()) << std::endl;
   std::cout << "egamma(<as<f3_t>()) = " << egamma(eve::as<f3_t>()) << std::endl;
 };
+//! [snippet]

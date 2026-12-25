@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -27,3 +28,4 @@ int main()
   std::cout << "mxfl2/2+1 " << mxfl2 / 2 + 1 << std::endl;
   std::cout << "mxfl3/2+1 " << mxfl3 / 2 + 1 << std::endl;
 }
+//! [snippet]

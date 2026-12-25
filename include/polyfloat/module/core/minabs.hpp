@@ -30,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(minabs_t, minabs_);
   };
   //======================================================================================================================
-  //! @defgroup plf_minabs plf::minabs
-  //! @ingroup core
+  //! @defgroup plf_minabs minabs
+  //! @ingroup plf_core
   //! @brief return the minimum of the absolute values.
   //! @{
   //!   @var minabs
@@ -61,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/minabs.cpp}
+  //!  @godbolt{doc/core/minabs.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto minabs = eve::functor<minabs_t>;

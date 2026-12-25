@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sinh_t, sinh_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sinh plf::sinh
-  //! @ingroup math
+  //! @defgroup plf_sinh sinh
+  //! @ingroup plf_math
   //! @brief return the hyperbolic sine value.
   //! @{
   //!   @var sinh
@@ -57,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sinh.cpp}
+  //!  @godbolt{doc/math/sinh.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sinh = eve::functor<sinh_t>;

@@ -29,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(ceil_t, ceil_);
   };
   //======================================================================================================================
-  //! @defgroup plf_ceil plf::ceil
-  //! @ingroup core
+  //! @defgroup plf_ceil ceil
+  //! @ingroup plf_core
   //! @brief return the smallest integral value not less than the value.
   //! @{
   //!   @var ceil
@@ -60,7 +60,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/ceil.cpp}
+  //!  @godbolt{doc/core/ceil.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto ceil = eve::functor<ceil_t>;

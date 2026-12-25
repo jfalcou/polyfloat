@@ -42,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(variance_t, variance_);
   };
   //======================================================================================================================
-  //! @defgroup plf_variance plf::variance
-  //! @ingroup core
+  //! @defgroup plf_variance variance
+  //! @ingroup plf_core
   //! @brief return the variance of the parameters.
   //! @{
   //!   @var variance
@@ -73,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/variance.cpp}
+  //!  @godbolt{doc/core/variance.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto variance = eve::functor<variance_t>;

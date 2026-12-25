@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(log_abs_t, log_abs_);
   };
   //======================================================================================================================
-  //! @defgroup plf_log_abs plf::log_abs
-  //! @ingroup math
+  //! @defgroup plf_log_abs log_abs
+  //! @ingroup plf_math
   //! @brief return the natural logarithm of the absolute value.
   //! @{
   //!   @var log_abs
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/log_abs.cpp}
+  //!  @godbolt{doc/math/log_abs.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto log_abs = eve::functor<log_abs_t>;

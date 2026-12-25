@@ -28,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_unit_t, is_unit_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_unit plf::is_unit
-  //! @ingroup core
+  //! @defgroup plf_is_unit is_unit
+  //! @ingroup plf_core
   //! @brief test the parameter for equality to \f$\pm1\f$.
   //! @{
   //!   @var is_unit
@@ -59,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_unit.cpp}
+  //!  @godbolt{doc/core/is_unit.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_unit = eve::functor<is_unit_t>;

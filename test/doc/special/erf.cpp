@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -48,3 +49,4 @@ int main()
   std::cout << "erf(wxd3) = " << erf(wxd3) << std::endl;
   std::cout << "erf(wxf3) = " << erf(wxf3) << std::endl;
 };
+//! [snippet]

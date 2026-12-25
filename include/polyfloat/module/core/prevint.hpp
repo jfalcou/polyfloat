@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(prevint_t, prevint_);
   };
   //======================================================================================================================
-  //! @defgroup plf_prevint plf::prevint
-  //! @ingroup core
+  //! @defgroup plf_prevint prevint
+  //! @ingroup plf_core
   //! @brief returns the greatest flint strictly less than the input.
   //! @{
   //!   @var prevint
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/prevint.cpp}
+  //!  @godbolt{doc/core/prevint.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto prevint = eve::functor<prevint_t>;

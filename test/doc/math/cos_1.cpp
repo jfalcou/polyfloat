@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -24,3 +25,4 @@ int main()
   std::cout << "cos_1(<as<f2_t>()) = " << cos_1(eve::as<f2_t>()) << std::endl;
   std::cout << "cos_1(<as<f3_t>()) = " << cos_1(eve::as<f3_t>()) << std::endl;
 };
+//! [snippet]

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -48,3 +49,4 @@ int main()
   std::cout << "tanh(wxd3) = " << tanh(wxd3) << std::endl;
   std::cout << "tanh(wxf3) = " << tanh(wxf3) << std::endl;
 };
+//! [snippet]

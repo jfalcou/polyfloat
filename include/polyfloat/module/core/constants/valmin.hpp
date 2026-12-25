@@ -40,8 +40,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(valmin_t, valmin_);
   };
   //======================================================================================================================
-  //! @defgroup plf_valmin plf::valmin
-  //! @ingroup constants
+  //! @defgroup plf_valmin valmin
+  //! @ingroup plf_constants
   //! @brief the lowest finite value of the type, the opposite of plf::valmax.
   //! @{
   //!   @var valmin
@@ -71,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/valmin.cpp}
+  //!  @godbolt{doc/core/valmin.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto valmin = eve::functor<valmin_t>;

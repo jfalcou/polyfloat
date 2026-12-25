@@ -35,8 +35,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(exp2n_t, exp2n_);
   };
   //======================================================================================================================
-  //! @defgroup plf_exp2n plf::exp2n
-  //! @ingroup core
+  //! @defgroup plf_exp2n exp2n
+  //! @ingroup plf_core
   //! @brief return \f$2^n\f$ where n is flint or integral.
   //! @{
   //!   @var exp2n
@@ -80,7 +80,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/exp2n.cpp}
+  //!  @godbolt{doc/core/exp2n.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto exp2n = eve::functor<exp2n_t>;

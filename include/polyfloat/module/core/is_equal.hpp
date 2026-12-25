@@ -26,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_equal_t, is_equal_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_equal plf::is_equal
-  //! @ingroup core
+  //! @defgroup plf_is_equal is_equal
+  //! @ingroup plf_core
   //! @brief test the parameters for equality.
   //! @{
   //!   @var is_equal
@@ -59,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_equal.cpp}
+  //!  @godbolt{doc/core/is_equal.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_equal = eve::functor<is_equal_t>;

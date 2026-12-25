@@ -42,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(negabsmin_t, negabsmin_);
   };
   //======================================================================================================================
-  //! @defgroup plf_negabsmin plf::negabsmin
-  //! @ingroup core
+  //! @defgroup plf_negabsmin negabsmin
+  //! @ingroup plf_core
   //! @brief return the opposite of the absolute value of the minimum of the parameters.
   //! @{
   //!   @var negabsmin
@@ -73,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/negabsmin.cpp}
+  //!  @godbolt{doc/core/negabsmin.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto negabsmin = eve::functor<negabsmin_t>;

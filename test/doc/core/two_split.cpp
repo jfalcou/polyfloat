@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -28,3 +29,4 @@ int main()
   std::cout << "ws  " << ws << std::endl;
   std::cout << "we  " << we << std::endl;
 }
+//! [snippet]

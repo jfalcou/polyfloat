@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(nextint_t, nextint_);
   };
   //======================================================================================================================
-  //! @defgroup plf_nextint plf::nextint
-  //! @ingroup core
+  //! @defgroup plf_nextint nextint
+  //! @ingroup plf_core
   //! @brief returns the least flint strictly greater than the input.
   //! @{
   //!   @var nextint
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/nextint.cpp}
+  //!  @godbolt{doc/core/nextint.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto nextint = eve::functor<nextint_t>;

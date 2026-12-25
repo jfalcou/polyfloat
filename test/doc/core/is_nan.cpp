@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -36,3 +37,4 @@ int main()
   std::cout << "is_nan(wb) " << is_nan(wb) << std::endl;
   std::cout << "is_nan(wc) " << is_nan(wc) << std::endl;
 }
+//! [snippet]

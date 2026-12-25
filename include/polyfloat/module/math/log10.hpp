@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(log10_t, log10_);
   };
   //======================================================================================================================
-  //! @defgroup plf_log10 plf::log10
-  //! @ingroup math
+  //! @defgroup plf_log10 log10
+  //! @ingroup plf_math
   //! @brief return the base 10 logarithm value.
   //! @{
   //!   @var log10
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/log10.cpp}
+  //!  @godbolt{doc/math/log10.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto log10 = eve::functor<log10_t>;

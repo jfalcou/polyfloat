@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -35,3 +36,4 @@ int main()
   std::cout << "negatenz(wc, wc) = " << negatenz(wc, wc) << std::endl;
   std::cout << "negatenz(wc, wb) = " << negatenz(wc, wb) << std::endl;
 }
+//! [snippet]

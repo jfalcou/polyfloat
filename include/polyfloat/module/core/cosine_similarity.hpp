@@ -51,8 +51,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(cosine_similarity_t, cosine_similarity_);
   };
   //======================================================================================================================
-  //! @defgroup plf_cosine_similarity plf::cosine_similarity
-  //! @ingroup core
+  //! @defgroup plf_cosine_similarity cosine_similarity
+  //! @ingroup plf_core
   //! @brief return the cosine similarity \f$u \cdot v / (|u|\,|v|)\f$ of the vector \f$u\f$ of the first half of the parameters and the vector \f$v\f$ of the second half.
   //! @{
   //!   @var cosine_similarity
@@ -87,7 +87,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/cosine_similarity.cpp}
+  //!  @godbolt{doc/core/cosine_similarity.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto cosine_similarity = eve::functor<cosine_similarity_t>;

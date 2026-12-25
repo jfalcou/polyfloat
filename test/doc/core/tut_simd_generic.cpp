@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iomanip>
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
@@ -31,3 +32,4 @@ int main()
   std::cout << std::setprecision(33) << "f(w2) = " << f(w2) << "\n";
   std::cout << std::setprecision(49) << "f(w3) = " << f(w3) << "\n";
 }
+//! [snippet]

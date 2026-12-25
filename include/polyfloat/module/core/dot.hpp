@@ -50,8 +50,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(dot_t, dot_);
   };
   //======================================================================================================================
-  //! @defgroup plf_dot plf::dot
-  //! @ingroup core
+  //! @defgroup plf_dot dot
+  //! @ingroup plf_core
   //! @brief return the dot product  of the vector of the first half of parameters by
   //!   the vector of the second half.
   //! @{
@@ -85,7 +85,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/dot.cpp}
+  //!  @godbolt{doc/core/dot.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto dot = eve::functor<dot_t>;

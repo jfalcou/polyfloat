@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -40,3 +41,4 @@ int main()
     std::cout << "oneosqrteps " << plf::oneosqrteps(eve::as<t3_t>()) << std::endl;
   }
 }
+//! [snippet]

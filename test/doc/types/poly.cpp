@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iomanip>
 #include <iostream>
@@ -16,7 +17,8 @@ int main()
   std::cout << "two parts  : " << get<0>(p) << " " << get<1>(p) << '\n';
 
   auto t = plf::poly(1.0, 0x1p-60, 0x1p-60);
-  std::cout << "three parts: " << get<0>(t) << " " << get<1>(t) << " " << get<2>(t) << '\n';
+  std::cout << "three parts: " << get<0>(t) << " " << get<1>(t) << " " << get<2>(t)
+            << '\n';
 
   // The base type is float, and 0.1 is rounded to it
   auto f = plf::poly<float>(0.1, 0);
@@ -25,3 +27,4 @@ int main()
   auto w = plf::poly(eve::wide<double, 2>{1.0, 3.0}, 1);
   std::cout << "register   : " << get<0>(w) << " " << get<1>(w) << '\n';
 }
+//! [snippet]

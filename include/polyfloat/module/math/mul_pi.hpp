@@ -24,8 +24,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(mul_pi_t, mul_pi_);
   };
   //======================================================================================================================
-  //! @defgroup plf_mul_pi plf::mul_pi
-  //! @ingroup math
+  //! @defgroup plf_mul_pi mul_pi
+  //! @ingroup plf_math
   //! @brief `elementwise_callable` object computing accurately the product of the input by \f$\pi\f$.
   //! @{
   //!   @var mul_pi
@@ -62,7 +62,7 @@ namespace plf
   //!     2. [The operation is performed conditionally](@ref conditional).
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/math/mul_pi.cpp}
+  //!  @godbolt{doc/math/mul_pi.cpp,snippet}
   //================================================================================================
   inline constexpr auto mul_pi = eve::functor<mul_pi_t>;
   //================================================================================================

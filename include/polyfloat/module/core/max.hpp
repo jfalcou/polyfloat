@@ -29,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(max_t, max_);
   };
   //======================================================================================================================
-  //! @defgroup plf_max plf::max
-  //! @ingroup core
+  //! @defgroup plf_max max
+  //! @ingroup plf_core
   //! @brief return the maximum value.
   //! @{
   //!   @var max
@@ -60,7 +60,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/max.cpp}
+  //!  @godbolt{doc/core/max.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto max = eve::functor<max_t>;

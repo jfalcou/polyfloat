@@ -25,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(modf_t, modf_);
   };
   //======================================================================================================================
-  //! @defgroup plf_modf plf::modf
-  //! @ingroup core
+  //! @defgroup plf_modf modf
+  //! @ingroup plf_core
   //! @brief returns the fractional and truncated parts of the value.
   //! @{
   //!   @var modf
@@ -56,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/modf.cpp}
+  //!  @godbolt{doc/core/modf.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto modf = eve::functor<modf_t>;

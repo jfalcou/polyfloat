@@ -30,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(negmaxabs_t, negmaxabs_);
   };
   //======================================================================================================================
-  //! @defgroup plf_negmaxabs plf::negmaxabs
-  //! @ingroup core
+  //! @defgroup plf_negmaxabs negmaxabs
+  //! @ingroup plf_core
   //! @brief return the negated maximum of the absolute values.
   //! @{
   //!   @var negmaxabs
@@ -61,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/negmaxabs.cpp}
+  //!  @godbolt{doc/core/negmaxabs.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto negmaxabs = eve::functor<negmaxabs_t>;
