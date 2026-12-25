@@ -13,6 +13,7 @@ var searchData=
   ['traits_20',['Traits',['../group__traits.html',1,'Traits']]],
   ['transformations_27',['Error-free transformations',['../group__core__accuracy.html',1,'']]],
   ['triplereal_5flike_43',['triplereal_like',['../conceptplf_1_1concepts_1_1triplereal__like.html',1,'plf::concepts']]],
+  ['true_5f_44',['true_',['../group__plf__true__.html#gaabbb0f3a84e8a2ba1985df3145369fd1',1,'plf::true_']]],
   ['trunc_45',['trunc',['../group__plf__trunc.html#ga9aa5715fd56663843e5d34d9e3904338',1,'plf::trunc']]],
   ['turns_48',['Half-turns',['../index.html#autotoc_md23',1,'']]],
   ['two_5fadd_49',['two_add',['../group__plf__two__add.html#ga4f331a5f0e10706ede78c9ac753d6ef4',1,'plf::two_add']]],

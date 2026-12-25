@@ -898,6 +898,13 @@
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
+      <name>false_</name>
+      <anchorfile>group__plf__false__.html</anchorfile>
+      <anchor>gaa28437153c73259970166d90fbe9989e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
       <name>fam</name>
       <anchorfile>group__plf__fam.html</anchorfile>
       <anchor>ga901d4b061ed59463f25ab684e7707f35</anchor>
@@ -2242,6 +2249,13 @@
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
+      <name>true_</name>
+      <anchorfile>group__plf__true__.html</anchorfile>
+      <anchor>gaabbb0f3a84e8a2ba1985df3145369fd1</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
       <name>trunc</name>
       <anchorfile>group__plf__trunc.html</anchorfile>
       <anchor>ga9aa5715fd56663843e5d34d9e3904338</anchor>
@@ -2315,6 +2329,13 @@
       <name>variance</name>
       <anchorfile>group__plf__variance.html</anchorfile>
       <anchor>ga0b8af824ea99e25f0aafc7e5756d97d3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>zero</name>
+      <anchorfile>group__plf__zero.html</anchorfile>
+      <anchor>ga38643f62dcff61e8bb2ad34ea18ce943</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -3565,6 +3586,13 @@
     <name>plf_false_</name>
     <title>plf::false_</title>
     <filename>group__plf__false__.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::false_</name>
+      <anchorfile>group__plf__false__.html</anchorfile>
+      <anchor>gaa28437153c73259970166d90fbe9989e</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>plf_fam</name>
@@ -5905,6 +5933,13 @@
     <name>plf_true_</name>
     <title>plf::true_</title>
     <filename>group__plf__true__.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::true_</name>
+      <anchorfile>group__plf__true__.html</anchorfile>
+      <anchor>gaabbb0f3a84e8a2ba1985df3145369fd1</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>plf_trunc</name>
@@ -6042,6 +6077,13 @@
     <name>plf_zero</name>
     <title>plf::zero</title>
     <filename>group__plf__zero.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::zero</name>
+      <anchorfile>group__plf__zero.html</anchorfile>
+      <anchor>ga38643f62dcff61e8bb2ad34ea18ce943</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="page">
     <name>changelog</name>

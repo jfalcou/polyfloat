@@ -5,6 +5,7 @@ var searchData=
   ['three_5fadd_6',['three_add',['../group__plf__three__add.html#gad714fdd7a5f3a2cfcab70658cb520cd1',1,'plf']]],
   ['three_5ffma_7',['three_fma',['../group__plf__three__fma.html#gabda6529346e0ae007b7709fabfe7cb59',1,'plf::three_fma']]],
   ['three_5fpio_5f4_9',['three_pio_4',['../group__plf__three__pio__4.html#gae924ebd3b979c867f7a19b8b4d4ae57b',1,'plf::three_pio_4']]],
+  ['true_5f_20',['true_',['../group__plf__true__.html#gaabbb0f3a84e8a2ba1985df3145369fd1',1,'plf::true_']]],
   ['trunc_21',['trunc',['../group__plf__trunc.html#ga9aa5715fd56663843e5d34d9e3904338',1,'plf::trunc']]],
   ['two_5fadd_23',['two_add',['../group__plf__two__add.html#ga4f331a5f0e10706ede78c9ac753d6ef4',1,'plf::two_add']]],
   ['two_5fdiv_5fapprox_24',['two_div_approx',['../group__plf__two__div__approx.html#gab1a360af3bf67971c24e0b8c94ff4c1c',1,'plf::two_div_approx']]],

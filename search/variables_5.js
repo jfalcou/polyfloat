@@ -1,5 +1,6 @@
 var searchData=
 [
+  ['false_5f_1',['false_',['../group__plf__false__.html#gaa28437153c73259970166d90fbe9989e',1,'plf::false_']]],
   ['fam_2',['fam',['../group__plf__fam.html#ga901d4b061ed59463f25ab684e7707f35',1,'plf::fam']]],
   ['floor_18',['floor',['../group__plf__floor.html#gabaa3043614b3644380404814e6718a87',1,'plf::floor']]],
   ['fma_20',['fma',['../group__plf__fma.html#gafe2539e930df632442830952eafe983f',1,'plf::fma']]],
