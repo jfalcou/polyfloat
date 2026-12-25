@@ -1,11 +1,8 @@
 ##======================================================================================================================
-##  Polyfloat - Extended precision floating points
-##  Copyright : POLYFLOAT Contributors & Maintainers
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## The benchmarks are not a required check, so they run on main after a merge. They need their own presets: the testing
-## ones define EVE_NO_FORCEINLINE, which a Release build does not undo.
-##======================================================================================================================
+## The benchmarks, run on each push to main under presets without EVE_NO_FORCEINLINE.
 name: POLYFLOAT Benchmarks
 on:
   push:
@@ -35,7 +32,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Configure CMake and Build
-        uses: jfalcou/copacabana/.github/actions/config@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+        uses: jfalcou/copacabana/.github/actions/config@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
         with:
           config: Release
           preset: ${{ matrix.compiler.preset }}

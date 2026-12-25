@@ -1,6 +1,13 @@
-## CPM, in both copies, and nanobench are vendored upstream code, and doc/ holds the Doxygen sources rather than
-## library code.
-exclude: ^(doc/.*|cmake/CPM\.cmake|test/integration/cpm-test/cpm\.cmake|test/benchmarks/nanobench\.h)$
+##======================================================================================================================
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+exclude: |
+    (?x)^(
+        cmake/CPM\.cmake|
+        test/benchmarks/nanobench\.h|
+        doc/.*
+    )$
 
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -14,7 +21,7 @@ repos:
   hooks:
   - id: actionlint
 - repo: https://github.com/pre-commit/mirrors-clang-format
-  rev: v23.1.5
+  rev: v23.1.8
   hooks:
   - id: clang-format
     types_or: [c++]
@@ -23,3 +30,11 @@ repos:
   hooks:
   - id: cmake-format
   - id: cmake-lint
+- repo: https://codeberg.org/fsfe/reuse-tool
+  rev: v6.3.0
+  hooks:
+  - id: reuse
+- repo: https://github.com/jfalcou/copacabana
+  rev: 75dcc3689fa103359d9df13b024ca84d3b3b0b4d
+  hooks:
+  - id: banner

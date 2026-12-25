@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Polyfloat - Extended precision floating points
-##  Copyright : POLYFLOAT Contributors & Maintainers
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: POLYFLOAT Integration Tests
@@ -15,13 +14,13 @@ concurrency:
 
 jobs:
   integration:
-    uses: jfalcou/copacabana/.github/workflows/integration.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       project: polyfloat
       cxx-compiler: g++-15
       image: ghcr.io/jfalcou/compilers:v11
 
-  ## The configure of a package manager: copacabana, TTS and EVE taken from the environment, CPM never called.
+  ## The configure of a package manager: the dependencies taken from the environment, CPM never called.
   external-dependencies:
     name: Dependencies from the environment
     runs-on: ubuntu-latest
@@ -33,26 +32,18 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      ## The pins of cmake/dependencies.cmake, so that this job and CPM read the same versions.
-      - name: Fetch copacabana, TTS and EVE at their pins, and install TTS and EVE
+      - name: Fetch copacabana at its pin, and install the declared packages
         shell: bash
         run: |
-          copa=$(sed -n 's/.*NAME COPACABANA.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
-          tts=$(sed -n '/NAME TTS/,/)/s/.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
-          eve=$(sed -n '/NAME EVE/,/)/s/.*GIT_TAG \([^ )]*\).*/\1/p' cmake/dependencies.cmake)
-          test -n "$copa" && test -n "$tts" && test -n "$eve"
+          copa=$(awk '/NAME COPACABANA/ { found = 1 }
+                      found && /GIT_TAG/ { sub(/.*GIT_TAG[ \t]+/, ""); sub(/[ \t)].*/, ""); print; exit }' \
+                 cmake/dependencies.cmake)
+          test -n "$copa"
           git clone --quiet https://github.com/jfalcou/copacabana deps/copacabana
           git -C deps/copacabana checkout --quiet "$copa"
-          git clone --quiet https://github.com/jfalcou/tts deps/tts
-          git -C deps/tts checkout --quiet "$tts"
-          cmake -S deps/tts -B deps/tts/build -G Ninja -DTTS_BUILD_TEST=OFF -DTTS_BUILD_DOCUMENTATION=OFF -DTTS_QUIET=ON
-          cmake --install deps/tts/build --prefix "$PWD/deps/prefix"
-          git clone --quiet https://github.com/jfalcou/eve deps/eve
-          git -C deps/eve checkout --quiet "$eve"
-          cmake -S deps/eve -B deps/eve/build -G Ninja -DEVE_BUILD_TEST=OFF -DEVE_BUILD_BENCHMARKS=OFF -DEVE_BUILD_DOCUMENTATION=OFF
-          cmake --install deps/eve/build --prefix "$PWD/deps/prefix"
+          cmake -DDEPENDENCIES=cmake/dependencies.cmake -DSOURCE="$PWD/deps" -DPREFIX="$PWD/deps/prefix" \
+                -DGENERATOR=Ninja -P deps/copacabana/copacabana/cmake/asset/install_dependencies.cmake
 
-      ## No _deps directory afterwards: CPM ran nothing.
       - name: Configure with the dependencies from the environment
         shell: bash
         run: |
@@ -60,7 +51,6 @@ jobs:
                 -DCOPACABANA_SOURCE_DIR="$PWD/deps/copacabana" -DCMAKE_PREFIX_PATH="$PWD/deps/prefix"
           test ! -d build/clang/_deps
 
-      ## One unit: every unit of polyfloat instantiates EVE, and one is enough to read every package from the prefix.
       - name: Build and run one unit test
         shell: bash
         run: |
