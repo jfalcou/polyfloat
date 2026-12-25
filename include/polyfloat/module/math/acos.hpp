@@ -12,7 +12,6 @@
 #include <type_traits>
 #include <polyfloat/module/math/atan2.hpp>
 #include <polyfloat/module/math/asin.hpp>
-#include <polyfloat/details/converters.hpp>
 
 namespace plf
 {
@@ -91,8 +90,11 @@ namespace plf::_
     }
     else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
     {
-      if constexpr (plf::limbs_v<T> >= 3) return _::convd2f3(plf::acos(_::convf3d2(a0)));
-      else return _::convd1f2(plf::acos[eve::pedantic](_::convf2d1(a0)));
+      if constexpr (plf::limbs_v<T> >= 3)
+        return plf::convert(plf::acos(_::convert_down<plf::polyfloat<double, 2>>(a0)),
+                            eve::as<eve::element_type_t<T>>());
+      else
+        return plf::convert(plf::acos[eve::pedantic](_::convert_down<double>(a0)), eve::as<eve::element_type_t<T>>());
     }
   }
 

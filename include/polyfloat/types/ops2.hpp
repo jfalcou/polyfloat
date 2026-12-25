@@ -21,8 +21,8 @@ namespace plf
   as_polyfloat_t<T1, T2> operator/(T1 const& a, T2 const& b) noexcept
   {
     using type = as_polyfloat_t<T1, T2>;
-    type aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
-    type bb{plf::convert(b, eve::as<eve::element_type_t<type>>())}; //b can be int
+    type aa{_::convert_operand<eve::element_type_t<type>>(a)};
+    type bb{_::convert_operand<eve::element_type_t<type>>(b)}; //b can be int
     return aa /= bb;
   }
 

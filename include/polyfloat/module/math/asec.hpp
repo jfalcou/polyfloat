@@ -80,12 +80,13 @@ namespace plf::_
     {
       if constexpr (plf::limbs_v<T> >= 3)
       {
-        auto r = _::convd2f3(plf::asec(_::convf3d2(a0)));
+        auto r =
+          plf::convert(plf::asec(_::convert_down<plf::polyfloat<double, 2>>(a0)), eve::as<eve::element_type_t<T>>());
         return if_else(is_eqpz(a0), plf::inf(eve::as(a0)), if_else(is_eqmz(a0), plf::nan(eve::as(a0)), r));
       }
       else
       {
-        auto r = _::convd1f2(plf::asec[eve::pedantic](_::convf2d1(a0)));
+        auto r = plf::convert(plf::asec[eve::pedantic](_::convert_down<double>(a0)), eve::as<eve::element_type_t<T>>());
         return if_else(is_eqpz(a0), plf::inf(eve::as(a0)), if_else(is_eqmz(a0), plf::nan(eve::as(a0)), r));
       }
     }

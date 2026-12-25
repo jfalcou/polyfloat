@@ -55,9 +55,10 @@ Printed at 33 digits, the value built for 0.1 in `plf::polyfloat<double, 2>` is:
 - 0.100000000000000005551115123125783 from the `double`, by `plf::poly(0.1, 0.0)`,
 - 0.0999999999999999999999999999999997 from the string `"0.1"`, by plf::from_string.
 
-@warning Do not mix `float` and `double`. A `float` converts exactly to `double`, rounding
-error included, and a `double` is rounded when converted to `float`. plf::convert changes the
-base type of a value, part by part, as in `plf::convert(x, eve::as<plf::polyfloat<float, 2>>())`.
+@warning Do not mix `float` and `double`. A `float` converts exactly to `double`, with the
+rounding error it already has, and a `double` is rounded when converted to `float`. plf::convert
+rounds a value to the precision of another type with at least as many parts, as in
+`plf::convert(x, eve::as<plf::polyfloat<float, 2>>())`.
 
 # Printing
 
@@ -117,8 +118,8 @@ The arithmetic operators `+`, `-`, `*`, and `/` apply to **POLYFLOAT** values:
 The functions of several arguments, such as plf::add, follow the same two rules.
 
 Integer operands are converted to the base type. An integer with more significant bits than the
-base type (24 or 53) is rounded. plf::from_string reads such an integer from a string to the
-precision of the type.
+base type (24 or 53) is rounded. plf::convert and plf::from_string keep the digits of such an
+integer, the first from the integer itself and the second from a string.
 
 Expressions of `double` values, such as `1.0 / 3`, are computed in `double` before their result
 is combined with a **POLYFLOAT** value. With one operand built first by plf::poly, as in

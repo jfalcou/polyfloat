@@ -87,8 +87,10 @@ namespace plf::_
       }
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {
-        if constexpr (plf::limbs_v<T> >= 3) return _::convd2f3(plf::exp10(_::convf3d2(xx)));
-        else return _::convd1f2(plf::exp10(_::convf2d1(xx)));
+        if constexpr (plf::limbs_v<T> >= 3)
+          return plf::convert(plf::exp10(_::convert_down<plf::polyfloat<double, 2>>(xx)),
+                              eve::as<eve::element_type_t<T>>());
+        else return plf::convert(plf::exp10(_::convert_down<double>(xx)), eve::as<eve::element_type_t<T>>());
       }
     }
   }
