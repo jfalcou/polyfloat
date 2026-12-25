@@ -161,6 +161,7 @@ namespace plf
 
     constexpr std::size_t N = sizeof...(Ts);
     std::array<b_t, N> x{to_base(xs)...};
+    b_t const total = (to_base(xs) + ...); // only used for inf / nan
 
     // 1) distillation: N-1 bottom-up passes of TwoSum (exact, no ordering needed)
     for (std::size_t k = 0; k + 1 < N; ++k)
@@ -175,7 +176,7 @@ namespace plf
       return R(to_base(x[I])...);
     }(std::make_index_sequence<N>{});
 
-    return eve::if_else(eve::is_not_finite(hi(r)), R(hi(r)), r); // inf / nan: leading limb only, others 0
+    return eve::if_else(eve::is_not_finite(total), R(total), r); // inf / nan: leading limb only, others 0
   }
   //====================================================================================================================
   //! @}
