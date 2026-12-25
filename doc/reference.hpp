@@ -46,3 +46,14 @@
 
 //! @defgroup plf_constants Constants
 //! @brief Constants of every **POLYFLOAT** type, from the limits of the representation to the mathematical constants
+
+//! @defgroup plf_configuration Configuration
+//! @brief Values that describe the library build
+
+//! @defgroup plf_version version
+//! @ingroup plf_configuration
+//! @brief The library's major and minor version numbers
+
+//! @defgroup plf_codename codename
+//! @ingroup plf_configuration
+//! @brief The library release name

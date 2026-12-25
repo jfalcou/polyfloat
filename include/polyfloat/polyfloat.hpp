@@ -11,6 +11,7 @@ namespace plf
 {
 }
 
+#include <polyfloat/version.hpp>
 #include <polyfloat/types.hpp>
 #include <polyfloat/core.hpp>
 #include <polyfloat/math.hpp>

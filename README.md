@@ -41,6 +41,7 @@ register.
   template to the base types, the expansions, or both.
 - **Single include**: the header `<polyfloat/polyfloat.hpp>` declares the whole library, and the CMake target
   `polyfloat::polyfloat` sets the include path, the C++20 standard, and the EVE dependency.
+- **Version**: `plf::version` gives the major and minor version numbers, and `plf::codename` the release name.
 
 ## Example
 
