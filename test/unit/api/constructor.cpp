@@ -51,6 +51,7 @@ TTS_CASE_TPL("Check constructors", plf::scalar_real_types)
     TTS_EXPECT(eve::all(plf::is_pinf(wpv_t(wT(inf), wT(zero)))));
     TTS_EXPECT(eve::all(plf::is_nan(wpv_t(wT(nan), wT(zero)))));
     TTS_EXPECT(plf::is_pinf(plf::poly<T>(inf, inf)));
+    std::cout << plf::showlimbs << plf::poly<T>(inf, inf) << std::endl;
     TTS_EXPECT(plf::is_nan(plf::poly<T>(inf, -inf)));
   }
   {
