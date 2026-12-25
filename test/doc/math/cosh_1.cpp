@@ -1,10 +1,10 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -25,3 +25,4 @@ int main()
   std::cout << "cosh_1(<as<f2_t>()) = " << cosh_1(eve::as<f2_t>()) << std::endl;
   std::cout << "cosh_1(<as<f3_t>()) = " << cosh_1(eve::as<f3_t>()) << std::endl;
 };
+//! [snippet]

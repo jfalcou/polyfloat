@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -35,3 +42,4 @@ int main()
   std::cout << "is_pinf(wb) = " << is_pinf(wb) << std::endl;
   std::cout << "is_pinf(wc) = " << is_pinf(wc) << std::endl;
 }
+//! [snippet]

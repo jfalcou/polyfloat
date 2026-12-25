@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(frac_t, frac_);
   };
   //======================================================================================================================
-  //! @defgroup plf_frac plf::frac
-  //! @ingroup core
+  //! @defgroup plf_frac frac
+  //! @ingroup plf_core
   //! @brief return the fractional part of the value.
   //! @{
   //!   @var frac
@@ -57,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/frac.cpp}
+  //!  @godbolt{doc/core/frac.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto frac = eve::functor<frac_t>;

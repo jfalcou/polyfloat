@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -29,8 +28,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_is_not_flint plf::is_not_flint
-  //! @ingroup core
+  //! @defgroup plf_is_not_flint is_not_flint
+  //! @ingroup plf_core
   //! @brief returns a logical true if and only if the element value is not a floating value representing an integer.
   //! @{
   //!   @var is_not_flint
@@ -74,7 +73,7 @@ namespace plf
   //!        largest consecutive integer in the element type of `x` (`maxflint(as(x))`).
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/is_not_flint.cpp}
+  //!  @godbolt{doc/core/is_not_flint.cpp,snippet}
   //================================================================================================
   inline constexpr auto is_not_flint = eve::functor<is_not_flint_t>;
   //======================================================================================================================

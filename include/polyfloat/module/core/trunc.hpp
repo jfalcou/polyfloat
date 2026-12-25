@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(trunc_t, trunc_);
   };
   //======================================================================================================================
-  //! @defgroup plf_trunc plf::trunc
-  //! @ingroup core
+  //! @defgroup plf_trunc trunc
+  //! @ingroup plf_core
   //! @brief return the truncated toward zero value.
   //! @{
   //!   @var trunc
@@ -59,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/trunc.cpp}
+  //!  @godbolt{doc/core/trunc.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto trunc = eve::functor<trunc_t>;

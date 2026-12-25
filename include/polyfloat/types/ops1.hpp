@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  POLYFLOAT - Extended precision floating points
-  Copyright : POLYFLOAT Contributors & Maintainers
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -135,8 +134,8 @@ namespace plf
   {
     using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
     using type = as_polyfloat_t<T1, T2>;
-    auto aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
-    auto bb{plf::convert(b, eve::as<eve::element_type_t<type>>())};
+    auto aa{_::convert_operand<eve::element_type_t<type>>(a)};
+    auto bb{_::convert_operand<eve::element_type_t<type>>(b)};
     if constexpr (limbs_v<type> == 1) return r_t(aa < bb);
     else if constexpr (limbs_v<type> == 2)
     {
@@ -154,8 +153,8 @@ namespace plf
   eve::as_logical_t<as_polyfloat_t<T1, T2>> operator>(T1 const& a, T2 const& b) noexcept
   {
     using type = as_polyfloat_t<T1, T2>;
-    auto aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
-    auto bb{plf::convert(b, eve::as<eve::element_type_t<type>>())};
+    auto aa{_::convert_operand<eve::element_type_t<type>>(a)};
+    auto bb{_::convert_operand<eve::element_type_t<type>>(b)};
     if constexpr (limbs_v<type> == 1) return aa > bb;
     else if constexpr (limbs_v<type> == 2)
     {

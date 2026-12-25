@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -5,7 +12,7 @@
 
 int main()
 {
-  // The values mix the limbs counts 1, 2, and 3.
+  // The values mix the limb counts 1, 2, and 3.
   using plf::variance;
   auto f = 1.0;
   auto a = plf::poly(1.3, 0.0);
@@ -23,5 +30,7 @@ int main()
   auto wc = eve::wide(c);
   std::cout << "wb          " << wb << std::endl;
   std::cout << "wc          " << wc << std::endl;
-  std::cout << "variance(wb, wb, wb, wb) = " << variance(wb, wb, wb, wb) << std::endl;
+  std::cout << "variance(wb, wb, wb, wb) = " << variance(wb, wb, wb, wb)
+            << std::endl;
 }
+//! [snippet]

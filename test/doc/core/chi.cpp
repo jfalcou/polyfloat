@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -20,5 +27,7 @@ int main()
   std::cout << " -> chi(x, belongs1)         = " << plf::chi(x, belongs1) << '\n';
   std::cout << " -> chi(x, belongs2)         = " << plf::chi(x, belongs2) << '\n';
   std::cout << " -> chi(x, lo, hi)          = " << plf::chi(x, lo, hi) << '\n';
-  std::cout << " -> chi[x > -2](x, lo, hi)  = " << plf::chi[x > -2](x, lo, hi) << '\n';
+  std::cout << " -> chi[x > -2](x, lo, hi)  = " << plf::chi[x > -2](x, lo, hi)
+            << '\n';
 }
+//! [snippet]

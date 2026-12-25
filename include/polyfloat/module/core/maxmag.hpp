@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -31,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(maxmag_t, maxmag_);
   };
   //======================================================================================================================
-  //! @defgroup plf_maxmag plf::maxmag
-  //! @ingroup core
+  //! @defgroup plf_maxmag maxmag
+  //! @ingroup plf_core
   //! @brief return the value having  the maximum of the absolute values.
   //! @{
   //!   @var maxmag
@@ -62,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/maxmag.cpp}
+  //!  @godbolt{doc/core/maxmag.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto maxmag = eve::functor<maxmag_t>;

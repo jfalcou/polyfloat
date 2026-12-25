@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -36,8 +35,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(nthroot_t, nthroot_);
   };
   //======================================================================================================================
-  //! @defgroup plf_nthroot plf::nthroot
-  //! @ingroup math
+  //! @defgroup plf_nthroot nthroot
+  //! @ingroup plf_math
   //! @brief return  the nth root: \f$x^{1/n}\f$.
   //! @{
   //!   @var nthroot
@@ -68,7 +67,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/nthroot.cpp}
+  //!  @godbolt{doc/math/nthroot.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto nthroot = eve::functor<nthroot_t>;

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -62,8 +61,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(diff_t, diff_);
   };
   //======================================================================================================================
-  //! @defgroup plf_diff plf::diff
-  //! @ingroup core
+  //! @defgroup plf_diff diff
+  //! @ingroup plf_core
   //! @brief computes the adjacent differences of its arguments, of order `N`.
   //! @{
   //!   @var diff
@@ -104,7 +103,7 @@ namespace plf
   //!   *  [Wikipedia: Finite difference](https://en.wikipedia.org/wiki/Finite_difference)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/diff.cpp}
+  //!  @godbolt{doc/core/diff.cpp,snippet}
   //================================================================================================
   inline constexpr auto diff = eve::functor<diff_t>;
   //================================================================================================

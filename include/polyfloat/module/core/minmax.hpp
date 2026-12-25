@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -32,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(minmax_t, minmax_);
   };
   //======================================================================================================================
-  //! @defgroup plf_minmax plf::minmax
-  //! @ingroup core
+  //! @defgroup plf_minmax minmax
+  //! @ingroup plf_core
   //! @brief return the minimum and maximum values.
   //! @{
   //!   @var minmax
@@ -63,7 +62,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/minmax.cpp}
+  //!  @godbolt{doc/core/minmax.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto minmax = eve::functor<minmax_t>;

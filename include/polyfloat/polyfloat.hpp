@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -12,6 +11,7 @@ namespace plf
 {
 }
 
+#include <polyfloat/version.hpp>
 #include <polyfloat/types.hpp>
 #include <polyfloat/core.hpp>
 #include <polyfloat/math.hpp>

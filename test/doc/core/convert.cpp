@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -31,4 +38,9 @@ int main()
 
   auto wd = eve::wide(1.0, 2.0, 3.0, 4.0);
   std::cout << plf::convert(wd, eve::as<d3_t>()) << std::endl;
+
+  using f3_t = plf::polyfloat<float, 3>;
+  auto pi = plf::pi(eve::as<d3_t>());
+  std::cout << plf::convert(pi, eve::as<f3_t>()) << std::endl;
 }
+//! [snippet]

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_not_nan_t, is_not_nan_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_not_nan plf::is_not_nan
-  //! @ingroup core
+  //! @defgroup plf_is_not_nan is_not_nan
+  //! @ingroup plf_core
   //! @brief returns a logical true if and only if the element
   //!   is not a Nan
   //! @{
@@ -59,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_not_nan.cpp}
+  //!  @godbolt{doc/core/is_not_nan.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_not_nan = eve::functor<is_not_nan_t>;

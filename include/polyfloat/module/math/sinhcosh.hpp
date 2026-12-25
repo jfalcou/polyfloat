@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sinhcosh_t, sinhcosh_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sinhcosh plf::sinhcosh
-  //! @ingroup math
+  //! @defgroup plf_sinhcosh sinhcosh
+  //! @ingroup plf_math
   //! @brief return the hyperbolic sine and cosine values.
   //! @{
   //!   @var sinhcosh
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sinhcosh.cpp}
+  //!  @godbolt{doc/math/sinhcosh.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sinhcosh = eve::functor<sinhcosh_t>;

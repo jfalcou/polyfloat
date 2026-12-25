@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -18,7 +17,7 @@
 namespace plf
 {
   //====================================================================================================================
-  //! @addtogroup types
+  //! @addtogroup plf_types
   //! @{
   //====================================================================================================================
 
@@ -63,7 +62,7 @@ namespace plf
                     "a polyfloat of another base type converts by plf::convert");
     }
 
-    /// Constructs a value from a polyfloat of the same base type and of limbs count 2 to `N`, the missing parts zero.
+    /// Constructs a value from a polyfloat of the same base type and of limb count 2 to `N`, the missing parts zero.
     template<unsigned int M>
     requires(M > 1 && M <= N)
     constexpr polyfloat(polyfloat<Type, M> const& a) noexcept
@@ -122,8 +121,8 @@ namespace plf
   //====================================================================================================================
 
   //====================================================================================================================
-  //! @defgroup plf_get plf::get
-  //! @ingroup core
+  //! @defgroup plf_get get
+  //! @ingroup plf_core
   //! @brief Extracts the `I`th part of a value.
   //! @{
   //====================================================================================================================
@@ -166,7 +165,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/get.cpp}
+  //!  @godbolt{doc/core/get.cpp,snippet}
   //====================================================================================================================
   template<std::size_t I, typename T, unsigned int N> constexpr auto& get(polyfloat<T, N>& v) noexcept
   {
@@ -191,7 +190,7 @@ namespace plf
   //   template<eve::product_type Tuple>
   //   polyfloat(Tuple const&) -> polyfloat<kumi::element_t<0, Tuple>, kumi::size_v<Tuple>>;
 
-  /// Deduces limbs count 2 from one value.
+  /// Deduces limb count 2 from one value.
   template<typename T0, std::convertible_to<T0>... Ts> polyfloat(T0) -> polyfloat<T0, 2u>;
   /// Deduces the limb count from the number of values, two or three.
   template<typename T0, std::convertible_to<T0>... Ts> polyfloat(T0, Ts...) -> polyfloat<T0, 1 + sizeof...(Ts)>;

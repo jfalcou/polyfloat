@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_nemz_t, is_nemz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_nemz plf::is_nemz
-  //! @ingroup core
+  //! @defgroup plf_is_nemz is_nemz
+  //! @ingroup plf_core
   //! @brief test the parameter for not equality to negative zero.
   //! @{
   //!   @var is_nemz
@@ -60,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_nemz.cpp}
+  //!  @godbolt{doc/core/is_nemz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_nemz = eve::functor<is_nemz_t>;

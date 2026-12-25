@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
@@ -13,3 +20,4 @@ int main()
   x.set(0, 10.0);
   std::cout << "x.get(0) = " << x.get(0) << "\n";
 }
+//! [snippet]

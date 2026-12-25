@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -43,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(absmax_t, absmax_);
   };
   //======================================================================================================================
-  //! @defgroup plf_absmax plf::absmax
-  //! @ingroup core
+  //! @defgroup plf_absmax absmax
+  //! @ingroup plf_core
   //! @brief return the absolute value of the maximum of the parameters.
   //! @{
   //!   @var absmax
@@ -74,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/absmax.cpp}
+  //!  @godbolt{doc/core/absmax.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto absmax = eve::functor<absmax_t>;

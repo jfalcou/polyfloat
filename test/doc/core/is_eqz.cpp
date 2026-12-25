@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -27,3 +34,4 @@ int main()
   std::cout << "is_eqz(wb) " << is_eqz(wb) << std::endl;
   std::cout << "is_eqz(wc) " << is_eqz(wc) << std::endl;
 }
+//! [snippet]

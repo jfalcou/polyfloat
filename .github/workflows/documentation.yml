@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Polyfloat - Extended precision floating points
-##  Copyright : POLYFLOAT Contributors & Maintainers
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: POLYFLOAT Documentation Generation
@@ -8,11 +7,9 @@ on:
   push:
     branches:
       - main
-  ## Builds nothing to deploy here: it reports what Doxygen said while generating the pages.
   pull_request:
     branches:
       - main
-  ## Rebuilds and redeploys the published site without a commit, for when a push skipped this workflow.
   workflow_dispatch:
 
 concurrency:
@@ -23,7 +20,7 @@ jobs:
   documentation:
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       project: polyfloat
       coverage: true

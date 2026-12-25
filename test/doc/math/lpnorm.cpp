@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <iomanip>
 #include <polyfloat/polyfloat.hpp>
@@ -17,6 +24,9 @@ int main()
             << "<- xf                               = " << xf << '\n'
             << "<- yf                               = " << yf << '\n'
             << "<- zf                               = " << zf << '\n'
-            << "-> lpnorm(pf, xf, yf, zf)           = " << plf::lpnorm(pf, xf, yf, zf) << '\n'
-            << "-> lpnorm[pedantic](pf, xf, yf, zf) = " << plf::lpnorm[plf::pedantic](pf, xf, yf, zf) << '\n';
+            << "-> lpnorm(pf, xf, yf, zf)           = "
+            << plf::lpnorm(pf, xf, yf, zf) << '\n'
+            << "-> lpnorm[pedantic](pf, xf, yf, zf) = "
+            << plf::lpnorm[plf::pedantic](pf, xf, yf, zf) << '\n';
 }
+//! [snippet]

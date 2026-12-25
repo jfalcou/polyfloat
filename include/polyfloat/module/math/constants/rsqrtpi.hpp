@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -48,8 +47,8 @@ namespace plf
     EVE_CALLABLE_OBJECT(rsqrtpi_t, rsqrtpi_);
   };
   //======================================================================================================================
-  //! @defgroup plf_rsqrtpi plf::rsqrtpi
-  //! @ingroup constants
+  //! @defgroup plf_rsqrtpi rsqrtpi
+  //! @ingroup plf_constants
   //! @brief return \f$1/\sqrt\pi\f$.
   //! @{
   //!   @var rsqrtpi
@@ -79,7 +78,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/rsqrtpi.cpp}
+  //!  @godbolt{doc/math/rsqrtpi.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto rsqrtpi = eve::functor<rsqrtpi_t>;

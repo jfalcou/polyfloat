@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -38,3 +45,4 @@ int main()
   std::cout << "is_not_infinite(wb) = " << is_not_infinite(wb) << std::endl;
   std::cout << "is_not_infinite(wc) = " << is_not_infinite(wc) << std::endl;
 }
+//! [snippet]

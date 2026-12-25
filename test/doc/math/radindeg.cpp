@@ -1,10 +1,10 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -29,3 +29,4 @@ int main()
   std::cout << "radindeg(xf2) = " << radindeg(xf2) << std::endl;
   std::cout << "radindeg(xf3) = " << radindeg(xf3) << std::endl;
 };
+//! [snippet]

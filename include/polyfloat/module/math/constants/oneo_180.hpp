@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -47,8 +46,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(oneo_180_t, oneo_180_);
   };
   //======================================================================================================================
-  //! @defgroup plf_oneo_180 plf::oneo_180
-  //! @ingroup constants
+  //! @defgroup plf_oneo_180 oneo_180
+  //! @ingroup plf_constants
   //! @brief return \f$1/180\f$.
   //! @{
   //!   @var oneo_180
@@ -78,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/oneo_180.cpp}
+  //!  @godbolt{doc/math/oneo_180.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto oneo_180 = eve::functor<oneo_180_t>;

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -31,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(negminabs_t, negminabs_);
   };
   //======================================================================================================================
-  //! @defgroup plf_negminabs plf::negminabs
-  //! @ingroup core
+  //! @defgroup plf_negminabs negminabs
+  //! @ingroup plf_core
   //! @brief return the negated minimum of the absolute values.
   //! @{
   //!   @var negminabs
@@ -62,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/negminabs.cpp}
+  //!  @godbolt{doc/core/negminabs.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto negminabs = eve::functor<negminabs_t>;

@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -30,5 +37,7 @@ int main()
   std::cout << "wc          " << wc << std::endl;
   std::cout << "is_bit_equal(wb, wb) " << is_bit_equal(wb, wb) << std::endl;
   std::cout << "is_bit_equal(wc, wc) " << is_bit_equal(wc, wc) << std::endl;
-  std::cout << "is_bit_equal(wabab, waabb) " << is_bit_equal(wabab, waabb) << std::endl;
+  std::cout << "is_bit_equal(wabab, waabb) " << is_bit_equal(wabab, waabb)
+            << std::endl;
 }
+//! [snippet]

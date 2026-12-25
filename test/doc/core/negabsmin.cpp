@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -5,7 +12,7 @@
 
 int main()
 {
-  // Each pair mixes values of the same or of different limbs counts.
+  // Each pair mixes values of the same or of different limb counts.
   using plf::negabsmin;
   auto f = 1.0;
   auto a = plf::poly(1.3, 0.0);
@@ -35,3 +42,4 @@ int main()
   std::cout << "negabsmin(wc, wc) = " << negabsmin(wc, wc) << std::endl;
   std::cout << "negabsmin(wc, wb) = " << negabsmin(wc, wb) << std::endl;
 }
+//! [snippet]

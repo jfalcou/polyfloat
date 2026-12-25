@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iomanip>
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
@@ -9,7 +16,8 @@ int main()
   auto z1 = 2.0 + half_eps;
   auto z2 = plf::poly(2.0, half_eps);
   auto z3 =
-    plf::from_string(eve::as<plf::polyfloat<double, 3>>(), "2.00000000000000011102230246251565404236316680908203125");
+    plf::from_string(eve::as<plf::polyfloat<double, 3>>(),
+                     "2.00000000000000011102230246251565404236316680908203125");
 
   std::cout << std::setprecision(17) << "z1       = " << z1 << "\n";
   std::cout << std::setprecision(33) << "z2       = " << z2 << "\n";
@@ -20,3 +28,4 @@ int main()
   std::cout << plf::showlimbs << "z3       = " << z3 << "\n";
   std::cout << plf::noshowlimbs << std::hexfloat << "z3       = " << z3 << "\n";
 }
+//! [snippet]

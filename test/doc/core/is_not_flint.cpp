@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -34,3 +41,4 @@ int main()
   std::cout << "is_not_flint(wb) = " << is_not_flint(wb) << std::endl;
   std::cout << "is_not_flint(wc) = " << is_not_flint(wc) << std::endl;
 }
+//! [snippet]

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -13,7 +12,6 @@
 #include <type_traits>
 #include <polyfloat/module/math/atan2.hpp>
 #include <polyfloat/module/math/asin.hpp>
-#include <polyfloat/details/converters.hpp>
 
 namespace plf
 {
@@ -36,8 +34,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(acos_t, acos_);
   };
   //======================================================================================================================
-  //! @defgroup plf_acos plf::acos
-  //! @ingroup math
+  //! @defgroup plf_acos acos
+  //! @ingroup plf_math
   //! @brief return the arc cosine value.
   //! @{
   //!   @var acos
@@ -72,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/acos.cpp}
+  //!  @godbolt{doc/math/acos.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto acos = eve::functor<acos_t>;
@@ -92,8 +90,11 @@ namespace plf::_
     }
     else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
     {
-      if constexpr (plf::limbs_v<T> >= 3) return _::convd2f3(plf::acos(_::convf3d2(a0)));
-      else return _::convd1f2(plf::acos[eve::pedantic](_::convf2d1(a0)));
+      if constexpr (plf::limbs_v<T> >= 3)
+        return plf::convert(plf::acos(_::convert_down<plf::polyfloat<double, 2>>(a0)),
+                            eve::as<eve::element_type_t<T>>());
+      else
+        return plf::convert(plf::acos[eve::pedantic](_::convert_down<double>(a0)), eve::as<eve::element_type_t<T>>());
     }
   }
 

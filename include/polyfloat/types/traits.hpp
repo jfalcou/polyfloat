@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -51,16 +50,16 @@ namespace plf::_
 namespace plf
 {
   //====================================================================================================================
-  //! @defgroup plf_limbs_v plf::limbs_v
-  //! @ingroup traits
-  //! @brief Computes the limbs count of a type.
+  //! @defgroup plf_limbs_v limbs_v
+  //! @ingroup plf_traits
+  //! @brief Computes the limb count of a type.
   //! @{
   //!   @var limbs_v
   //!
-  //!   The limbs count is:
+  //!   The limb count is:
   //!
   //!   - `N` for `plf::polyfloat<U, N>` and its registers,
-  //!   - the largest limbs count of the elements for any other product type,
+  //!   - the largest limb count of the elements for any other product type,
   //!   - 1 for a real.
   //!
   //!   @tparam T Type to analyze.
@@ -73,7 +72,7 @@ namespace plf
   //!
   //!   @groupheader{Example}
   //!
-  //!   @godbolt{doc/types/limbs_v.cpp}
+  //!   @godbolt{doc/types/limbs_v.cpp,snippet}
   //====================================================================================================================
 #if !defined(POLYFLOAT_DOXYGEN_INVOKED)
   template<typename T> inline constexpr unsigned int limbs_v = 1;
@@ -117,8 +116,8 @@ namespace plf
   };
 
   //====================================================================================================================
-  //! @defgroup plf_as_component_type_t plf::as_component_type_t
-  //! @ingroup traits
+  //! @defgroup plf_as_component_type_t as_component_type_t
+  //! @ingroup plf_traits
   //! @brief Computes the base type of a polyfloat type.
   //! @{
   //!   @typedef as_component_type_t
@@ -136,7 +135,7 @@ namespace plf
   //!
   //!   @groupheader{Example}
   //!
-  //!   @godbolt{doc/types/as_component_type_t.cpp}
+  //!   @godbolt{doc/types/as_component_type_t.cpp,snippet}
   //====================================================================================================================
   template<typename T> using as_component_type_t = typename as_component_type<T>::type;
   //====================================================================================================================
@@ -183,9 +182,9 @@ namespace plf
 #endif
 
   //====================================================================================================================
-  //! @defgroup plf_as_polyfloat_n_t plf::as_polyfloat_n_t
-  //! @ingroup traits
-  //! @brief Computes the polyfloat type of a given limbs count from a series of types.
+  //! @defgroup plf_as_polyfloat_n_t as_polyfloat_n_t
+  //! @ingroup plf_traits
+  //! @brief Computes the polyfloat type of a given limb count from a series of types.
   //! @{
   //!   @typedef as_polyfloat_n_t
   //!
@@ -197,7 +196,7 @@ namespace plf
   //!   `int` gives `float`, and a 64-bit integer gives `double`. The scalar reals of `Ts` must be of one
   //!   type, so `int` with `float` does not compile.
   //!
-  //!   @tparam Dim Limbs count of the result, 2 or 3.
+  //!   @tparam Dim Limb count of the result, 2 or 3.
   //!   @tparam Ts  Types from which the result is computed, none of them a reference.
   //!
   //!   @groupheader{Header file}
@@ -208,7 +207,7 @@ namespace plf
   //!
   //!   @groupheader{Example}
   //!
-  //!   @godbolt{doc/types/as_polyfloat_n_t.cpp}
+  //!   @godbolt{doc/types/as_polyfloat_n_t.cpp,snippet}
   //====================================================================================================================
   template<unsigned int Dim, typename... Ts> using as_polyfloat_n_t = typename as_polyfloat_n<Dim, Ts...>::type;
   //====================================================================================================================
@@ -230,8 +229,8 @@ namespace plf
   }
 
   //====================================================================================================================
-  //! @defgroup plf_as_polyfloat_t plf::as_polyfloat_t
-  //! @ingroup traits
+  //! @defgroup plf_as_polyfloat_t as_polyfloat_t
+  //! @ingroup plf_traits
   //! @brief Computes the common type of a series of real and polyfloat types.
   //! @{
   //!   @typedef as_polyfloat_t
@@ -249,7 +248,7 @@ namespace plf
   //!
   //!   @groupheader{Example}
   //!
-  //!   @godbolt{doc/types/as_polyfloat_t.cpp}
+  //!   @godbolt{doc/types/as_polyfloat_t.cpp,snippet}
   //====================================================================================================================
   template<typename... Ts> using as_polyfloat_t = typename as_polyfloat<Ts...>::type;
   //====================================================================================================================
@@ -264,7 +263,7 @@ namespace plf
 
   //====================================================================================================================
   //! @struct as_component
-  //! @ingroup traits
+  //! @ingroup plf_traits
   //! @brief Lightweight type-wrapper of real value type
   //!
   //! Wraps the real type associated to `T` into a constexpr, trivially constructible empty class to optimize passing

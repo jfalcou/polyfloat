@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(ulp_t, ulp_);
   };
   //======================================================================================================================
-  //! @defgroup plf_ulp plf::ulp
-  //! @ingroup core
+  //! @defgroup plf_ulp ulp
+  //! @ingroup plf_core
   //! @brief return the effective unit in the last place of the value.
   //! @{
   //!   @var ulp
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt_todo{doc/core/ulp.cpp}
+  //!  @godbolt{doc/core/ulp.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto ulp = eve::functor<ulp_t>;

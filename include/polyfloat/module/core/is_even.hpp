@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -30,8 +29,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_is_even plf::is_even
-  //! @ingroup core
+  //! @defgroup plf_is_even is_even
+  //! @ingroup plf_core
   //! @brief returns a logical true  if and only if the element value is a floating value
   //!   representing an even integer
   //! @{
@@ -62,7 +61,7 @@ namespace plf
   //!     1. returns true if and only if x represent an even number
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/is_even.cpp}
+  //!  @godbolt{doc/core/is_even.cpp,snippet}
   //================================================================================================
   inline constexpr auto is_even = eve::functor<is_even_t>;
   //======================================================================================================================

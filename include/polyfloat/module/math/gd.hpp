@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -29,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(gd_t, gd_);
   };
   //======================================================================================================================
-  //! @defgroup plf_gd plf::gd
-  //! @ingroup math
+  //! @defgroup plf_gd gd
+  //! @ingroup plf_math
   //! @brief return the Gudermannian function, \f$\int_0^x \frac1{\cosh t}\, dt\f$.
   //! @{
   //!   @var gd
@@ -78,7 +77,7 @@ namespace plf
   //!  @groupheader{External references}
   //!   *  [C++ standard reference](https://en.cppreference.com/w/cpp/numeric/complex/gd)
   //!
-  //!  @godbolt{doc/math/gd.cpp}
+  //!  @godbolt{doc/math/gd.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto gd = eve::functor<gd_t>;

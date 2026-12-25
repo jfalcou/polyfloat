@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -24,8 +23,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(mantissa_t, mantissa_);
   };
   //================================================================================================
-  //! @defgroup plf_mantissa plf::mantissa
-  //! @ingroup core
+  //! @defgroup plf_mantissa mantissa
+  //! @ingroup plf_core
   //! @brief  computes the IEEE mantissa of the floating value.
   //! @{
   //!   @var mantissa
@@ -73,7 +72,7 @@ namespace plf
   //!       are related by \f$x =  m\times 2^e\f$, with  \f$|m| \in \{0, nan\} \cup [1, 2[\f$.
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/mantissa.cpp}
+  //!  @godbolt{doc/core/mantissa.cpp,snippet}
   //================================================================================================
   inline constexpr auto mantissa = eve::functor<mantissa_t>;
   //================================================================================================

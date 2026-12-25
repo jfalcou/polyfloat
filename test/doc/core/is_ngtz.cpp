@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -41,3 +48,4 @@ int main()
   std::cout << "is_ngtz(wb) = " << is_ngtz(wb) << std::endl;
   std::cout << "is_ngtz(wc) = " << is_ngtz(wc) << std::endl;
 }
+//! [snippet]

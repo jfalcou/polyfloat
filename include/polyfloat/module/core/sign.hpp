@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sign_t, sign_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sign plf::sign
-  //! @ingroup core
+  //! @defgroup plf_sign sign
+  //! @ingroup plf_core
   //! @brief return the sign value.
   //! @{
   //!   @var sign
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sign.cpp}
+  //!  @godbolt{doc/core/sign.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sign = eve::functor<sign_t>;

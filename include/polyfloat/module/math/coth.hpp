@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(coth_t, coth_);
   };
   //======================================================================================================================
-  //! @defgroup plf_coth plf::coth
-  //! @ingroup math
+  //! @defgroup plf_coth coth
+  //! @ingroup plf_math
   //! @brief return the hyperbolic cotangent value.
   //! @{
   //!   @var coth
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/coth.cpp}
+  //!  @godbolt{doc/math/coth.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto coth = eve::functor<coth_t>;

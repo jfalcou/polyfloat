@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -32,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(clamp_t, clamp_);
   };
   //======================================================================================================================
-  //! @defgroup plf_clamp plf::clamp
-  //! @ingroup core
+  //! @defgroup plf_clamp clamp
+  //! @ingroup plf_core
   //! @brief clamp the value between two bounds.
   //! @{
   //!   @var clamp
@@ -66,7 +65,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/clamp.cpp}
+  //!  @godbolt{doc/core/clamp.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto clamp = eve::functor<clamp_t>;

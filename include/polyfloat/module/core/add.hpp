@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -41,8 +40,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(add_t, add_);
   };
   //======================================================================================================================
-  //! @defgroup plf_add plf::add
-  //! @ingroup core
+  //! @defgroup plf_add add
+  //! @ingroup plf_core
   //! @brief return the sum of the parameters.
   //! @{
   //!   @var add
@@ -72,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/add.cpp}
+  //!  @godbolt{doc/core/add.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto add = eve::functor<add_t>;

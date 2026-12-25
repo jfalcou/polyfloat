@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -30,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(nan_t, nan_);
   };
   //======================================================================================================================
-  //! @defgroup plf_nan plf::nan
-  //! @ingroup constants
+  //! @defgroup plf_nan nan
+  //! @ingroup plf_constants
   //! @brief a quiet NaN.
   //! @{
   //!   @var nan
@@ -61,7 +60,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/nan.cpp}
+  //!  @godbolt{doc/core/nan.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto nan = eve::functor<nan_t>;

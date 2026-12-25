@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -5,7 +12,7 @@
 
 int main()
 {
-  // Each pair mixes values of the same or of different limbs counts.
+  // Each pair mixes values of the same or of different limb counts.
   using plf::hypot;
   auto f = 1.0;
   auto a = plf::poly(1.3, 0.0);
@@ -35,3 +42,4 @@ int main()
   std::cout << "hypot(wc, wc) = " << hypot(wc, wc) << std::endl;
   std::cout << "hypot(wc, wb) = " << hypot(wc, wb) << std::endl;
 }
+//! [snippet]

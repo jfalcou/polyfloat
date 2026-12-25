@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -37,8 +36,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(round_t, round_);
   };
   //======================================================================================================================
-  //! @defgroup plf_round plf::round
-  //! @ingroup core
+  //! @defgroup plf_round round
+  //! @ingroup plf_core
   //! @brief rounds a value, to nearest unless an option says otherwise.
   //! @{
   //!   @var round
@@ -79,7 +78,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/round.cpp}
+  //!  @godbolt{doc/core/round.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto round = eve::functor<round_t>;

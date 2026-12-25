@@ -1,10 +1,10 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -29,3 +29,4 @@ int main()
   std::cout << "div_180(xf2) = " << div_180(xf2) << std::endl;
   std::cout << "div_180(xf3) = " << div_180(xf3) << std::endl;
 };
+//! [snippet]

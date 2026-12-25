@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(copysign_t, copysign_);
   };
   //======================================================================================================================
-  //! @defgroup plf_copysign plf::copysign
-  //! @ingroup core
+  //! @defgroup plf_copysign copysign
+  //! @ingroup plf_core
   //! @brief return the first parameter with the sign of the second.
   //! @{
   //!   @var copysign
@@ -59,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/copysign.cpp}
+  //!  @godbolt{doc/core/copysign.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto copysign = eve::functor<copysign_t>;

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -30,8 +29,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(two_prod_t, two_prod_);
   };
   //================================================================================================
-  //! @defgroup plf_two_prod plf::two_prod
-  //! @ingroup core_accuracy
+  //! @defgroup plf_two_prod two_prod
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the [elementwise](@ref glossary_elementwise) pair of the rounded product of two values and its rounding error, with an fma.
   //! @{
   //!   @var two_prod
@@ -70,7 +69,7 @@ namespace plf
   //!   *  [J.-M. Muller et al., Handbook of Floating-Point Arithmetic, 2nd edition](https://doi.org/10.1007/978-3-319-76526-6)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/two_prod.cpp}
+  //!  @godbolt{doc/core/two_prod.cpp,snippet}
   //================================================================================================
   inline constexpr auto two_prod = eve::functor<two_prod_t>;
   //================================================================================================

@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -29,3 +36,4 @@ int main()
   std::cout << "lerp(wb, wc, wb) = " << lerp(wb, wc, wb) << std::endl;
   std::cout << "lerp(wc, wb, f) = " << lerp(wc, wb, f) << std::endl;
 }
+//! [snippet]

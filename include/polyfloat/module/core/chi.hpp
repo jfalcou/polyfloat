@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -38,8 +37,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(chi_t, chi_);
   };
   //======================================================================================================================
-  //! @defgroup plf_chi plf::chi
-  //! @ingroup core
+  //! @defgroup plf_chi chi
+  //! @ingroup plf_core
   //! @brief  indicatrix of the interval \f$[lo, hi[\f$ or
   //!   of the set for which the invocable returns true.
   //! @{
@@ -78,7 +77,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/chi.cpp}
+  //!  @godbolt{doc/core/chi.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto chi = eve::functor<chi_t>;

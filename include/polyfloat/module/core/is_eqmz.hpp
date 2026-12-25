@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_eqmz_t, is_eqmz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_eqmz plf::is_eqmz
-  //! @ingroup core
+  //! @defgroup plf_is_eqmz is_eqmz
+  //! @ingroup plf_core
   //! @brief test the parameter for equality to negative zero.
   //! @{
   //!   @var is_eqmz
@@ -60,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_eqmz.cpp}
+  //!  @godbolt{doc/core/is_eqmz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_eqmz = eve::functor<is_eqmz_t>;

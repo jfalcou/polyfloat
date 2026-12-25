@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -22,8 +21,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(rec_t, rec_);
   };
   //======================================================================================================================
-  //! @defgroup plf_rec plf::rec
-  //! @ingroup core
+  //! @defgroup plf_rec rec
+  //! @ingroup plf_core
   //! @brief return the inverse \f$1/x\f$.
   //! @{
   //!   @var rec
@@ -53,7 +52,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/rec.cpp}
+  //!  @godbolt{doc/core/rec.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto rec = eve::functor<rec_t>;

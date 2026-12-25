@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -37,8 +36,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sum_of_prod_t, sum_of_prod_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sum_of_prod plf::sum_of_prod
-  //! @ingroup core
+  //! @defgroup plf_sum_of_prod sum_of_prod
+  //! @ingroup plf_core
   //! @brief returns `a*b+c*d`.
   //! @{
   //!   @var sum_of_prod
@@ -68,7 +67,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sum_of_prod.cpp}
+  //!  @godbolt{doc/core/sum_of_prod.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sum_of_prod = eve::functor<sum_of_prod_t>;

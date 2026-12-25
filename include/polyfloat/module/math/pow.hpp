@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(pow_t, pow_);
   };
   //======================================================================================================================
-  //! @defgroup plf_pow plf::pow
-  //! @ingroup math
+  //! @defgroup plf_pow pow
+  //! @ingroup plf_math
   //! @brief return \f$x^y\f$.
   //! @{
   //!   @var pow
@@ -83,7 +82,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/pow.cpp}
+  //!  @godbolt{doc/math/pow.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto pow = eve::functor<pow_t>;

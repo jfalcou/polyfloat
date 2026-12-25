@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -38,8 +37,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sec_t, sec_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sec plf::sec
-  //! @ingroup math
+  //! @defgroup plf_sec sec
+  //! @ingroup plf_math
   //! @brief return the secant value.
   //! @{
   //!   @var sec
@@ -69,7 +68,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sec.cpp}
+  //!  @godbolt{doc/math/sec.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sec = eve::functor<sec_t>;

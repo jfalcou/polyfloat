@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -41,8 +40,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sincos_t, sincos_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sincos plf::sincos
-  //! @ingroup math
+  //! @defgroup plf_sincos sincos
+  //! @ingroup plf_math
   //! @brief return the sine and cosine values.
   //! @{
   //!   @var sincos
@@ -72,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sincos.cpp}
+  //!  @godbolt{doc/math/sincos.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sincos = eve::functor<sincos_t>;

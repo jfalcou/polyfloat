@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -102,7 +101,7 @@ namespace plf
   /// Divide  `self` by the  value `other` and returns the new value of `self`.
   template<concepts::polyfloat T1, concepts::polyfloat_like T2> constexpr auto& operator/=(T1& self, T2 other) noexcept
   {
-    T1 oth{plf::convert(other, eve::as<eve::element_type_t<T1>>())};
+    T1 oth{_::convert_operand<eve::element_type_t<T1>>(other)};
     auto deno = eve::is_denormal(hi(oth));
     if (eve::none(deno)) return self *= _::rec(oth);
     else

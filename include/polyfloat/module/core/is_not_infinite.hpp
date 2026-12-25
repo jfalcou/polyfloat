@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_not_infinite_t, is_not_infinite_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_not_infinite plf::is_not_infinite
-  //! @ingroup core
+  //! @defgroup plf_is_not_infinite is_not_infinite
+  //! @ingroup plf_core
   //! @brief test the parameter for being not infinite.
   //! @{
   //!   @var is_not_infinite
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_not_infinite.cpp}
+  //!  @godbolt{doc/core/is_not_infinite.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_not_infinite = eve::functor<is_not_infinite_t>;

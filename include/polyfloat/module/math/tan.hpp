@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -45,8 +44,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(tan_t, tan_);
   };
   //======================================================================================================================
-  //! @defgroup plf_tan plf::tan
-  //! @ingroup math
+  //! @defgroup plf_tan tan
+  //! @ingroup plf_math
   //! @brief return the tangent value.
   //! @{
   //!   @var tan
@@ -76,7 +75,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/tan.cpp}
+  //!  @godbolt{doc/math/tan.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto tan = eve::functor<tan_t>;

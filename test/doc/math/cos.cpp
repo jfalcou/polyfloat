@@ -1,10 +1,10 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -54,32 +54,49 @@ int main()
   auto hx = plf::hi(x);
   std::cout << std::hexfloat;
   std::cout << "x " << x << std::endl;
-  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x) << std::endl;
-  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x) << std::endl;
+  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x) << std::endl;
-  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x) << std::endl;
+  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x) << std::endl;
-  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x) << std::endl;
+  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x)
+            << std::endl;
   x += plf::pio_3(eve::as<pl2_t>());
   hx = plf::hi(x);
   std::cout << std::endl << "x " << x << std::endl;
 
-  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x) << std::endl;
-  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx) << std::endl;
-  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x) << std::endl;
+  std::cout << "eve::cos[eve::medium](x) = " << eve::cos[eve::medium](hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](x) = " << plf::cos[eve::medium](x)
+            << std::endl;
+  std::cout << "eve::cos[eve::medium](-x) = " << eve::cos[eve::medium](-hx)
+            << std::endl;
+  std::cout << "plf::cos[eve::medium](-x) = " << plf::cos[eve::medium](-x)
+            << std::endl;
 };
+//! [snippet]

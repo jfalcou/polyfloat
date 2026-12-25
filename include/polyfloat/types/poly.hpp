@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -66,14 +65,14 @@ namespace plf::_
 namespace plf
 {
   //====================================================================================================================
-  //! @defgroup plf_poly plf::poly
-  //! @ingroup types
+  //! @defgroup plf_poly poly
+  //! @ingroup plf_types
   //! @brief Builds a normalized floating-point expansion from the sum of 2 or 3 values.
   //! @{
   //====================================================================================================================
 
   //====================================================================================================================
-  //!   The limbs count of the result is the number of arguments. The arguments are converted to the base
+  //!   The limb count of the result is the number of arguments. The arguments are converted to the base
   //!   type of the result, which is:
   //!
   //!   - `double` if an argument is a `double`, as in `plf::poly(1.0, 0)`,
@@ -119,7 +118,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/types/poly.cpp}
+  //!  @godbolt{doc/types/poly.cpp,snippet}
   //====================================================================================================================
   template<typename T = void, typename... Ts>
   requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>> &&

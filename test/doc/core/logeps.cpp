@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -17,7 +24,8 @@ int main()
     std::cout << "logeps   " << plf::logeps(eve::as<t1_t>()) << std::endl;
     std::cout << "expected -0x1.205966f2b4f125b7281203d7068p+6" << std::endl;
     std::cout << "logeps   " << plf::logeps(eve::as<t2_t>()) << std::endl;
-    std::cout << "expected -0x1.b0861a6c0f69b892bc1b05c289a0394b2e50f3aep+6" << std::endl;
+    std::cout << "expected -0x1.b0861a6c0f69b892bc1b05c289a0394b2e50f3aep+6"
+              << std::endl;
     std::cout << "logeps   " << plf::logeps(eve::as<t3_t>()) << std::endl;
   }
   {
@@ -34,3 +42,4 @@ int main()
     std::cout << "logeps   " << plf::logeps(eve::as<t3_t>()) << std::endl;
   }
 }
+//! [snippet]

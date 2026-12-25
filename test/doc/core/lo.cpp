@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
@@ -14,3 +21,4 @@ int main()
   std::cout << "lo(c)  = " << plf::lo(c) << std::endl;
   std::cout << "lo(wc) = " << plf::lo(wc) << std::endl;
 }
+//! [snippet]

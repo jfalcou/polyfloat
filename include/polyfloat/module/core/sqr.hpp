@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sqr_t, sqr_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sqr plf::sqr
-  //! @ingroup core
+  //! @defgroup plf_sqr sqr
+  //! @ingroup plf_core
   //! @brief return the square value.
   //! @{
   //!   @var sqr
@@ -59,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sqr.cpp}
+  //!  @godbolt{doc/core/sqr.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sqr = eve::functor<sqr_t>;

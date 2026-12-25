@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(erf_t, erf_);
   };
   //======================================================================================================================
-  //! @defgroup plf_erf plf::erf
-  //! @ingroup special
+  //! @defgroup plf_erf erf
+  //! @ingroup plf_special
   //! @brief `elementwise_callable` object computing the error function: \f$ \displaystyle
   //! \mbox{erf}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\f$.
   //! @{
@@ -38,26 +37,26 @@ namespace plf
   //!   @groupheader{Header file}
   //!
   //!   @code
-  //!   #include <eve/module/special.hpp>
+  //!   #include <polyfloat/polyfloat.hpp>
   //!   @endcode
   //!
   //!   @groupheader{Callable Signatures}
   //!
   //!   @code
-  //!   namespace eve
+  //!   namespace plf
   //!   {
   //!      // Regular overload
-  //!      constexpr auto erf(floating_value auto x)                          noexcept; // 1
+  //!      template<concepts::polyfloat_like T> constexpr auto erf(T x) noexcept; // 1
   //!
   //!      // Lanes masking
-  //!      constexpr auto erf[conditional_expr auto c](floating_value auto x) noexcept; // 2
-  //!      constexpr auto erf[logical_value auto m](floating_value auto x)    noexcept; // 2
+  //!      constexpr auto erf[eve::conditional_expr auto c](/*any of the above overloads*/) noexcept; // 2
+  //!      constexpr auto erf[eve::logical_value auto m](/*any of the above overloads*/) noexcept; // 2
   //!   }
   //!   @endcode
   //!
   //!   **Parameters**
   //!
-  //!     * `x`: [floating value](@ref eve::value).
+  //!     * `x`: Value to process.
   //!     * `c`: [Conditional expression](@ref eve::conditional_expr) masking the operation.
   //!     * `m`: [Logical value](@ref eve::logical_value) masking the operation.
   //!
@@ -68,7 +67,7 @@ namespace plf
   //!        In particular:
   //!          * If the argument is \f$\pm0\f$, \f$\pm0\f$ is returned.
   //!          * If the argument is \f$\pm\infty\f$, \f$\pm1\f$ is returned.
-  //!          * If the argument is Nan, nan returned.
+  //!          * If the argument is a NaN, a NaN is returned.
   //!     2. [The operation is performed conditionally](@ref conditional).
   //!
   //!  @groupheader{External references}
@@ -78,7 +77,7 @@ namespace plf
   //!   *  [Wikipedia: Error Function](https://en.wikipedia.org/wiki/Error_function)
   //!
   //!   @groupheader{Example}
-  //!   @godbolt_todo{doc/special/erf.cpp}
+  //!   @godbolt{doc/special/erf.cpp,snippet}
   //================================================================================================
   inline constexpr auto erf = eve::functor<erf_t>;
   //================================================================================================

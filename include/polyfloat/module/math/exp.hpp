@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -11,7 +10,6 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/types/narrow_enlarge.hpp>
-#include <polyfloat/details/converters.hpp>
 #include <type_traits>
 
 namespace plf
@@ -28,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(exp_t, exp_);
   };
   //======================================================================================================================
-  //! @defgroup plf_exp plf::exp
-  //! @ingroup math
+  //! @defgroup plf_exp exp
+  //! @ingroup plf_math
   //! @brief return the exponential value.
   //! @{
   //!   @var exp
@@ -59,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/exp.cpp}
+  //!  @godbolt{doc/math/exp.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto exp = eve::functor<exp_t>;
@@ -126,8 +124,10 @@ namespace plf::_
       }
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {
-        if constexpr (plf::limbs_v<T> >= 3) return _::convd2f3(plf::exp(_::convf3d2(xx)));
-        else return _::convd1f2(plf::exp(_::convf2d1(xx)));
+        if constexpr (plf::limbs_v<T> >= 3)
+          return plf::convert(plf::exp(_::convert_down<plf::polyfloat<double, 2>>(xx)),
+                              eve::as<eve::element_type_t<T>>());
+        else return plf::convert(plf::exp(_::convert_down<double>(xx)), eve::as<eve::element_type_t<T>>());
       }
     }
   }

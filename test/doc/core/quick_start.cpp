@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iomanip>
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
@@ -17,3 +24,4 @@ int main()
   std::cout << "sqrt(x) = " << plf::sqrt(x) << "\n";
   std::cout << "sqrt(z) = " << plf::sqrt(z) << "\n";
 }
+//! [snippet]
