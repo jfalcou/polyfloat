@@ -48,13 +48,13 @@ TTS_CASE_WITH("Check ceil",
   }
 };
 
-TTS_CASE_WITH("Check ceil ", float /*plf::scalar_real_*/, tts::randoms(-1000, 1000))
+TTS_CASE_WITH("Check ceil ", plf::scalar_real_types, tts::randoms(-1000, 1000))
 <typename T>(T const&){{using dd_t = plf::polyfloat<T, 2>;
 auto a = plf::poly<T>(2.0f, 0.5f);
 auto b = plf::poly<T>(3.0f, 0.0);
 auto ca = plf::ceil(a);
 TTS_EQUAL(ca, b);
-auto mx = eve::maxflint(eve::as<double>());
+auto mx = eve::maxflint(eve::as<T>());
 dd_t x2(mx);
 auto cx2 = plf::ceil(x2);
 TTS_EQUAL(x2, cx2);
@@ -69,7 +69,7 @@ TTS_EQUAL(x2, cpx2);
 }
 {
   using ddd_t = plf::polyfloat<T, 3>;
-  auto mx = eve::maxflint(eve::as<double>());
+  auto mx = eve::maxflint(eve::as<T>());
   ddd_t x2(mx);
   auto cx2 = plf::ceil(x2);
   TTS_EQUAL(x2, cx2);
@@ -84,7 +84,7 @@ TTS_EQUAL(x2, cpx2);
 }
 {
   using ddd_t = plf::polyfloat<T, 4>;
-  auto mx = eve::maxflint(eve::as<double>());
+  auto mx = eve::maxflint(eve::as<T>());
   ddd_t x2(mx);
   auto cx2 = plf::ceil(x2);
   TTS_EQUAL(x2, cx2);
