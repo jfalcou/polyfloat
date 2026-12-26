@@ -9,6 +9,7 @@
 #include <polyfloat/details/callable.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
+#include <polyfloat/module/core/next.hpp>
 #include <type_traits>
 
 namespace plf
@@ -77,44 +78,14 @@ namespace plf
 
 namespace plf::_
 {
-  template<typename Z, eve::callable_options O> constexpr auto prev_(POLYFLOAT_DELAY(), O const&, Z const& z) noexcept
+  template<typename Z, eve::callable_options O> constexpr auto prev_(POLYFLOAT_DELAY(), O const& o, Z const& z) noexcept
   {
-    using c_t = plf::as_component_type_t<Z>;
-    if constexpr (limbs_v<Z> == 2)
-    {
-      auto [h, l] = z;
-      return plf::poly(h, eve::prev(l));
-    }
-    else if constexpr (limbs_v<Z> == 3)
-    {
-      auto [h, m, l] = z;
-      return plf::poly(h, m, eve::prev(l));
-    }
-    else if constexpr (limbs_v<Z> == 4)
-    {
-      auto [h, m, l, l1] = z;
-      return plf::poly(h, m, l, eve::prev(l1));
-    }
+    return -plf::next[o](-z);
   }
 
   template<typename Z, typename N, eve::callable_options O>
-  constexpr auto prev_(POLYFLOAT_DELAY(), O const&, Z const& z, N n) noexcept
+  constexpr auto prev_(POLYFLOAT_DELAY(), O const& o, Z const& z, N n) noexcept
   {
-    using c_t = plf::as_component_type_t<Z>;
-    if constexpr (limbs_v<Z> == 2)
-    {
-      auto [h, l] = z;
-      return plf::poly(h, eve::prev(l, n));
-    }
-    else if constexpr (limbs_v<Z> == 3)
-    {
-      auto [h, m, l] = z;
-      return plf::poly(h, m, eve::prev(l, n));
-    }
-    else if constexpr (limbs_v<Z> == 4)
-    {
-      auto [h, m, l, l1] = z;
-      return plf::poly(h, m, l, eve::prev(l1, n));
-    }
+    return -plf::next[o](-z, n);
   }
 }
