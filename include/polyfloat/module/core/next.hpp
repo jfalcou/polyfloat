@@ -104,7 +104,6 @@ namespace plf::_
     {
       using u_t = eve::underlying_type_t<Z>;
       constexpr auto P = limbs_v<Z> * std::numeric_limits<u_t>::digits;
-      //      std::cout << "P " << P << std::endl;
 
       auto [h, lls] = plf::limbs(z);
       auto ah = eve::abs(h);

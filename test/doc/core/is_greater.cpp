@@ -35,6 +35,7 @@ int main()
   std::cout << "is_greater(a, b) = " << is_greater(a, b) << std::endl;
   std::cout << "is_greater(b, c) = " << is_greater(b, c) << std::endl;
   std::cout << "is_greater(d, d) = " << is_greater(d, d) << std::endl;
+  std::cout << "is_greater(d, c) = " << is_greater(d, c) << std::endl;
 
   auto wb = eve::wide(b);
   auto wc = eve::wide(c);
@@ -55,5 +56,6 @@ int main()
   std::cout << "(a> b) = " << (a > b) << std::endl;
   std::cout << "(b> c) = " << (b > c) << std::endl;
   std::cout << "(d> d) = " << (d > d) << std::endl;
+  std::cout << "(d> c) = " << (d > c) << std::endl;
 }
 //! [snippet]
