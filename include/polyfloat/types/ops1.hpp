@@ -54,13 +54,16 @@ namespace plf
       return that += b;
     }
   }
+
   //! @brief Returns the difference of two poly float values
   //! @related polyfloat
   template<eve::value T1, eve::value T2>
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   as_polyfloat_t<T1, T2> operator-(T1 const& a, T2 const& b) noexcept
   {
-    return a + (-b);
+    using r_t = as_polyfloat_t<T1, T2>;
+    auto that = r_t(a);
+    return that += -b;
   }
 
   //! @brief Returns the product of two poly float values
@@ -125,46 +128,48 @@ namespace plf
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   auto operator<(T1 const& a, T2 const& b) noexcept
   {
-    using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
-    using type = as_polyfloat_t<T1, T2>;
-    auto aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
-    auto bb{plf::convert(b, eve::as<eve::element_type_t<type>>())};
-    if constexpr (limbs_v<type> == 1) return r_t(aa < bb);
-    else if constexpr (limbs_v<type> == 2)
-    {
-      return r_t(get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb)));
-    }
-    else if constexpr (limbs_v<type> == 3)
-    {
-      return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
-                 ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb))));
-    }
-    else if constexpr (limbs_v<type> == 4)
-    {
-      return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
-                 ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb)))) ||
-             ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) == get<2>(bb)) &&
-              (get<3>(aa) < get<3>(bb)));
-    }
+    return eve::is_gtz(plf::hi(a - b));
+    //     using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
+    //     using type = as_polyfloat_t<T1, T2>;
+    //     auto aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
+    //     auto bb{plf::convert(b, eve::as<eve::element_type_t<type>>())};
+    //     if constexpr (limbs_v<type> == 1) return r_t(aa < bb);
+    //     else if constexpr (limbs_v<type> == 2)
+    //     {
+    //       return r_t(get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb)));
+    //     }
+    //     else if constexpr (limbs_v<type> == 3)
+    //     {
+    //       return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
+    //                  ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb))));
+    //     }
+    //     else if constexpr (limbs_v<type> == 4)
+    //     {
+    //       return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
+    //                  ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb)))) ||
+    //              ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) == get<2>(bb)) &&
+    //               (get<3>(aa) < get<3>(bb)));
+    //     }
   }
 
   template<eve::value T1, eve::value T2>
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   eve::as_logical_t<as_polyfloat_t<T1, T2>> operator>(T1 const& a, T2 const& b) noexcept
   {
-    using type = as_polyfloat_t<T1, T2>;
-    auto aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
-    auto bb{plf::convert(b, eve::as<eve::element_type_t<type>>())};
-    if constexpr (limbs_v<type> == 1) return aa > bb;
-    else if constexpr (limbs_v<type> == 2)
-    {
-      return (get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb)));
-    }
-    else if constexpr (limbs_v<type> == 3)
-    {
-      return ((get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb))) ||
-              ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) > get<2>(bb))));
-    }
+    return eve::is_gtz(plf::hi(a - b));
+    //     using type = as_polyfloat_t<T1, T2>;
+    //     auto aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
+    //     auto bb{plf::convert(b, eve::as<eve::element_type_t<type>>())};
+    //     if constexpr (limbs_v<type> == 1) return aa > bb;
+    //     else if constexpr (limbs_v<type> == 2)
+    //     {
+    //       return (get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb)));
+    //     }
+    //     else if constexpr (limbs_v<type> == 3)
+    //     {
+    //       return ((get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb))) ||
+    //               ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) > get<2>(bb))));
+    //     }
   }
 
   template<eve::value T1, eve::value T2>

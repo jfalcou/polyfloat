@@ -11,7 +11,6 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
-#include <polyfloat/module/core/abs.hpp>
 
 namespace plf
 {
@@ -74,6 +73,6 @@ namespace plf::_
   template<typename Z1, typename Z2, eve::callable_options O>
   constexpr auto is_greater_(POLYFLOAT_DELAY(), O const&, Z1 const& z1, Z2 const& z2) noexcept
   {
-    return is_less(z2, z1);
+    return z1 > z2;
   }
 }
