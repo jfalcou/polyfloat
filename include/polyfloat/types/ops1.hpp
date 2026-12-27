@@ -124,33 +124,32 @@ namespace plf
   //! @{
   //====================================================================================================================
 
+  //   template<plf::concepts::polyfloat_like A, plf::concepts::polyfloat_like B>
+  //   requires std::same_as<eve::underlying_type_t<A>, eve::underlying_type_t<B>>
+  //   constexpr auto operator<(A const& a, B const& b) noexcept
+  //   {
+  //     using plf::_::limb;
+  //     constexpr unsigned N = (plf::limbs_v<A> > plf::limbs_v<B>) ? plf::limbs_v<A> : plf::limbs_v<B>;
+
+  //     auto lt = limb<0>(a) <  limb<0>(b);
+  //     auto eq = limb<0>(a) == limb<0>(b);
+
+  //     [&]<std::size_t... I>(std::index_sequence<I...>)
+  //     {
+  //       ((lt = lt || (eq && limb<I + 1>(a) < limb<I + 1>(b)),
+  //         eq = eq && limb<I + 1>(a) == limb<I + 1>(b)),
+  //        ...);
+  //     }(std::make_index_sequence<N - 1>{});
+
+  //     return lt;
+  //   }
+
   template<eve::value T1, eve::value T2>
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   auto operator<(T1 const& a, T2 const& b) noexcept
   {
-    //    auto d = a-b;
-    //    return eve::is_gtz(plf::hi(d));
-    using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
-    using type = as_polyfloat_t<T1, T2>;
-    auto aa{plf::convert(a, eve::as<eve::element_type_t<type>>())};
-    auto bb{plf::convert(b, eve::as<eve::element_type_t<type>>())};
-    if constexpr (limbs_v<type> == 1) return r_t(aa < bb);
-    else if constexpr (limbs_v<type> == 2)
-    {
-      return r_t(get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb)));
-    }
-    else if constexpr (limbs_v<type> == 3)
-    {
-      return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
-                 ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb))));
-    }
-    else if constexpr (limbs_v<type> == 4)
-    {
-      return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
-                 ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb)))) ||
-             ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) == get<2>(bb)) &&
-              (get<3>(aa) < get<3>(bb)));
-    }
+    auto d = a - b;
+    return eve::is_ltz(plf::hi(d));
   }
 
   template<eve::value T1, eve::value T2>
