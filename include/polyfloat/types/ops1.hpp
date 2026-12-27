@@ -150,6 +150,7 @@ namespace plf
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
     using type = as_polyfloat_t<T1, T2>;
     auto aa{_::convert_operand<eve::element_type_t<type>>(a)};
@@ -208,6 +209,9 @@ namespace plf
 >>>>>>> 9467d01e (ops1 comparisons)
 =======
     auto d = a - b;
+=======
+    auto d = a + (-b);
+>>>>>>> defd3f95 (sub ops1)
     return eve::is_ltz(plf::hi(d));
 >>>>>>> c9f1ef43 (comparisons and frexp)
   }
