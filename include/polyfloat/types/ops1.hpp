@@ -148,7 +148,7 @@ namespace plf
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   auto operator<(T1 const& a, T2 const& b) noexcept
   {
-    auto d = a - b;
+    auto d = a + (-b);
     return eve::is_ltz(plf::hi(d));
   }
 
