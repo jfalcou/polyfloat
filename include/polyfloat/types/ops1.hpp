@@ -123,10 +123,31 @@ namespace plf
   //! @{
   //====================================================================================================================
 
+  //   template<plf::concepts::polyfloat_like A, plf::concepts::polyfloat_like B>
+  //   requires std::same_as<eve::underlying_type_t<A>, eve::underlying_type_t<B>>
+  //   constexpr auto operator<(A const& a, B const& b) noexcept
+  //   {
+  //     using plf::_::limb;
+  //     constexpr unsigned N = (plf::limbs_v<A> > plf::limbs_v<B>) ? plf::limbs_v<A> : plf::limbs_v<B>;
+
+  //     auto lt = limb<0>(a) <  limb<0>(b);
+  //     auto eq = limb<0>(a) == limb<0>(b);
+
+  //     [&]<std::size_t... I>(std::index_sequence<I...>)
+  //     {
+  //       ((lt = lt || (eq && limb<I + 1>(a) < limb<I + 1>(b)),
+  //         eq = eq && limb<I + 1>(a) == limb<I + 1>(b)),
+  //        ...);
+  //     }(std::make_index_sequence<N - 1>{});
+
+  //     return lt;
+  //   }
+
   template<eve::value T1, eve::value T2>
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   auto operator<(T1 const& a, T2 const& b) noexcept
   {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
@@ -185,6 +206,10 @@ namespace plf
 >>>>>>> ebfc68ed (ops1)
 =======
 >>>>>>> 9467d01e (ops1 comparisons)
+=======
+    auto d = a - b;
+    return eve::is_ltz(plf::hi(d));
+>>>>>>> c9f1ef43 (comparisons and frexp)
   }
 
   template<eve::value T1, eve::value T2>
