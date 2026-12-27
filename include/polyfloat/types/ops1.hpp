@@ -123,26 +123,6 @@ namespace plf
   //! @{
   //====================================================================================================================
 
-  //   template<plf::concepts::polyfloat_like A, plf::concepts::polyfloat_like B>
-  //   requires std::same_as<eve::underlying_type_t<A>, eve::underlying_type_t<B>>
-  //   constexpr auto operator<(A const& a, B const& b) noexcept
-  //   {
-  //     using plf::_::limb;
-  //     constexpr unsigned N = (plf::limbs_v<A> > plf::limbs_v<B>) ? plf::limbs_v<A> : plf::limbs_v<B>;
-
-  //     auto lt = limb<0>(a) <  limb<0>(b);
-  //     auto eq = limb<0>(a) == limb<0>(b);
-
-  //     [&]<std::size_t... I>(std::index_sequence<I...>)
-  //     {
-  //       ((lt = lt || (eq && limb<I + 1>(a) < limb<I + 1>(b)),
-  //         eq = eq && limb<I + 1>(a) == limb<I + 1>(b)),
-  //        ...);
-  //     }(std::make_index_sequence<N - 1>{});
-
-  //     return lt;
-  //   }
-
   template<eve::value T1, eve::value T2>
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   auto operator<(T1 const& a, T2 const& b) noexcept
@@ -239,6 +219,7 @@ namespace plf
     return eve::is_gtz(plf::hi(a - b));
 =======
     return b < a;
+<<<<<<< HEAD
     //    return eve::is_gtz(plf::hi(a - b));
 >>>>>>> 9467d01e (ops1 comparisons)
     //     using type = as_polyfloat_t<T1, T2>;
@@ -255,6 +236,8 @@ namespace plf
     //               ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) > get<2>(bb))));
     //     }
 >>>>>>> ebfc68ed (ops1)
+=======
+>>>>>>> 425a953f (some constants)
   }
 
   template<eve::value T1, eve::value T2>

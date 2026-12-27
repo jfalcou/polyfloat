@@ -18,8 +18,34 @@ namespace plf
   {
     template<typename T> POLYFLOAT_ABI static constexpr auto value(eve::as<T> const&, auto const&)
     {
-      if constexpr (limbs_v<T> == 2) return T(ldexp(1.0, 106), ldexp(1.0, 53));
-      else if constexpr (limbs_v<T> == 3) return T(ldexp(1.0, 159), ldexp(1.0, 106), ldexp(1.0, 53));
+      using u_t = plf::as_component_type_t<T>;
+      constexpr int L = plf::limbs_v<T>;
+
+      //       if constexpr (L == 1)
+      //       {
+      //         if constexpr (std::same_as<u_t, float>)       return T(0x1p24f);
+      //         else if constexpr (std::same_as<u_t, double>) return T(0x1p53);
+      //       }
+      //       else
+      if constexpr (L == 2)
+      {
+        if constexpr (std::same_as<u_t, float>) return T(0x1p49f, 0x1p24f);
+        else if constexpr (std::same_as<u_t, double>) return T(0x1p107, 0x1p53);
+      }
+      else if constexpr (L == 3)
+      {
+        if constexpr (std::same_as<u_t, float>) return T(0x1p74f, 0x1p49f, 0x1p24f);
+        else if constexpr (std::same_as<u_t, double>) return T(0x1p161, 0x1p107, 0x1p53);
+      }
+      else if constexpr (L == 4)
+      {
+        if constexpr (std::same_as<u_t, float>) return T(0x1p99f, 0x1p74f, 0x1p49f, 0x1p24f);
+        else if constexpr (std::same_as<u_t, double>) return T(0x1p215, 0x1p161, 0x1p107, 0x1p53);
+      }
+      //     if constexpr (limbs_v<T> == 2) return T(ldexp(1.0, 106), ldexp(1.0, 53));
+      //       else if constexpr (limbs_v<T> == 3) return T(ldexp(1.0, 159), ldexp(1.0, 106), ldexp(1.0, 53));
+      //       else if constexpr (limbs_v<T> == 4) return T(ldexp(1.0, 212), ldexp(1.0, 159), ldexp(1.0, 106), ldexp(1.0, 53));
+      //     }
     }
 
     template<concepts::polyfloat_like T> POLYFLOAT_ABI constexpr T operator()(as<T> const& v) const
