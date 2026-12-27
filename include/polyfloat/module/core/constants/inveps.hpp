@@ -38,6 +38,12 @@ namespace plf
         else if constexpr (std::same_as<u_t, float>) return u_t(0x1p69);
         else if constexpr (std::same_as<u_t, double>) return u_t(0x1p156);
       }
+      else if constexpr (plf::limbs_v<T> == 4)
+      {
+        if constexpr (std::same_as<u_t, eve::float16_t>) return u_t(0x1p40);
+        else if constexpr (std::same_as<u_t, float>) return u_t(0x1p86);
+        else if constexpr (std::same_as<u_t, double>) return u_t(0x1p212);
+      }
     }
 
     template<concepts::polyfloat_like T>

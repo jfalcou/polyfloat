@@ -22,16 +22,22 @@ namespace plf
 
       if constexpr (plf::limbs_v<T> == 2)
       {
-        if constexpr (std::same_as<u_t, eve::float16_t>) return T(0x1p+10);
-        else if constexpr (std::same_as<u_t, float>) return T(0x1p+23);
-        else if constexpr (std::same_as<u_t, double>) return T(0x1p+52);
+        if constexpr (std::same_as<u_t, eve::float16_t>) return T(0x1p10); // 2^(20/2)
+        else if constexpr (std::same_as<u_t, float>) return T(0x1p24);     // 2^(48/2)
+        else if constexpr (std::same_as<u_t, double>) return T(0x1p53);    // 2^(106/2)
       }
       else if constexpr (plf::limbs_v<T> == 3)
       {
-        if constexpr (std::same_as<u_t, eve::float16_t>) return T(0x1p+15);
-        else if constexpr (std::same_as<u_t, float>)
-          return plf::polyfloat<u_t, 3>(0x1.6a09e6p+34, 0x1.9fcef4p+8, -0x1.b7ba68p-17);
-        else if constexpr (std::same_as<u_t, double>) return T(0x1p+78);
+        if constexpr (std::same_as<u_t, eve::float16_t>) return T(0x1p15); // 2^(30/2)
+        else if constexpr (std::same_as<u_t, float>) return T(0x1p36);     // 2^(72/2)
+        else if constexpr (std::same_as<u_t, double>)                      // 2^(159/2) = sqrt(2) * 2^79
+          return T(0x1.6a09e667f3bcdp+79, -0x1.bdd3413b26456p+25, 0x1.57d3e3adec175p-29);
+      }
+      else if constexpr (plf::limbs_v<T> == 4)
+      {
+        if constexpr (std::same_as<u_t, eve::float16_t>) return T(eve::inf(eve::as<u_t>())); // 2^20 overflows float16
+        else if constexpr (std::same_as<u_t, float>) return T(0x1p43);                       // 2^(86/2)
+        else if constexpr (std::same_as<u_t, double>) return T(0x1p106);                     // 2^(212/2)
       }
       else
       {
