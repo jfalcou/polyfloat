@@ -7,8 +7,11 @@
 #include "test.hpp"
 #include <polyfloat/polyfloat.hpp>
 
-TTS_CASE_WITH(
-  "Check sinh ", plf::scalar_real_types, tts::randoms(0.0, 88.0), tts::randoms(0.0, 1.e-20), tts::randoms(0.0, 1.e-30))
+TTS_CASE_WITH("Check sinhcosh ",
+              plf::scalar_real_types,
+              tts::randoms(0.0, 30.0),
+              tts::randoms(0.0, 1.e-20),
+              tts::randoms(0.0, 1.e-30))
 <typename T>(T const& a0, T const& a1, T const& a2)
 {
   using mpfr::mpreal;

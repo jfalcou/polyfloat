@@ -69,7 +69,7 @@ namespace plf
 namespace plf::_
 {
 
-  template<typename T, eve::callable_options O> constexpr auto exp2_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto exp2_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
     using u_t = eve::underlying_type_t<T>;
     auto negative = plf::is_ltz(xx);
@@ -79,7 +79,7 @@ namespace plf::_
     auto x = plf::if_else(out_of_range || nan, zero, xx);
     auto n = plf::hi(nearest(xx));
     auto xf = (x - n) * plf::log_2(eve::as(xx));
-    auto r = plf::ldexp(plf::exp(xf), n);
+    auto r = plf::ldexp(plf::exp[o](xf), n);
     r = if_else(out_of_range, plf::if_else(negative, eve::zero, plf::inf(eve::as<T>())), r);
     r = if_else(nan, xx, r);
     return r;

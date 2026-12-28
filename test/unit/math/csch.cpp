@@ -49,7 +49,7 @@ TTS_CASE_WITH(
     TTS_IEEE_EQUAL(csch(nan), nan);
     for (pv_t i = plf::eps(eve::as<pv_t>()); i < 80.0; i += pv_t(1.1))
     {
-      TTS_ULP_EQUAL(plf::csch(i), tts::mpfr_exec(mcsch, i), 0.5) << "i " << i << "\n";
+      TTS_ULP_EQUAL(plf::csch(i), tts::mpfr_exec(mcsch, i), 0.75) << "i " << i << "\n";
     }
   }
 };

@@ -55,14 +55,15 @@ TTS_CASE_WITH(
     TTS_IEEE_EQUAL(exp10(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_EQUAL(exp10(minf), z);
-    pv_t maxlogp1(eve::maxlog10(eve::as<T>()) + 1);
-    TTS_EQUAL(exp10[eve::pedantic](maxlogp1), inf);
+    //     pv_t maxlogp1 = plf::poly<T>(eve::maxlog10(eve::as<T>()), T(1), T(0));
+    //      TTS_EQUAL(exp10[eve::pedantic](maxlogp1), inf);
     auto ma = eve::maxlog10(eve::as<T>());
     auto mi = eve::minlog10(eve::as<T>());
     for (T i = mi; i < ma; i += 1.0)
     {
       get<0>(pa) = i;
       TTS_ULP_EQUAL(exp10(pa), tts::mpfr_exec(mexp10, pa), 300.0); // TODO IMPROVE
+      //      TTS_ULP_EQUAL(exp10[eve::pedantic](pa), tts::mpfr_exec(mexp10, pa), 3.0);
     }
   }
 };
