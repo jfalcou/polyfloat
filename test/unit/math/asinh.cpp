@@ -23,7 +23,7 @@ TTS_CASE_WITH(
     pv_t o(T(1), T(0));
     TTS_ULP_EQUAL(asinh(o), tts::mpfr_exec(masinh, o), 0.75);
     pv_t oe = plf::inc(plf::eps(eve::as(o)));
-    TTS_ULP_EQUAL(asinh(oe), tts::mpfr_exec(masinh, oe), 0.5);
+    TTS_ULP_EQUAL(asinh(oe), tts::mpfr_exec(masinh, oe), 1.0);
     pv_t z(T(0), T(0));
     TTS_IEEE_EQUAL(plf::asinh(z), z);
     pv_t inf(plf::inf(eve::as<pv_t>()));

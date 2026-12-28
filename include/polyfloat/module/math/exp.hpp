@@ -71,7 +71,7 @@ namespace plf
 namespace plf::_
 {
 
-  template<typename T, eve::callable_options O> constexpr auto exp_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto exp_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
     if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
     {
@@ -185,9 +185,9 @@ namespace plf::_
       }
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {
-        if constexpr (plf::limbs_v<T> == 4) return _::convd2f4(plf::exp(_::convf4d2(xx)));
-        else if constexpr (plf::limbs_v<T> == 3) return _::convd2f3(plf::exp(_::convf3d2(xx)));
-        else if constexpr (plf::limbs_v<T> == 2) return _::convd1f2(plf::exp(_::convf2d1(xx)));
+        if constexpr (plf::limbs_v<T> == 4) return _::convd2f4(plf::exp[o](_::convf4d2(xx)));
+        else if constexpr (plf::limbs_v<T> == 3) return _::convd2f3(plf::exp[o](_::convf3d2(xx)));
+        else if constexpr (plf::limbs_v<T> == 2) return _::convd1f2(plf::exp[o](_::convf2d1(xx)));
       }
     }
   }

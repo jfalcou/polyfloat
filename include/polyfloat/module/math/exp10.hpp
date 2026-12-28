@@ -82,15 +82,16 @@ namespace plf::_
     else
     {
       auto r = plf::exp[o](plf::log_10(eve::as(xx)) * xx);
-      if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 2))
-      {
-        return if_else(eve::is_flint(hi(xx)), nearest(r), r);
-      }
-      else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
-      {
-        if constexpr (plf::limbs_v<T> >= 3) return _::convd2f3(plf::exp10(_::convf3d2(xx)));
-        else return _::convd1f2(plf::exp10(_::convf2d1(xx)));
-      }
+      //       if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 2))
+      //       {
+      return if_else(eve::is_flint(hi(xx)), nearest(r), r);
+      //       }
+      //       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
+      //       {
+      //         if constexpr (plf::limbs_v<T> >= 4) return _::convd2f4(plf::exp10(_::convf4d2(xx)));
+      //         else if constexpr (plf::limbs_v<T> == 3) return _::convd2f3(plf::exp10(_::convf3d2(xx)));
+      //         else if constexpr (plf::limbs_v<T> == 2) return _::convd1f2(plf::exp10(_::convf2d1(xx)));
+      //       }
     }
   }
 }

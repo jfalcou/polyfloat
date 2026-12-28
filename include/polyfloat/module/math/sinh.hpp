@@ -76,7 +76,7 @@ namespace plf::_
     auto inf = is_not_finite(a0);
     auto x = plf::abs(a0);
     auto h = plf::if_else(is_gtz(a0), one(eve::as<u_t>()), mone);
-    auto t = plf::exp(x) - 1; //plf::expm1(x);
+    auto t = plf::exp[eve::pedantic](x) - 1; //plf::expm1(x);
     auto inct = plf::inc(t);
     auto u = t / inct;
     auto z = fnma(t, u, t);
@@ -85,7 +85,7 @@ namespace plf::_
     s = if_else(is_eqz(a0), a0, s);
     auto test = x < maxlog(as<T>()) || inf;
     if (eve::all(test)) return if_else(inf, a0, s);
-    auto w = exp[o](x * half(eve::as<u_t>()));
+    auto w = exp[eve::pedantic][o](x * half(eve::as<u_t>()));
     t = half(eve::as<u_t>()) * w;
     t *= w;
 
