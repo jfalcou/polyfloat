@@ -21,14 +21,14 @@ TTS_CASE_WITH("Check exp ",
   {
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
-    TTS_RELATIVE_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 0.5);
     TTS_ULP_EQUAL(exp[eve::pedantic][eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5);
     auto ma = eve::maxlog(eve::as<T>());
     auto mi = eve::minlog(eve::as<T>());
     for (T i = mi; i < ma; i += 1.0)
     {
       get<0>(pa) = i;
-      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 64.0);
+      TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 1.0);
       TTS_ULP_EQUAL(exp[eve::pedantic](pa), tts::mpfr_exec(mexp, pa), 0.5);
     }
     pv_t o(T(1), T(0));
