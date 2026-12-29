@@ -77,8 +77,6 @@ TTS_CASE_WITH("Check exp ",
   {
     using pv_t = plf::polyfloat<T, 4>;
     pv_t pa = plf::poly<T>(a0, a1, a2, a3);
-    std::cout << "pa " << plf::noshowlimbs << std::defaultfloat << pa << std::endl;
-    std::cout << "pa " << plf::showlimbs << std::hexfloat << pa << std::endl;
     TTS_ULP_EQUAL(exp(pa), tts::mpfr_exec(mexp, pa), 1.0);
     auto ma = eve::maxlog(eve::as<T>());
     auto mi = eve::minlog(eve::as<T>());
@@ -98,9 +96,7 @@ TTS_CASE_WITH("Check exp ",
     TTS_IEEE_EQUAL(exp(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_EQUAL(exp(minf), z);
-    std::cout << "maxlogp " << plf::maxlog(eve::as<pv_t>()) << std::endl;
     pv_t maxlogp1(plf::inc(plf::maxlog(eve::as<pv_t>())));
-    std::cout << "maxlogp1 " << maxlogp1 << std::endl;
     TTS_EQUAL(exp(maxlogp1), inf);
   }
 };
