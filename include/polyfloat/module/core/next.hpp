@@ -123,7 +123,7 @@ namespace plf::_
   }
 
   template<typename Z, typename N, eve::callable_options O>
-  constexpr auto next_(POLYFLOAT_DELAY(), O const& o, Z const& z, N n) noexcept
+  constexpr auto next_(POLYFLOAT_DELAY(), O const&, Z const& z, N n) noexcept
   {
     if constexpr (O::contains(eve::raw))
     {
