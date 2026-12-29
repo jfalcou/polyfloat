@@ -180,8 +180,8 @@ namespace plf::_
     {
       using dd_t = plf::as_polyfloat_n_t<2, as_component_type_t<Z>>;
       dd_t zd(get<0>(z), get<1>(z)), md(get<0>(m), get<1>(m));
-      dd_t yd = log1p_newton(zd, md, dd_t(s)); // about 105 bits
-      return log1p_newton(z, m, Z(yd));        // full precision
+      auto yd = log1p_newton(zd, md, dd_t(s)); // about 105 bits
+      return log1p_newton(z, m, enlarge(yd));  // full precision
     }
   }
 
