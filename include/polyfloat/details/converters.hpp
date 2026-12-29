@@ -48,10 +48,7 @@ namespace plf::_
     auto [h, l] = a;
     auto dh = eve::convert(h, eve::as<double>());
     auto dl = eve::convert(l, eve::as<double>());
-    //  using r_t = double;
     return dh + dl;
-    //   return plf::convert(dh, eve::as<r_t>())+
-    //     plf::convert(dl, eve::as<r_t>());
   }
 
   auto convd2f3(auto a)
