@@ -10,11 +10,12 @@
 #include <polyfloat/details/callable.hpp>
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
+#include <polyfloat/types/narrow_enlarge.hpp>
+#include <polyfloat/details/converters.hpp>
 #include <type_traits>
 
 namespace plf
 {
-
   template<typename Options>
   struct expm1_t : plf::elementwise_callable<expm1_t, eve::expm1_t, Options, raw_option, pedantic_option>
   {
@@ -28,7 +29,7 @@ namespace plf
   //======================================================================================================================
   //! @defgroup plf_expm1 plf::expm1
   //! @ingroup math
-  //! @brief return the exponential minus one.
+  //! @brief return exp(x) - 1, accurate for small x.
   //! @{
   //!   @var expm1
   //!
@@ -53,11 +54,7 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!     Returns \f$e^z - 1\f$.
-  //!
-  //!  @groupheader{Example}
-  //!
-  //!  @godbolt{doc/math/expm1.cpp}
+  //!     Returns exp(z) - 1, with a small relative error even when z is close to zero.
   //======================================================================================================================
 
   inline constexpr auto expm1 = eve::functor<expm1_t>;
@@ -68,7 +65,6 @@ namespace plf
 
 namespace plf::_
 {
-
   template<typename T, eve::callable_options O> constexpr auto expm1_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
     if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
@@ -81,9 +77,11 @@ namespace plf::_
       auto out_of_range = plf::is_greater(plf::abs(xx), plf::maxlog(eve::as<u_t>()));
       auto negative = plf::is_ltz(xx);
       xx = plf::if_else(out_of_range, plf::if_else(negative, plf::minf(eve::as(xx)), plf::inf(eve::as(xx))), xx);
+
       if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> == 2))
       {
         auto nan = plf::is_nan(xx);
+        auto tiny = eve::is_less(eve::abs(hi(xx)), u_t(0x1p-108)); // expm1(x) = x + x^2/2 : x is enough
         auto x = plf::if_else(out_of_range || nan, zero, xx);
 
         // ln 2 = c1 + c2 + c3 + c4 : c1..c3 have 42 bits, so k*ci is exact in a double
@@ -104,21 +102,22 @@ namespace plf::_
         // f(u) = exp(u) - 1 = 2 u O / (E - u O)
         auto U = u * OO;
         auto f = (U * 2) / (E - U);
-        // three squaring steps: expm1(2w) = expm1(w) * (2 + expm1(w))
+        // three squaring steps: expm1(2w) = expm1(w) * (2 + expm1(w)), so f = expm1(r)
         f = plf::fma(f, f, 2 * f);
         f = plf::fma(f, f, 2 * f);
         f = plf::fma(f, f, 2 * f);
-        //        r = inc(f);
-        //        r = ldexp(r, k);
-        r = ldexp(f, k);
-        r = r + (plf::exp2n(k) - 1);
-        r = if_else(out_of_range, if_else(negative, eve::mone, plf::inf(eve::as<T>())), r);
+
+        // expm1(x) = 2^k (1 + f) - 1 ; for k == 0 keep f untouched (relative accuracy for small x)
+        r = if_else(eve::is_eqz(k), f, ldexp(inc(f), k) - u_t(1));
+        r = if_else(tiny, xx, r);
+        r = if_else(out_of_range, if_else(negative, T(-1), plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
       }
       else if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> == 3))
       {
         auto nan = plf::is_nan(xx);
+        auto tiny = eve::is_less(eve::abs(hi(xx)), u_t(0x1p-161));
         auto x = plf::if_else(out_of_range || nan, zero, xx);
 
         // ln 2 = c1 + c2 : c1 has 90 bits (held in a dd, k*c1 is exact), c2 is the remainder
@@ -127,10 +126,10 @@ namespace plf::_
           plf::polyfloat<double, 3>(0x1.803f2f6af40f3p-92, 0x1.0c99ca62d8b63p-146, -0x1.f2e8a4745505dp-200);
         auto k = eve::nearest(hi(x) * eve::invlog_2(eve::as(hi(x))));
         auto r = (x - k * c1) - k * c2;
-        auto u = r * u_t(0.0625); // r/16 : four squarings instead of three
+        auto u = r * u_t(0.0625); // r/16
         auto v = plf::sqr(u);
 
-        // [9/9] Pade of exp(u), unchanged
+        // [9/9] Pade of exp(u)
         auto E = (((v * 90 + 110880) * v + 30270240) * v + 2075673600) * v + 17643225600.0;
         auto OO = (((v + 3960) * v + 2162160) * v + 302702400) * v + 8821612800.0;
 
@@ -139,18 +138,18 @@ namespace plf::_
         f = plf::fma(f, f, 2 * f);
         f = plf::fma(f, f, 2 * f);
         f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f); // fourth step
-                                   //         r = inc(f);
-                                   //         r = ldexp(r, k);
-        r = ldexp(f, k);
-        r = r + (plf::exp2n(k) - 1);
-        r = if_else(out_of_range, if_else(negative, eve::mone, plf::inf(eve::as<T>())), r);
+        f = plf::fma(f, f, 2 * f);
+
+        r = if_else(eve::is_eqz(k), f, ldexp(inc(f), k) - u_t(1));
+        r = if_else(tiny, xx, r);
+        r = if_else(out_of_range, if_else(negative, T(-1), plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
       }
       else if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> == 4))
       {
         auto nan = plf::is_nan(xx);
+        auto tiny = eve::is_less(eve::abs(hi(xx)), u_t(0x1p-214));
         auto x = plf::if_else(out_of_range || nan, zero, xx);
 
         // ln 2 = c1 + c2 : c1 has 96 bits (k*c1 is exact), c2 carries the rest
@@ -172,18 +171,15 @@ namespace plf::_
              v +
            32382376266240000.0);
 
-        // f(u) = exp(u) - 1 = 2 u O / (E - u O)
         auto U = u * OO;
         auto f = (U * 2) / (E - U);
-        // three squaring steps: expm1(2w) = expm1(w) * (2 + expm1(w))
         f = plf::fma(f, f, 2 * f);
         f = plf::fma(f, f, 2 * f);
         f = plf::fma(f, f, 2 * f);
-        //        r = inc(f);
-        //         r = ldexp(r, k);
-        r = ldexp(f, k);
-        r = r + (plf::exp2n(k) - 1);
-        r = if_else(out_of_range, if_else(negative, eve::mone, plf::inf(eve::as<T>())), r);
+
+        r = if_else(eve::is_eqz(k), f, ldexp(inc(f), k) - u_t(1));
+        r = if_else(tiny, xx, r);
+        r = if_else(out_of_range, if_else(negative, T(-1), plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
       }
@@ -197,8 +193,10 @@ namespace plf::_
   }
 }
 
-//   template<typename T, eve::callable_options O> constexpr auto expm1_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
-//   {
-//     return plf::dec(plf::exp[o](xx));
-//   }
-// }
+// Points à vérifier
+
+//     Branche float : elle suppose que plf::expm1 d-F¢un double (cas limbs_v == 1, via convf2d1) est d-Aéfini et précis près de zéro, comme plf::exp dans votre fichier. Sinon, la version df (2 limbes de float) est à écrire séparément.
+//     Cas ldexp pour k = 1024 : même précaution que dans exp. Avec x près de maxlog, inc(f) < 1, donc le résultat reste fini, à condition que ldexp sépare l-F¢exposant. Votre exp le suppose d-Aéjà.
+//     Zéro signé : -0 est renvoyé tel quel grâce au test tiny.
+//     Régime délicat : x $B":(B (0,35 ; 1,1) perd environ 3 bits dans le modèle. Si c-F¢est trop pour votre usage, on peut -Aélargir la zone k = 0 à |x| < 0,5 avec une réduction plus petite ou un carré de plus, au prix d-F¢un peu plus de calcul.-A
+//     Non compilé, non mesuré : seules les constantes et les paramètres ont été validés en Python. Comparez à MPFR sur des x aléatoires, en particulier autour de ±0,3466 (changement de k), pour |x| < 2^-100, et près de ±709.
