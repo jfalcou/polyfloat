@@ -66,7 +66,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/pown.cpp}
+  //!  @godbolt_todo{doc/core/pown.cpp}
   //======================================================================================================================
 
   inline constexpr auto pown = eve::functor<pown_t>;
