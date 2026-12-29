@@ -69,7 +69,59 @@ namespace plf
 namespace plf::_
 {
 
-  template<typename T, eve::callable_options O> constexpr auto exp_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
+  // exp(r) for |r| <= ~0.35 (r already reduced), shared by exp, exp10, exp2
+  template<typename T> POLYFLOAT_ABI T exp_reduced(T r) noexcept
+  {
+    using u_t = eve::underlying_type_t<T>;
+    if constexpr (plf::limbs_v<T> == 2)
+    {
+      auto u = r * u_t(0.125);
+      auto v = plf::sqr(u);
+      auto E = ((v * 56 + 25200) * v + 1995840) * v + 17297280.0;
+      auto OO = ((v + 1512) * v + 277200) * v + 8648640.0;
+      auto U = u * OO;
+      auto f = (U * 2) / (E - U);
+      f = plf::fma(f, f, 2 * f);
+      f = plf::fma(f, f, 2 * f);
+      f = plf::fma(f, f, 2 * f);
+      return inc(f);
+    }
+    else if constexpr (plf::limbs_v<T> == 3)
+    {
+      auto u = r * u_t(0.0625);
+      auto v = plf::sqr(u);
+      auto E = (((v * 90 + 110880) * v + 30270240) * v + 2075673600) * v + 17643225600.0;
+      auto OO = (((v + 3960) * v + 2162160) * v + 302702400) * v + 8821612800.0;
+      auto U = u * OO;
+      auto f = (U * 2) / (E - U);
+      f = plf::fma(f, f, 2 * f);
+      f = plf::fma(f, f, 2 * f);
+      f = plf::fma(f, f, 2 * f);
+      f = plf::fma(f, f, 2 * f);
+      return inc(f);
+    }
+    else
+    {
+      auto u = r * u_t(0.125);
+      auto v = plf::sqr(u);
+      auto E = ((((((v * 182.0 + 960960.0) * v + 1323241920.0) * v + 670442572800.0) * v + 129060195264000.0) * v +
+                 7771770303897600.0) *
+                  v +
+                64764752532480000.0);
+      auto OO =
+        ((((((v + 16380.0) * v + 40840800.0) * v + 33522128640.0) * v + 10559470521600.0) * v + 1187353796428800.0) *
+           v +
+         32382376266240000.0);
+      auto U = u * OO;
+      auto f = (U * 2) / (E - U);
+      f = plf::fma(f, f, 2 * f);
+      f = plf::fma(f, f, 2 * f);
+      f = plf::fma(f, f, 2 * f);
+      return inc(f);
+    }
+  }
+
+  template<typename T, eve::callable_options O> constexpr auto exp_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
     if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
     {
@@ -94,22 +146,7 @@ namespace plf::_
 
         auto k = eve::nearest(hi(x) * eve::invlog_2(eve::as(hi(x))));
         auto r = (((x - k * c1) - k * c2) - k * c3) - k * c4;
-        auto u = r * u_t(0.125);
-        auto v = plf::sqr(u);
-
-        // [7/7] Pade of exp(u), exact integer coefficients
-        auto E = ((v * 56 + 25200) * v + 1995840) * v + 17297280.0;
-        auto OO = ((v + 1512) * v + 277200) * v + 8648640.0;
-
-        // f(u) = exp(u) - 1 = 2 u O / (E - u O)
-        auto U = u * OO;
-        auto f = (U * 2) / (E - U);
-        // three squaring steps: expm1(2w) = expm1(w) * (2 + expm1(w))
-        f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f);
-        r = inc(f);
-        r = ldexp(r, k);
+        r = ldexp(_::exp_reduced(r), k);
         r = if_else(out_of_range, if_else(negative, eve::zero, plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
@@ -125,21 +162,7 @@ namespace plf::_
           plf::polyfloat<double, 3>(0x1.803f2f6af40f3p-92, 0x1.0c99ca62d8b63p-146, -0x1.f2e8a4745505dp-200);
         auto k = eve::nearest(hi(x) * eve::invlog_2(eve::as(hi(x))));
         auto r = (x - k * c1) - k * c2;
-        auto u = r * u_t(0.0625); // r/16 : four squarings instead of three
-        auto v = plf::sqr(u);
-
-        // [9/9] Pade of exp(u), unchanged
-        auto E = (((v * 90 + 110880) * v + 30270240) * v + 2075673600) * v + 17643225600.0;
-        auto OO = (((v + 3960) * v + 2162160) * v + 302702400) * v + 8821612800.0;
-
-        auto U = u * OO;
-        auto f = (U * 2) / (E - U);
-        f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f); // fourth step
-        r = inc(f);
-        r = ldexp(r, k);
+        r = ldexp(_::exp_reduced(r), k);
         r = if_else(out_of_range, if_else(negative, eve::zero, plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
@@ -155,28 +178,7 @@ namespace plf::_
                                                       0x1.75b8baafa2be8p-212, -0x1.1e277e48514dap-266);
         auto k = eve::nearest(hi(x) * eve::invlog_2(eve::as(hi(x))));
         auto r = (x - k * c1) - k * c2;
-        auto u = r * u_t(0.125);
-        auto v = plf::sqr(u);
-
-        // [13/13] Pade of exp(u): all coefficients are exact integers in double
-        auto E = ((((((v * 182.0 + 960960.0) * v + 1323241920.0) * v + 670442572800.0) * v + 129060195264000.0) * v +
-                   7771770303897600.0) *
-                    v +
-                  64764752532480000.0);
-        auto OO =
-          ((((((v + 16380.0) * v + 40840800.0) * v + 33522128640.0) * v + 10559470521600.0) * v + 1187353796428800.0) *
-             v +
-           32382376266240000.0);
-
-        // f(u) = exp(u) - 1 = 2 u O / (E - u O)
-        auto U = u * OO;
-        auto f = (U * 2) / (E - U);
-        // three squaring steps: expm1(2w) = expm1(w) * (2 + expm1(w))
-        f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f);
-        f = plf::fma(f, f, 2 * f);
-        r = inc(f);
-        r = ldexp(r, k);
+        r = ldexp(_::exp_reduced(r), k);
         r = if_else(out_of_range, if_else(negative, eve::zero, plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
