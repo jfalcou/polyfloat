@@ -31,14 +31,15 @@ namespace plf::_
 
   auto convf4d2(auto a)
   {
-    // a est polyfloat < float, 3 >  et on le convertit en polyfloat < double, 2 >
+    // a est polyfloat < float, 4 >  et on le convertit en polyfloat < double, 2 >
     auto [h, m, l, l1] = a;
     auto dh = eve::convert(h, eve::as<double>());
     auto dm = eve::convert(m, eve::as<double>());
     auto dl = eve::convert(l, eve::as<double>());
     auto dl1 = eve::convert(l1, eve::as<double>());
     using r_t = plf::polyfloat<double, 2>;
-    return plf::convert(dh, eve::as<r_t>()) + plf::convert(dm, eve::as<r_t>()) + plf::convert(dl, eve::as<r_t>());
+    return plf::convert(dh, eve::as<r_t>()) + plf::convert(dm, eve::as<r_t>()) + plf::convert(dl, eve::as<r_t>()) +
+           plf::convert(dl1, eve::as<r_t>());
   }
 
   auto convf2d1(auto a)
