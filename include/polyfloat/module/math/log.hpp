@@ -162,9 +162,9 @@ namespace plf::_
   //   }
 
   // y1 = y0 + ( z + m * expm1(-y0) ),  m = 1 + z ; Newton on exp(y) = m, accurate for small y
-  template<typename Z> POLYFLOAT_ABI Z log1p_newton(Z z, Z m, Z y)
+  template<typename Z0, typename Z1, typename Z2> POLYFLOAT_ABI auto log1p_newton(Z0 z, Z1 m, Z2 y)
   {
-    Z h = plf::expm1(-y);
+    auto h = plf::expm1(-y);
     return y + (z + m * h);
   }
 
