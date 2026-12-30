@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -36,8 +35,8 @@ namespace plf
   };
 
   //======================================================================================================================
-  //! @defgroup plf_ldexp plf::ldexp
-  //! @ingroup core
+  //! @defgroup plf_ldexp ldexp
+  //! @ingroup plf_core
   //! @brief computes \f$\textstyle x 2^n\f$.
   //! @{
   //!   @var ldexp
@@ -86,7 +85,7 @@ namespace plf
   //!   *  [C++ standard reference](https://en.cppreference.com/w/cpp/numeric/math/ldexp)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/ldexp.cpp}
+  //!  @godbolt{doc/core/ldexp.cpp,snippet}
   //================================================================================================
 
   inline constexpr auto ldexp = eve::functor<ldexp_t>;

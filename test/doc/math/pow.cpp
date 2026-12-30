@@ -1,10 +1,10 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
@@ -70,3 +70,4 @@ int main()
   std::cout << "pow(wxf3, wyf3 ) = " << pow(wxf3, wyf3) << std::endl;
   std::cout << "pow(wxd3, wyd3 ) = " << pow(wxd3, wyd3) << std::endl;
 };
+//! [snippet]

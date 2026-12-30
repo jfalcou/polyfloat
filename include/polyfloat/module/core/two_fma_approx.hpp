@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -31,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(two_fma_approx_t, two_fma_approx_);
   };
   //================================================================================================
-  //! @defgroup plf_two_fma_approx plf::two_fma_approx
-  //! @ingroup core_accuracy
+  //! @defgroup plf_two_fma_approx two_fma_approx
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the [elementwise](@ref glossary_elementwise) pair of the rounded fma of three values and an approximation of its rounding error.
   //! @{
   //!   @var two_fma_approx
@@ -70,7 +69,7 @@ namespace plf
   //!   *  [S. Boldo, J.-M. Muller, Exact and Approximated error of the FMA](https://inria.hal.science/inria-00429617/document)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/two_fma_approx.cpp}
+  //!  @godbolt{doc/core/two_fma_approx.cpp,snippet}
   //================================================================================================
   inline constexpr auto two_fma_approx = eve::functor<two_fma_approx_t>;
   //================================================================================================

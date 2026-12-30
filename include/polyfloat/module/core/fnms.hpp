@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -32,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(fnms_t, fnms_);
   };
   //======================================================================================================================
-  //! @defgroup plf_fnms plf::fnms
-  //! @ingroup core
+  //! @defgroup plf_fnms fnms
+  //! @ingroup plf_core
   //! @brief return the fused negated multiply subtract \f$-x y - z\f$.
   //! @{
   //!   @var fnms
@@ -63,7 +62,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/fnms.cpp}
+  //!  @godbolt{doc/core/fnms.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto fnms = eve::functor<fnms_t>;

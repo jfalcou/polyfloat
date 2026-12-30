@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -44,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(inv_2pi_t, inv_2pi_);
   };
   //======================================================================================================================
-  //! @defgroup plf_inv_2pi plf::inv_2pi
-  //! @ingroup constants
+  //! @defgroup plf_inv_2pi inv_2pi
+  //! @ingroup plf_constants
   //! @brief return \f$1/(2\pi)\f$.
   //! @{
   //!   @var inv_2pi
@@ -75,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/inv_2pi.cpp}
+  //!  @godbolt{doc/math/inv_2pi.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto inv_2pi = eve::functor<inv_2pi_t>;

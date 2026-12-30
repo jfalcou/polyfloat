@@ -1,16 +1,16 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <polyfloat/polyfloat.hpp>
 #include <iostream>
 
 int main()
 {
-  // Each constant takes the type of its result, here a value of limbs count 2 and a register of limbs count 3.
+  // Each constant takes the type of its result, here a value of limb count 2 and a register of limb count 3.
   using d2_t = plf::polyfloat<double, 2>;
   using wf3_t = eve::wide<plf::polyfloat<float, 3>>;
   std::cout << std::hexfloat;
@@ -26,9 +26,11 @@ int main()
   std::cout << "mone           " << plf::mone(eve::as<d2_t>()) << std::endl;
   std::cout << "mzero          " << plf::mzero(eve::as<d2_t>()) << std::endl;
   std::cout << "one            " << plf::one(eve::as<d2_t>()) << std::endl;
-  std::cout << "smallestposval " << plf::smallestposval(eve::as<d2_t>()) << std::endl;
+  std::cout << "smallestposval " << plf::smallestposval(eve::as<d2_t>())
+            << std::endl;
   std::cout << "zero           " << plf::zero(eve::as<d2_t>()) << std::endl;
   std::cout << "false_         " << plf::false_(eve::as<d2_t>()) << std::endl;
   std::cout << "true_          " << plf::true_(eve::as<d2_t>()) << std::endl;
   std::cout << "one, register  " << plf::one(eve::as<wf3_t>()) << std::endl;
 }
+//! [snippet]

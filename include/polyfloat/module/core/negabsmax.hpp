@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -43,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(negabsmax_t, negabsmax_);
   };
   //======================================================================================================================
-  //! @defgroup plf_negabsmax plf::negabsmax
-  //! @ingroup core
+  //! @defgroup plf_negabsmax negabsmax
+  //! @ingroup plf_core
   //! @brief return the opposite of the absolute value of the maximum of the parameters.
   //! @{
   //!   @var negabsmax
@@ -74,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/negabsmax.cpp}
+  //!  @godbolt{doc/core/negabsmax.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto negabsmax = eve::functor<negabsmax_t>;

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sech_t, sech_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sech plf::sech
-  //! @ingroup math
+  //! @defgroup plf_sech sech
+  //! @ingroup plf_math
   //! @brief return the hyperbolic secant value.
   //! @{
   //!   @var sech
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sech.cpp}
+  //!  @godbolt{doc/math/sech.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sech = eve::functor<sech_t>;

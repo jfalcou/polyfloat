@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -38,8 +37,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(csc_t, csc_);
   };
   //======================================================================================================================
-  //! @defgroup plf_csc plf::csc
-  //! @ingroup math
+  //! @defgroup plf_csc csc
+  //! @ingroup plf_math
   //! @brief return the cosecant value.
   //! @{
   //!   @var csc
@@ -69,7 +68,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/csc.cpp}
+  //!  @godbolt{doc/math/csc.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto csc = eve::functor<csc_t>;

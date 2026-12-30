@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -39,8 +38,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(harmmean_t, harmmean_);
   };
   //======================================================================================================================
-  //! @defgroup plf_harmmean plf::harmmean
-  //! @ingroup math
+  //! @defgroup plf_harmmean harmmean
+  //! @ingroup plf_math
   //! @brief  Callable object computing the harmonic mean of the inputs.\f$ \frac{n}{\sum \frac1{z_i}} \f$.
   //! @{
   //!   @var harmmean
@@ -70,7 +69,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/harmmean.cpp}
+  //!  @godbolt{doc/math/harmmean.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto harmmean = eve::functor<harmmean_t>;

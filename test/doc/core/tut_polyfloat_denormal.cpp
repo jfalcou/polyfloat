@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
@@ -20,3 +27,4 @@ int main()
   std::cout << "b         = " << b << "\n";
   std::cout << "a / b     = " << a / b << "\n";
 }
+//! [snippet]

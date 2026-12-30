@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(nextafter_t, nextafter_);
   };
   //======================================================================================================================
-  //! @defgroup plf_nextafter plf::nextafter
-  //! @ingroup core
+  //! @defgroup plf_nextafter nextafter
+  //! @ingroup plf_core
   //! @brief return the next representable value after `x` in the direction of `y`.
   //! @{
   //!   @var nextafter
@@ -59,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/nextafter.cpp}
+  //!  @godbolt{doc/core/nextafter.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto nextafter = eve::functor<nextafter_t>;

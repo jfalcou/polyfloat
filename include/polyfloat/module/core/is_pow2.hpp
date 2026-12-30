@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -29,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_pow2_t, is_pow2_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_pow2 plf::is_pow2
-  //! @ingroup core
+  //! @defgroup plf_is_pow2 is_pow2
+  //! @ingroup plf_core
   //! @brief test the parameter for equality to a power of 2.
   //! @{
   //!   @var is_pow2
@@ -60,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_pow2.cpp}
+  //!  @godbolt{doc/core/is_pow2.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_pow2 = eve::functor<is_pow2_t>;

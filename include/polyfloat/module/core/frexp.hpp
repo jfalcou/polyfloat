@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(frexp_t, frexp_);
   };
   //================================================================================================
-  //! @defgroup plf_frexp plf::frexp
-  //! @ingroup core
+  //! @defgroup plf_frexp frexp
+  //! @ingroup plf_core
   //! @brief `elementwise_callable` computing  pair of mantissa and exponent of a polyfloat value,
   //! @{
   //!   @var frexp
@@ -77,7 +76,7 @@ namespace plf
   //!    *  [C++ standard reference](https://en.cppreference.com/w/cpp/numeric/math/frexp)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/frexp.cpp}
+  //!  @godbolt{doc/core/frexp.cpp,snippet}
   //================================================================================================
   inline constexpr auto frexp = eve::functor<frexp_t>;
   //================================================================================================

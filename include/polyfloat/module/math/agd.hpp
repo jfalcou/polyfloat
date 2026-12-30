@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -29,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(agd_t, agd_);
   };
   //======================================================================================================================
-  //! @defgroup plf_agd plf::agd
-  //! @ingroup math
+  //! @defgroup plf_agd agd
+  //! @ingroup plf_math
   //! @brief return the inverse Gudermannian function, \f$2\,\mathrm{atanh}(\tan(x/2))\f$.
   //! @{
   //!   @var agd
@@ -82,7 +81,7 @@ namespace plf
   //!  @groupheader{External references}
   //!   *  [C++ standard reference](https://en.cppreference.com/w/cpp/numeric/complex/agd)
   //!
-  //!  @godbolt{doc/math/agd.cpp}
+  //!  @godbolt{doc/math/agd.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto agd = eve::functor<agd_t>;

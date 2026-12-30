@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -45,8 +44,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(maxlog_t, maxlog_);
   };
   //======================================================================================================================
-  //! @defgroup plf_maxlog plf::maxlog
-  //! @ingroup constants
+  //! @defgroup plf_maxlog maxlog
+  //! @ingroup plf_constants
   //! @brief return the largest value whose exponential is finite.
   //! @{
   //!   @var maxlog
@@ -73,7 +72,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/maxlog.cpp}
+  //!  @godbolt{doc/math/maxlog.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto maxlog = eve::functor<maxlog_t>;

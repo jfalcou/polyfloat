@@ -1,11 +1,7 @@
 ##======================================================================================================================
-##  POLYFLOAT - Flexible multiprecision types
-##  Copyright : POLYFLOAT Project Contributors
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml. The precompiled header carries polyfloat.hpp and silences the warnings raised
-## inside it; Compiler Explorer has neither, so this row compiles the documentation examples the way a reader does,
-## and runs nothing. It is not among the checks the ruleset requires.
 runs-on: ubuntu-latest
 image: v11
 container-options: -u root

@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <polyfloat/polyfloat.hpp>
 
@@ -12,6 +19,7 @@ int main()
   auto r = x + y * z;
 
   std::cout << plf::showlimbs << "x + y * z   = " << r << "\n";
-  std::cout << "limbs count = " << plf::limbs_v<decltype(r)> << "\n";
+  std::cout << "limb count  = " << plf::limbs_v<decltype(r)> << "\n";
   std::cout << "r / 3       = " << r / 3 << "\n";
 }
+//! [snippet]

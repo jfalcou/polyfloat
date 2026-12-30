@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(radindeg_t, radindeg_);
   };
   //======================================================================================================================
-  //! @defgroup plf_radindeg plf::radindeg
-  //! @ingroup math
+  //! @defgroup plf_radindeg radindeg
+  //! @ingroup plf_math
   //! @brief `elementwise_callable` object multiplying the input by \f$180/\pi\f$.
   //! @{
   //!   @var radindeg
@@ -64,7 +63,7 @@ namespace plf
   //!    2. [The operation is performed conditionally](@ref conditional).
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/math/radindeg.cpp}
+  //!  @godbolt{doc/math/radindeg.cpp,snippet}
   //================================================================================================
   inline constexpr auto radindeg = eve::functor<radindeg_t>;
   //================================================================================================

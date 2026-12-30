@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -42,8 +41,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(logspace_sub_t, logspace_sub_);
   };
   //======================================================================================================================
-  //! @defgroup plf_logspace_sub plf::logspace_sub
-  //! @ingroup math
+  //! @defgroup plf_logspace_sub logspace_sub
+  //! @ingroup plf_math
   //! @brief computes \f$\log\left(e^{x_0} - \sum_{i = 1}^n e^{x_i}\right)\f$ from the logarithms \f$x_i\f$.
   //! @{
   //!   @var logspace_sub
@@ -73,7 +72,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/logspace_sub.cpp}
+  //!  @godbolt{doc/math/logspace_sub.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto logspace_sub = eve::functor<logspace_sub_t>;

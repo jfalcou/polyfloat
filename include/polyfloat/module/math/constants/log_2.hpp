@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -44,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(log_2_t, log_2_);
   };
   //======================================================================================================================
-  //! @defgroup plf_log_2 plf::log_2
-  //! @ingroup constants
+  //! @defgroup plf_log_2 log_2
+  //! @ingroup plf_constants
   //! @brief return the log(2) value.
   //! @{
   //!   @var log_2
@@ -72,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/log_2.cpp}
+  //!  @godbolt{doc/math/log_2.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto log_2 = eve::functor<log_2_t>;

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -29,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_lessgreater_t, is_lessgreater_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_lessgreater plf::is_lessgreater
-  //! @ingroup core
+  //! @defgroup plf_is_lessgreater is_lessgreater
+  //! @ingroup plf_core
   //! @brief  return a logical true if and only if the values are ordered and differ.
   //! @{
   //!   @var is_lessgreater
@@ -60,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_lessgreater.cpp}
+  //!  @godbolt{doc/core/is_lessgreater.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_lessgreater = eve::functor<is_lessgreater_t>;

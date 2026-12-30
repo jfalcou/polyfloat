@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sub_t, sub_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sub plf::sub
-  //! @ingroup core
+  //! @defgroup plf_sub sub
+  //! @ingroup plf_core
   //! @brief return the difference of the values.
   //! @{
   //!   @var sub
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/sub.cpp}
+  //!  @godbolt{doc/core/sub.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sub = eve::functor<sub_t>;

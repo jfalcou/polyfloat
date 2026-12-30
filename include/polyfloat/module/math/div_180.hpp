@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,16 +25,16 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(div_180_t, div_180_);
   };
   //======================================================================================================================
-  //! @defgroup plf_div_180 plf::div_180
-  //! @ingroup math
+  //! @defgroup plf_div_180 div_180
+  //! @ingroup plf_math
   //! @brief `elementwise_callable` object computing the product of the input by \f$1/180\f$.
   //! @{
   //!   @var div_180
   //!
-  //!   @groupheader{Callable Signatures}
+  //!   @groupheader{Header file}
   //!
   //!   @code
-  //!   #include <eve/module/math.hpp>
+  //!   #include <polyfloat/polyfloat.hpp>
   //!   @endcode
   //!
   //!   @groupheader{Callable Signatures}
@@ -60,11 +59,11 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!     1. Returns the [elementwise](@ref glossary_elementwise) the  input divided by 180.
+  //!     1. Returns the input divided by 180.
   //!     2. [The operation is performed conditionally](@ref conditional).
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/math/div_180.cpp}
+  //!  @godbolt{doc/math/div_180.cpp,snippet}
   //================================================================================================
   inline constexpr auto div_180 = eve::functor<div_180_t>;
   //================================================================================================

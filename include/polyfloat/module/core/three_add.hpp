@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -29,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(three_add_t, three_add_);
   };
   //======================================================================================================================
-  //! @defgroup plf_three_add plf::three_add
-  //! @ingroup core_accuracy
+  //! @defgroup plf_three_add three_add
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the triple of the rounded sum of three values and its two error terms.
   //! @{
   //!   @var three_add
@@ -65,7 +64,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/three_add.cpp}
+  //!  @godbolt{doc/core/three_add.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto three_add = eve::functor<three_add_t>;

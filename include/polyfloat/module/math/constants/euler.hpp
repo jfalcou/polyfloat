@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -44,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(euler_t, euler_);
   };
   //======================================================================================================================
-  //! @defgroup plf_euler plf::euler
-  //! @ingroup constants
+  //! @defgroup plf_euler euler
+  //! @ingroup plf_constants
   //! @brief return the exp(1) value.
   //! @{
   //!   @var euler
@@ -72,7 +71,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/euler.cpp}
+  //!  @godbolt{doc/math/euler.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto euler = eve::functor<euler_t>;

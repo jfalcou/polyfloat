@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -41,3 +48,4 @@ int main()
   std::cout << "is_nlez(wb) = " << is_nlez(wb) << std::endl;
   std::cout << "is_nlez(wc) = " << is_nlez(wc) << std::endl;
 }
+//! [snippet]

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -54,8 +53,8 @@ namespace plf::_
 //======================================================================================================================
 namespace plf
 {
-  //! @defgroup plf_allbits plf::allbits
-  //! @ingroup constants
+  //! @defgroup plf_allbits allbits
+  //! @ingroup plf_constants
   //! @brief every bit set in the high part, the pattern of a quiet NaN, and the other parts zero, for the requested
   //!   polyfloat type.
   //! @{
@@ -86,11 +85,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_bitincrement plf::bitincrement
-  //! @ingroup constants
+  //! @defgroup plf_bitincrement bitincrement
+  //! @ingroup plf_constants
   //! @brief the value whose high part has only its lowest bit set and whose other parts are zero, for the requested
   //!   polyfloat type, equal to plf::mindenormal.
   //! @{
@@ -121,11 +120,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_half plf::half
-  //! @ingroup constants
+  //! @defgroup plf_half half
+  //! @ingroup plf_constants
   //! @brief one half, for the requested polyfloat type.
   //! @{
   //!   @var half
@@ -155,11 +154,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_maxexponent plf::maxexponent
-  //! @ingroup constants
+  //! @defgroup plf_maxexponent maxexponent
+  //! @ingroup plf_constants
   //! @brief the largest exponent of a finite value of the base type, for the requested polyfloat type.
   //! @{
   //!   @var maxexponent
@@ -189,11 +188,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_maxexponentm1 plf::maxexponentm1
-  //! @ingroup constants
+  //! @defgroup plf_maxexponentm1 maxexponentm1
+  //! @ingroup plf_constants
   //! @brief plf::maxexponent minus one, for the requested polyfloat type.
   //! @{
   //!   @var maxexponentm1
@@ -223,11 +222,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_maxexponentp1 plf::maxexponentp1
-  //! @ingroup constants
+  //! @defgroup plf_maxexponentp1 maxexponentp1
+  //! @ingroup plf_constants
   //! @brief plf::maxexponent plus one, for the requested polyfloat type.
   //! @{
   //!   @var maxexponentp1
@@ -257,11 +256,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_mhalf plf::mhalf
-  //! @ingroup constants
+  //! @defgroup plf_mhalf mhalf
+  //! @ingroup plf_constants
   //! @brief minus one half, for the requested polyfloat type.
   //! @{
   //!   @var mhalf
@@ -291,11 +290,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_mindenormal plf::mindenormal
-  //! @ingroup constants
+  //! @defgroup plf_mindenormal mindenormal
+  //! @ingroup plf_constants
   //! @brief the smallest positive denormal of the base type in the high part, the other parts zero, for the requested
   //!   polyfloat type.
   //! @{
@@ -326,11 +325,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_minexponent plf::minexponent
-  //! @ingroup constants
+  //! @defgroup plf_minexponent minexponent
+  //! @ingroup plf_constants
   //! @brief the smallest exponent of a normal value of the base type, for the requested polyfloat type.
   //! @{
   //!   @var minexponent
@@ -360,11 +359,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_mone plf::mone
-  //! @ingroup constants
+  //! @defgroup plf_mone mone
+  //! @ingroup plf_constants
   //! @brief minus one, for the requested polyfloat type.
   //! @{
   //!   @var mone
@@ -394,11 +393,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_mzero plf::mzero
-  //! @ingroup constants
+  //! @defgroup plf_mzero mzero
+  //! @ingroup plf_constants
   //! @brief negative zero, for the requested polyfloat type.
   //! @{
   //!   @var mzero
@@ -428,11 +427,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_one plf::one
-  //! @ingroup constants
+  //! @defgroup plf_one one
+  //! @ingroup plf_constants
   //! @brief one, for the requested polyfloat type.
   //! @{
   //!   @var one
@@ -462,11 +461,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_smallestposval plf::smallestposval
-  //! @ingroup constants
+  //! @defgroup plf_smallestposval smallestposval
+  //! @ingroup plf_constants
   //! @brief the smallest positive normal value, for the requested polyfloat type.
   //! @{
   //!   @var smallestposval
@@ -496,11 +495,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_false_ plf::false_
-  //! @ingroup constants
+  //! @defgroup plf_false_ false_
+  //! @ingroup plf_constants
   //! @brief the false logical value, for the requested polyfloat type.
   //! @{
   //!   @var false_
@@ -530,11 +529,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_true_ plf::true_
-  //! @ingroup constants
+  //! @defgroup plf_true_ true_
+  //! @ingroup plf_constants
   //! @brief the true logical value, for the requested polyfloat type.
   //! @{
   //!   @var true_
@@ -564,11 +563,11 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
-  //! @defgroup plf_zero plf::zero
-  //! @ingroup constants
+  //! @defgroup plf_zero zero
+  //! @ingroup plf_constants
   //! @brief zero, for the requested polyfloat type.
   //! @{
   //!   @var zero
@@ -598,7 +597,7 @@ namespace plf
   //!
   //! @groupheader{Example}
   //!
-  //! @godbolt{doc/core/wrapped_constants.cpp}
+  //! @godbolt{doc/core/wrapped_constants.cpp,snippet}
   //! @}
 
   // Direct reuse

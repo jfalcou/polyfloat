@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -29,8 +28,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(dec_t, dec_);
   };
   //======================================================================================================================
-  //! @defgroup plf_dec plf::dec
-  //! @ingroup core
+  //! @defgroup plf_dec dec
+  //! @ingroup plf_core
   //! @brief return the value minus one.
   //! @{
   //!   @var dec
@@ -60,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/dec.cpp}
+  //!  @godbolt{doc/core/dec.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto dec = eve::functor<dec_t>;

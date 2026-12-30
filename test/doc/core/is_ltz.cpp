@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -27,3 +34,4 @@ int main()
   std::cout << "is_ltz(wb) " << is_ltz(wb) << std::endl;
   std::cout << "is_ltz(wc) " << is_ltz(wc) << std::endl;
 }
+//! [snippet]

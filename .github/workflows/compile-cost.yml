@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Polyfloat - Extended precision floating points
-##  Copyright : POLYFLOAT Contributors & Maintainers
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What every test unit costs to compile: a push to main leaves the reference, a pull request reports the delta.
@@ -19,12 +18,10 @@ concurrency:
 
 jobs:
   compile-cost:
-    ## Reading the reference off another run asks more than the contents scope the token defaults to, and keeping the
-    ## series asks for a write: the job that publishes it is the only one that uses it.
     permissions:
       actions: read
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+    uses: jfalcou/copacabana/.github/workflows/compile-cost.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       project: polyfloat
       exclude: '^doc\.'

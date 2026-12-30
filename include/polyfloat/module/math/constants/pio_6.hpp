@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -44,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(pio_6_t, pio_6_);
   };
   //======================================================================================================================
-  //! @defgroup plf_pio_6 plf::pio_6
-  //! @ingroup constants
+  //! @defgroup plf_pio_6 pio_6
+  //! @ingroup plf_constants
   //! @brief return \f$\pi/6\f$.
   //! @{
   //!   @var pio_6
@@ -75,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/pio_6.cpp}
+  //!  @godbolt{doc/math/pio_6.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto pio_6 = eve::functor<pio_6_t>;

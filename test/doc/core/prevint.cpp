@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <iostream>
 #include <iomanip>
@@ -31,3 +38,4 @@ int main()
   std::cout << "prevint(wb) = " << prevint(wb) << std::endl;
   std::cout << "prevint(wc) = " << prevint(wc) << std::endl;
 }
+//! [snippet]

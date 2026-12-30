@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -34,8 +33,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(effective_mantissa_bits_t, effective_mantissa_bits_);
   };
   //======================================================================================================================
-  //! @defgroup plf_effective_mantissa_bits plf::effective_mantissa_bits
-  //! @ingroup constants
+  //! @defgroup plf_effective_mantissa_bits effective_mantissa_bits
+  //! @ingroup plf_constants
   //! @brief the number of mantissa bits of the type, the implicit bit of each part included.
   //! @{
   //!   @var effective_mantissa_bits
@@ -65,7 +64,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/effective_mantissa_bits.cpp}
+  //!  @godbolt{doc/core/effective_mantissa_bits.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto effective_mantissa_bits = eve::functor<effective_mantissa_bits_t>;

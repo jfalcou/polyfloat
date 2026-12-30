@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 ##======================================================================================================================
-##  POLYFLOAT - Flexible multiprecision types
-##  Copyright : POLYFLOAT Project Contributors
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## Sourced before the configure of a macOS row. MPFR C++ is a single header fetched next to the sources, and the

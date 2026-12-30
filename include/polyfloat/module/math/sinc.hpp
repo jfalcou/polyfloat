@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -40,8 +39,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sinc_t, sinc_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sinc plf::sinc
-  //! @ingroup math
+  //! @defgroup plf_sinc sinc
+  //! @ingroup plf_math
   //! @brief return the sine cardinal \f$\sin(x)/x\f$.
   //! @{
   //!   @var sinc
@@ -71,7 +70,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sinc.cpp}
+  //!  @godbolt{doc/math/sinc.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sinc = eve::functor<sinc_t>;

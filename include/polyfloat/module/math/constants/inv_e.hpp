@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -44,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(inv_e_t, inv_e_);
   };
   //======================================================================================================================
-  //! @defgroup plf_inv_e plf::inv_e
-  //! @ingroup constants
+  //! @defgroup plf_inv_e inv_e
+  //! @ingroup plf_constants
   //! @brief return \f$1/e\f$.
   //! @{
   //!   @var inv_e
@@ -75,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/inv_e.cpp}
+  //!  @godbolt{doc/math/inv_e.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto inv_e = eve::functor<inv_e_t>;

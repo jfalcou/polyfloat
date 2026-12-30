@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -31,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(maxflint_t, maxflint_);
   };
   //======================================================================================================================
-  //! @defgroup plf_maxflint plf::maxflint
-  //! @ingroup constants
+  //! @defgroup plf_maxflint maxflint
+  //! @ingroup plf_constants
   //! @brief return the integer beyond which not every integer is representable in the type.
   //! @{
   //!   @var maxflint
@@ -62,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/maxflint.cpp}
+  //!  @godbolt{doc/core/maxflint.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto maxflint = eve::functor<maxflint_t>;

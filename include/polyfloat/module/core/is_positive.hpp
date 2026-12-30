@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_positive_t, is_positive_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_positive plf::is_positive
-  //! @ingroup core
+  //! @defgroup plf_is_positive is_positive
+  //! @ingroup plf_core
   //! @brief returns a logical true if and only if the element
   //!   has its sign bit unset
   //! @{
@@ -60,7 +59,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_positive.cpp}
+  //!  @godbolt{doc/core/is_positive.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_positive = eve::functor<is_positive_t>;

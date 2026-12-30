@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
   };
 
   //================================================================================================
-  //! @defgroup plf_exponent plf::exponent
-  //! @ingroup core
+  //! @defgroup plf_exponent exponent
+  //! @ingroup plf_core
   //! @brief Computes the unbiased IEEE exponent of the high part of a value.
   //! @{
   //!   @var exponent
@@ -66,7 +65,7 @@ namespace plf
   //!     - With the option [raw](@ref eve::raw), the results for these inputs are unspecified.
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/exponent.cpp}
+  //!  @godbolt{doc/core/exponent.cpp,snippet}
   //!
   //!  @see plf::mantissa, plf::ldexp
   //================================================================================================

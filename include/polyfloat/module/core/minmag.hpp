@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -31,8 +30,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(minmag_t, minmag_);
   };
   //======================================================================================================================
-  //! @defgroup plf_minmag plf::minmag
-  //! @ingroup core
+  //! @defgroup plf_minmag minmag
+  //! @ingroup plf_core
   //! @brief return the value having the minimum of the absolute values.
   //! @{
   //!   @var minmag
@@ -62,7 +61,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/minmag.cpp}
+  //!  @godbolt{doc/core/minmag.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto minmag = eve::functor<minmag_t>;

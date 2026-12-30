@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -43,8 +42,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(hypot_t, hypot_);
   };
   //======================================================================================================================
-  //! @defgroup plf_hypot plf::hypot
-  //! @ingroup core
+  //! @defgroup plf_hypot hypot
+  //! @ingroup plf_core
   //! @brief return the square root of the sum of the squares of the parameters.
   //! @{
   //!   @var hypot
@@ -74,7 +73,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/hypot.cpp}
+  //!  @godbolt{doc/core/hypot.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto hypot = eve::functor<hypot_t>;

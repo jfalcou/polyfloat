@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(epsilon_t, epsilon_);
   };
   //======================================================================================================================
-  //! @defgroup plf_epsilon plf::epsilon
-  //! @ingroup core
+  //! @defgroup plf_epsilon epsilon
+  //! @ingroup plf_core
   //! @brief return the distance from the absolute value of the parameter to the next representable value.
   //! @{
   //!   @var epsilon
@@ -59,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/epsilon.cpp}
+  //!  @godbolt{doc/core/epsilon.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto epsilon = eve::functor<epsilon_t>;

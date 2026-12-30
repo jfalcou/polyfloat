@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_ordered_t, is_ordered_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_ordered plf::is_ordered
-  //! @ingroup core
+  //! @defgroup plf_is_ordered is_ordered
+  //! @ingroup plf_core
   //! @brief return a logical true  if and only if no parameter is NaN.
   //! @{
   //!   @var is_ordered
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_ordered.cpp}
+  //!  @godbolt{doc/core/is_ordered.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_ordered = eve::functor<is_ordered_t>;

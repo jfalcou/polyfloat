@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(expm1_t, expm1_);
   };
   //======================================================================================================================
-  //! @defgroup plf_expm1 plf::expm1
-  //! @ingroup math
+  //! @defgroup plf_expm1 expm1
+  //! @ingroup plf_math
   //! @brief return the exponential minus one.
   //! @{
   //!   @var expm1
@@ -57,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/expm1.cpp}
+  //!  @godbolt{doc/math/expm1.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto expm1 = eve::functor<expm1_t>;

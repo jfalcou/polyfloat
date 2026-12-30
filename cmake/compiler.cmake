@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  Polyfloat - Extended precision floating points
-##  Copyright : POLYFLOAT Contributors & Maintainers
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 
@@ -35,9 +34,9 @@ add_library(polyfloat_test INTERFACE)
 
 target_link_libraries(polyfloat_test INTERFACE polyfloat_docs tts::tts)
 
-##==================================================================================================
-## Gathering compiler options for Benchmarks
-##==================================================================================================
+##======================================================================================================================
+## Compiler options for Benchmarks
+##======================================================================================================================
 add_library(polyfloat_bench INTERFACE)
 
 target_compile_features(polyfloat_bench INTERFACE cxx_std_20)

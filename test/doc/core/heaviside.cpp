@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -12,7 +19,6 @@ int main()
   auto a = plf::poly(-1.3, 0.0);
   auto b = plf::poly(1.0, -1.0e-300);
   auto c = plf::poly(-1.0, 1.0e-10, -1.0e-300);
-  std::setprecision(48);
   std::cout << "f  " << f << std::endl;
   std::cout << "a  " << a << std::endl;
   std::cout << "b  " << b << std::endl;
@@ -31,3 +37,4 @@ int main()
   std::cout << "heaviside(wb, wc) " << heaviside(wb, wc) << std::endl;
   std::cout << "heaviside(wc, wb) " << heaviside(wc, wb) << std::endl;
 }
+//! [snippet]

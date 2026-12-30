@@ -1,17 +1,11 @@
 ##======================================================================================================================
-##  Polyfloat - Extended precision floating points
-##  Copyright : POLYFLOAT Contributors & Maintainers
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: Unit Tests
 on:
-  ## Main gets the matrix once a night rather than on every merge: a run of its own queued behind each merge held
-  ## the pull requests back. 02:50 UTC, one rung of the fleet's 45 minute ladder, which starts at 00:35 and
-  ## never lands on the hour every other scheduled workflow on the platform asks for. kyosu opens it and polyfloat
-  ## sits in its middle, the two heaviest matrices taking the emptiest slots.
   schedule:
     - cron: '50 2 * * *'
-  ## Runs main on demand, since a re-run keeps the shared workflows its first attempt resolved.
   workflow_dispatch:
   pull_request:
     branches:
@@ -22,44 +16,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  ##################################################################################################
+  ## Fast gate: the compiler matrix only starts once the hooks and the sanitizers have passed
+  ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
 
+  ##################################################################################################
+  ## Unit Tests
+  ##################################################################################################
+  linux-tests:
+    name: Linux
+    needs: [precommit, sanitizer-tests]
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
+    with:
+      file: .github/matrices/linux.yml
+
+  no-pch-tests:
+    name: Linux
+    needs: [precommit, sanitizer-tests]
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
+    with:
+      file: .github/matrices/linux-no-pch.yml
+
+  ##################################################################################################
+  ## Sanitizers
+  ##################################################################################################
   sanitizer-tests:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
-      build-targets: doc.exe unit.exe
-      test-targets: doc|unit
+      build-targets: unit.exe doc.exe
+      test-targets: unit|doc
       image: ghcr.io/jfalcou/compilers:v11
 
+  ##################################################################################################
+  ## Coverage report - informational, runs alongside the gate without blocking the matrix
+  ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       project: polyfloat
       build-targets: polyfloat-test
       image: ghcr.io/jfalcou/compilers:v11
-
-  linux-tests:
-    name: Linux
-    needs: [precommit, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
-    with:
-      file: .github/matrices/linux.yml
-
-  ## Reported and not required: see the matrix file for why it builds without the precompiled header.
-  no-pch-tests:
-    name: Linux
-    needs: [precommit, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
-    with:
-      file: .github/matrices/linux-no-pch.yml
-
-  macos-tests:
-    name: MacOS
-    needs: [precommit, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@abd0b36a3c809d11f992a5fa2636d9f77b677a11
-    with:
-      file: .github/matrices/macos.yml

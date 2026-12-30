@@ -1,3 +1,10 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
+//! [snippet]
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -14,3 +21,4 @@ int main()
   std::cout << "mxfl2 " << mxfl2 << std::endl;
   std::cout << "mxfl3 " << mxfl3 << std::endl;
 }
+//! [snippet]

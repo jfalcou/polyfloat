@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -27,8 +26,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_minf_t, is_minf_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_minf plf::is_minf
-  //! @ingroup core
+  //! @defgroup plf_is_minf is_minf
+  //! @ingroup plf_core
   //! @brief test the parameter equal \f$-\infty\f$.
   //! @{
   //!   @var is_minf
@@ -58,7 +57,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_minf.cpp}
+  //!  @godbolt{doc/core/is_minf.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_minf = eve::functor<is_minf_t>;

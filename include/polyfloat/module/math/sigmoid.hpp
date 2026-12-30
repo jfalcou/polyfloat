@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(sigmoid_t, sigmoid_);
   };
   //======================================================================================================================
-  //! @defgroup plf_sigmoid plf::sigmoid
-  //! @ingroup math
+  //! @defgroup plf_sigmoid sigmoid
+  //! @ingroup plf_math
   //! @brief return the logistic sigmoid \f$1/(1 + e^{-x})\f$.
   //! @{
   //!   @var sigmoid
@@ -75,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/sigmoid.cpp}
+  //!  @godbolt{doc/math/sigmoid.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto sigmoid = eve::functor<sigmoid_t>;

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -28,8 +27,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(mul_t, mul_);
   };
   //======================================================================================================================
-  //! @defgroup plf_mul plf::mul
-  //! @ingroup core
+  //! @defgroup plf_mul mul
+  //! @ingroup plf_core
   //! @brief return the product of the values.
   //! @{
   //!   @var mul
@@ -59,7 +58,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/mul.cpp}
+  //!  @godbolt{doc/core/mul.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto mul = eve::functor<mul_t>;

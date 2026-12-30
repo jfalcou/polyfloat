@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -32,8 +31,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(two_split_t, two_split_);
   };
   //================================================================================================
-  //! @defgroup plf_two_split plf::two_split
-  //! @ingroup core_accuracy
+  //! @defgroup plf_two_split two_split
+  //! @ingroup plf_core_accuracy
   //! @brief Computes the pair of the high and low parts of a value, by splitting its significand.
   //! @{
   //!   @var two_split
@@ -72,7 +71,7 @@ namespace plf
   //!   *  [J.-M. Muller et al., Handbook of Floating-Point Arithmetic, 2nd edition](https://doi.org/10.1007/978-3-319-76526-6)
   //!
   //!  @groupheader{Example}
-  //!  @godbolt{doc/core/two_split.cpp}
+  //!  @godbolt{doc/core/two_split.cpp,snippet}
   //================================================================================================
   inline constexpr auto two_split = eve::functor<two_split_t>;
   //================================================================================================

@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(is_gtz_t, is_gtz_);
   };
   //======================================================================================================================
-  //! @defgroup plf_is_gtz plf::is_gtz
-  //! @ingroup core
+  //! @defgroup plf_is_gtz is_gtz
+  //! @ingroup plf_core
   //! @brief test the parameter for greater than zero.
   //! @{
   //!   @var is_gtz
@@ -57,7 +56,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/core/is_gtz.cpp}
+  //!  @godbolt{doc/core/is_gtz.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto is_gtz = eve::functor<is_gtz_t>;

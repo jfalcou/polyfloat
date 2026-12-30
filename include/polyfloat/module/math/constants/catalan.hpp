@@ -1,8 +1,7 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -44,8 +43,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(catalan_t, catalan_);
   };
   //======================================================================================================================
-  //! @defgroup plf_catalan plf::catalan
-  //! @ingroup constants
+  //! @defgroup plf_catalan catalan
+  //! @ingroup plf_constants
   //! @brief return Catalan's constant \f$G\f$.
   //! @{
   //!   @var catalan
@@ -75,7 +74,7 @@ namespace plf
   //!
   //!  @groupheader{Example}
   //!
-  //!  @godbolt{doc/math/catalan.cpp}
+  //!  @godbolt{doc/math/catalan.cpp,snippet}
   //======================================================================================================================
 
   inline constexpr auto catalan = eve::functor<catalan_t>;

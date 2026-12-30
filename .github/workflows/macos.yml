@@ -1,0 +1,21 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: POLYFLOAT macOS Tests
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: polyfloat-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-tests:
+    name: MacOS
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
+    with:
+      file: .github/matrices/macos.yml

@@ -1,16 +1,11 @@
 //======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
 
-//======================================================================================================================
-//! @defgroup math Elementary functions
-//! @brief Exponentials, logarithms, powers, and the circular and hyperbolic functions and their inverses.
-//======================================================================================================================
 #include <polyfloat/core.hpp>
 #include <polyfloat/math_constants.hpp>
 #include <polyfloat/module/math/acos.hpp>
