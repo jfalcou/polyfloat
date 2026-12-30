@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['expansions_2',['Floating-point expansions',['../biblio.html#autotoc_md27',1,'']]],
-  ['extended_20precision_20floating_20point_3',['SIMD-Aware Extended Precision Floating-Point',['../index.html',1,'']]]
+  ['example_2',['Example',['../index.html#autotoc_md16',1,'']]],
+  ['expansions_3',['Floating-point expansions',['../bibliography.html#bibliography-expansions',1,'']]]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['license_1',['License',['../license.html',1,'License'],['../index.html#autotoc_md26',1,'License']]],
-  ['limbs_20count_2',['Mixed limbs count',['../index.html#autotoc_md20',1,'']]],
-  ['limits_3',['Limits',['../implementation_precisions.html#autotoc_md35',1,'']]]
+  ['layout_0',['Test layout',['../testing.html#testing-layout',1,'']]],
+  ['license_2',['License',['../license.html',1,'License'],['../index.html#autotoc_md22',1,'License']]],
+  ['limits_3',['Limits',['../implementation_precisions.html#autotoc_md13',1,'']]]
 ];

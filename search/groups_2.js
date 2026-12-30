@@ -1,6 +1,28 @@
 var searchData=
 [
-  ['concepts_4',['Concepts',['../group__concepts.html',1,'Concepts']]],
-  ['constants_7',['Constants',['../group__constants.html',1,'Constants']]],
-  ['core_20functions_10',['Core functions',['../group__core.html',1,'Core functions']]]
+  ['catalan_0',['catalan',['../group__plf__catalan.html',1,'']]],
+  ['cbrt_1',['cbrt',['../group__plf__cbrt.html',1,'']]],
+  ['cbrt_5fpi_2',['cbrt_pi',['../group__plf__cbrt__pi.html',1,'']]],
+  ['ceil_3',['ceil',['../group__plf__ceil.html',1,'']]],
+  ['chi_4',['chi',['../group__plf__chi.html',1,'']]],
+  ['clamp_5',['clamp',['../group__plf__clamp.html',1,'']]],
+  ['codename_6',['codename',['../group__plf__codename.html',1,'']]],
+  ['configuration_13',['Configuration',['../group__plf__configuration.html',1,'']]],
+  ['constants_15',['Constants',['../group__plf__constants.html',1,'Constants']]],
+  ['convert_18',['convert',['../group__plf__convert.html',1,'']]],
+  ['copysign_19',['copysign',['../group__plf__copysign.html',1,'']]],
+  ['core_20functions_20',['Core functions',['../group__plf__core.html',1,'Core functions']]],
+  ['cos_21',['cos',['../group__plf__cos.html',1,'']]],
+  ['cos_5f1_22',['cos_1',['../group__plf__cos__1.html',1,'']]],
+  ['cosh_23',['cosh',['../group__plf__cosh.html',1,'']]],
+  ['cosh_5f1_24',['cosh_1',['../group__plf__cosh__1.html',1,'']]],
+  ['cosine_5fsimilarity_25',['cosine_similarity',['../group__plf__cosine__similarity.html',1,'']]],
+  ['cot_26',['cot',['../group__plf__cot.html',1,'']]],
+  ['coth_27',['coth',['../group__plf__coth.html',1,'']]],
+  ['covariance_28',['covariance',['../group__plf__covariance.html',1,'']]],
+  ['csc_29',['csc',['../group__plf__csc.html',1,'']]],
+  ['csch_30',['csch',['../group__plf__csch.html',1,'']]],
+  ['cumfun_31',['cumfun',['../group__plf__cumfun.html',1,'']]],
+  ['cumprod_32',['cumprod',['../group__plf__cumprod.html',1,'']]],
+  ['cumsum_33',['cumsum',['../group__plf__cumsum.html',1,'']]]
 ];

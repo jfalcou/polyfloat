@@ -25,27 +25,26 @@
 var NAVTREE =
 [
   [ "polyfloat", "index.html", [
-    [ "SIMD-Aware Extended Precision Floating-Point", "index.html", "index" ],
+    [ "Introduction", "index.html", "index" ],
     [ "Getting Started", "setup.html", [
-      [ "Setup", "setup.html", null ],
+      [ "Installation", "setup.html", null ],
       [ "POLYFLOAT numbers", "tutorial-basics.html", null ],
       [ "Basic API", "tutorial-api.html", null ],
       [ "SIMD support", "tutorial-simd.html", null ]
     ] ],
-    [ "Reference Documentation", "group__types.html", [
-      [ "Types", "group__types.html", null ],
-      [ "Core functions", "group__core.html", null ],
-      [ "Elementary functions", "group__math.html", null ],
-      [ "Constants", "group__constants.html", null ],
-      [ "Error-free transformations", "group__core__accuracy.html", null ],
-      [ "Polynomial evaluation", "group__functions.html", null ],
-      [ "Traits", "group__traits.html", null ],
-      [ "Concept List", "concepts.html", "concepts" ]
+    [ "Reference API", "group__plf__types.html", [
+      [ "User Documentation", "topics.html", "topics" ],
+      [ "Concepts", "concepts.html", "concepts" ]
     ] ],
-    [ "Informations", "implementation_precisions.html", [
+    [ "Developer Documentation", "testing.html", [
+      [ "Testing POLYFLOAT", "testing.html", null ],
+      [ "Contributing", "contributing.html", null ]
+    ] ],
+    [ "Rationale", "implementation_precisions.html", [
       [ "Precision", "implementation_precisions.html", null ],
-      [ "Bibliography", "biblio.html", null ],
-      [ "Building for Testing", "building.html", null ],
+      [ "Bibliography", "bibliography.html", null ]
+    ] ],
+    [ "Informations", "changelog.html", [
       [ "Changelog", "changelog.html", null ],
       [ "License", "license.html", null ]
     ] ]
@@ -54,7 +53,9 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"biblio.html"
+"bibliography.html",
+"group__plf__is__less.html#ga11054a99af1dab2b1b42153b8108e46e",
+"group__plf__separator.html#ga2f8def24731bfe8d3eadd5484d4202a2"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

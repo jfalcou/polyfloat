@@ -4,7 +4,7 @@
     <name>plf::as_component</name>
     <filename>structplf_1_1as__component.html</filename>
     <templarg>typename T</templarg>
-    <base>eve::as&lt; typename T &gt;</base>
+    <base>as&lt; typename T &gt;</base>
   </compound>
   <compound kind="struct">
     <name>plf::as_polyfloat_like</name>
@@ -44,70 +44,70 @@
       <type>POLYFLOAT_ABI auto &amp;</type>
       <name>operator++</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a4558dc4dc790dc3684bef57028fcdde3</anchor>
+      <anchor>ab5192f1da40a664fa46e2cf1756d9c7d</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>POLYFLOAT_ABI auto</type>
       <name>operator++</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a4c60104ca223728c67e3c3ac88e9135e</anchor>
+      <anchor>a8ac5979dd2b1c68087f769fb4b282c9c</anchor>
       <arglist>(int) noexcept</arglist>
     </member>
     <member kind="function">
       <type>POLYFLOAT_ABI auto &amp;</type>
       <name>operator--</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a2e7da6d138a6b1e5d628fc5feed306f6</anchor>
+      <anchor>a2d3c5d5f621f36613e70206c61dbfcf4</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>POLYFLOAT_ABI auto</type>
       <name>operator--</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>ae0eb00c7c2f02edb1c0d92ffe849c7b1</anchor>
+      <anchor>ae6543c72ef9013de2263fc421bee5bd5</anchor>
       <arglist>(int) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr polyfloat &amp;</type>
       <name>operator=</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a4f0c0eccaaaa165c4d7e889912fe4214</anchor>
+      <anchor>a7ccd5ca98c43c5efc13ab372cfb07505</anchor>
       <arglist>(T const &amp;a) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr</type>
       <name>polyfloat</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a5c166e3458fabf448a2b10c43725a3bb</anchor>
+      <anchor>a25d3e293699cf0920f74ba7b74fe5d36</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr</type>
       <name>polyfloat</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>aeb2f8de40a9c426bbf0b1427b6223821</anchor>
+      <anchor>affd6aabb22dded0fff613275c6071510</anchor>
       <arglist>(eve::sized_product_type&lt; N &gt; auto const &amp;vs)</arglist>
     </member>
     <member kind="function">
       <type>constexpr</type>
       <name>polyfloat</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a1d09ab160ac18d2406ef85f99c06febf</anchor>
+      <anchor>a0f246442695ca9703562afb4e2af4d48</anchor>
       <arglist>(polyfloat&lt; Type, M &gt; const &amp;a) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr</type>
       <name>polyfloat</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a71231e7f8fd9722a59f7da8866342845</anchor>
+      <anchor>a2e666342da5facd807506e7a1d0d9fa6</anchor>
       <arglist>(Ts... vs) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr</type>
       <name>polyfloat</name>
       <anchorfile>structplf_1_1polyfloat.html</anchorfile>
-      <anchor>a9daf3b86eca68c8191af6022d577d99e</anchor>
+      <anchor>afd93079147c851133f6eb73b18e8e1b5</anchor>
       <arglist>(Type v) noexcept</arglist>
     </member>
     <member kind="function">
@@ -343,6 +343,31 @@
     <templarg>typename OptionsValues</templarg>
     <templarg>typename... Options</templarg>
   </compound>
+  <compound kind="struct">
+    <name>plf::version_type</name>
+    <filename>structplf_1_1version__type.html</filename>
+    <member kind="variable">
+      <type>int</type>
+      <name>major</name>
+      <anchorfile>structplf_1_1version__type.html</anchorfile>
+      <anchor>ac8947941479c38403a09c14a60b03f01</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>int</type>
+      <name>minor</name>
+      <anchorfile>structplf_1_1version__type.html</anchorfile>
+      <anchor>aec7b96885baf2e6f10efbdef9d935a0b</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="friend">
+      <type>friend constexpr auto</type>
+      <name>operator&lt;=&gt;</name>
+      <anchorfile>structplf_1_1version__type.html</anchorfile>
+      <anchor>ae037622c2caf4c770bb285d20d064054</anchor>
+      <arglist>(version_type, version_type)=default</arglist>
+    </member>
+  </compound>
   <compound kind="concept">
     <name>plf::concepts::doublereal_like</name>
     <filename>conceptplf_1_1concepts_1_1doublereal__like.html</filename>
@@ -378,6 +403,7 @@
   <compound kind="namespace">
     <name>plf</name>
     <filename>namespaceplf.html</filename>
+    <namespace>plf::concepts</namespace>
     <class kind="struct">plf::as_component</class>
     <class kind="struct">plf::as_polyfloat_like</class>
     <class kind="struct">plf::callable</class>
@@ -385,1957 +411,1972 @@
     <class kind="struct">plf::elementwise_callable</class>
     <class kind="class">plf::polyfloat</class>
     <class kind="struct">plf::strict_tuple_callable</class>
+    <class kind="struct">plf::version_type</class>
     <member kind="typedef">
       <type>typename as_component_type&lt; T &gt;::type</type>
       <name>as_component_type_t</name>
       <anchorfile>group__plf__as__component__type__t.html</anchorfile>
-      <anchor>gaa325dcaa3d30c3a89c5333b2800aac54</anchor>
+      <anchor>ga62484b0bf62d73173594254e7d67b101</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>typename as_polyfloat_n&lt; Dim, Ts... &gt;::type</type>
       <name>as_polyfloat_n_t</name>
       <anchorfile>group__plf__as__polyfloat__n__t.html</anchorfile>
-      <anchor>gaa65fa3ada94ae1d661001889062623b4</anchor>
+      <anchor>ga924513e63de9740939e90d2ee24ce784</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>typename as_polyfloat&lt; Ts... &gt;::type</type>
       <name>as_polyfloat_t</name>
       <anchorfile>group__plf__as__polyfloat__t.html</anchorfile>
-      <anchor>gabb544245c689b7e0ea2f9f6e8feb8594</anchor>
+      <anchor>ga5749b8c69861ff87f1db0d1b0ecae24a</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
       <type>auto</type>
       <name>enlarge</name>
       <anchorfile>namespaceplf.html</anchorfile>
-      <anchor>af1711cb4657710588d79d79d4309afbd</anchor>
+      <anchor>a57bf0ffe3e7a246491f6b0bf30511c2a</anchor>
       <arglist>(U x) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto &amp;</type>
       <name>get</name>
       <anchorfile>group__plf__get.html</anchorfile>
-      <anchor>gac99b788ce730a5741cba803dd48a7cdb</anchor>
+      <anchor>ga75d6c4656dc493fecf74e049928a3fc3</anchor>
       <arglist>(polyfloat&lt; T, N &gt; &amp;v) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto</type>
       <name>get</name>
       <anchorfile>group__plf__get.html</anchorfile>
-      <anchor>gaaed374c981c8216c08c3c1f2d633f11c</anchor>
+      <anchor>ga0e5798320f54b18b179e55149f9f1f42</anchor>
       <arglist>(polyfloat&lt; T, N &gt; const &amp;v) noexcept</arglist>
     </member>
     <member kind="function">
       <type>auto</type>
       <name>narrow</name>
       <anchorfile>namespaceplf.html</anchorfile>
-      <anchor>a7a54f4f0fbdda723c0cef8c5f4efbc7e</anchor>
+      <anchor>a54814fd1b1116d7f0317df6493c3276c</anchor>
       <arglist>(U x) noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto &amp;</type>
       <name>operator/=</name>
       <anchorfile>namespaceplf.html</anchorfile>
-      <anchor>a0d9579fedf83ffc6e9e39706329882dd</anchor>
+      <anchor>ac8bc07d8dcaa048bad38fb4b9f34533e</anchor>
       <arglist>(T1 &amp;self, T2 other) noexcept</arglist>
     </member>
     <member kind="function">
       <type>polyfloat_implementation_defined</type>
       <name>poly</name>
       <anchorfile>group__plf__poly.html</anchorfile>
-      <anchor>gaec982eb40240c1e1fb984b4c99263fcc</anchor>
+      <anchor>ga04e9e37c15b453a6bd6b2eea782ffe1f</anchor>
       <arglist>(Ts... xs) noexcept</arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>abs</name>
       <anchorfile>group__plf__abs.html</anchorfile>
-      <anchor>ga69b3078b6a64e0467e0595929ca947de</anchor>
+      <anchor>ga07f36f89f90af71fe90878cf006bcec1</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>absmax</name>
       <anchorfile>group__plf__absmax.html</anchorfile>
-      <anchor>gadd0f5df2e8971e69dd54e2b9921d04a6</anchor>
+      <anchor>ga9aea8070a88940caafe05429ec87671b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>absmin</name>
       <anchorfile>group__plf__absmin.html</anchorfile>
-      <anchor>ga6b9323d57f26ce1cd555444d9b64c807</anchor>
+      <anchor>gaf265dd02df468e6cfafc11fdc85a8494</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>acos</name>
       <anchorfile>group__plf__acos.html</anchorfile>
-      <anchor>ga16bd93f50121516a6f2321aec146b4c1</anchor>
+      <anchor>ga1bb6e993ed4d4989589cbfada680ef10</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>acosh</name>
       <anchorfile>group__plf__acosh.html</anchorfile>
-      <anchor>gaed114cf184f7a06cadd10432981d3516</anchor>
+      <anchor>ga28173f379b8bee54a47506d2f44a716b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>acoth</name>
       <anchorfile>group__plf__acoth.html</anchorfile>
-      <anchor>ga255478078703a5e3983f9a1f391c5807</anchor>
+      <anchor>gaf2d9feb2072e16f6f5891ff88844ef50</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>acsc</name>
       <anchorfile>group__plf__acsc.html</anchorfile>
-      <anchor>ga1c3b2469b5b4a43fb08afec46d984e35</anchor>
+      <anchor>ga455e7053cecd5fcfa637bc2c6a263300</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>acsch</name>
       <anchorfile>group__plf__acsch.html</anchorfile>
-      <anchor>ga9063b9310082cd6b6ee1e38e5eb735ae</anchor>
+      <anchor>ga9355cda9c62abf53488683ffcb00dd91</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>add</name>
       <anchorfile>group__plf__add.html</anchorfile>
-      <anchor>ga4d1ed930ff0fa7d990dddb01882515e6</anchor>
+      <anchor>ga11a08597070348ed6aa1403ab0c518f4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>agd</name>
       <anchorfile>group__plf__agd.html</anchorfile>
-      <anchor>ga825911adaa3fc328ca8780ab04b7a44b</anchor>
+      <anchor>gab144e5996eabb67d88966b918a1b729b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>agm</name>
       <anchorfile>group__plf__agm.html</anchorfile>
-      <anchor>gaaf79a031e1bb735e16389b0a19a2f3d7</anchor>
+      <anchor>gae76492337490c19cb988184e701e0b40</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>allbits</name>
       <anchorfile>group__plf__allbits.html</anchorfile>
-      <anchor>gabbd6cfcd83668ca5f081bcc515d75a59</anchor>
+      <anchor>gac14339a5ece0089691a7698d9cf191f5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>arg</name>
       <anchorfile>group__plf__arg.html</anchorfile>
-      <anchor>ga071efd467f1094e602acecb0896fd63c</anchor>
+      <anchor>gab05878b38b425a1a8342164d674bd505</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>asec</name>
       <anchorfile>group__plf__asec.html</anchorfile>
-      <anchor>ga9d81960283c44e7fcc54624ae6985c0b</anchor>
+      <anchor>ga8ba7a5e591a81729abc051e6db997d20</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>asech</name>
       <anchorfile>group__plf__asech.html</anchorfile>
-      <anchor>ga99313b04dd90c0e4b99898bd9adff2d7</anchor>
+      <anchor>gac33e053aaf268225d531f2af329b8d08</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>asin</name>
       <anchorfile>group__plf__asin.html</anchorfile>
-      <anchor>gac33460dcd2548f05618f163aa6b8f447</anchor>
+      <anchor>gaeaa5be6587b017856ef8b81d02c20d8b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>asinh</name>
       <anchorfile>group__plf__asinh.html</anchorfile>
-      <anchor>gac6517fdf90349f548ef51ecab16a7da2</anchor>
+      <anchor>gafa620441cd8103cf577defbb4245ff2c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>atan</name>
       <anchorfile>group__plf__atan.html</anchorfile>
-      <anchor>ga786c4561195e6d5b68b02db954d79f3f</anchor>
+      <anchor>ga1e57ebacf6710b9ef63ed6898ef92017</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>atan2</name>
       <anchorfile>group__plf__atan2.html</anchorfile>
-      <anchor>ga7620db80392919b6ae699eeec18fe979</anchor>
+      <anchor>ga1c7a68dad0940252cc53998e796a726e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>atanh</name>
       <anchorfile>group__plf__atanh.html</anchorfile>
-      <anchor>ga1a41e219730981cadf767bbd10cec87f</anchor>
+      <anchor>gae4897a312f2d83fa70cad7c76845f304</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>average</name>
       <anchorfile>group__plf__average.html</anchorfile>
-      <anchor>gad514388c4bd4fe58d50e53e426d62140</anchor>
+      <anchor>ga576f74bcb4de00f17d464d90ed8f9dbf</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>bitincrement</name>
       <anchorfile>group__plf__bitincrement.html</anchorfile>
-      <anchor>ga8fa056d215485ffdb11c9e151f307df0</anchor>
+      <anchor>gaaaad06a762f6c033654c75ecadd143dd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>catalan</name>
       <anchorfile>group__plf__catalan.html</anchorfile>
-      <anchor>gaee63e6e9e1962dca40c5cde1b52ab905</anchor>
+      <anchor>ga72f1b49ab21d6861356628e2ea58e71f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cbrt</name>
       <anchorfile>group__plf__cbrt.html</anchorfile>
-      <anchor>gaa0cc19fbc27cb06fc0f81bb87148fd2b</anchor>
+      <anchor>ga41c1d416423edfcc1e6162ab67d0a103</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cbrt_pi</name>
       <anchorfile>group__plf__cbrt__pi.html</anchorfile>
-      <anchor>gaba67a1ce281a6722928fcdbe6d037f60</anchor>
+      <anchor>ga25b42de7487c339c94b96220534e2c65</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>ceil</name>
       <anchorfile>group__plf__ceil.html</anchorfile>
-      <anchor>gacf4cc27cc53a0faf471c2610eab95e8c</anchor>
+      <anchor>ga6d38edb9430df0ad8a7ee9d9e670a369</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>chi</name>
       <anchorfile>group__plf__chi.html</anchorfile>
-      <anchor>ga352e6ca52f4beeae5effd0cdf7325247</anchor>
+      <anchor>ga175b38fbd1d7f2558df7386e51504cb9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>clamp</name>
       <anchorfile>group__plf__clamp.html</anchorfile>
-      <anchor>gaf3b6e14fd2890b610b24438a70b5ba87</anchor>
+      <anchor>gafe1cf321df5a935293a20b4a04889f15</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr char const  *</type>
+      <name>codename</name>
+      <anchorfile>group__plf__codename.html</anchorfile>
+      <anchor>gaa289ee8afda44499a68bcedc1310cf48</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>convert</name>
       <anchorfile>group__plf__convert.html</anchorfile>
-      <anchor>ga3596810b24bfc8fb774e184cf3c2787e</anchor>
+      <anchor>gad133fab28632aa4a2b374d2168efabce</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>copysign</name>
       <anchorfile>group__plf__copysign.html</anchorfile>
-      <anchor>gae88e21eb3751b1d0fd7b71d288d9d1ee</anchor>
+      <anchor>gaa04af51faecd7b0eb094d28275f8558b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cos</name>
       <anchorfile>group__plf__cos.html</anchorfile>
-      <anchor>ga305ef58bb0ca0c9ba8819663f74e70a3</anchor>
+      <anchor>ga6a0d72cc3507122a28059aa385c27807</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cos_1</name>
       <anchorfile>group__plf__cos__1.html</anchorfile>
-      <anchor>ga9d32e0a5bf045bfbde9ac25549b2e1cc</anchor>
+      <anchor>ga1dd22e3b8d6bd09af9786970d35b7ab6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cosh</name>
       <anchorfile>group__plf__cosh.html</anchorfile>
-      <anchor>ga9c6115c7b57ba527694f481843d1edac</anchor>
+      <anchor>ga1b7bc2ed3237b9305e55b94d0c117612</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cosh_1</name>
       <anchorfile>group__plf__cosh__1.html</anchorfile>
-      <anchor>ga196b76f0b9a3da0eb1612216fec0adee</anchor>
+      <anchor>ga488af48f996b45c28cd49dbc3888c169</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cosine_similarity</name>
       <anchorfile>group__plf__cosine__similarity.html</anchorfile>
-      <anchor>gae9bf65899aaf52f81e706494a42c99d3</anchor>
+      <anchor>ga1921ceff2ceb0fbffdc74af3b09643da</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cot</name>
       <anchorfile>group__plf__cot.html</anchorfile>
-      <anchor>gae7ab589536adafb793a86b8f4c1801e1</anchor>
+      <anchor>gae8ff14d7d0fd8587e9cf6a15c3aed1b5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>coth</name>
       <anchorfile>group__plf__coth.html</anchorfile>
-      <anchor>gaf01f8c2e4a091896659fccc21a962290</anchor>
+      <anchor>gaeb5516a89921d24ded2ac29ee745b813</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>covariance</name>
       <anchorfile>group__plf__covariance.html</anchorfile>
-      <anchor>ga849d694549afbbd8308f3509f7e2c780</anchor>
+      <anchor>ga81cc85a0f71ff0677ea2fdd12c30afb2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>csc</name>
       <anchorfile>group__plf__csc.html</anchorfile>
-      <anchor>ga0ec9ae5e0635c4e001edd52b8688c190</anchor>
+      <anchor>ga3f5d7d94f42f75a3090920ada6385dcf</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>csch</name>
       <anchorfile>group__plf__csch.html</anchorfile>
-      <anchor>ga4f7c3e54da1f4dd5c0a97722dd4f56ed</anchor>
+      <anchor>ga4acd226bd1cf1e86814587f3c0860995</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cumfun</name>
       <anchorfile>group__plf__cumfun.html</anchorfile>
-      <anchor>gad9ed275f6b6e77db5325c3893e933ef6</anchor>
+      <anchor>gaa32d1be98ab3530d499a45d9e1d94dcd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cumprod</name>
       <anchorfile>group__plf__cumprod.html</anchorfile>
-      <anchor>gaead0ce36438cf8108b2bf0997ff6e4f8</anchor>
+      <anchor>ga9cad8f66dcd990ad9a06cf1edddf11d2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>cumsum</name>
       <anchorfile>group__plf__cumsum.html</anchorfile>
-      <anchor>ga431cf7d6555dc450704863dd522499b6</anchor>
+      <anchor>ga88e374c093604fe698692babef12bda0</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>dec</name>
       <anchorfile>group__plf__dec.html</anchorfile>
-      <anchor>ga21dc299efb61f8ae4924e3fb0b953f7c</anchor>
+      <anchor>ga4e4c2dd6cbbe223c55438fe21dfe1b61</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>dekker_prod</name>
       <anchorfile>group__plf__dekker__prod.html</anchorfile>
-      <anchor>ga1a41dc23e01e636ab69b39a3238a893f</anchor>
+      <anchor>ga8fbc884322d23c40865757c40d2d0e16</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>diff</name>
       <anchorfile>group__plf__diff.html</anchorfile>
-      <anchor>ga197b906315ce84f0c78181a9314c0988</anchor>
+      <anchor>ga8f9a1fe25895526191b7c049a9282ed3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>dist</name>
       <anchorfile>group__plf__dist.html</anchorfile>
-      <anchor>ga31aaafd7f21c599693e7a2fd6533e315</anchor>
+      <anchor>ga18674e5d700b8d61a7224d92c0d17d01</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>div</name>
       <anchorfile>group__plf__div.html</anchorfile>
-      <anchor>gad96f947d70b23427a0305b9998aad337</anchor>
+      <anchor>ga640e2ad638a87d78628c463b8c106968</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>div_180</name>
       <anchorfile>group__plf__div__180.html</anchorfile>
-      <anchor>gad588675f0e3b67228f703e4729b95996</anchor>
+      <anchor>ga3e72f12c14f93dca4cb3611bf005f248</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>dot</name>
       <anchorfile>group__plf__dot.html</anchorfile>
-      <anchor>gaf5ce77de394a85c44e05c7f96215fc27</anchor>
+      <anchor>ga45bd6cd0385d708950518b821ca1bfc3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>effective_mantissa_bits</name>
       <anchorfile>group__plf__effective__mantissa__bits.html</anchorfile>
-      <anchor>gac4277864eeceb38de7a3e18e4f329337</anchor>
+      <anchor>gaf28fb063f600fb96f2b5c22d91e05a3e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>egamma</name>
       <anchorfile>group__plf__egamma.html</anchorfile>
-      <anchor>gab41420b093b23cbda01fe8617f29e5cb</anchor>
+      <anchor>gadacb24fc03f185515ab2906393f1f0d6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>eps</name>
       <anchorfile>group__plf__eps.html</anchorfile>
-      <anchor>gacd69b768b1e3278712c5dd2b3cd7b58c</anchor>
+      <anchor>ga47537a81108fa8a58099f523a03d47a5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>epsilon</name>
       <anchorfile>group__plf__epsilon.html</anchorfile>
-      <anchor>gac68d4fa443f186a4893bda40bdadcd39</anchor>
+      <anchor>gaa069b82474761553548da6051312c490</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>erf</name>
       <anchorfile>group__plf__erf.html</anchorfile>
-      <anchor>ga067627879055d1f895e3a88f130f7f4d</anchor>
+      <anchor>ga71f06b2370c6296715647b615e5f0bb8</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>erfc</name>
       <anchorfile>group__plf__erfc.html</anchorfile>
-      <anchor>ga563e27594955243fbabe57398545a92f</anchor>
+      <anchor>gadd82738acd7fc62e206d472c5aa38c4a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>euler</name>
       <anchorfile>group__plf__euler.html</anchorfile>
-      <anchor>ga307c6361163f5ebe3b6a3c7ca0472da8</anchor>
+      <anchor>ga41a21ddb965df8fe298ce0634ae0ec99</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>exp</name>
       <anchorfile>group__plf__exp.html</anchorfile>
-      <anchor>gab8e08b05daa3ee86e2ed652a07352d64</anchor>
+      <anchor>ga830794a99df589e464957c59461dbb5a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>exp10</name>
       <anchorfile>group__plf__exp10.html</anchorfile>
-      <anchor>gab2d4aa80b5aa4a96f314f3e94932f28c</anchor>
+      <anchor>ga1d6e165c4371b911e38f7e2c1882efe9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>exp2</name>
       <anchorfile>group__plf__exp2.html</anchorfile>
-      <anchor>gaec8099077dd346085e88919e08513d84</anchor>
+      <anchor>ga495ce192fc2e81905a15e47462dfbe06</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>exp2n</name>
       <anchorfile>group__plf__exp2n.html</anchorfile>
-      <anchor>ga9c7c797f076bcdb2062d2bd3205bb325</anchor>
+      <anchor>gad1015f5bfb80dd409b61843faf5a09b1</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>exp_pi</name>
       <anchorfile>group__plf__exp__pi.html</anchorfile>
-      <anchor>ga6fa3edda699d41702f6c3daca8202d6a</anchor>
+      <anchor>ga0094b4306d6d90d923747474d38a4a6b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>expm1</name>
       <anchorfile>group__plf__expm1.html</anchorfile>
-      <anchor>ga6b355641ddbdb7ec0d1daa0bcf7be425</anchor>
+      <anchor>ga1100cfcd1ad7c5c3b7acf1c74e633bbf</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>exponent</name>
       <anchorfile>group__plf__exponent.html</anchorfile>
-      <anchor>ga60713c93ccdf574a916e2c96eede7018</anchor>
+      <anchor>gaec76966dfa2f01ce64306e1f5c723b88</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>false_</name>
       <anchorfile>group__plf__false__.html</anchorfile>
-      <anchor>gaa28437153c73259970166d90fbe9989e</anchor>
+      <anchor>ga1fb33fb686dbbe3e9718071ba2630641</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>fam</name>
       <anchorfile>group__plf__fam.html</anchorfile>
-      <anchor>ga901d4b061ed59463f25ab684e7707f35</anchor>
+      <anchor>ga4e2d6b3b876da452835fcd6b1d3a11ce</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>floor</name>
       <anchorfile>group__plf__floor.html</anchorfile>
-      <anchor>gabaa3043614b3644380404814e6718a87</anchor>
+      <anchor>gafdc5a742fb065da71138023a65aa374a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>fma</name>
       <anchorfile>group__plf__fma.html</anchorfile>
-      <anchor>gafe2539e930df632442830952eafe983f</anchor>
+      <anchor>ga7f21d3841a1b9fad10e0c7e9d9694427</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>fmod</name>
       <anchorfile>group__plf__fmod.html</anchorfile>
-      <anchor>ga1e5b90cb087d254f8741482c0e894594</anchor>
+      <anchor>ga289d3531e6dc3dbcf9ab4f05fd413b0d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>fms</name>
       <anchorfile>group__plf__fms.html</anchorfile>
-      <anchor>ga528f7b968ee1663dd96dcbf976e96491</anchor>
+      <anchor>ga17f5c3cf343b017df8a4086f1f1eb339</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>fnma</name>
       <anchorfile>group__plf__fnma.html</anchorfile>
-      <anchor>ga5b4600c48a905e3808b32a9441a6d19d</anchor>
+      <anchor>ga37ced4951c1c12e1a0ae64926a0d98df</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>fnms</name>
       <anchorfile>group__plf__fnms.html</anchorfile>
-      <anchor>ga820c60b72b131ea41f424290e4777842</anchor>
+      <anchor>gad9f52d1f57373f778e995c838087371c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>four_minus_pi</name>
       <anchorfile>group__plf__four__minus__pi.html</anchorfile>
-      <anchor>ga54faf31f647165ae47e3a880e23d5d3f</anchor>
+      <anchor>ga88456e533b4fe994b12cdd4a9e550fa2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>four_pio_3</name>
       <anchorfile>group__plf__four__pio__3.html</anchorfile>
-      <anchor>gaf5af972a1c9b8ba32015011e7462f64f</anchor>
+      <anchor>gaa8edfc69e88a6b7c394e0445576be771</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>frac</name>
       <anchorfile>group__plf__frac.html</anchorfile>
-      <anchor>ga6cbff9063806f25141fbe0f5863becae</anchor>
+      <anchor>ga07158d1fd061b49f37026fa830381632</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>frexp</name>
       <anchorfile>group__plf__frexp.html</anchorfile>
-      <anchor>ga89334551f0d0c2f81bf852d2a0b9f502</anchor>
+      <anchor>ga633d277d3cb22de0cc9fb15e35107e0e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>from_string</name>
       <anchorfile>group__plf__from__string.html</anchorfile>
-      <anchor>gacc79fcee7ef221fd2d596192be90f0f3</anchor>
+      <anchor>ga753aa63450e45d7c595cbfbffdd53abd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>fsm</name>
       <anchorfile>group__plf__fsm.html</anchorfile>
-      <anchor>gab6ffa7b2b7b589bc9bbf790c8555e7f3</anchor>
+      <anchor>gabb13967e6b6a705703813f35f3a28ecc</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>gd</name>
       <anchorfile>group__plf__gd.html</anchorfile>
-      <anchor>ga7a370ae4843d70f50869cb0d54eb2e85</anchor>
+      <anchor>gaedc165504fbf2330d3127e471373a81e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>geommean</name>
       <anchorfile>group__plf__geommean.html</anchorfile>
-      <anchor>ga94e49091e938d9924175ca01e67a974e</anchor>
+      <anchor>gaf6e86d9e9a4dd9f134f9a8f85330059e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>half</name>
       <anchorfile>group__plf__half.html</anchorfile>
-      <anchor>gafdc7f58bede6debd2ef66a4b3521cb84</anchor>
+      <anchor>ga381a5a6fd2695c693c7672980ee6bbcb</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>harmmean</name>
       <anchorfile>group__plf__harmmean.html</anchorfile>
-      <anchor>ga1a9ee49f483a6bc0728c30b0ecdb500d</anchor>
+      <anchor>gab71a7ad9d447ced5e06f9999d569147d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>heaviside</name>
       <anchorfile>group__plf__heaviside.html</anchorfile>
-      <anchor>gaacc157e51d44695e50b1e1af7643abc0</anchor>
+      <anchor>ga45a8926f22bc2e9f08e2fc52da809176</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>hi</name>
       <anchorfile>group__plf__hi.html</anchorfile>
-      <anchor>ga85fa850c93bf943fe9e434de3552293d</anchor>
+      <anchor>gaa087cb4c172994b95ad0df249863c9e5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>horner</name>
       <anchorfile>group__plf__horner.html</anchorfile>
-      <anchor>gae998e94f32f326d4c67342e2ceb35982</anchor>
+      <anchor>ga22902dd5a944ad563a7d601d8c006558</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>hypot</name>
       <anchorfile>group__plf__hypot.html</anchorfile>
-      <anchor>gab1d383e91204c25060d9e6f3f68fac0b</anchor>
+      <anchor>gae1b5af5821563bde389afc0790e91c35</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>if_else</name>
       <anchorfile>group__plf__if__else.html</anchorfile>
-      <anchor>gafb741bdffc03f40d05b112ff6c893e7c</anchor>
+      <anchor>ga20b01a8fb2351dcb73cde1fcf554fbc4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>inc</name>
       <anchorfile>group__plf__inc.html</anchorfile>
-      <anchor>gad3d7ea17362a2244fb6ec0ca2d5a78e5</anchor>
+      <anchor>ga13e04208e0fe2e0b77c2c852ca8fc59c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>inf</name>
       <anchorfile>group__plf__inf.html</anchorfile>
-      <anchor>ga17a6561e33fcb9f3bf0be566ca5751f7</anchor>
+      <anchor>gab89b6ceb8bf54011eedd872b54361eca</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>inv_2pi</name>
       <anchorfile>group__plf__inv__2pi.html</anchorfile>
-      <anchor>ga44c0709faa879e32e2cc9ccbd5d2d999</anchor>
+      <anchor>ga8c795fee11c0c4da5f9d1fff288fab4f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>inv_e</name>
       <anchorfile>group__plf__inv__e.html</anchorfile>
-      <anchor>gadfc4db657908ea0e29851034a825b058</anchor>
+      <anchor>gad847471a85f0675a7847bd971eb4f9fc</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>inv_pi</name>
       <anchorfile>group__plf__inv__pi.html</anchorfile>
-      <anchor>ga8c20889a18fc8b1d8e5b40960a0c104d</anchor>
+      <anchor>ga57b81f52252e4ced6c3c8bea68a9e326</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>invcbrt_pi</name>
       <anchorfile>group__plf__invcbrt__pi.html</anchorfile>
-      <anchor>ga3821c8d6cf74a9a66a893f37c4f82139</anchor>
+      <anchor>ga119a76916de7197c9dd6939aaea48b57</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>inveps</name>
       <anchorfile>group__plf__inveps.html</anchorfile>
-      <anchor>gae1bef0c184e2dead4007764d4e821835</anchor>
+      <anchor>gadb0ff8683383e744b7ce0eaf926e80a3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>invlog_10</name>
       <anchorfile>group__plf__invlog__10.html</anchorfile>
-      <anchor>gae5ba2e8a8ea4d88c2799dcdf8424f574</anchor>
+      <anchor>gae89e817570d0f7bfed909d5a9a03e1d9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>invlog_2</name>
       <anchorfile>group__plf__invlog__2.html</anchorfile>
-      <anchor>ga558ed10477a5c340a720e2ea3866327c</anchor>
+      <anchor>ga969ef25b9545f75a69adcbe587011436</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_bit_equal</name>
       <anchorfile>group__plf__is__bit__equal.html</anchorfile>
-      <anchor>ga15e2026fc3252509ad69742f7daf0682</anchor>
+      <anchor>gae5ff9fb5b48b787e1d8ad25d6d81527b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_denormal</name>
       <anchorfile>group__plf__is__denormal.html</anchorfile>
-      <anchor>ga3b8438957e33ee0ee5b3ab2508aa72ac</anchor>
+      <anchor>gac5775b1aee6298d784ec591b24b52537</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_eqmz</name>
       <anchorfile>group__plf__is__eqmz.html</anchorfile>
-      <anchor>ga1a258750e54fc736597fa9439bea340f</anchor>
+      <anchor>ga41821419e4ca58231bdf08645add63ca</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_eqpz</name>
       <anchorfile>group__plf__is__eqpz.html</anchorfile>
-      <anchor>ga1d3c7d7b9441ebc3115872893b1f35a7</anchor>
+      <anchor>gab755714efc88dc750a1605eb82a31e34</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_equal</name>
       <anchorfile>group__plf__is__equal.html</anchorfile>
-      <anchor>gaa3f884f1bd114c09949fb5d4e1af9876</anchor>
+      <anchor>ga3a1d201948b699da474ea92b80a493ae</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_eqz</name>
       <anchorfile>group__plf__is__eqz.html</anchorfile>
-      <anchor>ga4d8c8308d3b4bba663bb237a195b27a6</anchor>
+      <anchor>ga38d472c4b5ef115c4fb55bbef1ce23c4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_even</name>
       <anchorfile>group__plf__is__even.html</anchorfile>
-      <anchor>gabfa4b5248f0e3f16859f471e7445a0ec</anchor>
+      <anchor>ga844a14f103162bddfa7d7c3c8b0bde00</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_finite</name>
       <anchorfile>group__plf__is__finite.html</anchorfile>
-      <anchor>ga51a63988bfb6162220cd95bcf37af748</anchor>
+      <anchor>ga0226e7e9cd09f716b66d7db1bad384f6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_flint</name>
       <anchorfile>group__plf__is__flint.html</anchorfile>
-      <anchor>ga72a296047ea9f24dc1438e3a1161e58b</anchor>
+      <anchor>gacc8b52ffe015c46479df494bb04afda5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_gez</name>
       <anchorfile>group__plf__is__gez.html</anchorfile>
-      <anchor>ga2a265c7a54226e24c82cd97ef610c7e2</anchor>
+      <anchor>ga0fa07fa33def80f3e7e5f2005082010f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_greater</name>
       <anchorfile>group__plf__is__greater.html</anchorfile>
-      <anchor>ga1a413faf72a8ca404c5445c18660b038</anchor>
+      <anchor>gacaf01dfef9930e400468e99272f63ffe</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_greater_equal</name>
       <anchorfile>group__plf__is__greater__equal.html</anchorfile>
-      <anchor>ga97645462f4430d66d0da2a93a1b2f37d</anchor>
+      <anchor>ga320f3f8f8d71f216fcd70546e8254940</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_gtz</name>
       <anchorfile>group__plf__is__gtz.html</anchorfile>
-      <anchor>gabd560b7b077896323ee38940ef5a3583</anchor>
+      <anchor>ga790b7f0a964f5f5d713270e6dcda4e07</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_infinite</name>
       <anchorfile>group__plf__is__infinite.html</anchorfile>
-      <anchor>gae4511a6a87e546c2fa45b2483a26cbd2</anchor>
+      <anchor>ga7adf5f674ebc92caafbf43cfb66f41a9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_less</name>
       <anchorfile>group__plf__is__less.html</anchorfile>
-      <anchor>gaeb3a722d8086ab0090707c53e2058c3d</anchor>
+      <anchor>ga11054a99af1dab2b1b42153b8108e46e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_less_equal</name>
       <anchorfile>group__plf__is__less__equal.html</anchorfile>
-      <anchor>ga288303686db135dde311d78d6ebcc103</anchor>
+      <anchor>ga62675b35edd499c6a4bffeafb0d2d8cd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_lessgreater</name>
       <anchorfile>group__plf__is__lessgreater.html</anchorfile>
-      <anchor>ga93c70fd4967b9569ea28724a993369be</anchor>
+      <anchor>gac46a1080d6b84bc91d096dddd5aa7d91</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_lez</name>
       <anchorfile>group__plf__is__lez.html</anchorfile>
-      <anchor>gad212f44157bf7a494a02cdc8e2cb01b4</anchor>
+      <anchor>gac799c14eb80f8e8859d087bf8ef8b335</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_ltz</name>
       <anchorfile>group__plf__is__ltz.html</anchorfile>
-      <anchor>ga62ddb7af573f49058eba0f222072310a</anchor>
+      <anchor>ga46a8bf8bdb47737854c4675290e8e223</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_minf</name>
       <anchorfile>group__plf__is__minf.html</anchorfile>
-      <anchor>gab77d212b376f19f9172c3741d6b2df35</anchor>
+      <anchor>ga7b29a1b57c5ed140fd28ba05bfa6c97c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_nan</name>
       <anchorfile>group__plf__is__nan.html</anchorfile>
-      <anchor>ga1db11a0b9a18822ffe41043c38cc80c3</anchor>
+      <anchor>gaaa59386fc554eba55db0c3ff577f4742</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_negative</name>
       <anchorfile>group__plf__is__negative.html</anchorfile>
-      <anchor>ga5b1a93ce270f1b01560e0007b998ea73</anchor>
+      <anchor>ga2683f801ec619c5516ae9fc2415cd4e7</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_nemz</name>
       <anchorfile>group__plf__is__nemz.html</anchorfile>
-      <anchor>gab196817aaa41a88c58ed791c715b0350</anchor>
+      <anchor>ga845eb9284e9540f7478bd53fb3d7668c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_nepz</name>
       <anchorfile>group__plf__is__nepz.html</anchorfile>
-      <anchor>ga588f3519dcd992829d6060db0b2dd0b6</anchor>
+      <anchor>gafb08ce9677e637b335535c7fe6d2c83a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_nez</name>
       <anchorfile>group__plf__is__nez.html</anchorfile>
-      <anchor>ga1e4d7cd895471d034bfab1d93130be54</anchor>
+      <anchor>ga25a46cb4f42d7a2162be969aabe0ed99</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_ngez</name>
       <anchorfile>group__plf__is__ngez.html</anchorfile>
-      <anchor>ga4299f6d8bf5e48900d92af1371735d2f</anchor>
+      <anchor>gac28dac7ce293cc700a65b7e28e41a73f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_ngtz</name>
       <anchorfile>group__plf__is__ngtz.html</anchorfile>
-      <anchor>ga1012d9d76ecb23bf85402fea5b7719ae</anchor>
+      <anchor>ga895bd330852c3480dc2e8ed160d68dc5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_nlez</name>
       <anchorfile>group__plf__is__nlez.html</anchorfile>
-      <anchor>ga78f7c97500b38f86a7a63242368aae2c</anchor>
+      <anchor>ga88b1c61c5b1d613866c24105c3142af3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_nltz</name>
       <anchorfile>group__plf__is__nltz.html</anchorfile>
-      <anchor>gae2a0761ccbc5a9fe472f2f5c14a8fcd9</anchor>
+      <anchor>gad11fe5375f520fad53cfe968c5037bd4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_normalized</name>
       <anchorfile>group__plf__is__normalized.html</anchorfile>
-      <anchor>ga113b95e7d3065357cea2e7278e16b167</anchor>
+      <anchor>ga20adf8312f77f4171688e96003627a9d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_denormal</name>
       <anchorfile>group__plf__is__not__denormal.html</anchorfile>
-      <anchor>ga315ab6ec01496d96b325d266be09767f</anchor>
+      <anchor>ga26e8fde09db8c5d0611dc57a1732efbd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_equal</name>
       <anchorfile>group__plf__is__not__equal.html</anchorfile>
-      <anchor>gaed9f3b4229041da1ac2a2070db903277</anchor>
+      <anchor>ga2bcfdb808ebcd5ba2d1ac7804c6453b4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_finite</name>
       <anchorfile>group__plf__is__not__finite.html</anchorfile>
-      <anchor>ga63749142d53ad0d040659d8d4cffee74</anchor>
+      <anchor>gaefa92bff15329568dcdef0daf994b65b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_flint</name>
       <anchorfile>group__plf__is__not__flint.html</anchorfile>
-      <anchor>ga42ae7e20907bd55debe6262ff5ea78f9</anchor>
+      <anchor>gae9a71a557a01c96db97777de3b52b274</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_greater</name>
       <anchorfile>group__plf__is__not__greater.html</anchorfile>
-      <anchor>ga2717687d1b7470024cd67a978c7b42b3</anchor>
+      <anchor>gac2175b3a67cb3e67b0b5a592d5af6da9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_greater_equal</name>
       <anchorfile>group__plf__is__not__greater__equal.html</anchorfile>
-      <anchor>gabe0e10750aea5fdf460f4c56f46d84c9</anchor>
+      <anchor>ga3d3aa37d003ce1e8a57bac7689a4952c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_infinite</name>
       <anchorfile>group__plf__is__not__infinite.html</anchorfile>
-      <anchor>gad3cf2c8f13b83ffed9f1b2924a8a8529</anchor>
+      <anchor>gab170bbe364f69b8283fd7e5017a3eae0</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_less</name>
       <anchorfile>group__plf__is__not__less.html</anchorfile>
-      <anchor>gacad2e09ee75c713a87065f75a2a18c64</anchor>
+      <anchor>gac96fc79c8d6895019fe96873b1a43e83</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_less_equal</name>
       <anchorfile>group__plf__is__not__less__equal.html</anchorfile>
-      <anchor>gac10cc53f0009c90aa0a206f346e21cee</anchor>
+      <anchor>ga38ac470a163e16f95abb45df479677fb</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_not_nan</name>
       <anchorfile>group__plf__is__not__nan.html</anchorfile>
-      <anchor>ga64a07f1dd60b6e1409442078cc039a42</anchor>
+      <anchor>ga4809ccf18c10ad7f9c627d69aff2c6e0</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_odd</name>
       <anchorfile>group__plf__is__odd.html</anchorfile>
-      <anchor>ga455e06a0df2a0068637f251becfbb944</anchor>
+      <anchor>ga4566da3532c8a06ef2948ef5a8e15264</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_ordered</name>
       <anchorfile>group__plf__is__ordered.html</anchorfile>
-      <anchor>ga7c90ae517c18bab6325f49cce61f4edf</anchor>
+      <anchor>ga8495c03b0f15bea1262322d76bbf3273</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_pinf</name>
       <anchorfile>group__plf__is__pinf.html</anchorfile>
-      <anchor>gaff62e2a7284c69e0b8c388e70ad2e066</anchor>
+      <anchor>ga37340ca32521a894f99e6a062ef47d20</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_positive</name>
       <anchorfile>group__plf__is__positive.html</anchorfile>
-      <anchor>ga382498c379928168e37005f38a9b8eaf</anchor>
+      <anchor>gac39b128f870ffebea1d832a2f15f8a07</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_pow2</name>
       <anchorfile>group__plf__is__pow2.html</anchorfile>
-      <anchor>gaf77de37071bc9885bab1dc8d8bb235b0</anchor>
+      <anchor>gad9d5f23ac94a523c09ce221c6dff1a17</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_unit</name>
       <anchorfile>group__plf__is__unit.html</anchorfile>
-      <anchor>gae00ac1ff95cdeca72e526d70cc419e51</anchor>
+      <anchor>ga6be1fd50eaadaca012bc854a3be3e67f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>is_unordered</name>
       <anchorfile>group__plf__is__unordered.html</anchorfile>
-      <anchor>ga46fff13f9c73cf8cdbe1ed78f4083f65</anchor>
+      <anchor>ga84d545e8e382b3fe1e940393c77940e9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>kolmmean</name>
       <anchorfile>group__plf__kolmmean.html</anchorfile>
-      <anchor>gacc494abd22af242970d010990f088ede</anchor>
+      <anchor>ga2ef5b86cdf6a5c96d7aa130e960f7224</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>ldexp</name>
       <anchorfile>group__plf__ldexp.html</anchorfile>
-      <anchor>gaaafb5f51797ebd81c0fdc1011e0275a3</anchor>
+      <anchor>ga13edfd7e7a4f96d0c8841b0b544e005d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>lentz_a</name>
       <anchorfile>group__plf__lentz__a.html</anchorfile>
-      <anchor>gad6f39932fde219ffdd5bdc5853e9335b</anchor>
+      <anchor>ga3dbb57c333fbbb4c3847778f2e7ee296</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>lentz_b</name>
       <anchorfile>group__plf__lentz__b.html</anchorfile>
-      <anchor>gabc0f0417c0ddbedf85e20202cdf08e2f</anchor>
+      <anchor>gaeb67bf70e312d029469c48cf12f77d6a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>lerp</name>
       <anchorfile>group__plf__lerp.html</anchorfile>
-      <anchor>ga8875d0b61cf3fbeeaa6ed18b29e5ca9f</anchor>
+      <anchor>gaa0a3fd85b9596a39049008a9c35f3dad</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>limbs</name>
       <anchorfile>group__plf__limbs.html</anchorfile>
-      <anchor>ga080143aa1301bf15ff108be49cc07efa</anchor>
+      <anchor>ga4e8c4da2cf6509ca23fe0c1b3bcf403d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr unsigned int</type>
       <name>limbs_v</name>
       <anchorfile>group__plf__limbs__v.html</anchorfile>
-      <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
+      <anchor>ga511187972c62d67d592da00e816a99ee</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>lo</name>
       <anchorfile>group__plf__lo.html</anchorfile>
-      <anchor>ga986719f5a39d352e01286ab52b9a54ff</anchor>
+      <anchor>gaddabca56ae5b5bf4075bd5b2b3cb624b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>log</name>
       <anchorfile>group__plf__log.html</anchorfile>
-      <anchor>ga39d37d0f777a93ba32640c56565e2710</anchor>
+      <anchor>ga8fc79cddaf2800cdfe9092121697bc84</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>log10</name>
       <anchorfile>group__plf__log10.html</anchorfile>
-      <anchor>gaae901ccc06c7a5efa0242e5fcd654bd4</anchor>
+      <anchor>ga4812e41f7eef83ef4b0da153ae95b834</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>log1p</name>
       <anchorfile>group__plf__log1p.html</anchorfile>
-      <anchor>ga94a26247473867f18517eb7d654b9f5a</anchor>
+      <anchor>gab1384bffce44c8eab2e9cd5891675ac6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>log2</name>
       <anchorfile>group__plf__log2.html</anchorfile>
-      <anchor>ga74fe53ba9509c1894684a4fe92865d07</anchor>
+      <anchor>gafc6141365d710ce5463b1c7faa5d7df6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>log_10</name>
       <anchorfile>group__plf__log__10.html</anchorfile>
-      <anchor>ga7d0a5181eb3193505a5be468ade48d62</anchor>
+      <anchor>ga651b8fed24bb1eabbdc4dd9e61af1234</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>log_2</name>
       <anchorfile>group__plf__log__2.html</anchorfile>
-      <anchor>gab076b85673ceedd01180cae08b3b984e</anchor>
+      <anchor>gac77ba45272573798cdc5641e17ac5fc8</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>log_abs</name>
       <anchorfile>group__plf__log__abs.html</anchorfile>
-      <anchor>ga74e89d74258edc3ffa690b970ce0519d</anchor>
+      <anchor>gafdee5d7e78bac7fe360900950dc5e2c9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>logeps</name>
       <anchorfile>group__plf__logeps.html</anchorfile>
-      <anchor>gad27792bcc40b8ac1693bacbd95570d68</anchor>
+      <anchor>ga8e4f2cae174a5fe9c8da5c17b15914ae</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>logspace_add</name>
       <anchorfile>group__plf__logspace__add.html</anchorfile>
-      <anchor>ga0a1e0bab561000aa41ed2f5142cb9c37</anchor>
+      <anchor>gabfffdf90574bb49566e43fe2dfd9ab80</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>logspace_sub</name>
       <anchorfile>group__plf__logspace__sub.html</anchorfile>
-      <anchor>gac6e8817a750645f722883e1b8f7d319d</anchor>
+      <anchor>gaa6ed515bcaf171e2760fbd93ce3d04d0</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>lower_limbs</name>
       <anchorfile>group__plf__lower__limbs.html</anchorfile>
-      <anchor>ga95a39628608d24f57a1489871005b695</anchor>
+      <anchor>gae57a5cd75b867e83f38532f7f67ac9cd</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>lpnorm</name>
       <anchorfile>group__plf__lpnorm.html</anchorfile>
-      <anchor>ga0b35ba464177d39b675aebaae393d1e6</anchor>
+      <anchor>ga8161b87b9f959626e6a7c6615ec2a016</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>mantissa</name>
       <anchorfile>group__plf__mantissa.html</anchorfile>
-      <anchor>ga592c5eb0fdeb82b41dd07a2ddc48dd6e</anchor>
+      <anchor>gac68bb4d0d20188c189a213f1840d2fd4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>max</name>
       <anchorfile>group__plf__max.html</anchorfile>
-      <anchor>ga1d6b7e84a59f51f3fdeab89704ce3bb1</anchor>
+      <anchor>ga9fb8718f43756efef3953635f34fd67e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxabs</name>
       <anchorfile>group__plf__maxabs.html</anchorfile>
-      <anchor>ga943ef8abb2c09066d89722a3ea69c78c</anchor>
+      <anchor>ga048ec56a090bd3a7ff49a08aa1cc78c9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxexponent</name>
       <anchorfile>group__plf__maxexponent.html</anchorfile>
-      <anchor>ga2657732c3d32e5f7ebf52928cc7e77d2</anchor>
+      <anchor>ga94719bd4030530ea7c879081e9af52ea</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxexponentm1</name>
       <anchorfile>group__plf__maxexponentm1.html</anchorfile>
-      <anchor>ga9a853f802e2e8048694dadfbf66109b3</anchor>
+      <anchor>gab2f5aa21fc46a1a86283fb4f057659cc</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxexponentp1</name>
       <anchorfile>group__plf__maxexponentp1.html</anchorfile>
-      <anchor>ga41487618f4587a15ff32960dd2f94945</anchor>
+      <anchor>ga3b06051f68d95a143c5485114f10e910</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxflint</name>
       <anchorfile>group__plf__maxflint.html</anchorfile>
-      <anchor>gae321346f90402e1b5dc7875054e49a83</anchor>
+      <anchor>ga8ede2d52cd9016b79e96cc7d2bf3aaeb</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxlog</name>
       <anchorfile>group__plf__maxlog.html</anchorfile>
-      <anchor>gaa7847ac49cf7e5db7ff5ecdd7edd9268</anchor>
+      <anchor>gad86c03ec2cb278dd18aae82d18c1f2e2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxlog2</name>
       <anchorfile>group__plf__maxlog2.html</anchorfile>
-      <anchor>ga64fcae751fc85c4ea13187127deb5ab7</anchor>
+      <anchor>gaeb568c2d6e6929604f72ae39b78d6500</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>maxmag</name>
       <anchorfile>group__plf__maxmag.html</anchorfile>
-      <anchor>gaee2e0eb2ad65678b921da8c2b4de631e</anchor>
+      <anchor>gaa572864efc406669a897dce935ed614f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>mhalf</name>
       <anchorfile>group__plf__mhalf.html</anchorfile>
-      <anchor>gacf3b52a44982c70d2b2b7a11531beee3</anchor>
+      <anchor>gafa8d752e2fa0c77a15e5762e92c58323</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>min</name>
       <anchorfile>group__plf__min.html</anchorfile>
-      <anchor>gaf2ecab0082e8fa1007d5ea49c9fa1a87</anchor>
+      <anchor>gaf10ea2fee24c0a780758f67721bb5bfa</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>minabs</name>
       <anchorfile>group__plf__minabs.html</anchorfile>
-      <anchor>gaa190c10bef44628e4701ff2fcd6728a0</anchor>
+      <anchor>gaef94c443befb66027059c9efe222b930</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>mindenormal</name>
       <anchorfile>group__plf__mindenormal.html</anchorfile>
-      <anchor>ga0a3e5881bfb4a0de7977621996c339a9</anchor>
+      <anchor>gaa5a4f44d6e65c26076debbdd3c5d808e</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>minexponent</name>
       <anchorfile>group__plf__minexponent.html</anchorfile>
-      <anchor>ga4647ba96a04ee2f05047b93c70509bd9</anchor>
+      <anchor>ga28d2a025b1a992086d63ac5aceeb0948</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>minf</name>
       <anchorfile>group__plf__minf.html</anchorfile>
-      <anchor>ga53eeee70008790007d0da7e69ad152e5</anchor>
+      <anchor>ga49651271e9919d0269f503effcc87fc6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>minmag</name>
       <anchorfile>group__plf__minmag.html</anchorfile>
-      <anchor>ga3edebc887d62d202367258c76f7a1a7f</anchor>
+      <anchor>ga7f6d3054ed71a4dbf067b0c95fb0e926</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>minmax</name>
       <anchorfile>group__plf__minmax.html</anchorfile>
-      <anchor>ga830c684d59f4722059bef14bb7f92da2</anchor>
+      <anchor>ga4bebe54a4037eaea402b075a89003df6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>minus</name>
       <anchorfile>group__plf__minus.html</anchorfile>
-      <anchor>gae33d4d1bd5488f7aed156cd106f4ce74</anchor>
+      <anchor>ga866303b4a7433e5320efc6b961a04238</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>modf</name>
       <anchorfile>group__plf__modf.html</anchorfile>
-      <anchor>gaf07ed2a608fc290c474c9baaa296fc76</anchor>
+      <anchor>ga55dcb602acf108e7d3eb93d99f7d457f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>mone</name>
       <anchorfile>group__plf__mone.html</anchorfile>
-      <anchor>gafd51d660d060685287a61ceb9a0619c5</anchor>
+      <anchor>gaae2f16329dd72dca38aaed689ac261f9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>mul</name>
       <anchorfile>group__plf__mul.html</anchorfile>
-      <anchor>ga856a221cd309873711b978ce55df4635</anchor>
+      <anchor>gaeddec11aea969142b392ddeb31d0acd2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>mul_pi</name>
       <anchorfile>group__plf__mul__pi.html</anchorfile>
-      <anchor>gab8f950f821aa3dda14dc737d30564599</anchor>
+      <anchor>ga8694ff87b0a8b9ea2acdcce026be0d67</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>mzero</name>
       <anchorfile>group__plf__mzero.html</anchorfile>
-      <anchor>ga889a98f4b2269954d9c5326e07ffdd9f</anchor>
+      <anchor>gafe775caadda245e466d6e9800edde582</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>nan</name>
       <anchorfile>group__plf__nan.html</anchorfile>
-      <anchor>gab815a9e20ea8d0c215108a23413f0347</anchor>
+      <anchor>ga285175788baca735081568e5698ccec3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>nbmantissabits</name>
       <anchorfile>group__plf__nbmantissabits.html</anchorfile>
-      <anchor>ga353f26b1179c82267a8066987951a553</anchor>
+      <anchor>ga798a5b4377f7e33d9ad1e2b597e69501</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>nearest</name>
       <anchorfile>group__plf__nearest.html</anchorfile>
-      <anchor>ga1c1e5e03fa7f21ea1a74311813762197</anchor>
+      <anchor>ga9afe946bf408a3b1a51a7638259e8d52</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>negabsmax</name>
       <anchorfile>group__plf__negabsmax.html</anchorfile>
-      <anchor>ga54e69f527759113beefec446c9c8f7de</anchor>
+      <anchor>ga8e2940ee4f488fa8e68b7659090a7d18</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>negabsmin</name>
       <anchorfile>group__plf__negabsmin.html</anchorfile>
-      <anchor>ga519b13d3f054b319b6ef5e59eb029a47</anchor>
+      <anchor>ga5c8c38cf68a118b544d21b3967b8f480</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>negate</name>
       <anchorfile>group__plf__negate.html</anchorfile>
-      <anchor>ga0b77fce5aa260a3629bed972eee3ba39</anchor>
+      <anchor>ga69e56a0004a93e0745ee178ce0b80e65</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>negatenz</name>
       <anchorfile>group__plf__negatenz.html</anchorfile>
-      <anchor>gacb0784fa93d2122cec99faf7a9760daa</anchor>
+      <anchor>gaf748aea789b70e1f4eda994b86c010a1</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>negmaxabs</name>
       <anchorfile>group__plf__negmaxabs.html</anchorfile>
-      <anchor>ga0ddb4ae3b0954209eca0c7257d166dbc</anchor>
+      <anchor>ga3599357eac4b776914143162ca9a4113</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>negminabs</name>
       <anchorfile>group__plf__negminabs.html</anchorfile>
-      <anchor>gace9b23e8f34fdc09478d8901078f1bb6</anchor>
+      <anchor>ga0c40f941f17d43ec172bd5237b5b3050</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>neville</name>
       <anchorfile>group__plf__neville.html</anchorfile>
-      <anchor>gada98330f63111f37aa310dcb450fb2aa</anchor>
+      <anchor>gaf5cfa236c99609cfa02e8c2f14cb5256</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>next</name>
       <anchorfile>group__plf__next.html</anchorfile>
-      <anchor>ga60c7f280243a468485f42421a2c06739</anchor>
+      <anchor>gaf7d37ba568bc69287aadb537bc95f0e2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>nextafter</name>
       <anchorfile>group__plf__nextafter.html</anchorfile>
-      <anchor>ga09f396a43b0cf65385e8a586a2b410e9</anchor>
+      <anchor>ga674b8da37ce44190bc7b664f8193bff1</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>nextint</name>
       <anchorfile>group__plf__nextint.html</anchorfile>
-      <anchor>gaf1c232d7bc7f81fc1a42edb3c7b7cd88</anchor>
+      <anchor>gad34278d1adfd7e9a2e162b775b77b092</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>nthroot</name>
       <anchorfile>group__plf__nthroot.html</anchorfile>
-      <anchor>ga51f47a92f62d391bf10c55c304a691da</anchor>
+      <anchor>ga471d1797028b8620781771560141f643</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>one</name>
       <anchorfile>group__plf__one.html</anchorfile>
-      <anchor>gaf4a21d2a045aedd47efa31fcc8be1fcf</anchor>
+      <anchor>ga52a5c09cd58494cee3613526a1566a4d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>oneminus</name>
       <anchorfile>group__plf__oneminus.html</anchorfile>
-      <anchor>gaffe46da86ea6a171bb1de5203b24334a</anchor>
+      <anchor>ga3eb1e03fa104020e08af0522f8466a49</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>oneo_180</name>
       <anchorfile>group__plf__oneo__180.html</anchorfile>
-      <anchor>gaa48483e2def333b32d0921c7622caa11</anchor>
+      <anchor>ga94d757e349e277fd655969932911e2d7</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>oneosqrteps</name>
       <anchorfile>group__plf__oneosqrteps.html</anchorfile>
-      <anchor>gaf37d435e94d94585ba4b0848c520316b</anchor>
+      <anchor>ga1de75ef8881347454892b769f8876fe6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pi</name>
       <anchorfile>group__plf__pi.html</anchorfile>
-      <anchor>gab9b05ae205213ff9eb38c22b9f777eb4</anchor>
+      <anchor>ga95ed8d1f751904d69454dbb31f1f247d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pio_2</name>
       <anchorfile>group__plf__pio__2.html</anchorfile>
-      <anchor>ga4f050d319a737624f6fda3edc2f10d64</anchor>
+      <anchor>ga71b0cdd9f3b4c534aee2d3f327bc441c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pio_3</name>
       <anchorfile>group__plf__pio__3.html</anchorfile>
-      <anchor>ga6474fff2fbfd3debcb1e6c08bc6b8e70</anchor>
+      <anchor>ga72d4ba3707552fbc0f5fada1f626d7e0</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pio_4</name>
       <anchorfile>group__plf__pio__4.html</anchorfile>
-      <anchor>ga2833089ea102010508589ab0a7c62ae5</anchor>
+      <anchor>ga93432196adf56fb33590403d28bfbeff</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pio_6</name>
       <anchorfile>group__plf__pio__6.html</anchorfile>
-      <anchor>ga3a5657d9a62ca57b93cff8f720aae898</anchor>
+      <anchor>ga49f9ad571f323f1d4159957e4b455ff4</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pow</name>
       <anchorfile>group__plf__pow.html</anchorfile>
-      <anchor>ga2ac39d06d5a669c537c5aef7e888ea47</anchor>
+      <anchor>ga97d3defb194c1305f7c300b894db74cf</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pow1p</name>
       <anchorfile>group__plf__pow1p.html</anchorfile>
-      <anchor>gac514868a7f61ecfeedf6a22db91aa304</anchor>
+      <anchor>gac98efadbc741693aaa2c357a0e3dbfc3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pow_abs</name>
       <anchorfile>group__plf__pow__abs.html</anchorfile>
-      <anchor>gae9f28b8422733a3ec084b057c4963b8d</anchor>
+      <anchor>gaf87572d94b095251a683e18a085cc73d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>powm1</name>
       <anchorfile>group__plf__powm1.html</anchorfile>
-      <anchor>ga81c3266b93996cf7e50e86c058c69674</anchor>
+      <anchor>ga759ec43c97d3e73d64a52c82a83668e8</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>pown</name>
       <anchorfile>group__plf__pown.html</anchorfile>
-      <anchor>ga3309e6018e6235033a2877c0d9eece8c</anchor>
+      <anchor>ga7ab4812e9ecead6a6c8ee2ae866aa64f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>prev</name>
       <anchorfile>group__plf__prev.html</anchorfile>
-      <anchor>ga3e945bcc637ae4a744f512275949fe82</anchor>
+      <anchor>ga11a8380ec46d1184baccd85d4fa63570</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>prevint</name>
       <anchorfile>group__plf__prevint.html</anchorfile>
-      <anchor>ga4bf8537407a460e745d9df6f37fac5f7</anchor>
+      <anchor>ga0a7f0ddbe3bc87512524b11afb7a9938</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>quadrant</name>
       <anchorfile>group__plf__quadrant.html</anchorfile>
-      <anchor>ga01ac2266639f9cb05ad11ced1a4e0619</anchor>
+      <anchor>ga6294772cb63911232262355d464b7be5</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>rad2deg</name>
       <anchorfile>group__plf__rad2deg.html</anchorfile>
-      <anchor>gade6dc8cc08c7e513fa33b5c461d449a6</anchor>
+      <anchor>ga63bf0b4af4d9cfaa8f6915e5b8d44b2d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>radindeg</name>
       <anchorfile>group__plf__radindeg.html</anchorfile>
-      <anchor>ga9296f6efaa1e2f591284ffe5c46e0b11</anchor>
+      <anchor>gad2b11ac17adb620cbda5983d6ae33620</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>radinpi</name>
       <anchorfile>group__plf__radinpi.html</anchorfile>
-      <anchor>ga7c6799944109d3ef28d44e8c65d46ccf</anchor>
+      <anchor>ga83cbbb10fa6c80d2af00a0c116817716</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>rat</name>
       <anchorfile>group__plf__rat.html</anchorfile>
-      <anchor>gae7854c4bf7224d75816c16d3141b868c</anchor>
+      <anchor>ga9faf9a05bc3a3fb3165f025d137f930d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>rec</name>
       <anchorfile>group__plf__rec.html</anchorfile>
-      <anchor>ga38ee18ae42971becb7275f6596ada180</anchor>
+      <anchor>ga7b1d6a9049864b2c2377eb2e1b447b25</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>reldist</name>
       <anchorfile>group__plf__reldist.html</anchorfile>
-      <anchor>ga46f13916d7af01b5f6c1f880d13e2ed4</anchor>
+      <anchor>gafa94d09cf6d08ebaad5f5a3b3bf5064b</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>rem</name>
       <anchorfile>group__plf__rem.html</anchorfile>
-      <anchor>gaba27d496c09e7ef0892b23806956a840</anchor>
+      <anchor>ga42de609cbe102ff3becddf8cb8dcc5a9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>remainder</name>
       <anchorfile>group__plf__remainder.html</anchorfile>
-      <anchor>ga501d3d6d436d40d647f290fce53b5bf9</anchor>
+      <anchor>gaf6d05f152adc86cb4434617938a56145</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>reverse_horner</name>
       <anchorfile>group__plf__reverse__horner.html</anchorfile>
-      <anchor>gaec0903d03ecaa41fc2f06bd4d9598fbe</anchor>
+      <anchor>gad74f71aea8468f975967b3aa33855bc0</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>round</name>
       <anchorfile>group__plf__round.html</anchorfile>
-      <anchor>ga94fa0cf071f9760d3b0ba4d9c3b86170</anchor>
+      <anchor>ga9f3ec155b28e605b8256b42871d86c4d</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>roundscale</name>
       <anchorfile>group__plf__roundscale.html</anchorfile>
-      <anchor>ga7e269986153d615f074a5497e163999a</anchor>
+      <anchor>ga1d176cb1ed215b2c6981544551a938ca</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>rsqrt</name>
       <anchorfile>group__plf__rsqrt.html</anchorfile>
-      <anchor>ga6b68af3438bb67d5a0ac3634a01fd610</anchor>
+      <anchor>ga1e335d6f96acc111206d087c884b2136</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>rsqrtpi</name>
       <anchorfile>group__plf__rsqrtpi.html</anchorfile>
-      <anchor>ga9deb3e9bd65abbf24df97f1cc4c43e43</anchor>
+      <anchor>ga262b9be618d34074503042066372aff3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sec</name>
       <anchorfile>group__plf__sec.html</anchorfile>
-      <anchor>ga7df98fd9e56c73c6cfc8ab445879d514</anchor>
+      <anchor>ga644815c4f99336a20bd215ed3dd9b928</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sech</name>
       <anchorfile>group__plf__sech.html</anchorfile>
-      <anchor>ga682c42c12657647392743320cfde271a</anchor>
+      <anchor>ga4cf49f593da8ff883b29631b06ff2e03</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>separator</name>
       <anchorfile>group__plf__separator.html</anchorfile>
-      <anchor>ga9a96b98b82224fbc30934b00faca9876</anchor>
+      <anchor>ga2f8def24731bfe8d3eadd5484d4202a2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sigmoid</name>
       <anchorfile>group__plf__sigmoid.html</anchorfile>
-      <anchor>gab9a23ada2593afbfcb3adc93c5be697a</anchor>
+      <anchor>gafb87ba7d5723426547add281caf005c2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sign</name>
       <anchorfile>group__plf__sign.html</anchorfile>
-      <anchor>ga71f110b670810f9e0e3ee1b5745a37a8</anchor>
+      <anchor>gaf5f0b88d8235b67ff675e3f78cefff00</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sign_alternate</name>
       <anchorfile>group__plf__sign__alternate.html</anchorfile>
-      <anchor>ga564e4bc99fc8f5704fae107a5f83e847</anchor>
+      <anchor>gae224c1ef46104a9f1a819da32dae2962</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>signnz</name>
       <anchorfile>group__plf__signnz.html</anchorfile>
-      <anchor>gaa1b1663acb0eb4bbc16fd9beb3dff197</anchor>
+      <anchor>gacc16835b2ad20de53a458cadce7a3675</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sin</name>
       <anchorfile>group__plf__sin.html</anchorfile>
-      <anchor>gaf5e77c3acf98245222c45029d7ad486d</anchor>
+      <anchor>gae6f10735fe05df483422831ce585b328</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sinc</name>
       <anchorfile>group__plf__sinc.html</anchorfile>
-      <anchor>gaf483ad7b861bf6d4966000ac0dfe1bc2</anchor>
+      <anchor>gab56da3e328b729ec03a7254f9380eb04</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sincos</name>
       <anchorfile>group__plf__sincos.html</anchorfile>
-      <anchor>gae73a40c7a5d33fd5e75dc8fda06ecbc7</anchor>
+      <anchor>ga8b1f2ee5853549ac3026e7f48552acf2</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sinh</name>
       <anchorfile>group__plf__sinh.html</anchorfile>
-      <anchor>gab98365d8cb868ac99d97f9d0297fedfa</anchor>
+      <anchor>ga4fe8dd2029a92fbf4dae86a0798ea96f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sinhcosh</name>
       <anchorfile>group__plf__sinhcosh.html</anchorfile>
-      <anchor>ga02d2b89a953909ef1283cb5847c2054a</anchor>
+      <anchor>ga25713e195ec1bf3f78d548c33fca47c6</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>smallestposval</name>
       <anchorfile>group__plf__smallestposval.html</anchorfile>
-      <anchor>ga1089f4e0a6091f3da50a5c7655ec3643</anchor>
+      <anchor>ga1e2053aacdd01ef701e289e4d042fc91</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sqr</name>
       <anchorfile>group__plf__sqr.html</anchorfile>
-      <anchor>gac72a278d06c43be14dce2cfbd8e67bdf</anchor>
+      <anchor>ga242caf2fffb272757c2d34aad4765d46</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sqrt</name>
       <anchorfile>group__plf__sqrt.html</anchorfile>
-      <anchor>gab25eb1782219136d8368a2a090bcac77</anchor>
+      <anchor>gad49c5502cf9017f4d0bef533bb8f515c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sqrt_2</name>
       <anchorfile>group__plf__sqrt__2.html</anchorfile>
-      <anchor>ga4242d1daac24e1aa6e29ce62d230d171</anchor>
+      <anchor>gaad5201ca6c1e5db3d1489ae6d69da4a9</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sqrteps</name>
       <anchorfile>group__plf__sqrteps.html</anchorfile>
-      <anchor>ga193389bdf9378b4f1ab19e1ed49a52a0</anchor>
+      <anchor>gacefc8b8fa0248b79f9b615906835fb17</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sqrtvalmax</name>
       <anchorfile>group__plf__sqrtvalmax.html</anchorfile>
-      <anchor>ga5b01112179d17efdb5be43518c0e0669</anchor>
+      <anchor>gace0028b4202ae47b856b3208b2d38fd7</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sub</name>
       <anchorfile>group__plf__sub.html</anchorfile>
-      <anchor>ga9d647eeb7803da2f5dc1d1c646e22799</anchor>
+      <anchor>ga839f3004e8d33e4957ed6dc908d16442</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sum_of_prod</name>
       <anchorfile>group__plf__sum__of__prod.html</anchorfile>
-      <anchor>ga00467d77659f76768d9798485cbbd3cf</anchor>
+      <anchor>gaec54ed3dfedee0c1377b7eb983f757ae</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>sum_of_squares</name>
       <anchorfile>group__plf__sum__of__squares.html</anchorfile>
-      <anchor>ga2dd0aca7295af7318c56063bd90f0730</anchor>
+      <anchor>ga9345336a322e3e409ea40b82945dc6aa</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>tan</name>
       <anchorfile>group__plf__tan.html</anchorfile>
-      <anchor>ga20c0ba81f757e6afeaf8489e4a7b9099</anchor>
+      <anchor>ga523a1c6bc060564f4fa1e9b8378de754</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>tanh</name>
       <anchorfile>group__plf__tanh.html</anchorfile>
-      <anchor>ga5e44e8b5b54edaf7a95210528073e01b</anchor>
+      <anchor>gac3f0edb261a1f5d972ba81181743b078</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>three_add</name>
       <anchorfile>group__plf__three__add.html</anchorfile>
-      <anchor>gad714fdd7a5f3a2cfcab70658cb520cd1</anchor>
+      <anchor>ga10170da4caa5203a2abe04ec13d63530</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>three_fma</name>
       <anchorfile>group__plf__three__fma.html</anchorfile>
-      <anchor>gabda6529346e0ae007b7709fabfe7cb59</anchor>
+      <anchor>gae855d661dcd1eb7ca8bc3e1c8b3c5b51</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>three_pio_4</name>
       <anchorfile>group__plf__three__pio__4.html</anchorfile>
-      <anchor>gae924ebd3b979c867f7a19b8b4d4ae57b</anchor>
+      <anchor>ga2b10b5b56a2a0accd57b53f19bddaed3</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>true_</name>
       <anchorfile>group__plf__true__.html</anchorfile>
-      <anchor>gaabbb0f3a84e8a2ba1985df3145369fd1</anchor>
+      <anchor>gae6096d56dd1b76bb9d37e4121eb5b33c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>trunc</name>
       <anchorfile>group__plf__trunc.html</anchorfile>
-      <anchor>ga9aa5715fd56663843e5d34d9e3904338</anchor>
+      <anchor>ga8dd901424feb614a6d84cacbb4d45146</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>two_add</name>
       <anchorfile>group__plf__two__add.html</anchorfile>
-      <anchor>ga4f331a5f0e10706ede78c9ac753d6ef4</anchor>
+      <anchor>gac0139aaa6f7e4a364440875544169305</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>two_div_approx</name>
       <anchorfile>group__plf__two__div__approx.html</anchorfile>
-      <anchor>gab1a360af3bf67971c24e0b8c94ff4c1c</anchor>
+      <anchor>ga51e10e72adcfff92fc4ed8609f4b8c24</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>two_fma_approx</name>
       <anchorfile>group__plf__two__fma__approx.html</anchorfile>
-      <anchor>gae79e44f7a860ba7c33be885213090df1</anchor>
+      <anchor>ga4d798c9ad3061c3b2c504fc001288efb</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>two_prod</name>
       <anchorfile>group__plf__two__prod.html</anchorfile>
-      <anchor>gae8d597dabc4dc057e3110c0a89afe8f3</anchor>
+      <anchor>ga9dac3eda7c191ed909d7dbd5d9a10862</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>two_split</name>
       <anchorfile>group__plf__two__split.html</anchorfile>
-      <anchor>ga9086f4afc7e04d20a2a3bf8212dc677a</anchor>
+      <anchor>ga790190a471f0d9af4dd6037e7865d076</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>ulp</name>
       <anchorfile>group__plf__ulp.html</anchorfile>
-      <anchor>ga74d8d2b14e149dc9b687e324a7392700</anchor>
+      <anchor>ga2dab8fcf9e70e0fdd59795a486c3519a</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>ulpdist</name>
       <anchorfile>group__plf__ulpdist.html</anchorfile>
-      <anchor>ga5bd18a9ff38290ea3898b40b5a212395</anchor>
+      <anchor>gaefdf0e932a1bf88a8c0dfd159238be90</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>valmax</name>
       <anchorfile>group__plf__valmax.html</anchorfile>
-      <anchor>ga107149eec536df23c4386d025b854ecf</anchor>
+      <anchor>ga89cd402b142412707148b65bf0c49bfe</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>valmin</name>
       <anchorfile>group__plf__valmin.html</anchorfile>
-      <anchor>gafce94c0fcb7990527f77886c832f2d7b</anchor>
+      <anchor>ga073261e02513edf481c36c31984458aa</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>variance</name>
       <anchorfile>group__plf__variance.html</anchorfile>
-      <anchor>ga0b8af824ea99e25f0aafc7e5756d97d3</anchor>
+      <anchor>gabe6da88190a6c5178b1bf960d183fd9a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr version_type</type>
+      <name>version</name>
+      <anchorfile>group__plf__version.html</anchorfile>
+      <anchor>ga388fa63f6639fe9a92973535f548a719</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
       <name>zero</name>
       <anchorfile>group__plf__zero.html</anchorfile>
-      <anchor>ga38643f62dcff61e8bb2ad34ea18ce943</anchor>
+      <anchor>ga751f6dafa5b0f1b311c2928bd1dbdb2e</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -2451,80 +2492,3361 @@
       <arglist>(T0, Ts...) -&gt; polyfloat&lt; T0, 1+sizeof...(Ts)&gt;</arglist>
     </member>
   </compound>
-  <compound kind="group">
-    <name>concepts</name>
-    <title>Concepts</title>
-    <filename>group__concepts.html</filename>
-    <namespace>plf</namespace>
+  <compound kind="namespace">
+    <name>plf::concepts</name>
+    <filename>namespaceplf_1_1concepts.html</filename>
+    <concept>plf::concepts::doublereal_like</concept>
+    <concept>plf::concepts::polyfloat</concept>
+    <concept>plf::concepts::polyfloat_like</concept>
+    <concept>plf::concepts::real</concept>
+    <concept>plf::concepts::scalar_polyfloat</concept>
+    <concept>plf::concepts::scalar_real</concept>
+    <concept>plf::concepts::simd_integral</concept>
+    <concept>plf::concepts::triplereal_like</concept>
   </compound>
   <compound kind="group">
-    <name>constants</name>
-    <title>Constants</title>
-    <filename>group__constants.html</filename>
-    <subgroup>plf_allbits</subgroup>
-    <subgroup>plf_bitincrement</subgroup>
-    <subgroup>plf_catalan</subgroup>
-    <subgroup>plf_cbrt_pi</subgroup>
-    <subgroup>plf_cos_1</subgroup>
-    <subgroup>plf_cosh_1</subgroup>
-    <subgroup>plf_effective_mantissa_bits</subgroup>
-    <subgroup>plf_egamma</subgroup>
-    <subgroup>plf_eps</subgroup>
-    <subgroup>plf_euler</subgroup>
-    <subgroup>plf_exp_pi</subgroup>
-    <subgroup>plf_false_</subgroup>
-    <subgroup>plf_four_minus_pi</subgroup>
-    <subgroup>plf_four_pio_3</subgroup>
-    <subgroup>plf_half</subgroup>
-    <subgroup>plf_inf</subgroup>
-    <subgroup>plf_inv_2pi</subgroup>
-    <subgroup>plf_inv_e</subgroup>
-    <subgroup>plf_inv_pi</subgroup>
-    <subgroup>plf_invcbrt_pi</subgroup>
-    <subgroup>plf_inveps</subgroup>
-    <subgroup>plf_invlog_10</subgroup>
-    <subgroup>plf_invlog_2</subgroup>
-    <subgroup>plf_log_10</subgroup>
-    <subgroup>plf_log_2</subgroup>
-    <subgroup>plf_logeps</subgroup>
-    <subgroup>plf_maxexponent</subgroup>
-    <subgroup>plf_maxexponentm1</subgroup>
-    <subgroup>plf_maxexponentp1</subgroup>
-    <subgroup>plf_maxflint</subgroup>
-    <subgroup>plf_maxlog</subgroup>
-    <subgroup>plf_maxlog2</subgroup>
-    <subgroup>plf_mhalf</subgroup>
-    <subgroup>plf_mindenormal</subgroup>
-    <subgroup>plf_minexponent</subgroup>
-    <subgroup>plf_minf</subgroup>
-    <subgroup>plf_mone</subgroup>
-    <subgroup>plf_mzero</subgroup>
-    <subgroup>plf_nan</subgroup>
-    <subgroup>plf_nbmantissabits</subgroup>
-    <subgroup>plf_one</subgroup>
-    <subgroup>plf_oneo_180</subgroup>
-    <subgroup>plf_oneosqrteps</subgroup>
-    <subgroup>plf_pi</subgroup>
-    <subgroup>plf_pio_2</subgroup>
-    <subgroup>plf_pio_3</subgroup>
-    <subgroup>plf_pio_4</subgroup>
-    <subgroup>plf_pio_6</subgroup>
-    <subgroup>plf_rad2deg</subgroup>
-    <subgroup>plf_rsqrtpi</subgroup>
-    <subgroup>plf_smallestposval</subgroup>
-    <subgroup>plf_sqrt_2</subgroup>
-    <subgroup>plf_sqrteps</subgroup>
-    <subgroup>plf_sqrtvalmax</subgroup>
-    <subgroup>plf_three_pio_4</subgroup>
-    <subgroup>plf_true_</subgroup>
-    <subgroup>plf_valmax</subgroup>
-    <subgroup>plf_valmin</subgroup>
-    <subgroup>plf_zero</subgroup>
+    <name>plf_separator</name>
+    <title>separator</title>
+    <filename>group__plf__separator.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::separator</name>
+      <anchorfile>group__plf__separator.html</anchorfile>
+      <anchor>ga2f8def24731bfe8d3eadd5484d4202a2</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
-    <name>core</name>
+    <name>plf_abs</name>
+    <title>abs</title>
+    <filename>group__plf__abs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::abs</name>
+      <anchorfile>group__plf__abs.html</anchorfile>
+      <anchor>ga07f36f89f90af71fe90878cf006bcec1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_absmax</name>
+    <title>absmax</title>
+    <filename>group__plf__absmax.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::absmax</name>
+      <anchorfile>group__plf__absmax.html</anchorfile>
+      <anchor>ga9aea8070a88940caafe05429ec87671b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_absmin</name>
+    <title>absmin</title>
+    <filename>group__plf__absmin.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::absmin</name>
+      <anchorfile>group__plf__absmin.html</anchorfile>
+      <anchor>gaf265dd02df468e6cfafc11fdc85a8494</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_add</name>
+    <title>add</title>
+    <filename>group__plf__add.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::add</name>
+      <anchorfile>group__plf__add.html</anchorfile>
+      <anchor>ga11a08597070348ed6aa1403ab0c518f4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_agm</name>
+    <title>agm</title>
+    <filename>group__plf__agm.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::agm</name>
+      <anchorfile>group__plf__agm.html</anchorfile>
+      <anchor>gae76492337490c19cb988184e701e0b40</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_average</name>
+    <title>average</title>
+    <filename>group__plf__average.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::average</name>
+      <anchorfile>group__plf__average.html</anchorfile>
+      <anchor>ga576f74bcb4de00f17d464d90ed8f9dbf</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_ceil</name>
+    <title>ceil</title>
+    <filename>group__plf__ceil.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::ceil</name>
+      <anchorfile>group__plf__ceil.html</anchorfile>
+      <anchor>ga6d38edb9430df0ad8a7ee9d9e670a369</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_chi</name>
+    <title>chi</title>
+    <filename>group__plf__chi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::chi</name>
+      <anchorfile>group__plf__chi.html</anchorfile>
+      <anchor>ga175b38fbd1d7f2558df7386e51504cb9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_clamp</name>
+    <title>clamp</title>
+    <filename>group__plf__clamp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::clamp</name>
+      <anchorfile>group__plf__clamp.html</anchorfile>
+      <anchor>gafe1cf321df5a935293a20b4a04889f15</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_effective_mantissa_bits</name>
+    <title>effective_mantissa_bits</title>
+    <filename>group__plf__effective__mantissa__bits.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::effective_mantissa_bits</name>
+      <anchorfile>group__plf__effective__mantissa__bits.html</anchorfile>
+      <anchor>gaf28fb063f600fb96f2b5c22d91e05a3e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_eps</name>
+    <title>eps</title>
+    <filename>group__plf__eps.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::eps</name>
+      <anchorfile>group__plf__eps.html</anchorfile>
+      <anchor>ga47537a81108fa8a58099f523a03d47a5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_inf</name>
+    <title>inf</title>
+    <filename>group__plf__inf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::inf</name>
+      <anchorfile>group__plf__inf.html</anchorfile>
+      <anchor>gab89b6ceb8bf54011eedd872b54361eca</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_inveps</name>
+    <title>inveps</title>
+    <filename>group__plf__inveps.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::inveps</name>
+      <anchorfile>group__plf__inveps.html</anchorfile>
+      <anchor>gadb0ff8683383e744b7ce0eaf926e80a3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_logeps</name>
+    <title>logeps</title>
+    <filename>group__plf__logeps.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::logeps</name>
+      <anchorfile>group__plf__logeps.html</anchorfile>
+      <anchor>ga8e4f2cae174a5fe9c8da5c17b15914ae</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxflint</name>
+    <title>maxflint</title>
+    <filename>group__plf__maxflint.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxflint</name>
+      <anchorfile>group__plf__maxflint.html</anchorfile>
+      <anchor>ga8ede2d52cd9016b79e96cc7d2bf3aaeb</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_minf</name>
+    <title>minf</title>
+    <filename>group__plf__minf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::minf</name>
+      <anchorfile>group__plf__minf.html</anchorfile>
+      <anchor>ga49651271e9919d0269f503effcc87fc6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_nan</name>
+    <title>nan</title>
+    <filename>group__plf__nan.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::nan</name>
+      <anchorfile>group__plf__nan.html</anchorfile>
+      <anchor>ga285175788baca735081568e5698ccec3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_nbmantissabits</name>
+    <title>nbmantissabits</title>
+    <filename>group__plf__nbmantissabits.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::nbmantissabits</name>
+      <anchorfile>group__plf__nbmantissabits.html</anchorfile>
+      <anchor>ga798a5b4377f7e33d9ad1e2b597e69501</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_oneosqrteps</name>
+    <title>oneosqrteps</title>
+    <filename>group__plf__oneosqrteps.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::oneosqrteps</name>
+      <anchorfile>group__plf__oneosqrteps.html</anchorfile>
+      <anchor>ga1de75ef8881347454892b769f8876fe6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sqrt_2</name>
+    <title>sqrt_2</title>
+    <filename>group__plf__sqrt__2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sqrt_2</name>
+      <anchorfile>group__plf__sqrt__2.html</anchorfile>
+      <anchor>gaad5201ca6c1e5db3d1489ae6d69da4a9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sqrteps</name>
+    <title>sqrteps</title>
+    <filename>group__plf__sqrteps.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sqrteps</name>
+      <anchorfile>group__plf__sqrteps.html</anchorfile>
+      <anchor>gacefc8b8fa0248b79f9b615906835fb17</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sqrtvalmax</name>
+    <title>sqrtvalmax</title>
+    <filename>group__plf__sqrtvalmax.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sqrtvalmax</name>
+      <anchorfile>group__plf__sqrtvalmax.html</anchorfile>
+      <anchor>gace0028b4202ae47b856b3208b2d38fd7</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_valmax</name>
+    <title>valmax</title>
+    <filename>group__plf__valmax.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::valmax</name>
+      <anchorfile>group__plf__valmax.html</anchorfile>
+      <anchor>ga89cd402b142412707148b65bf0c49bfe</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_valmin</name>
+    <title>valmin</title>
+    <filename>group__plf__valmin.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::valmin</name>
+      <anchorfile>group__plf__valmin.html</anchorfile>
+      <anchor>ga073261e02513edf481c36c31984458aa</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_allbits</name>
+    <title>allbits</title>
+    <filename>group__plf__allbits.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::allbits</name>
+      <anchorfile>group__plf__allbits.html</anchorfile>
+      <anchor>gac14339a5ece0089691a7698d9cf191f5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_bitincrement</name>
+    <title>bitincrement</title>
+    <filename>group__plf__bitincrement.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::bitincrement</name>
+      <anchorfile>group__plf__bitincrement.html</anchorfile>
+      <anchor>gaaaad06a762f6c033654c75ecadd143dd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_half</name>
+    <title>half</title>
+    <filename>group__plf__half.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::half</name>
+      <anchorfile>group__plf__half.html</anchorfile>
+      <anchor>ga381a5a6fd2695c693c7672980ee6bbcb</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxexponent</name>
+    <title>maxexponent</title>
+    <filename>group__plf__maxexponent.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxexponent</name>
+      <anchorfile>group__plf__maxexponent.html</anchorfile>
+      <anchor>ga94719bd4030530ea7c879081e9af52ea</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxexponentm1</name>
+    <title>maxexponentm1</title>
+    <filename>group__plf__maxexponentm1.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxexponentm1</name>
+      <anchorfile>group__plf__maxexponentm1.html</anchorfile>
+      <anchor>gab2f5aa21fc46a1a86283fb4f057659cc</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxexponentp1</name>
+    <title>maxexponentp1</title>
+    <filename>group__plf__maxexponentp1.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxexponentp1</name>
+      <anchorfile>group__plf__maxexponentp1.html</anchorfile>
+      <anchor>ga3b06051f68d95a143c5485114f10e910</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_mhalf</name>
+    <title>mhalf</title>
+    <filename>group__plf__mhalf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::mhalf</name>
+      <anchorfile>group__plf__mhalf.html</anchorfile>
+      <anchor>gafa8d752e2fa0c77a15e5762e92c58323</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_mindenormal</name>
+    <title>mindenormal</title>
+    <filename>group__plf__mindenormal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::mindenormal</name>
+      <anchorfile>group__plf__mindenormal.html</anchorfile>
+      <anchor>gaa5a4f44d6e65c26076debbdd3c5d808e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_minexponent</name>
+    <title>minexponent</title>
+    <filename>group__plf__minexponent.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::minexponent</name>
+      <anchorfile>group__plf__minexponent.html</anchorfile>
+      <anchor>ga28d2a025b1a992086d63ac5aceeb0948</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_mone</name>
+    <title>mone</title>
+    <filename>group__plf__mone.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::mone</name>
+      <anchorfile>group__plf__mone.html</anchorfile>
+      <anchor>gaae2f16329dd72dca38aaed689ac261f9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_mzero</name>
+    <title>mzero</title>
+    <filename>group__plf__mzero.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::mzero</name>
+      <anchorfile>group__plf__mzero.html</anchorfile>
+      <anchor>gafe775caadda245e466d6e9800edde582</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_one</name>
+    <title>one</title>
+    <filename>group__plf__one.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::one</name>
+      <anchorfile>group__plf__one.html</anchorfile>
+      <anchor>ga52a5c09cd58494cee3613526a1566a4d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_smallestposval</name>
+    <title>smallestposval</title>
+    <filename>group__plf__smallestposval.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::smallestposval</name>
+      <anchorfile>group__plf__smallestposval.html</anchorfile>
+      <anchor>ga1e2053aacdd01ef701e289e4d042fc91</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_false_</name>
+    <title>false_</title>
+    <filename>group__plf__false__.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::false_</name>
+      <anchorfile>group__plf__false__.html</anchorfile>
+      <anchor>ga1fb33fb686dbbe3e9718071ba2630641</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_true_</name>
+    <title>true_</title>
+    <filename>group__plf__true__.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::true_</name>
+      <anchorfile>group__plf__true__.html</anchorfile>
+      <anchor>gae6096d56dd1b76bb9d37e4121eb5b33c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_zero</name>
+    <title>zero</title>
+    <filename>group__plf__zero.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::zero</name>
+      <anchorfile>group__plf__zero.html</anchorfile>
+      <anchor>ga751f6dafa5b0f1b311c2928bd1dbdb2e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_convert</name>
+    <title>convert</title>
+    <filename>group__plf__convert.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::convert</name>
+      <anchorfile>group__plf__convert.html</anchorfile>
+      <anchor>gad133fab28632aa4a2b374d2168efabce</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_copysign</name>
+    <title>copysign</title>
+    <filename>group__plf__copysign.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::copysign</name>
+      <anchorfile>group__plf__copysign.html</anchorfile>
+      <anchor>gaa04af51faecd7b0eb094d28275f8558b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cosine_similarity</name>
+    <title>cosine_similarity</title>
+    <filename>group__plf__cosine__similarity.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cosine_similarity</name>
+      <anchorfile>group__plf__cosine__similarity.html</anchorfile>
+      <anchor>ga1921ceff2ceb0fbffdc74af3b09643da</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_covariance</name>
+    <title>covariance</title>
+    <filename>group__plf__covariance.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::covariance</name>
+      <anchorfile>group__plf__covariance.html</anchorfile>
+      <anchor>ga81cc85a0f71ff0677ea2fdd12c30afb2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cumfun</name>
+    <title>cumfun</title>
+    <filename>group__plf__cumfun.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cumfun</name>
+      <anchorfile>group__plf__cumfun.html</anchorfile>
+      <anchor>gaa32d1be98ab3530d499a45d9e1d94dcd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cumprod</name>
+    <title>cumprod</title>
+    <filename>group__plf__cumprod.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cumprod</name>
+      <anchorfile>group__plf__cumprod.html</anchorfile>
+      <anchor>ga9cad8f66dcd990ad9a06cf1edddf11d2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cumsum</name>
+    <title>cumsum</title>
+    <filename>group__plf__cumsum.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cumsum</name>
+      <anchorfile>group__plf__cumsum.html</anchorfile>
+      <anchor>ga88e374c093604fe698692babef12bda0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_dec</name>
+    <title>dec</title>
+    <filename>group__plf__dec.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::dec</name>
+      <anchorfile>group__plf__dec.html</anchorfile>
+      <anchor>ga4e4c2dd6cbbe223c55438fe21dfe1b61</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_dekker_prod</name>
+    <title>dekker_prod</title>
+    <filename>group__plf__dekker__prod.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::dekker_prod</name>
+      <anchorfile>group__plf__dekker__prod.html</anchorfile>
+      <anchor>ga8fbc884322d23c40865757c40d2d0e16</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_diff</name>
+    <title>diff</title>
+    <filename>group__plf__diff.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::diff</name>
+      <anchorfile>group__plf__diff.html</anchorfile>
+      <anchor>ga8f9a1fe25895526191b7c049a9282ed3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_dist</name>
+    <title>dist</title>
+    <filename>group__plf__dist.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::dist</name>
+      <anchorfile>group__plf__dist.html</anchorfile>
+      <anchor>ga18674e5d700b8d61a7224d92c0d17d01</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_div</name>
+    <title>div</title>
+    <filename>group__plf__div.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::div</name>
+      <anchorfile>group__plf__div.html</anchorfile>
+      <anchor>ga640e2ad638a87d78628c463b8c106968</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_dot</name>
+    <title>dot</title>
+    <filename>group__plf__dot.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::dot</name>
+      <anchorfile>group__plf__dot.html</anchorfile>
+      <anchor>ga45bd6cd0385d708950518b821ca1bfc3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_epsilon</name>
+    <title>epsilon</title>
+    <filename>group__plf__epsilon.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::epsilon</name>
+      <anchorfile>group__plf__epsilon.html</anchorfile>
+      <anchor>gaa069b82474761553548da6051312c490</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_exp2n</name>
+    <title>exp2n</title>
+    <filename>group__plf__exp2n.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exp2n</name>
+      <anchorfile>group__plf__exp2n.html</anchorfile>
+      <anchor>gad1015f5bfb80dd409b61843faf5a09b1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_exponent</name>
+    <title>exponent</title>
+    <filename>group__plf__exponent.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exponent</name>
+      <anchorfile>group__plf__exponent.html</anchorfile>
+      <anchor>gaec76966dfa2f01ce64306e1f5c723b88</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_fam</name>
+    <title>fam</title>
+    <filename>group__plf__fam.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::fam</name>
+      <anchorfile>group__plf__fam.html</anchorfile>
+      <anchor>ga4e2d6b3b876da452835fcd6b1d3a11ce</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_floor</name>
+    <title>floor</title>
+    <filename>group__plf__floor.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::floor</name>
+      <anchorfile>group__plf__floor.html</anchorfile>
+      <anchor>gafdc5a742fb065da71138023a65aa374a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_fma</name>
+    <title>fma</title>
+    <filename>group__plf__fma.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::fma</name>
+      <anchorfile>group__plf__fma.html</anchorfile>
+      <anchor>ga7f21d3841a1b9fad10e0c7e9d9694427</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_fmod</name>
+    <title>fmod</title>
+    <filename>group__plf__fmod.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::fmod</name>
+      <anchorfile>group__plf__fmod.html</anchorfile>
+      <anchor>ga289d3531e6dc3dbcf9ab4f05fd413b0d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_fms</name>
+    <title>fms</title>
+    <filename>group__plf__fms.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::fms</name>
+      <anchorfile>group__plf__fms.html</anchorfile>
+      <anchor>ga17f5c3cf343b017df8a4086f1f1eb339</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_fnma</name>
+    <title>fnma</title>
+    <filename>group__plf__fnma.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::fnma</name>
+      <anchorfile>group__plf__fnma.html</anchorfile>
+      <anchor>ga37ced4951c1c12e1a0ae64926a0d98df</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_fnms</name>
+    <title>fnms</title>
+    <filename>group__plf__fnms.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::fnms</name>
+      <anchorfile>group__plf__fnms.html</anchorfile>
+      <anchor>gad9f52d1f57373f778e995c838087371c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_frac</name>
+    <title>frac</title>
+    <filename>group__plf__frac.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::frac</name>
+      <anchorfile>group__plf__frac.html</anchorfile>
+      <anchor>ga07158d1fd061b49f37026fa830381632</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_frexp</name>
+    <title>frexp</title>
+    <filename>group__plf__frexp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::frexp</name>
+      <anchorfile>group__plf__frexp.html</anchorfile>
+      <anchor>ga633d277d3cb22de0cc9fb15e35107e0e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_from_string</name>
+    <title>from_string</title>
+    <filename>group__plf__from__string.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::from_string</name>
+      <anchorfile>group__plf__from__string.html</anchorfile>
+      <anchor>ga753aa63450e45d7c595cbfbffdd53abd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_fsm</name>
+    <title>fsm</title>
+    <filename>group__plf__fsm.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::fsm</name>
+      <anchorfile>group__plf__fsm.html</anchorfile>
+      <anchor>gabb13967e6b6a705703813f35f3a28ecc</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_heaviside</name>
+    <title>heaviside</title>
+    <filename>group__plf__heaviside.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::heaviside</name>
+      <anchorfile>group__plf__heaviside.html</anchorfile>
+      <anchor>ga45a8926f22bc2e9f08e2fc52da809176</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_horner</name>
+    <title>horner</title>
+    <filename>group__plf__horner.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::horner</name>
+      <anchorfile>group__plf__horner.html</anchorfile>
+      <anchor>ga22902dd5a944ad563a7d601d8c006558</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_hypot</name>
+    <title>hypot</title>
+    <filename>group__plf__hypot.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::hypot</name>
+      <anchorfile>group__plf__hypot.html</anchorfile>
+      <anchor>gae1b5af5821563bde389afc0790e91c35</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_if_else</name>
+    <title>if_else</title>
+    <filename>group__plf__if__else.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::if_else</name>
+      <anchorfile>group__plf__if__else.html</anchorfile>
+      <anchor>ga20b01a8fb2351dcb73cde1fcf554fbc4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_inc</name>
+    <title>inc</title>
+    <filename>group__plf__inc.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::inc</name>
+      <anchorfile>group__plf__inc.html</anchorfile>
+      <anchor>ga13e04208e0fe2e0b77c2c852ca8fc59c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_bit_equal</name>
+    <title>is_bit_equal</title>
+    <filename>group__plf__is__bit__equal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_bit_equal</name>
+      <anchorfile>group__plf__is__bit__equal.html</anchorfile>
+      <anchor>gae5ff9fb5b48b787e1d8ad25d6d81527b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_denormal</name>
+    <title>is_denormal</title>
+    <filename>group__plf__is__denormal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_denormal</name>
+      <anchorfile>group__plf__is__denormal.html</anchorfile>
+      <anchor>gac5775b1aee6298d784ec591b24b52537</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_eqmz</name>
+    <title>is_eqmz</title>
+    <filename>group__plf__is__eqmz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_eqmz</name>
+      <anchorfile>group__plf__is__eqmz.html</anchorfile>
+      <anchor>ga41821419e4ca58231bdf08645add63ca</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_eqpz</name>
+    <title>is_eqpz</title>
+    <filename>group__plf__is__eqpz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_eqpz</name>
+      <anchorfile>group__plf__is__eqpz.html</anchorfile>
+      <anchor>gab755714efc88dc750a1605eb82a31e34</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_equal</name>
+    <title>is_equal</title>
+    <filename>group__plf__is__equal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_equal</name>
+      <anchorfile>group__plf__is__equal.html</anchorfile>
+      <anchor>ga3a1d201948b699da474ea92b80a493ae</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_eqz</name>
+    <title>is_eqz</title>
+    <filename>group__plf__is__eqz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_eqz</name>
+      <anchorfile>group__plf__is__eqz.html</anchorfile>
+      <anchor>ga38d472c4b5ef115c4fb55bbef1ce23c4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_even</name>
+    <title>is_even</title>
+    <filename>group__plf__is__even.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_even</name>
+      <anchorfile>group__plf__is__even.html</anchorfile>
+      <anchor>ga844a14f103162bddfa7d7c3c8b0bde00</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_finite</name>
+    <title>is_finite</title>
+    <filename>group__plf__is__finite.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_finite</name>
+      <anchorfile>group__plf__is__finite.html</anchorfile>
+      <anchor>ga0226e7e9cd09f716b66d7db1bad384f6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_flint</name>
+    <title>is_flint</title>
+    <filename>group__plf__is__flint.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_flint</name>
+      <anchorfile>group__plf__is__flint.html</anchorfile>
+      <anchor>gacc8b52ffe015c46479df494bb04afda5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_gez</name>
+    <title>is_gez</title>
+    <filename>group__plf__is__gez.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_gez</name>
+      <anchorfile>group__plf__is__gez.html</anchorfile>
+      <anchor>ga0fa07fa33def80f3e7e5f2005082010f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_greater</name>
+    <title>is_greater</title>
+    <filename>group__plf__is__greater.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_greater</name>
+      <anchorfile>group__plf__is__greater.html</anchorfile>
+      <anchor>gacaf01dfef9930e400468e99272f63ffe</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_greater_equal</name>
+    <title>is_greater_equal</title>
+    <filename>group__plf__is__greater__equal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_greater_equal</name>
+      <anchorfile>group__plf__is__greater__equal.html</anchorfile>
+      <anchor>ga320f3f8f8d71f216fcd70546e8254940</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_gtz</name>
+    <title>is_gtz</title>
+    <filename>group__plf__is__gtz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_gtz</name>
+      <anchorfile>group__plf__is__gtz.html</anchorfile>
+      <anchor>ga790b7f0a964f5f5d713270e6dcda4e07</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_infinite</name>
+    <title>is_infinite</title>
+    <filename>group__plf__is__infinite.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_infinite</name>
+      <anchorfile>group__plf__is__infinite.html</anchorfile>
+      <anchor>ga7adf5f674ebc92caafbf43cfb66f41a9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_less</name>
+    <title>is_less</title>
+    <filename>group__plf__is__less.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_less</name>
+      <anchorfile>group__plf__is__less.html</anchorfile>
+      <anchor>ga11054a99af1dab2b1b42153b8108e46e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_less_equal</name>
+    <title>is_less_equal</title>
+    <filename>group__plf__is__less__equal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_less_equal</name>
+      <anchorfile>group__plf__is__less__equal.html</anchorfile>
+      <anchor>ga62675b35edd499c6a4bffeafb0d2d8cd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_lessgreater</name>
+    <title>is_lessgreater</title>
+    <filename>group__plf__is__lessgreater.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_lessgreater</name>
+      <anchorfile>group__plf__is__lessgreater.html</anchorfile>
+      <anchor>gac46a1080d6b84bc91d096dddd5aa7d91</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_lez</name>
+    <title>is_lez</title>
+    <filename>group__plf__is__lez.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_lez</name>
+      <anchorfile>group__plf__is__lez.html</anchorfile>
+      <anchor>gac799c14eb80f8e8859d087bf8ef8b335</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_ltz</name>
+    <title>is_ltz</title>
+    <filename>group__plf__is__ltz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_ltz</name>
+      <anchorfile>group__plf__is__ltz.html</anchorfile>
+      <anchor>ga46a8bf8bdb47737854c4675290e8e223</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_minf</name>
+    <title>is_minf</title>
+    <filename>group__plf__is__minf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_minf</name>
+      <anchorfile>group__plf__is__minf.html</anchorfile>
+      <anchor>ga7b29a1b57c5ed140fd28ba05bfa6c97c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_nan</name>
+    <title>is_nan</title>
+    <filename>group__plf__is__nan.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_nan</name>
+      <anchorfile>group__plf__is__nan.html</anchorfile>
+      <anchor>gaaa59386fc554eba55db0c3ff577f4742</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_negative</name>
+    <title>is_negative</title>
+    <filename>group__plf__is__negative.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_negative</name>
+      <anchorfile>group__plf__is__negative.html</anchorfile>
+      <anchor>ga2683f801ec619c5516ae9fc2415cd4e7</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_nemz</name>
+    <title>is_nemz</title>
+    <filename>group__plf__is__nemz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_nemz</name>
+      <anchorfile>group__plf__is__nemz.html</anchorfile>
+      <anchor>ga845eb9284e9540f7478bd53fb3d7668c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_nepz</name>
+    <title>is_nepz</title>
+    <filename>group__plf__is__nepz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_nepz</name>
+      <anchorfile>group__plf__is__nepz.html</anchorfile>
+      <anchor>gafb08ce9677e637b335535c7fe6d2c83a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_nez</name>
+    <title>is_nez</title>
+    <filename>group__plf__is__nez.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_nez</name>
+      <anchorfile>group__plf__is__nez.html</anchorfile>
+      <anchor>ga25a46cb4f42d7a2162be969aabe0ed99</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_ngez</name>
+    <title>is_ngez</title>
+    <filename>group__plf__is__ngez.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_ngez</name>
+      <anchorfile>group__plf__is__ngez.html</anchorfile>
+      <anchor>gac28dac7ce293cc700a65b7e28e41a73f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_ngtz</name>
+    <title>is_ngtz</title>
+    <filename>group__plf__is__ngtz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_ngtz</name>
+      <anchorfile>group__plf__is__ngtz.html</anchorfile>
+      <anchor>ga895bd330852c3480dc2e8ed160d68dc5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_nlez</name>
+    <title>is_nlez</title>
+    <filename>group__plf__is__nlez.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_nlez</name>
+      <anchorfile>group__plf__is__nlez.html</anchorfile>
+      <anchor>ga88b1c61c5b1d613866c24105c3142af3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_nltz</name>
+    <title>is_nltz</title>
+    <filename>group__plf__is__nltz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_nltz</name>
+      <anchorfile>group__plf__is__nltz.html</anchorfile>
+      <anchor>gad11fe5375f520fad53cfe968c5037bd4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_normalized</name>
+    <title>is_normalized</title>
+    <filename>group__plf__is__normalized.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_normalized</name>
+      <anchorfile>group__plf__is__normalized.html</anchorfile>
+      <anchor>ga20adf8312f77f4171688e96003627a9d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_denormal</name>
+    <title>is_not_denormal</title>
+    <filename>group__plf__is__not__denormal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_denormal</name>
+      <anchorfile>group__plf__is__not__denormal.html</anchorfile>
+      <anchor>ga26e8fde09db8c5d0611dc57a1732efbd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_equal</name>
+    <title>is_not_equal</title>
+    <filename>group__plf__is__not__equal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_equal</name>
+      <anchorfile>group__plf__is__not__equal.html</anchorfile>
+      <anchor>ga2bcfdb808ebcd5ba2d1ac7804c6453b4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_finite</name>
+    <title>is_not_finite</title>
+    <filename>group__plf__is__not__finite.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_finite</name>
+      <anchorfile>group__plf__is__not__finite.html</anchorfile>
+      <anchor>gaefa92bff15329568dcdef0daf994b65b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_flint</name>
+    <title>is_not_flint</title>
+    <filename>group__plf__is__not__flint.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_flint</name>
+      <anchorfile>group__plf__is__not__flint.html</anchorfile>
+      <anchor>gae9a71a557a01c96db97777de3b52b274</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_greater</name>
+    <title>is_not_greater</title>
+    <filename>group__plf__is__not__greater.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_greater</name>
+      <anchorfile>group__plf__is__not__greater.html</anchorfile>
+      <anchor>gac2175b3a67cb3e67b0b5a592d5af6da9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_greater_equal</name>
+    <title>is_not_greater_equal</title>
+    <filename>group__plf__is__not__greater__equal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_greater_equal</name>
+      <anchorfile>group__plf__is__not__greater__equal.html</anchorfile>
+      <anchor>ga3d3aa37d003ce1e8a57bac7689a4952c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_infinite</name>
+    <title>is_not_infinite</title>
+    <filename>group__plf__is__not__infinite.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_infinite</name>
+      <anchorfile>group__plf__is__not__infinite.html</anchorfile>
+      <anchor>gab170bbe364f69b8283fd7e5017a3eae0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_less</name>
+    <title>is_not_less</title>
+    <filename>group__plf__is__not__less.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_less</name>
+      <anchorfile>group__plf__is__not__less.html</anchorfile>
+      <anchor>gac96fc79c8d6895019fe96873b1a43e83</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_less_equal</name>
+    <title>is_not_less_equal</title>
+    <filename>group__plf__is__not__less__equal.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_less_equal</name>
+      <anchorfile>group__plf__is__not__less__equal.html</anchorfile>
+      <anchor>ga38ac470a163e16f95abb45df479677fb</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_not_nan</name>
+    <title>is_not_nan</title>
+    <filename>group__plf__is__not__nan.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_not_nan</name>
+      <anchorfile>group__plf__is__not__nan.html</anchorfile>
+      <anchor>ga4809ccf18c10ad7f9c627d69aff2c6e0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_odd</name>
+    <title>is_odd</title>
+    <filename>group__plf__is__odd.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_odd</name>
+      <anchorfile>group__plf__is__odd.html</anchorfile>
+      <anchor>ga4566da3532c8a06ef2948ef5a8e15264</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_ordered</name>
+    <title>is_ordered</title>
+    <filename>group__plf__is__ordered.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_ordered</name>
+      <anchorfile>group__plf__is__ordered.html</anchorfile>
+      <anchor>ga8495c03b0f15bea1262322d76bbf3273</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_pinf</name>
+    <title>is_pinf</title>
+    <filename>group__plf__is__pinf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_pinf</name>
+      <anchorfile>group__plf__is__pinf.html</anchorfile>
+      <anchor>ga37340ca32521a894f99e6a062ef47d20</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_positive</name>
+    <title>is_positive</title>
+    <filename>group__plf__is__positive.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_positive</name>
+      <anchorfile>group__plf__is__positive.html</anchorfile>
+      <anchor>gac39b128f870ffebea1d832a2f15f8a07</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_pow2</name>
+    <title>is_pow2</title>
+    <filename>group__plf__is__pow2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_pow2</name>
+      <anchorfile>group__plf__is__pow2.html</anchorfile>
+      <anchor>gad9d5f23ac94a523c09ce221c6dff1a17</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_unit</name>
+    <title>is_unit</title>
+    <filename>group__plf__is__unit.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_unit</name>
+      <anchorfile>group__plf__is__unit.html</anchorfile>
+      <anchor>ga6be1fd50eaadaca012bc854a3be3e67f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_is_unordered</name>
+    <title>is_unordered</title>
+    <filename>group__plf__is__unordered.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::is_unordered</name>
+      <anchorfile>group__plf__is__unordered.html</anchorfile>
+      <anchor>ga84d545e8e382b3fe1e940393c77940e9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_ldexp</name>
+    <title>ldexp</title>
+    <filename>group__plf__ldexp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::ldexp</name>
+      <anchorfile>group__plf__ldexp.html</anchorfile>
+      <anchor>ga13edfd7e7a4f96d0c8841b0b544e005d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lentz_a</name>
+    <title>lentz_a</title>
+    <filename>group__plf__lentz__a.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lentz_a</name>
+      <anchorfile>group__plf__lentz__a.html</anchorfile>
+      <anchor>ga3dbb57c333fbbb4c3847778f2e7ee296</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lentz_b</name>
+    <title>lentz_b</title>
+    <filename>group__plf__lentz__b.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lentz_b</name>
+      <anchorfile>group__plf__lentz__b.html</anchorfile>
+      <anchor>gaeb67bf70e312d029469c48cf12f77d6a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lerp</name>
+    <title>lerp</title>
+    <filename>group__plf__lerp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lerp</name>
+      <anchorfile>group__plf__lerp.html</anchorfile>
+      <anchor>gaa0a3fd85b9596a39049008a9c35f3dad</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_mantissa</name>
+    <title>mantissa</title>
+    <filename>group__plf__mantissa.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::mantissa</name>
+      <anchorfile>group__plf__mantissa.html</anchorfile>
+      <anchor>gac68bb4d0d20188c189a213f1840d2fd4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_max</name>
+    <title>max</title>
+    <filename>group__plf__max.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::max</name>
+      <anchorfile>group__plf__max.html</anchorfile>
+      <anchor>ga9fb8718f43756efef3953635f34fd67e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxabs</name>
+    <title>maxabs</title>
+    <filename>group__plf__maxabs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxabs</name>
+      <anchorfile>group__plf__maxabs.html</anchorfile>
+      <anchor>ga048ec56a090bd3a7ff49a08aa1cc78c9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxmag</name>
+    <title>maxmag</title>
+    <filename>group__plf__maxmag.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxmag</name>
+      <anchorfile>group__plf__maxmag.html</anchorfile>
+      <anchor>gaa572864efc406669a897dce935ed614f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_min</name>
+    <title>min</title>
+    <filename>group__plf__min.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::min</name>
+      <anchorfile>group__plf__min.html</anchorfile>
+      <anchor>gaf10ea2fee24c0a780758f67721bb5bfa</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_minabs</name>
+    <title>minabs</title>
+    <filename>group__plf__minabs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::minabs</name>
+      <anchorfile>group__plf__minabs.html</anchorfile>
+      <anchor>gaef94c443befb66027059c9efe222b930</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_minmag</name>
+    <title>minmag</title>
+    <filename>group__plf__minmag.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::minmag</name>
+      <anchorfile>group__plf__minmag.html</anchorfile>
+      <anchor>ga7f6d3054ed71a4dbf067b0c95fb0e926</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_minmax</name>
+    <title>minmax</title>
+    <filename>group__plf__minmax.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::minmax</name>
+      <anchorfile>group__plf__minmax.html</anchorfile>
+      <anchor>ga4bebe54a4037eaea402b075a89003df6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_minus</name>
+    <title>minus</title>
+    <filename>group__plf__minus.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::minus</name>
+      <anchorfile>group__plf__minus.html</anchorfile>
+      <anchor>ga866303b4a7433e5320efc6b961a04238</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_modf</name>
+    <title>modf</title>
+    <filename>group__plf__modf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::modf</name>
+      <anchorfile>group__plf__modf.html</anchorfile>
+      <anchor>ga55dcb602acf108e7d3eb93d99f7d457f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_mul</name>
+    <title>mul</title>
+    <filename>group__plf__mul.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::mul</name>
+      <anchorfile>group__plf__mul.html</anchorfile>
+      <anchor>gaeddec11aea969142b392ddeb31d0acd2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_nearest</name>
+    <title>nearest</title>
+    <filename>group__plf__nearest.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::nearest</name>
+      <anchorfile>group__plf__nearest.html</anchorfile>
+      <anchor>ga9afe946bf408a3b1a51a7638259e8d52</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_negabsmax</name>
+    <title>negabsmax</title>
+    <filename>group__plf__negabsmax.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::negabsmax</name>
+      <anchorfile>group__plf__negabsmax.html</anchorfile>
+      <anchor>ga8e2940ee4f488fa8e68b7659090a7d18</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_negabsmin</name>
+    <title>negabsmin</title>
+    <filename>group__plf__negabsmin.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::negabsmin</name>
+      <anchorfile>group__plf__negabsmin.html</anchorfile>
+      <anchor>ga5c8c38cf68a118b544d21b3967b8f480</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_negate</name>
+    <title>negate</title>
+    <filename>group__plf__negate.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::negate</name>
+      <anchorfile>group__plf__negate.html</anchorfile>
+      <anchor>ga69e56a0004a93e0745ee178ce0b80e65</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_negatenz</name>
+    <title>negatenz</title>
+    <filename>group__plf__negatenz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::negatenz</name>
+      <anchorfile>group__plf__negatenz.html</anchorfile>
+      <anchor>gaf748aea789b70e1f4eda994b86c010a1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_negmaxabs</name>
+    <title>negmaxabs</title>
+    <filename>group__plf__negmaxabs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::negmaxabs</name>
+      <anchorfile>group__plf__negmaxabs.html</anchorfile>
+      <anchor>ga3599357eac4b776914143162ca9a4113</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_negminabs</name>
+    <title>negminabs</title>
+    <filename>group__plf__negminabs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::negminabs</name>
+      <anchorfile>group__plf__negminabs.html</anchorfile>
+      <anchor>ga0c40f941f17d43ec172bd5237b5b3050</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_neville</name>
+    <title>neville</title>
+    <filename>group__plf__neville.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::neville</name>
+      <anchorfile>group__plf__neville.html</anchorfile>
+      <anchor>gaf5cfa236c99609cfa02e8c2f14cb5256</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_next</name>
+    <title>next</title>
+    <filename>group__plf__next.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::next</name>
+      <anchorfile>group__plf__next.html</anchorfile>
+      <anchor>gaf7d37ba568bc69287aadb537bc95f0e2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_nextafter</name>
+    <title>nextafter</title>
+    <filename>group__plf__nextafter.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::nextafter</name>
+      <anchorfile>group__plf__nextafter.html</anchorfile>
+      <anchor>ga674b8da37ce44190bc7b664f8193bff1</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_nextint</name>
+    <title>nextint</title>
+    <filename>group__plf__nextint.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::nextint</name>
+      <anchorfile>group__plf__nextint.html</anchorfile>
+      <anchor>gad34278d1adfd7e9a2e162b775b77b092</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_oneminus</name>
+    <title>oneminus</title>
+    <filename>group__plf__oneminus.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::oneminus</name>
+      <anchorfile>group__plf__oneminus.html</anchorfile>
+      <anchor>ga3eb1e03fa104020e08af0522f8466a49</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_hi</name>
+    <title>hi</title>
+    <filename>group__plf__hi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::hi</name>
+      <anchorfile>group__plf__hi.html</anchorfile>
+      <anchor>gaa087cb4c172994b95ad0df249863c9e5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lo</name>
+    <title>lo</title>
+    <filename>group__plf__lo.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lo</name>
+      <anchorfile>group__plf__lo.html</anchorfile>
+      <anchor>gaddabca56ae5b5bf4075bd5b2b3cb624b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lower_limbs</name>
+    <title>lower_limbs</title>
+    <filename>group__plf__lower__limbs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lower_limbs</name>
+      <anchorfile>group__plf__lower__limbs.html</anchorfile>
+      <anchor>gae57a5cd75b867e83f38532f7f67ac9cd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_limbs</name>
+    <title>limbs</title>
+    <filename>group__plf__limbs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::limbs</name>
+      <anchorfile>group__plf__limbs.html</anchorfile>
+      <anchor>ga4e8c4da2cf6509ca23fe0c1b3bcf403d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pown</name>
+    <title>pown</title>
+    <filename>group__plf__pown.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pown</name>
+      <anchorfile>group__plf__pown.html</anchorfile>
+      <anchor>ga7ab4812e9ecead6a6c8ee2ae866aa64f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_prev</name>
+    <title>prev</title>
+    <filename>group__plf__prev.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::prev</name>
+      <anchorfile>group__plf__prev.html</anchorfile>
+      <anchor>ga11a8380ec46d1184baccd85d4fa63570</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_prevint</name>
+    <title>prevint</title>
+    <filename>group__plf__prevint.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::prevint</name>
+      <anchorfile>group__plf__prevint.html</anchorfile>
+      <anchor>ga0a7f0ddbe3bc87512524b11afb7a9938</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_quadrant</name>
+    <title>quadrant</title>
+    <filename>group__plf__quadrant.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::quadrant</name>
+      <anchorfile>group__plf__quadrant.html</anchorfile>
+      <anchor>ga6294772cb63911232262355d464b7be5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_rat</name>
+    <title>rat</title>
+    <filename>group__plf__rat.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rat</name>
+      <anchorfile>group__plf__rat.html</anchorfile>
+      <anchor>ga9faf9a05bc3a3fb3165f025d137f930d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_rec</name>
+    <title>rec</title>
+    <filename>group__plf__rec.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rec</name>
+      <anchorfile>group__plf__rec.html</anchorfile>
+      <anchor>ga7b1d6a9049864b2c2377eb2e1b447b25</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_reldist</name>
+    <title>reldist</title>
+    <filename>group__plf__reldist.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::reldist</name>
+      <anchorfile>group__plf__reldist.html</anchorfile>
+      <anchor>gafa94d09cf6d08ebaad5f5a3b3bf5064b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_rem</name>
+    <title>rem</title>
+    <filename>group__plf__rem.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rem</name>
+      <anchorfile>group__plf__rem.html</anchorfile>
+      <anchor>ga42de609cbe102ff3becddf8cb8dcc5a9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_remainder</name>
+    <title>remainder</title>
+    <filename>group__plf__remainder.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::remainder</name>
+      <anchorfile>group__plf__remainder.html</anchorfile>
+      <anchor>gaf6d05f152adc86cb4434617938a56145</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_reverse_horner</name>
+    <title>reverse_horner</title>
+    <filename>group__plf__reverse__horner.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::reverse_horner</name>
+      <anchorfile>group__plf__reverse__horner.html</anchorfile>
+      <anchor>gad74f71aea8468f975967b3aa33855bc0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_round</name>
+    <title>round</title>
+    <filename>group__plf__round.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::round</name>
+      <anchorfile>group__plf__round.html</anchorfile>
+      <anchor>ga9f3ec155b28e605b8256b42871d86c4d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_roundscale</name>
+    <title>roundscale</title>
+    <filename>group__plf__roundscale.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::roundscale</name>
+      <anchorfile>group__plf__roundscale.html</anchorfile>
+      <anchor>ga1d176cb1ed215b2c6981544551a938ca</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_rsqrt</name>
+    <title>rsqrt</title>
+    <filename>group__plf__rsqrt.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rsqrt</name>
+      <anchorfile>group__plf__rsqrt.html</anchorfile>
+      <anchor>ga1e335d6f96acc111206d087c884b2136</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sign</name>
+    <title>sign</title>
+    <filename>group__plf__sign.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sign</name>
+      <anchorfile>group__plf__sign.html</anchorfile>
+      <anchor>gaf5f0b88d8235b67ff675e3f78cefff00</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sign_alternate</name>
+    <title>sign_alternate</title>
+    <filename>group__plf__sign__alternate.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sign_alternate</name>
+      <anchorfile>group__plf__sign__alternate.html</anchorfile>
+      <anchor>gae224c1ef46104a9f1a819da32dae2962</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_signnz</name>
+    <title>signnz</title>
+    <filename>group__plf__signnz.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::signnz</name>
+      <anchorfile>group__plf__signnz.html</anchorfile>
+      <anchor>gacc16835b2ad20de53a458cadce7a3675</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sqr</name>
+    <title>sqr</title>
+    <filename>group__plf__sqr.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sqr</name>
+      <anchorfile>group__plf__sqr.html</anchorfile>
+      <anchor>ga242caf2fffb272757c2d34aad4765d46</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sqrt</name>
+    <title>sqrt</title>
+    <filename>group__plf__sqrt.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sqrt</name>
+      <anchorfile>group__plf__sqrt.html</anchorfile>
+      <anchor>gad49c5502cf9017f4d0bef533bb8f515c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sub</name>
+    <title>sub</title>
+    <filename>group__plf__sub.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sub</name>
+      <anchorfile>group__plf__sub.html</anchorfile>
+      <anchor>ga839f3004e8d33e4957ed6dc908d16442</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sum_of_prod</name>
+    <title>sum_of_prod</title>
+    <filename>group__plf__sum__of__prod.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sum_of_prod</name>
+      <anchorfile>group__plf__sum__of__prod.html</anchorfile>
+      <anchor>gaec54ed3dfedee0c1377b7eb983f757ae</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sum_of_squares</name>
+    <title>sum_of_squares</title>
+    <filename>group__plf__sum__of__squares.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sum_of_squares</name>
+      <anchorfile>group__plf__sum__of__squares.html</anchorfile>
+      <anchor>ga9345336a322e3e409ea40b82945dc6aa</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_three_add</name>
+    <title>three_add</title>
+    <filename>group__plf__three__add.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::three_add</name>
+      <anchorfile>group__plf__three__add.html</anchorfile>
+      <anchor>ga10170da4caa5203a2abe04ec13d63530</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_three_fma</name>
+    <title>three_fma</title>
+    <filename>group__plf__three__fma.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::three_fma</name>
+      <anchorfile>group__plf__three__fma.html</anchorfile>
+      <anchor>gae855d661dcd1eb7ca8bc3e1c8b3c5b51</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_trunc</name>
+    <title>trunc</title>
+    <filename>group__plf__trunc.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::trunc</name>
+      <anchorfile>group__plf__trunc.html</anchorfile>
+      <anchor>ga8dd901424feb614a6d84cacbb4d45146</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_two_add</name>
+    <title>two_add</title>
+    <filename>group__plf__two__add.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::two_add</name>
+      <anchorfile>group__plf__two__add.html</anchorfile>
+      <anchor>gac0139aaa6f7e4a364440875544169305</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_two_div_approx</name>
+    <title>two_div_approx</title>
+    <filename>group__plf__two__div__approx.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::two_div_approx</name>
+      <anchorfile>group__plf__two__div__approx.html</anchorfile>
+      <anchor>ga51e10e72adcfff92fc4ed8609f4b8c24</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_two_fma_approx</name>
+    <title>two_fma_approx</title>
+    <filename>group__plf__two__fma__approx.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::two_fma_approx</name>
+      <anchorfile>group__plf__two__fma__approx.html</anchorfile>
+      <anchor>ga4d798c9ad3061c3b2c504fc001288efb</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_two_prod</name>
+    <title>two_prod</title>
+    <filename>group__plf__two__prod.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::two_prod</name>
+      <anchorfile>group__plf__two__prod.html</anchorfile>
+      <anchor>ga9dac3eda7c191ed909d7dbd5d9a10862</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_two_split</name>
+    <title>two_split</title>
+    <filename>group__plf__two__split.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::two_split</name>
+      <anchorfile>group__plf__two__split.html</anchorfile>
+      <anchor>ga790190a471f0d9af4dd6037e7865d076</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_ulp</name>
+    <title>ulp</title>
+    <filename>group__plf__ulp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::ulp</name>
+      <anchorfile>group__plf__ulp.html</anchorfile>
+      <anchor>ga2dab8fcf9e70e0fdd59795a486c3519a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_ulpdist</name>
+    <title>ulpdist</title>
+    <filename>group__plf__ulpdist.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::ulpdist</name>
+      <anchorfile>group__plf__ulpdist.html</anchorfile>
+      <anchor>gaefdf0e932a1bf88a8c0dfd159238be90</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_variance</name>
+    <title>variance</title>
+    <filename>group__plf__variance.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::variance</name>
+      <anchorfile>group__plf__variance.html</anchorfile>
+      <anchor>gabe6da88190a6c5178b1bf960d183fd9a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_acos</name>
+    <title>acos</title>
+    <filename>group__plf__acos.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::acos</name>
+      <anchorfile>group__plf__acos.html</anchorfile>
+      <anchor>ga1bb6e993ed4d4989589cbfada680ef10</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_acosh</name>
+    <title>acosh</title>
+    <filename>group__plf__acosh.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::acosh</name>
+      <anchorfile>group__plf__acosh.html</anchorfile>
+      <anchor>ga28173f379b8bee54a47506d2f44a716b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_acoth</name>
+    <title>acoth</title>
+    <filename>group__plf__acoth.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::acoth</name>
+      <anchorfile>group__plf__acoth.html</anchorfile>
+      <anchor>gaf2d9feb2072e16f6f5891ff88844ef50</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_acsc</name>
+    <title>acsc</title>
+    <filename>group__plf__acsc.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::acsc</name>
+      <anchorfile>group__plf__acsc.html</anchorfile>
+      <anchor>ga455e7053cecd5fcfa637bc2c6a263300</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_acsch</name>
+    <title>acsch</title>
+    <filename>group__plf__acsch.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::acsch</name>
+      <anchorfile>group__plf__acsch.html</anchorfile>
+      <anchor>ga9355cda9c62abf53488683ffcb00dd91</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_agd</name>
+    <title>agd</title>
+    <filename>group__plf__agd.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::agd</name>
+      <anchorfile>group__plf__agd.html</anchorfile>
+      <anchor>gab144e5996eabb67d88966b918a1b729b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_arg</name>
+    <title>arg</title>
+    <filename>group__plf__arg.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::arg</name>
+      <anchorfile>group__plf__arg.html</anchorfile>
+      <anchor>gab05878b38b425a1a8342164d674bd505</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_asec</name>
+    <title>asec</title>
+    <filename>group__plf__asec.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::asec</name>
+      <anchorfile>group__plf__asec.html</anchorfile>
+      <anchor>ga8ba7a5e591a81729abc051e6db997d20</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_asech</name>
+    <title>asech</title>
+    <filename>group__plf__asech.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::asech</name>
+      <anchorfile>group__plf__asech.html</anchorfile>
+      <anchor>gac33e053aaf268225d531f2af329b8d08</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_asin</name>
+    <title>asin</title>
+    <filename>group__plf__asin.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::asin</name>
+      <anchorfile>group__plf__asin.html</anchorfile>
+      <anchor>gaeaa5be6587b017856ef8b81d02c20d8b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_asinh</name>
+    <title>asinh</title>
+    <filename>group__plf__asinh.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::asinh</name>
+      <anchorfile>group__plf__asinh.html</anchorfile>
+      <anchor>gafa620441cd8103cf577defbb4245ff2c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_atan</name>
+    <title>atan</title>
+    <filename>group__plf__atan.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::atan</name>
+      <anchorfile>group__plf__atan.html</anchorfile>
+      <anchor>ga1e57ebacf6710b9ef63ed6898ef92017</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_atan2</name>
+    <title>atan2</title>
+    <filename>group__plf__atan2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::atan2</name>
+      <anchorfile>group__plf__atan2.html</anchorfile>
+      <anchor>ga1c7a68dad0940252cc53998e796a726e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_atanh</name>
+    <title>atanh</title>
+    <filename>group__plf__atanh.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::atanh</name>
+      <anchorfile>group__plf__atanh.html</anchorfile>
+      <anchor>gae4897a312f2d83fa70cad7c76845f304</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cbrt</name>
+    <title>cbrt</title>
+    <filename>group__plf__cbrt.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cbrt</name>
+      <anchorfile>group__plf__cbrt.html</anchorfile>
+      <anchor>ga41c1d416423edfcc1e6162ab67d0a103</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_catalan</name>
+    <title>catalan</title>
+    <filename>group__plf__catalan.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::catalan</name>
+      <anchorfile>group__plf__catalan.html</anchorfile>
+      <anchor>ga72f1b49ab21d6861356628e2ea58e71f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cbrt_pi</name>
+    <title>cbrt_pi</title>
+    <filename>group__plf__cbrt__pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cbrt_pi</name>
+      <anchorfile>group__plf__cbrt__pi.html</anchorfile>
+      <anchor>ga25b42de7487c339c94b96220534e2c65</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cos_1</name>
+    <title>cos_1</title>
+    <filename>group__plf__cos__1.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cos_1</name>
+      <anchorfile>group__plf__cos__1.html</anchorfile>
+      <anchor>ga1dd22e3b8d6bd09af9786970d35b7ab6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cosh_1</name>
+    <title>cosh_1</title>
+    <filename>group__plf__cosh__1.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cosh_1</name>
+      <anchorfile>group__plf__cosh__1.html</anchorfile>
+      <anchor>ga488af48f996b45c28cd49dbc3888c169</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_egamma</name>
+    <title>egamma</title>
+    <filename>group__plf__egamma.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::egamma</name>
+      <anchorfile>group__plf__egamma.html</anchorfile>
+      <anchor>gadacb24fc03f185515ab2906393f1f0d6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_euler</name>
+    <title>euler</title>
+    <filename>group__plf__euler.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::euler</name>
+      <anchorfile>group__plf__euler.html</anchorfile>
+      <anchor>ga41a21ddb965df8fe298ce0634ae0ec99</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_exp_pi</name>
+    <title>exp_pi</title>
+    <filename>group__plf__exp__pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exp_pi</name>
+      <anchorfile>group__plf__exp__pi.html</anchorfile>
+      <anchor>ga0094b4306d6d90d923747474d38a4a6b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_four_minus_pi</name>
+    <title>four_minus_pi</title>
+    <filename>group__plf__four__minus__pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::four_minus_pi</name>
+      <anchorfile>group__plf__four__minus__pi.html</anchorfile>
+      <anchor>ga88456e533b4fe994b12cdd4a9e550fa2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_four_pio_3</name>
+    <title>four_pio_3</title>
+    <filename>group__plf__four__pio__3.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::four_pio_3</name>
+      <anchorfile>group__plf__four__pio__3.html</anchorfile>
+      <anchor>gaa8edfc69e88a6b7c394e0445576be771</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_inv_2pi</name>
+    <title>inv_2pi</title>
+    <filename>group__plf__inv__2pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::inv_2pi</name>
+      <anchorfile>group__plf__inv__2pi.html</anchorfile>
+      <anchor>ga8c795fee11c0c4da5f9d1fff288fab4f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_inv_e</name>
+    <title>inv_e</title>
+    <filename>group__plf__inv__e.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::inv_e</name>
+      <anchorfile>group__plf__inv__e.html</anchorfile>
+      <anchor>gad847471a85f0675a7847bd971eb4f9fc</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_inv_pi</name>
+    <title>inv_pi</title>
+    <filename>group__plf__inv__pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::inv_pi</name>
+      <anchorfile>group__plf__inv__pi.html</anchorfile>
+      <anchor>ga57b81f52252e4ced6c3c8bea68a9e326</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_invcbrt_pi</name>
+    <title>invcbrt_pi</title>
+    <filename>group__plf__invcbrt__pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::invcbrt_pi</name>
+      <anchorfile>group__plf__invcbrt__pi.html</anchorfile>
+      <anchor>ga119a76916de7197c9dd6939aaea48b57</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_invlog_10</name>
+    <title>invlog_10</title>
+    <filename>group__plf__invlog__10.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::invlog_10</name>
+      <anchorfile>group__plf__invlog__10.html</anchorfile>
+      <anchor>gae89e817570d0f7bfed909d5a9a03e1d9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_invlog_2</name>
+    <title>invlog_2</title>
+    <filename>group__plf__invlog__2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::invlog_2</name>
+      <anchorfile>group__plf__invlog__2.html</anchorfile>
+      <anchor>ga969ef25b9545f75a69adcbe587011436</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_log_10</name>
+    <title>log_10</title>
+    <filename>group__plf__log__10.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::log_10</name>
+      <anchorfile>group__plf__log__10.html</anchorfile>
+      <anchor>ga651b8fed24bb1eabbdc4dd9e61af1234</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_log_2</name>
+    <title>log_2</title>
+    <filename>group__plf__log__2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::log_2</name>
+      <anchorfile>group__plf__log__2.html</anchorfile>
+      <anchor>gac77ba45272573798cdc5641e17ac5fc8</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxlog</name>
+    <title>maxlog</title>
+    <filename>group__plf__maxlog.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxlog</name>
+      <anchorfile>group__plf__maxlog.html</anchorfile>
+      <anchor>gad86c03ec2cb278dd18aae82d18c1f2e2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_maxlog2</name>
+    <title>maxlog2</title>
+    <filename>group__plf__maxlog2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::maxlog2</name>
+      <anchorfile>group__plf__maxlog2.html</anchorfile>
+      <anchor>gaeb568c2d6e6929604f72ae39b78d6500</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_oneo_180</name>
+    <title>oneo_180</title>
+    <filename>group__plf__oneo__180.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::oneo_180</name>
+      <anchorfile>group__plf__oneo__180.html</anchorfile>
+      <anchor>ga94d757e349e277fd655969932911e2d7</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pi</name>
+    <title>pi</title>
+    <filename>group__plf__pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pi</name>
+      <anchorfile>group__plf__pi.html</anchorfile>
+      <anchor>ga95ed8d1f751904d69454dbb31f1f247d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pio_2</name>
+    <title>pio_2</title>
+    <filename>group__plf__pio__2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pio_2</name>
+      <anchorfile>group__plf__pio__2.html</anchorfile>
+      <anchor>ga71b0cdd9f3b4c534aee2d3f327bc441c</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pio_3</name>
+    <title>pio_3</title>
+    <filename>group__plf__pio__3.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pio_3</name>
+      <anchorfile>group__plf__pio__3.html</anchorfile>
+      <anchor>ga72d4ba3707552fbc0f5fada1f626d7e0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pio_4</name>
+    <title>pio_4</title>
+    <filename>group__plf__pio__4.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pio_4</name>
+      <anchorfile>group__plf__pio__4.html</anchorfile>
+      <anchor>ga93432196adf56fb33590403d28bfbeff</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pio_6</name>
+    <title>pio_6</title>
+    <filename>group__plf__pio__6.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pio_6</name>
+      <anchorfile>group__plf__pio__6.html</anchorfile>
+      <anchor>ga49f9ad571f323f1d4159957e4b455ff4</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_rad2deg</name>
+    <title>rad2deg</title>
+    <filename>group__plf__rad2deg.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rad2deg</name>
+      <anchorfile>group__plf__rad2deg.html</anchorfile>
+      <anchor>ga63bf0b4af4d9cfaa8f6915e5b8d44b2d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_rsqrtpi</name>
+    <title>rsqrtpi</title>
+    <filename>group__plf__rsqrtpi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::rsqrtpi</name>
+      <anchorfile>group__plf__rsqrtpi.html</anchorfile>
+      <anchor>ga262b9be618d34074503042066372aff3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_three_pio_4</name>
+    <title>three_pio_4</title>
+    <filename>group__plf__three__pio__4.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::three_pio_4</name>
+      <anchorfile>group__plf__three__pio__4.html</anchorfile>
+      <anchor>ga2b10b5b56a2a0accd57b53f19bddaed3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cos</name>
+    <title>cos</title>
+    <filename>group__plf__cos.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cos</name>
+      <anchorfile>group__plf__cos.html</anchorfile>
+      <anchor>ga6a0d72cc3507122a28059aa385c27807</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cosh</name>
+    <title>cosh</title>
+    <filename>group__plf__cosh.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cosh</name>
+      <anchorfile>group__plf__cosh.html</anchorfile>
+      <anchor>ga1b7bc2ed3237b9305e55b94d0c117612</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_cot</name>
+    <title>cot</title>
+    <filename>group__plf__cot.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::cot</name>
+      <anchorfile>group__plf__cot.html</anchorfile>
+      <anchor>gae8ff14d7d0fd8587e9cf6a15c3aed1b5</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_coth</name>
+    <title>coth</title>
+    <filename>group__plf__coth.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::coth</name>
+      <anchorfile>group__plf__coth.html</anchorfile>
+      <anchor>gaeb5516a89921d24ded2ac29ee745b813</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_csc</name>
+    <title>csc</title>
+    <filename>group__plf__csc.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::csc</name>
+      <anchorfile>group__plf__csc.html</anchorfile>
+      <anchor>ga3f5d7d94f42f75a3090920ada6385dcf</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_csch</name>
+    <title>csch</title>
+    <filename>group__plf__csch.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::csch</name>
+      <anchorfile>group__plf__csch.html</anchorfile>
+      <anchor>ga4acd226bd1cf1e86814587f3c0860995</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_div_180</name>
+    <title>div_180</title>
+    <filename>group__plf__div__180.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::div_180</name>
+      <anchorfile>group__plf__div__180.html</anchorfile>
+      <anchor>ga3e72f12c14f93dca4cb3611bf005f248</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_exp</name>
+    <title>exp</title>
+    <filename>group__plf__exp.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exp</name>
+      <anchorfile>group__plf__exp.html</anchorfile>
+      <anchor>ga830794a99df589e464957c59461dbb5a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_exp10</name>
+    <title>exp10</title>
+    <filename>group__plf__exp10.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exp10</name>
+      <anchorfile>group__plf__exp10.html</anchorfile>
+      <anchor>ga1d6e165c4371b911e38f7e2c1882efe9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_exp2</name>
+    <title>exp2</title>
+    <filename>group__plf__exp2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::exp2</name>
+      <anchorfile>group__plf__exp2.html</anchorfile>
+      <anchor>ga495ce192fc2e81905a15e47462dfbe06</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_expm1</name>
+    <title>expm1</title>
+    <filename>group__plf__expm1.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::expm1</name>
+      <anchorfile>group__plf__expm1.html</anchorfile>
+      <anchor>ga1100cfcd1ad7c5c3b7acf1c74e633bbf</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_gd</name>
+    <title>gd</title>
+    <filename>group__plf__gd.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::gd</name>
+      <anchorfile>group__plf__gd.html</anchorfile>
+      <anchor>gaedc165504fbf2330d3127e471373a81e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_geommean</name>
+    <title>geommean</title>
+    <filename>group__plf__geommean.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::geommean</name>
+      <anchorfile>group__plf__geommean.html</anchorfile>
+      <anchor>gaf6e86d9e9a4dd9f134f9a8f85330059e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_harmmean</name>
+    <title>harmmean</title>
+    <filename>group__plf__harmmean.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::harmmean</name>
+      <anchorfile>group__plf__harmmean.html</anchorfile>
+      <anchor>gab71a7ad9d447ced5e06f9999d569147d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_kolmmean</name>
+    <title>kolmmean</title>
+    <filename>group__plf__kolmmean.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::kolmmean</name>
+      <anchorfile>group__plf__kolmmean.html</anchorfile>
+      <anchor>ga2ef5b86cdf6a5c96d7aa130e960f7224</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_log</name>
+    <title>log</title>
+    <filename>group__plf__log.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::log</name>
+      <anchorfile>group__plf__log.html</anchorfile>
+      <anchor>ga8fc79cddaf2800cdfe9092121697bc84</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_log10</name>
+    <title>log10</title>
+    <filename>group__plf__log10.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::log10</name>
+      <anchorfile>group__plf__log10.html</anchorfile>
+      <anchor>ga4812e41f7eef83ef4b0da153ae95b834</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_log1p</name>
+    <title>log1p</title>
+    <filename>group__plf__log1p.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::log1p</name>
+      <anchorfile>group__plf__log1p.html</anchorfile>
+      <anchor>gab1384bffce44c8eab2e9cd5891675ac6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_log2</name>
+    <title>log2</title>
+    <filename>group__plf__log2.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::log2</name>
+      <anchorfile>group__plf__log2.html</anchorfile>
+      <anchor>gafc6141365d710ce5463b1c7faa5d7df6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_log_abs</name>
+    <title>log_abs</title>
+    <filename>group__plf__log__abs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::log_abs</name>
+      <anchorfile>group__plf__log__abs.html</anchorfile>
+      <anchor>gafdee5d7e78bac7fe360900950dc5e2c9</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_logspace_add</name>
+    <title>logspace_add</title>
+    <filename>group__plf__logspace__add.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::logspace_add</name>
+      <anchorfile>group__plf__logspace__add.html</anchorfile>
+      <anchor>gabfffdf90574bb49566e43fe2dfd9ab80</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_logspace_sub</name>
+    <title>logspace_sub</title>
+    <filename>group__plf__logspace__sub.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::logspace_sub</name>
+      <anchorfile>group__plf__logspace__sub.html</anchorfile>
+      <anchor>gaa6ed515bcaf171e2760fbd93ce3d04d0</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_lpnorm</name>
+    <title>lpnorm</title>
+    <filename>group__plf__lpnorm.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::lpnorm</name>
+      <anchorfile>group__plf__lpnorm.html</anchorfile>
+      <anchor>ga8161b87b9f959626e6a7c6615ec2a016</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_mul_pi</name>
+    <title>mul_pi</title>
+    <filename>group__plf__mul__pi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::mul_pi</name>
+      <anchorfile>group__plf__mul__pi.html</anchorfile>
+      <anchor>ga8694ff87b0a8b9ea2acdcce026be0d67</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_nthroot</name>
+    <title>nthroot</title>
+    <filename>group__plf__nthroot.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::nthroot</name>
+      <anchorfile>group__plf__nthroot.html</anchorfile>
+      <anchor>ga471d1797028b8620781771560141f643</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pow</name>
+    <title>pow</title>
+    <filename>group__plf__pow.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pow</name>
+      <anchorfile>group__plf__pow.html</anchorfile>
+      <anchor>ga97d3defb194c1305f7c300b894db74cf</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pow1p</name>
+    <title>pow1p</title>
+    <filename>group__plf__pow1p.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pow1p</name>
+      <anchorfile>group__plf__pow1p.html</anchorfile>
+      <anchor>gac98efadbc741693aaa2c357a0e3dbfc3</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_pow_abs</name>
+    <title>pow_abs</title>
+    <filename>group__plf__pow__abs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::pow_abs</name>
+      <anchorfile>group__plf__pow__abs.html</anchorfile>
+      <anchor>gaf87572d94b095251a683e18a085cc73d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_powm1</name>
+    <title>powm1</title>
+    <filename>group__plf__powm1.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::powm1</name>
+      <anchorfile>group__plf__powm1.html</anchorfile>
+      <anchor>ga759ec43c97d3e73d64a52c82a83668e8</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_radindeg</name>
+    <title>radindeg</title>
+    <filename>group__plf__radindeg.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::radindeg</name>
+      <anchorfile>group__plf__radindeg.html</anchorfile>
+      <anchor>gad2b11ac17adb620cbda5983d6ae33620</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_radinpi</name>
+    <title>radinpi</title>
+    <filename>group__plf__radinpi.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::radinpi</name>
+      <anchorfile>group__plf__radinpi.html</anchorfile>
+      <anchor>ga83cbbb10fa6c80d2af00a0c116817716</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sec</name>
+    <title>sec</title>
+    <filename>group__plf__sec.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sec</name>
+      <anchorfile>group__plf__sec.html</anchorfile>
+      <anchor>ga644815c4f99336a20bd215ed3dd9b928</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sech</name>
+    <title>sech</title>
+    <filename>group__plf__sech.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sech</name>
+      <anchorfile>group__plf__sech.html</anchorfile>
+      <anchor>ga4cf49f593da8ff883b29631b06ff2e03</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sigmoid</name>
+    <title>sigmoid</title>
+    <filename>group__plf__sigmoid.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sigmoid</name>
+      <anchorfile>group__plf__sigmoid.html</anchorfile>
+      <anchor>gafb87ba7d5723426547add281caf005c2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sin</name>
+    <title>sin</title>
+    <filename>group__plf__sin.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sin</name>
+      <anchorfile>group__plf__sin.html</anchorfile>
+      <anchor>gae6f10735fe05df483422831ce585b328</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sinc</name>
+    <title>sinc</title>
+    <filename>group__plf__sinc.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sinc</name>
+      <anchorfile>group__plf__sinc.html</anchorfile>
+      <anchor>gab56da3e328b729ec03a7254f9380eb04</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sincos</name>
+    <title>sincos</title>
+    <filename>group__plf__sincos.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sincos</name>
+      <anchorfile>group__plf__sincos.html</anchorfile>
+      <anchor>ga8b1f2ee5853549ac3026e7f48552acf2</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sinh</name>
+    <title>sinh</title>
+    <filename>group__plf__sinh.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sinh</name>
+      <anchorfile>group__plf__sinh.html</anchorfile>
+      <anchor>ga4fe8dd2029a92fbf4dae86a0798ea96f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_sinhcosh</name>
+    <title>sinhcosh</title>
+    <filename>group__plf__sinhcosh.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::sinhcosh</name>
+      <anchorfile>group__plf__sinhcosh.html</anchorfile>
+      <anchor>ga25713e195ec1bf3f78d548c33fca47c6</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_tan</name>
+    <title>tan</title>
+    <filename>group__plf__tan.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::tan</name>
+      <anchorfile>group__plf__tan.html</anchorfile>
+      <anchor>ga523a1c6bc060564f4fa1e9b8378de754</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_tanh</name>
+    <title>tanh</title>
+    <filename>group__plf__tanh.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::tanh</name>
+      <anchorfile>group__plf__tanh.html</anchorfile>
+      <anchor>gac3f0edb261a1f5d972ba81181743b078</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_erf</name>
+    <title>erf</title>
+    <filename>group__plf__erf.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::erf</name>
+      <anchorfile>group__plf__erf.html</anchorfile>
+      <anchor>ga71f06b2370c6296715647b615e5f0bb8</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_erfc</name>
+    <title>erfc</title>
+    <filename>group__plf__erfc.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::erfc</name>
+      <anchorfile>group__plf__erfc.html</anchorfile>
+      <anchor>gadd82738acd7fc62e206d472c5aa38c4a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_poly</name>
+    <title>poly</title>
+    <filename>group__plf__poly.html</filename>
+    <member kind="function">
+      <type>polyfloat_implementation_defined</type>
+      <name>plf::poly</name>
+      <anchorfile>group__plf__poly.html</anchorfile>
+      <anchor>ga04e9e37c15b453a6bd6b2eea782ffe1f</anchor>
+      <arglist>(Ts... xs) noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_get</name>
+    <title>get</title>
+    <filename>group__plf__get.html</filename>
+    <member kind="function">
+      <type>constexpr auto &amp;</type>
+      <name>plf::get</name>
+      <anchorfile>group__plf__get.html</anchorfile>
+      <anchor>ga75d6c4656dc493fecf74e049928a3fc3</anchor>
+      <arglist>(polyfloat&lt; T, N &gt; &amp;v) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>plf::get</name>
+      <anchorfile>group__plf__get.html</anchorfile>
+      <anchor>ga0e5798320f54b18b179e55149f9f1f42</anchor>
+      <arglist>(polyfloat&lt; T, N &gt; const &amp;v) noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_limbs_v</name>
+    <title>limbs_v</title>
+    <filename>group__plf__limbs__v.html</filename>
+    <member kind="variable">
+      <type>constexpr unsigned int</type>
+      <name>plf::limbs_v</name>
+      <anchorfile>group__plf__limbs__v.html</anchorfile>
+      <anchor>ga511187972c62d67d592da00e816a99ee</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_as_component_type_t</name>
+    <title>as_component_type_t</title>
+    <filename>group__plf__as__component__type__t.html</filename>
+    <member kind="typedef">
+      <type>typename as_component_type&lt; T &gt;::type</type>
+      <name>plf::as_component_type_t</name>
+      <anchorfile>group__plf__as__component__type__t.html</anchorfile>
+      <anchor>ga62484b0bf62d73173594254e7d67b101</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_as_polyfloat_n_t</name>
+    <title>as_polyfloat_n_t</title>
+    <filename>group__plf__as__polyfloat__n__t.html</filename>
+    <member kind="typedef">
+      <type>typename as_polyfloat_n&lt; Dim, Ts... &gt;::type</type>
+      <name>plf::as_polyfloat_n_t</name>
+      <anchorfile>group__plf__as__polyfloat__n__t.html</anchorfile>
+      <anchor>ga924513e63de9740939e90d2ee24ce784</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_as_polyfloat_t</name>
+    <title>as_polyfloat_t</title>
+    <filename>group__plf__as__polyfloat__t.html</filename>
+    <member kind="typedef">
+      <type>typename as_polyfloat&lt; Ts... &gt;::type</type>
+      <name>plf::as_polyfloat_t</name>
+      <anchorfile>group__plf__as__polyfloat__t.html</anchorfile>
+      <anchor>ga5749b8c69861ff87f1db0d1b0ecae24a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_types</name>
+    <title>Types</title>
+    <filename>group__plf__types.html</filename>
+    <subgroup>plf_poly</subgroup>
+    <class kind="class">plf::polyfloat</class>
+  </compound>
+  <compound kind="group">
+    <name>plf_traits</name>
+    <title>Traits</title>
+    <filename>group__plf__traits.html</filename>
+    <subgroup>plf_limbs_v</subgroup>
+    <subgroup>plf_as_component_type_t</subgroup>
+    <subgroup>plf_as_polyfloat_n_t</subgroup>
+    <subgroup>plf_as_polyfloat_t</subgroup>
+    <class kind="struct">plf::as_component</class>
+    <class kind="struct">plf::callable</class>
+    <class kind="struct">plf::constant_callable</class>
+    <class kind="struct">plf::elementwise_callable</class>
+    <class kind="struct">plf::strict_tuple_callable</class>
+  </compound>
+  <compound kind="group">
+    <name>plf_functions</name>
+    <title>Functions</title>
+    <filename>group__plf__functions.html</filename>
+    <subgroup>plf_core</subgroup>
+    <subgroup>plf_math</subgroup>
+    <subgroup>plf_special</subgroup>
+    <subgroup>plf_core_accuracy</subgroup>
+    <subgroup>plf_polynomials</subgroup>
+  </compound>
+  <compound kind="group">
+    <name>plf_core</name>
     <title>Core functions</title>
-    <filename>group__core.html</filename>
+    <filename>group__plf__core.html</filename>
+    <subgroup>plf_separator</subgroup>
     <subgroup>plf_abs</subgroup>
     <subgroup>plf_absmax</subgroup>
     <subgroup>plf_absmin</subgroup>
@@ -2560,9 +5882,7 @@
     <subgroup>plf_frexp</subgroup>
     <subgroup>plf_from_string</subgroup>
     <subgroup>plf_fsm</subgroup>
-    <subgroup>plf_get</subgroup>
     <subgroup>plf_heaviside</subgroup>
-    <subgroup>plf_hi</subgroup>
     <subgroup>plf_hypot</subgroup>
     <subgroup>plf_if_else</subgroup>
     <subgroup>plf_inc</subgroup>
@@ -2617,9 +5937,6 @@
     <subgroup>plf_lentz_a</subgroup>
     <subgroup>plf_lentz_b</subgroup>
     <subgroup>plf_lerp</subgroup>
-    <subgroup>plf_limbs</subgroup>
-    <subgroup>plf_lo</subgroup>
-    <subgroup>plf_lower_limbs</subgroup>
     <subgroup>plf_mantissa</subgroup>
     <subgroup>plf_max</subgroup>
     <subgroup>plf_maxabs</subgroup>
@@ -2642,6 +5959,10 @@
     <subgroup>plf_nextafter</subgroup>
     <subgroup>plf_nextint</subgroup>
     <subgroup>plf_oneminus</subgroup>
+    <subgroup>plf_hi</subgroup>
+    <subgroup>plf_lo</subgroup>
+    <subgroup>plf_lower_limbs</subgroup>
+    <subgroup>plf_limbs</subgroup>
     <subgroup>plf_pown</subgroup>
     <subgroup>plf_prev</subgroup>
     <subgroup>plf_prevint</subgroup>
@@ -2654,7 +5975,6 @@
     <subgroup>plf_round</subgroup>
     <subgroup>plf_roundscale</subgroup>
     <subgroup>plf_rsqrt</subgroup>
-    <subgroup>plf_separator</subgroup>
     <subgroup>plf_sign</subgroup>
     <subgroup>plf_sign_alternate</subgroup>
     <subgroup>plf_signnz</subgroup>
@@ -2667,11 +5987,12 @@
     <subgroup>plf_ulp</subgroup>
     <subgroup>plf_ulpdist</subgroup>
     <subgroup>plf_variance</subgroup>
+    <subgroup>plf_get</subgroup>
   </compound>
   <compound kind="group">
-    <name>math</name>
+    <name>plf_math</name>
     <title>Elementary functions</title>
-    <filename>group__math.html</filename>
+    <filename>group__plf__math.html</filename>
     <subgroup>plf_acos</subgroup>
     <subgroup>plf_acosh</subgroup>
     <subgroup>plf_acoth</subgroup>
@@ -2730,9 +6051,16 @@
     <subgroup>plf_tanh</subgroup>
   </compound>
   <compound kind="group">
-    <name>core_accuracy</name>
+    <name>plf_special</name>
+    <title>Special functions</title>
+    <filename>group__plf__special.html</filename>
+    <subgroup>plf_erf</subgroup>
+    <subgroup>plf_erfc</subgroup>
+  </compound>
+  <compound kind="group">
+    <name>plf_core_accuracy</name>
     <title>Error-free transformations</title>
-    <filename>group__core__accuracy.html</filename>
+    <filename>group__plf__core__accuracy.html</filename>
     <subgroup>plf_dekker_prod</subgroup>
     <subgroup>plf_three_add</subgroup>
     <subgroup>plf_three_fma</subgroup>
@@ -2743,3345 +6071,106 @@
     <subgroup>plf_two_split</subgroup>
   </compound>
   <compound kind="group">
-    <name>functions</name>
+    <name>plf_polynomials</name>
     <title>Polynomial evaluation</title>
-    <filename>group__functions.html</filename>
+    <filename>group__plf__polynomials.html</filename>
     <subgroup>plf_horner</subgroup>
     <subgroup>plf_neville</subgroup>
     <subgroup>plf_reverse_horner</subgroup>
   </compound>
   <compound kind="group">
-    <name>special</name>
-    <title>Special functions</title>
-    <filename>group__special.html</filename>
-    <subgroup>plf_erf</subgroup>
-    <subgroup>plf_erfc</subgroup>
-  </compound>
-  <compound kind="group">
-    <name>traits</name>
-    <title>Traits</title>
-    <filename>group__traits.html</filename>
-    <subgroup>plf_as_component_type_t</subgroup>
-    <subgroup>plf_as_polyfloat_n_t</subgroup>
-    <subgroup>plf_as_polyfloat_t</subgroup>
-    <subgroup>plf_limbs_v</subgroup>
-    <class kind="struct">plf::as_component</class>
-    <class kind="struct">plf::callable</class>
-    <class kind="struct">plf::constant_callable</class>
-    <class kind="struct">plf::elementwise_callable</class>
-    <class kind="struct">plf::strict_tuple_callable</class>
-  </compound>
-  <compound kind="group">
-    <name>types</name>
-    <title>Types</title>
-    <filename>group__types.html</filename>
-    <subgroup>plf_poly</subgroup>
-    <class kind="class">plf::polyfloat</class>
-  </compound>
-  <compound kind="group">
-    <name>plf_abs</name>
-    <title>plf::abs</title>
-    <filename>group__plf__abs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::abs</name>
-      <anchorfile>group__plf__abs.html</anchorfile>
-      <anchor>ga69b3078b6a64e0467e0595929ca947de</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_absmax</name>
-    <title>plf::absmax</title>
-    <filename>group__plf__absmax.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::absmax</name>
-      <anchorfile>group__plf__absmax.html</anchorfile>
-      <anchor>gadd0f5df2e8971e69dd54e2b9921d04a6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_absmin</name>
-    <title>plf::absmin</title>
-    <filename>group__plf__absmin.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::absmin</name>
-      <anchorfile>group__plf__absmin.html</anchorfile>
-      <anchor>ga6b9323d57f26ce1cd555444d9b64c807</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_acos</name>
-    <title>plf::acos</title>
-    <filename>group__plf__acos.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::acos</name>
-      <anchorfile>group__plf__acos.html</anchorfile>
-      <anchor>ga16bd93f50121516a6f2321aec146b4c1</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_acosh</name>
-    <title>plf::acosh</title>
-    <filename>group__plf__acosh.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::acosh</name>
-      <anchorfile>group__plf__acosh.html</anchorfile>
-      <anchor>gaed114cf184f7a06cadd10432981d3516</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_acoth</name>
-    <title>plf::acoth</title>
-    <filename>group__plf__acoth.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::acoth</name>
-      <anchorfile>group__plf__acoth.html</anchorfile>
-      <anchor>ga255478078703a5e3983f9a1f391c5807</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_acsc</name>
-    <title>plf::acsc</title>
-    <filename>group__plf__acsc.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::acsc</name>
-      <anchorfile>group__plf__acsc.html</anchorfile>
-      <anchor>ga1c3b2469b5b4a43fb08afec46d984e35</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_acsch</name>
-    <title>plf::acsch</title>
-    <filename>group__plf__acsch.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::acsch</name>
-      <anchorfile>group__plf__acsch.html</anchorfile>
-      <anchor>ga9063b9310082cd6b6ee1e38e5eb735ae</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_add</name>
-    <title>plf::add</title>
-    <filename>group__plf__add.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::add</name>
-      <anchorfile>group__plf__add.html</anchorfile>
-      <anchor>ga4d1ed930ff0fa7d990dddb01882515e6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_agd</name>
-    <title>plf::agd</title>
-    <filename>group__plf__agd.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::agd</name>
-      <anchorfile>group__plf__agd.html</anchorfile>
-      <anchor>ga825911adaa3fc328ca8780ab04b7a44b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_agm</name>
-    <title>plf::agm</title>
-    <filename>group__plf__agm.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::agm</name>
-      <anchorfile>group__plf__agm.html</anchorfile>
-      <anchor>gaaf79a031e1bb735e16389b0a19a2f3d7</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_allbits</name>
-    <title>plf::allbits</title>
-    <filename>group__plf__allbits.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::allbits</name>
-      <anchorfile>group__plf__allbits.html</anchorfile>
-      <anchor>gabbd6cfcd83668ca5f081bcc515d75a59</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_arg</name>
-    <title>plf::arg</title>
-    <filename>group__plf__arg.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::arg</name>
-      <anchorfile>group__plf__arg.html</anchorfile>
-      <anchor>ga071efd467f1094e602acecb0896fd63c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_as_component_type_t</name>
-    <title>plf::as_component_type_t</title>
-    <filename>group__plf__as__component__type__t.html</filename>
-    <member kind="typedef">
-      <type>typename as_component_type&lt; T &gt;::type</type>
-      <name>plf::as_component_type_t</name>
-      <anchorfile>group__plf__as__component__type__t.html</anchorfile>
-      <anchor>gaa325dcaa3d30c3a89c5333b2800aac54</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_as_polyfloat_n_t</name>
-    <title>plf::as_polyfloat_n_t</title>
-    <filename>group__plf__as__polyfloat__n__t.html</filename>
-    <member kind="typedef">
-      <type>typename as_polyfloat_n&lt; Dim, Ts... &gt;::type</type>
-      <name>plf::as_polyfloat_n_t</name>
-      <anchorfile>group__plf__as__polyfloat__n__t.html</anchorfile>
-      <anchor>gaa65fa3ada94ae1d661001889062623b4</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_as_polyfloat_t</name>
-    <title>plf::as_polyfloat_t</title>
-    <filename>group__plf__as__polyfloat__t.html</filename>
-    <member kind="typedef">
-      <type>typename as_polyfloat&lt; Ts... &gt;::type</type>
-      <name>plf::as_polyfloat_t</name>
-      <anchorfile>group__plf__as__polyfloat__t.html</anchorfile>
-      <anchor>gabb544245c689b7e0ea2f9f6e8feb8594</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_asec</name>
-    <title>plf::asec</title>
-    <filename>group__plf__asec.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::asec</name>
-      <anchorfile>group__plf__asec.html</anchorfile>
-      <anchor>ga9d81960283c44e7fcc54624ae6985c0b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_asech</name>
-    <title>plf::asech</title>
-    <filename>group__plf__asech.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::asech</name>
-      <anchorfile>group__plf__asech.html</anchorfile>
-      <anchor>ga99313b04dd90c0e4b99898bd9adff2d7</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_asin</name>
-    <title>plf::asin</title>
-    <filename>group__plf__asin.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::asin</name>
-      <anchorfile>group__plf__asin.html</anchorfile>
-      <anchor>gac33460dcd2548f05618f163aa6b8f447</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_asinh</name>
-    <title>plf::asinh</title>
-    <filename>group__plf__asinh.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::asinh</name>
-      <anchorfile>group__plf__asinh.html</anchorfile>
-      <anchor>gac6517fdf90349f548ef51ecab16a7da2</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_atan</name>
-    <title>plf::atan</title>
-    <filename>group__plf__atan.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::atan</name>
-      <anchorfile>group__plf__atan.html</anchorfile>
-      <anchor>ga786c4561195e6d5b68b02db954d79f3f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_atan2</name>
-    <title>plf::atan2</title>
-    <filename>group__plf__atan2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::atan2</name>
-      <anchorfile>group__plf__atan2.html</anchorfile>
-      <anchor>ga7620db80392919b6ae699eeec18fe979</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_atanh</name>
-    <title>plf::atanh</title>
-    <filename>group__plf__atanh.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::atanh</name>
-      <anchorfile>group__plf__atanh.html</anchorfile>
-      <anchor>ga1a41e219730981cadf767bbd10cec87f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_average</name>
-    <title>plf::average</title>
-    <filename>group__plf__average.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::average</name>
-      <anchorfile>group__plf__average.html</anchorfile>
-      <anchor>gad514388c4bd4fe58d50e53e426d62140</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_bitincrement</name>
-    <title>plf::bitincrement</title>
-    <filename>group__plf__bitincrement.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::bitincrement</name>
-      <anchorfile>group__plf__bitincrement.html</anchorfile>
-      <anchor>ga8fa056d215485ffdb11c9e151f307df0</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_catalan</name>
-    <title>plf::catalan</title>
-    <filename>group__plf__catalan.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::catalan</name>
-      <anchorfile>group__plf__catalan.html</anchorfile>
-      <anchor>gaee63e6e9e1962dca40c5cde1b52ab905</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cbrt</name>
-    <title>plf::cbrt</title>
-    <filename>group__plf__cbrt.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cbrt</name>
-      <anchorfile>group__plf__cbrt.html</anchorfile>
-      <anchor>gaa0cc19fbc27cb06fc0f81bb87148fd2b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cbrt_pi</name>
-    <title>plf::cbrt_pi</title>
-    <filename>group__plf__cbrt__pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cbrt_pi</name>
-      <anchorfile>group__plf__cbrt__pi.html</anchorfile>
-      <anchor>gaba67a1ce281a6722928fcdbe6d037f60</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_ceil</name>
-    <title>plf::ceil</title>
-    <filename>group__plf__ceil.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::ceil</name>
-      <anchorfile>group__plf__ceil.html</anchorfile>
-      <anchor>gacf4cc27cc53a0faf471c2610eab95e8c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_chi</name>
-    <title>plf::chi</title>
-    <filename>group__plf__chi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::chi</name>
-      <anchorfile>group__plf__chi.html</anchorfile>
-      <anchor>ga352e6ca52f4beeae5effd0cdf7325247</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_clamp</name>
-    <title>plf::clamp</title>
-    <filename>group__plf__clamp.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::clamp</name>
-      <anchorfile>group__plf__clamp.html</anchorfile>
-      <anchor>gaf3b6e14fd2890b610b24438a70b5ba87</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_convert</name>
-    <title>plf::convert</title>
-    <filename>group__plf__convert.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::convert</name>
-      <anchorfile>group__plf__convert.html</anchorfile>
-      <anchor>ga3596810b24bfc8fb774e184cf3c2787e</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_copysign</name>
-    <title>plf::copysign</title>
-    <filename>group__plf__copysign.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::copysign</name>
-      <anchorfile>group__plf__copysign.html</anchorfile>
-      <anchor>gae88e21eb3751b1d0fd7b71d288d9d1ee</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cos</name>
-    <title>plf::cos</title>
-    <filename>group__plf__cos.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cos</name>
-      <anchorfile>group__plf__cos.html</anchorfile>
-      <anchor>ga305ef58bb0ca0c9ba8819663f74e70a3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cos_1</name>
-    <title>plf::cos_1</title>
-    <filename>group__plf__cos__1.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cos_1</name>
-      <anchorfile>group__plf__cos__1.html</anchorfile>
-      <anchor>ga9d32e0a5bf045bfbde9ac25549b2e1cc</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cosh</name>
-    <title>plf::cosh</title>
-    <filename>group__plf__cosh.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cosh</name>
-      <anchorfile>group__plf__cosh.html</anchorfile>
-      <anchor>ga9c6115c7b57ba527694f481843d1edac</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cosh_1</name>
-    <title>plf::cosh_1</title>
-    <filename>group__plf__cosh__1.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cosh_1</name>
-      <anchorfile>group__plf__cosh__1.html</anchorfile>
-      <anchor>ga196b76f0b9a3da0eb1612216fec0adee</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cosine_similarity</name>
-    <title>plf::cosine_similarity</title>
-    <filename>group__plf__cosine__similarity.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cosine_similarity</name>
-      <anchorfile>group__plf__cosine__similarity.html</anchorfile>
-      <anchor>gae9bf65899aaf52f81e706494a42c99d3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cot</name>
-    <title>plf::cot</title>
-    <filename>group__plf__cot.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cot</name>
-      <anchorfile>group__plf__cot.html</anchorfile>
-      <anchor>gae7ab589536adafb793a86b8f4c1801e1</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_coth</name>
-    <title>plf::coth</title>
-    <filename>group__plf__coth.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::coth</name>
-      <anchorfile>group__plf__coth.html</anchorfile>
-      <anchor>gaf01f8c2e4a091896659fccc21a962290</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_covariance</name>
-    <title>plf::covariance</title>
-    <filename>group__plf__covariance.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::covariance</name>
-      <anchorfile>group__plf__covariance.html</anchorfile>
-      <anchor>ga849d694549afbbd8308f3509f7e2c780</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_csc</name>
-    <title>plf::csc</title>
-    <filename>group__plf__csc.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::csc</name>
-      <anchorfile>group__plf__csc.html</anchorfile>
-      <anchor>ga0ec9ae5e0635c4e001edd52b8688c190</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_csch</name>
-    <title>plf::csch</title>
-    <filename>group__plf__csch.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::csch</name>
-      <anchorfile>group__plf__csch.html</anchorfile>
-      <anchor>ga4f7c3e54da1f4dd5c0a97722dd4f56ed</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cumfun</name>
-    <title>plf::cumfun</title>
-    <filename>group__plf__cumfun.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cumfun</name>
-      <anchorfile>group__plf__cumfun.html</anchorfile>
-      <anchor>gad9ed275f6b6e77db5325c3893e933ef6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cumprod</name>
-    <title>plf::cumprod</title>
-    <filename>group__plf__cumprod.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cumprod</name>
-      <anchorfile>group__plf__cumprod.html</anchorfile>
-      <anchor>gaead0ce36438cf8108b2bf0997ff6e4f8</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_cumsum</name>
-    <title>plf::cumsum</title>
-    <filename>group__plf__cumsum.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::cumsum</name>
-      <anchorfile>group__plf__cumsum.html</anchorfile>
-      <anchor>ga431cf7d6555dc450704863dd522499b6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_dec</name>
-    <title>plf::dec</title>
-    <filename>group__plf__dec.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::dec</name>
-      <anchorfile>group__plf__dec.html</anchorfile>
-      <anchor>ga21dc299efb61f8ae4924e3fb0b953f7c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_dekker_prod</name>
-    <title>plf::dekker_prod</title>
-    <filename>group__plf__dekker__prod.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::dekker_prod</name>
-      <anchorfile>group__plf__dekker__prod.html</anchorfile>
-      <anchor>ga1a41dc23e01e636ab69b39a3238a893f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_diff</name>
-    <title>plf::diff</title>
-    <filename>group__plf__diff.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::diff</name>
-      <anchorfile>group__plf__diff.html</anchorfile>
-      <anchor>ga197b906315ce84f0c78181a9314c0988</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_dist</name>
-    <title>plf::dist</title>
-    <filename>group__plf__dist.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::dist</name>
-      <anchorfile>group__plf__dist.html</anchorfile>
-      <anchor>ga31aaafd7f21c599693e7a2fd6533e315</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_div</name>
-    <title>plf::div</title>
-    <filename>group__plf__div.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::div</name>
-      <anchorfile>group__plf__div.html</anchorfile>
-      <anchor>gad96f947d70b23427a0305b9998aad337</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_div_180</name>
-    <title>plf::div_180</title>
-    <filename>group__plf__div__180.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::div_180</name>
-      <anchorfile>group__plf__div__180.html</anchorfile>
-      <anchor>gad588675f0e3b67228f703e4729b95996</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_dot</name>
-    <title>plf::dot</title>
-    <filename>group__plf__dot.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::dot</name>
-      <anchorfile>group__plf__dot.html</anchorfile>
-      <anchor>gaf5ce77de394a85c44e05c7f96215fc27</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_effective_mantissa_bits</name>
-    <title>plf::effective_mantissa_bits</title>
-    <filename>group__plf__effective__mantissa__bits.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::effective_mantissa_bits</name>
-      <anchorfile>group__plf__effective__mantissa__bits.html</anchorfile>
-      <anchor>gac4277864eeceb38de7a3e18e4f329337</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_egamma</name>
-    <title>plf::egamma</title>
-    <filename>group__plf__egamma.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::egamma</name>
-      <anchorfile>group__plf__egamma.html</anchorfile>
-      <anchor>gab41420b093b23cbda01fe8617f29e5cb</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_eps</name>
-    <title>plf::eps</title>
-    <filename>group__plf__eps.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::eps</name>
-      <anchorfile>group__plf__eps.html</anchorfile>
-      <anchor>gacd69b768b1e3278712c5dd2b3cd7b58c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_epsilon</name>
-    <title>plf::epsilon</title>
-    <filename>group__plf__epsilon.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::epsilon</name>
-      <anchorfile>group__plf__epsilon.html</anchorfile>
-      <anchor>gac68d4fa443f186a4893bda40bdadcd39</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_erf</name>
-    <title>plf::erf</title>
-    <filename>group__plf__erf.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::erf</name>
-      <anchorfile>group__plf__erf.html</anchorfile>
-      <anchor>ga067627879055d1f895e3a88f130f7f4d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_erfc</name>
-    <title>plf::erfc</title>
-    <filename>group__plf__erfc.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::erfc</name>
-      <anchorfile>group__plf__erfc.html</anchorfile>
-      <anchor>ga563e27594955243fbabe57398545a92f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_euler</name>
-    <title>plf::euler</title>
-    <filename>group__plf__euler.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::euler</name>
-      <anchorfile>group__plf__euler.html</anchorfile>
-      <anchor>ga307c6361163f5ebe3b6a3c7ca0472da8</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_exp</name>
-    <title>plf::exp</title>
-    <filename>group__plf__exp.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exp</name>
-      <anchorfile>group__plf__exp.html</anchorfile>
-      <anchor>gab8e08b05daa3ee86e2ed652a07352d64</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_exp10</name>
-    <title>plf::exp10</title>
-    <filename>group__plf__exp10.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exp10</name>
-      <anchorfile>group__plf__exp10.html</anchorfile>
-      <anchor>gab2d4aa80b5aa4a96f314f3e94932f28c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_exp2</name>
-    <title>plf::exp2</title>
-    <filename>group__plf__exp2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exp2</name>
-      <anchorfile>group__plf__exp2.html</anchorfile>
-      <anchor>gaec8099077dd346085e88919e08513d84</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_exp2n</name>
-    <title>plf::exp2n</title>
-    <filename>group__plf__exp2n.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exp2n</name>
-      <anchorfile>group__plf__exp2n.html</anchorfile>
-      <anchor>ga9c7c797f076bcdb2062d2bd3205bb325</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_exp_pi</name>
-    <title>plf::exp_pi</title>
-    <filename>group__plf__exp__pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exp_pi</name>
-      <anchorfile>group__plf__exp__pi.html</anchorfile>
-      <anchor>ga6fa3edda699d41702f6c3daca8202d6a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_expm1</name>
-    <title>plf::expm1</title>
-    <filename>group__plf__expm1.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::expm1</name>
-      <anchorfile>group__plf__expm1.html</anchorfile>
-      <anchor>ga6b355641ddbdb7ec0d1daa0bcf7be425</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_exponent</name>
-    <title>plf::exponent</title>
-    <filename>group__plf__exponent.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::exponent</name>
-      <anchorfile>group__plf__exponent.html</anchorfile>
-      <anchor>ga60713c93ccdf574a916e2c96eede7018</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_false_</name>
-    <title>plf::false_</title>
-    <filename>group__plf__false__.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::false_</name>
-      <anchorfile>group__plf__false__.html</anchorfile>
-      <anchor>gaa28437153c73259970166d90fbe9989e</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_fam</name>
-    <title>plf::fam</title>
-    <filename>group__plf__fam.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::fam</name>
-      <anchorfile>group__plf__fam.html</anchorfile>
-      <anchor>ga901d4b061ed59463f25ab684e7707f35</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_floor</name>
-    <title>plf::floor</title>
-    <filename>group__plf__floor.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::floor</name>
-      <anchorfile>group__plf__floor.html</anchorfile>
-      <anchor>gabaa3043614b3644380404814e6718a87</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_fma</name>
-    <title>plf::fma</title>
-    <filename>group__plf__fma.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::fma</name>
-      <anchorfile>group__plf__fma.html</anchorfile>
-      <anchor>gafe2539e930df632442830952eafe983f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_fmod</name>
-    <title>plf::fmod</title>
-    <filename>group__plf__fmod.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::fmod</name>
-      <anchorfile>group__plf__fmod.html</anchorfile>
-      <anchor>ga1e5b90cb087d254f8741482c0e894594</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_fms</name>
-    <title>plf::fms</title>
-    <filename>group__plf__fms.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::fms</name>
-      <anchorfile>group__plf__fms.html</anchorfile>
-      <anchor>ga528f7b968ee1663dd96dcbf976e96491</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_fnma</name>
-    <title>plf::fnma</title>
-    <filename>group__plf__fnma.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::fnma</name>
-      <anchorfile>group__plf__fnma.html</anchorfile>
-      <anchor>ga5b4600c48a905e3808b32a9441a6d19d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_fnms</name>
-    <title>plf::fnms</title>
-    <filename>group__plf__fnms.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::fnms</name>
-      <anchorfile>group__plf__fnms.html</anchorfile>
-      <anchor>ga820c60b72b131ea41f424290e4777842</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_four_minus_pi</name>
-    <title>plf::four_minus_pi</title>
-    <filename>group__plf__four__minus__pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::four_minus_pi</name>
-      <anchorfile>group__plf__four__minus__pi.html</anchorfile>
-      <anchor>ga54faf31f647165ae47e3a880e23d5d3f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_four_pio_3</name>
-    <title>plf::four_pio_3</title>
-    <filename>group__plf__four__pio__3.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::four_pio_3</name>
-      <anchorfile>group__plf__four__pio__3.html</anchorfile>
-      <anchor>gaf5af972a1c9b8ba32015011e7462f64f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_frac</name>
-    <title>plf::frac</title>
-    <filename>group__plf__frac.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::frac</name>
-      <anchorfile>group__plf__frac.html</anchorfile>
-      <anchor>ga6cbff9063806f25141fbe0f5863becae</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_frexp</name>
-    <title>plf::frexp</title>
-    <filename>group__plf__frexp.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::frexp</name>
-      <anchorfile>group__plf__frexp.html</anchorfile>
-      <anchor>ga89334551f0d0c2f81bf852d2a0b9f502</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_from_string</name>
-    <title>plf::from_string</title>
-    <filename>group__plf__from__string.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::from_string</name>
-      <anchorfile>group__plf__from__string.html</anchorfile>
-      <anchor>gacc79fcee7ef221fd2d596192be90f0f3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_fsm</name>
-    <title>plf::fsm</title>
-    <filename>group__plf__fsm.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::fsm</name>
-      <anchorfile>group__plf__fsm.html</anchorfile>
-      <anchor>gab6ffa7b2b7b589bc9bbf790c8555e7f3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_gd</name>
-    <title>plf::gd</title>
-    <filename>group__plf__gd.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::gd</name>
-      <anchorfile>group__plf__gd.html</anchorfile>
-      <anchor>ga7a370ae4843d70f50869cb0d54eb2e85</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_geommean</name>
-    <title>plf::geommean</title>
-    <filename>group__plf__geommean.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::geommean</name>
-      <anchorfile>group__plf__geommean.html</anchorfile>
-      <anchor>ga94e49091e938d9924175ca01e67a974e</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_get</name>
-    <title>plf::get</title>
-    <filename>group__plf__get.html</filename>
-    <member kind="function">
-      <type>constexpr auto &amp;</type>
-      <name>plf::get</name>
-      <anchorfile>group__plf__get.html</anchorfile>
-      <anchor>gac99b788ce730a5741cba803dd48a7cdb</anchor>
-      <arglist>(polyfloat&lt; T, N &gt; &amp;v) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>plf::get</name>
-      <anchorfile>group__plf__get.html</anchorfile>
-      <anchor>gaaed374c981c8216c08c3c1f2d633f11c</anchor>
-      <arglist>(polyfloat&lt; T, N &gt; const &amp;v) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_half</name>
-    <title>plf::half</title>
-    <filename>group__plf__half.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::half</name>
-      <anchorfile>group__plf__half.html</anchorfile>
-      <anchor>gafdc7f58bede6debd2ef66a4b3521cb84</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_harmmean</name>
-    <title>plf::harmmean</title>
-    <filename>group__plf__harmmean.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::harmmean</name>
-      <anchorfile>group__plf__harmmean.html</anchorfile>
-      <anchor>ga1a9ee49f483a6bc0728c30b0ecdb500d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_heaviside</name>
-    <title>plf::heaviside</title>
-    <filename>group__plf__heaviside.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::heaviside</name>
-      <anchorfile>group__plf__heaviside.html</anchorfile>
-      <anchor>gaacc157e51d44695e50b1e1af7643abc0</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_hi</name>
-    <title>plf::hi</title>
-    <filename>group__plf__hi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::hi</name>
-      <anchorfile>group__plf__hi.html</anchorfile>
-      <anchor>ga85fa850c93bf943fe9e434de3552293d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_horner</name>
-    <title>plf::horner</title>
-    <filename>group__plf__horner.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::horner</name>
-      <anchorfile>group__plf__horner.html</anchorfile>
-      <anchor>gae998e94f32f326d4c67342e2ceb35982</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_hypot</name>
-    <title>plf::hypot</title>
-    <filename>group__plf__hypot.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::hypot</name>
-      <anchorfile>group__plf__hypot.html</anchorfile>
-      <anchor>gab1d383e91204c25060d9e6f3f68fac0b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_if_else</name>
-    <title>plf::if_else</title>
-    <filename>group__plf__if__else.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::if_else</name>
-      <anchorfile>group__plf__if__else.html</anchorfile>
-      <anchor>gafb741bdffc03f40d05b112ff6c893e7c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_inc</name>
-    <title>plf::inc</title>
-    <filename>group__plf__inc.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::inc</name>
-      <anchorfile>group__plf__inc.html</anchorfile>
-      <anchor>gad3d7ea17362a2244fb6ec0ca2d5a78e5</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_inf</name>
-    <title>plf::inf</title>
-    <filename>group__plf__inf.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::inf</name>
-      <anchorfile>group__plf__inf.html</anchorfile>
-      <anchor>ga17a6561e33fcb9f3bf0be566ca5751f7</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_inv_2pi</name>
-    <title>plf::inv_2pi</title>
-    <filename>group__plf__inv__2pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::inv_2pi</name>
-      <anchorfile>group__plf__inv__2pi.html</anchorfile>
-      <anchor>ga44c0709faa879e32e2cc9ccbd5d2d999</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_inv_e</name>
-    <title>plf::inv_e</title>
-    <filename>group__plf__inv__e.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::inv_e</name>
-      <anchorfile>group__plf__inv__e.html</anchorfile>
-      <anchor>gadfc4db657908ea0e29851034a825b058</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_inv_pi</name>
-    <title>plf::inv_pi</title>
-    <filename>group__plf__inv__pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::inv_pi</name>
-      <anchorfile>group__plf__inv__pi.html</anchorfile>
-      <anchor>ga8c20889a18fc8b1d8e5b40960a0c104d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_invcbrt_pi</name>
-    <title>plf::invcbrt_pi</title>
-    <filename>group__plf__invcbrt__pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::invcbrt_pi</name>
-      <anchorfile>group__plf__invcbrt__pi.html</anchorfile>
-      <anchor>ga3821c8d6cf74a9a66a893f37c4f82139</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_inveps</name>
-    <title>plf::inveps</title>
-    <filename>group__plf__inveps.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::inveps</name>
-      <anchorfile>group__plf__inveps.html</anchorfile>
-      <anchor>gae1bef0c184e2dead4007764d4e821835</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_invlog_10</name>
-    <title>plf::invlog_10</title>
-    <filename>group__plf__invlog__10.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::invlog_10</name>
-      <anchorfile>group__plf__invlog__10.html</anchorfile>
-      <anchor>gae5ba2e8a8ea4d88c2799dcdf8424f574</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_invlog_2</name>
-    <title>plf::invlog_2</title>
-    <filename>group__plf__invlog__2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::invlog_2</name>
-      <anchorfile>group__plf__invlog__2.html</anchorfile>
-      <anchor>ga558ed10477a5c340a720e2ea3866327c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_bit_equal</name>
-    <title>plf::is_bit_equal</title>
-    <filename>group__plf__is__bit__equal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_bit_equal</name>
-      <anchorfile>group__plf__is__bit__equal.html</anchorfile>
-      <anchor>ga15e2026fc3252509ad69742f7daf0682</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_denormal</name>
-    <title>plf::is_denormal</title>
-    <filename>group__plf__is__denormal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_denormal</name>
-      <anchorfile>group__plf__is__denormal.html</anchorfile>
-      <anchor>ga3b8438957e33ee0ee5b3ab2508aa72ac</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_eqmz</name>
-    <title>plf::is_eqmz</title>
-    <filename>group__plf__is__eqmz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_eqmz</name>
-      <anchorfile>group__plf__is__eqmz.html</anchorfile>
-      <anchor>ga1a258750e54fc736597fa9439bea340f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_eqpz</name>
-    <title>plf::is_eqpz</title>
-    <filename>group__plf__is__eqpz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_eqpz</name>
-      <anchorfile>group__plf__is__eqpz.html</anchorfile>
-      <anchor>ga1d3c7d7b9441ebc3115872893b1f35a7</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_equal</name>
-    <title>plf::is_equal</title>
-    <filename>group__plf__is__equal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_equal</name>
-      <anchorfile>group__plf__is__equal.html</anchorfile>
-      <anchor>gaa3f884f1bd114c09949fb5d4e1af9876</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_eqz</name>
-    <title>plf::is_eqz</title>
-    <filename>group__plf__is__eqz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_eqz</name>
-      <anchorfile>group__plf__is__eqz.html</anchorfile>
-      <anchor>ga4d8c8308d3b4bba663bb237a195b27a6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_even</name>
-    <title>plf::is_even</title>
-    <filename>group__plf__is__even.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_even</name>
-      <anchorfile>group__plf__is__even.html</anchorfile>
-      <anchor>gabfa4b5248f0e3f16859f471e7445a0ec</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_finite</name>
-    <title>plf::is_finite</title>
-    <filename>group__plf__is__finite.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_finite</name>
-      <anchorfile>group__plf__is__finite.html</anchorfile>
-      <anchor>ga51a63988bfb6162220cd95bcf37af748</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_flint</name>
-    <title>plf::is_flint</title>
-    <filename>group__plf__is__flint.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_flint</name>
-      <anchorfile>group__plf__is__flint.html</anchorfile>
-      <anchor>ga72a296047ea9f24dc1438e3a1161e58b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_gez</name>
-    <title>plf::is_gez</title>
-    <filename>group__plf__is__gez.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_gez</name>
-      <anchorfile>group__plf__is__gez.html</anchorfile>
-      <anchor>ga2a265c7a54226e24c82cd97ef610c7e2</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_greater</name>
-    <title>plf::is_greater</title>
-    <filename>group__plf__is__greater.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_greater</name>
-      <anchorfile>group__plf__is__greater.html</anchorfile>
-      <anchor>ga1a413faf72a8ca404c5445c18660b038</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_greater_equal</name>
-    <title>plf::is_greater_equal</title>
-    <filename>group__plf__is__greater__equal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_greater_equal</name>
-      <anchorfile>group__plf__is__greater__equal.html</anchorfile>
-      <anchor>ga97645462f4430d66d0da2a93a1b2f37d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_gtz</name>
-    <title>plf::is_gtz</title>
-    <filename>group__plf__is__gtz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_gtz</name>
-      <anchorfile>group__plf__is__gtz.html</anchorfile>
-      <anchor>gabd560b7b077896323ee38940ef5a3583</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_infinite</name>
-    <title>plf::is_infinite</title>
-    <filename>group__plf__is__infinite.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_infinite</name>
-      <anchorfile>group__plf__is__infinite.html</anchorfile>
-      <anchor>gae4511a6a87e546c2fa45b2483a26cbd2</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_less</name>
-    <title>plf::is_less</title>
-    <filename>group__plf__is__less.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_less</name>
-      <anchorfile>group__plf__is__less.html</anchorfile>
-      <anchor>gaeb3a722d8086ab0090707c53e2058c3d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_less_equal</name>
-    <title>plf::is_less_equal</title>
-    <filename>group__plf__is__less__equal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_less_equal</name>
-      <anchorfile>group__plf__is__less__equal.html</anchorfile>
-      <anchor>ga288303686db135dde311d78d6ebcc103</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_lessgreater</name>
-    <title>plf::is_lessgreater</title>
-    <filename>group__plf__is__lessgreater.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_lessgreater</name>
-      <anchorfile>group__plf__is__lessgreater.html</anchorfile>
-      <anchor>ga93c70fd4967b9569ea28724a993369be</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_lez</name>
-    <title>plf::is_lez</title>
-    <filename>group__plf__is__lez.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_lez</name>
-      <anchorfile>group__plf__is__lez.html</anchorfile>
-      <anchor>gad212f44157bf7a494a02cdc8e2cb01b4</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_ltz</name>
-    <title>plf::is_ltz</title>
-    <filename>group__plf__is__ltz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_ltz</name>
-      <anchorfile>group__plf__is__ltz.html</anchorfile>
-      <anchor>ga62ddb7af573f49058eba0f222072310a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_minf</name>
-    <title>plf::is_minf</title>
-    <filename>group__plf__is__minf.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_minf</name>
-      <anchorfile>group__plf__is__minf.html</anchorfile>
-      <anchor>gab77d212b376f19f9172c3741d6b2df35</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_nan</name>
-    <title>plf::is_nan</title>
-    <filename>group__plf__is__nan.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_nan</name>
-      <anchorfile>group__plf__is__nan.html</anchorfile>
-      <anchor>ga1db11a0b9a18822ffe41043c38cc80c3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_negative</name>
-    <title>plf::is_negative</title>
-    <filename>group__plf__is__negative.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_negative</name>
-      <anchorfile>group__plf__is__negative.html</anchorfile>
-      <anchor>ga5b1a93ce270f1b01560e0007b998ea73</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_nemz</name>
-    <title>plf::is_nemz</title>
-    <filename>group__plf__is__nemz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_nemz</name>
-      <anchorfile>group__plf__is__nemz.html</anchorfile>
-      <anchor>gab196817aaa41a88c58ed791c715b0350</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_nepz</name>
-    <title>plf::is_nepz</title>
-    <filename>group__plf__is__nepz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_nepz</name>
-      <anchorfile>group__plf__is__nepz.html</anchorfile>
-      <anchor>ga588f3519dcd992829d6060db0b2dd0b6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_nez</name>
-    <title>plf::is_nez</title>
-    <filename>group__plf__is__nez.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_nez</name>
-      <anchorfile>group__plf__is__nez.html</anchorfile>
-      <anchor>ga1e4d7cd895471d034bfab1d93130be54</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_ngez</name>
-    <title>plf::is_ngez</title>
-    <filename>group__plf__is__ngez.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_ngez</name>
-      <anchorfile>group__plf__is__ngez.html</anchorfile>
-      <anchor>ga4299f6d8bf5e48900d92af1371735d2f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_ngtz</name>
-    <title>plf::is_ngtz</title>
-    <filename>group__plf__is__ngtz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_ngtz</name>
-      <anchorfile>group__plf__is__ngtz.html</anchorfile>
-      <anchor>ga1012d9d76ecb23bf85402fea5b7719ae</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_nlez</name>
-    <title>plf::is_nlez</title>
-    <filename>group__plf__is__nlez.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_nlez</name>
-      <anchorfile>group__plf__is__nlez.html</anchorfile>
-      <anchor>ga78f7c97500b38f86a7a63242368aae2c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_nltz</name>
-    <title>plf::is_nltz</title>
-    <filename>group__plf__is__nltz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_nltz</name>
-      <anchorfile>group__plf__is__nltz.html</anchorfile>
-      <anchor>gae2a0761ccbc5a9fe472f2f5c14a8fcd9</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_normalized</name>
-    <title>plf::is_normalized</title>
-    <filename>group__plf__is__normalized.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_normalized</name>
-      <anchorfile>group__plf__is__normalized.html</anchorfile>
-      <anchor>ga113b95e7d3065357cea2e7278e16b167</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_denormal</name>
-    <title>plf::is_not_denormal</title>
-    <filename>group__plf__is__not__denormal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_denormal</name>
-      <anchorfile>group__plf__is__not__denormal.html</anchorfile>
-      <anchor>ga315ab6ec01496d96b325d266be09767f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_equal</name>
-    <title>plf::is_not_equal</title>
-    <filename>group__plf__is__not__equal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_equal</name>
-      <anchorfile>group__plf__is__not__equal.html</anchorfile>
-      <anchor>gaed9f3b4229041da1ac2a2070db903277</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_finite</name>
-    <title>plf::is_not_finite</title>
-    <filename>group__plf__is__not__finite.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_finite</name>
-      <anchorfile>group__plf__is__not__finite.html</anchorfile>
-      <anchor>ga63749142d53ad0d040659d8d4cffee74</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_flint</name>
-    <title>plf::is_not_flint</title>
-    <filename>group__plf__is__not__flint.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_flint</name>
-      <anchorfile>group__plf__is__not__flint.html</anchorfile>
-      <anchor>ga42ae7e20907bd55debe6262ff5ea78f9</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_greater</name>
-    <title>plf::is_not_greater</title>
-    <filename>group__plf__is__not__greater.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_greater</name>
-      <anchorfile>group__plf__is__not__greater.html</anchorfile>
-      <anchor>ga2717687d1b7470024cd67a978c7b42b3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_greater_equal</name>
-    <title>plf::is_not_greater_equal</title>
-    <filename>group__plf__is__not__greater__equal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_greater_equal</name>
-      <anchorfile>group__plf__is__not__greater__equal.html</anchorfile>
-      <anchor>gabe0e10750aea5fdf460f4c56f46d84c9</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_infinite</name>
-    <title>plf::is_not_infinite</title>
-    <filename>group__plf__is__not__infinite.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_infinite</name>
-      <anchorfile>group__plf__is__not__infinite.html</anchorfile>
-      <anchor>gad3cf2c8f13b83ffed9f1b2924a8a8529</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_less</name>
-    <title>plf::is_not_less</title>
-    <filename>group__plf__is__not__less.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_less</name>
-      <anchorfile>group__plf__is__not__less.html</anchorfile>
-      <anchor>gacad2e09ee75c713a87065f75a2a18c64</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_less_equal</name>
-    <title>plf::is_not_less_equal</title>
-    <filename>group__plf__is__not__less__equal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_less_equal</name>
-      <anchorfile>group__plf__is__not__less__equal.html</anchorfile>
-      <anchor>gac10cc53f0009c90aa0a206f346e21cee</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_not_nan</name>
-    <title>plf::is_not_nan</title>
-    <filename>group__plf__is__not__nan.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_not_nan</name>
-      <anchorfile>group__plf__is__not__nan.html</anchorfile>
-      <anchor>ga64a07f1dd60b6e1409442078cc039a42</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_odd</name>
-    <title>plf::is_odd</title>
-    <filename>group__plf__is__odd.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_odd</name>
-      <anchorfile>group__plf__is__odd.html</anchorfile>
-      <anchor>ga455e06a0df2a0068637f251becfbb944</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_ordered</name>
-    <title>plf::is_ordered</title>
-    <filename>group__plf__is__ordered.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_ordered</name>
-      <anchorfile>group__plf__is__ordered.html</anchorfile>
-      <anchor>ga7c90ae517c18bab6325f49cce61f4edf</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_pinf</name>
-    <title>plf::is_pinf</title>
-    <filename>group__plf__is__pinf.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_pinf</name>
-      <anchorfile>group__plf__is__pinf.html</anchorfile>
-      <anchor>gaff62e2a7284c69e0b8c388e70ad2e066</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_positive</name>
-    <title>plf::is_positive</title>
-    <filename>group__plf__is__positive.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_positive</name>
-      <anchorfile>group__plf__is__positive.html</anchorfile>
-      <anchor>ga382498c379928168e37005f38a9b8eaf</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_pow2</name>
-    <title>plf::is_pow2</title>
-    <filename>group__plf__is__pow2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_pow2</name>
-      <anchorfile>group__plf__is__pow2.html</anchorfile>
-      <anchor>gaf77de37071bc9885bab1dc8d8bb235b0</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_unit</name>
-    <title>plf::is_unit</title>
-    <filename>group__plf__is__unit.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_unit</name>
-      <anchorfile>group__plf__is__unit.html</anchorfile>
-      <anchor>gae00ac1ff95cdeca72e526d70cc419e51</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_is_unordered</name>
-    <title>plf::is_unordered</title>
-    <filename>group__plf__is__unordered.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::is_unordered</name>
-      <anchorfile>group__plf__is__unordered.html</anchorfile>
-      <anchor>ga46fff13f9c73cf8cdbe1ed78f4083f65</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_kolmmean</name>
-    <title>plf::kolmmean</title>
-    <filename>group__plf__kolmmean.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::kolmmean</name>
-      <anchorfile>group__plf__kolmmean.html</anchorfile>
-      <anchor>gacc494abd22af242970d010990f088ede</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_ldexp</name>
-    <title>plf::ldexp</title>
-    <filename>group__plf__ldexp.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::ldexp</name>
-      <anchorfile>group__plf__ldexp.html</anchorfile>
-      <anchor>gaaafb5f51797ebd81c0fdc1011e0275a3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_lentz_a</name>
-    <title>plf::lentz_a</title>
-    <filename>group__plf__lentz__a.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::lentz_a</name>
-      <anchorfile>group__plf__lentz__a.html</anchorfile>
-      <anchor>gad6f39932fde219ffdd5bdc5853e9335b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_lentz_b</name>
-    <title>plf::lentz_b</title>
-    <filename>group__plf__lentz__b.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::lentz_b</name>
-      <anchorfile>group__plf__lentz__b.html</anchorfile>
-      <anchor>gabc0f0417c0ddbedf85e20202cdf08e2f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_lerp</name>
-    <title>plf::lerp</title>
-    <filename>group__plf__lerp.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::lerp</name>
-      <anchorfile>group__plf__lerp.html</anchorfile>
-      <anchor>ga8875d0b61cf3fbeeaa6ed18b29e5ca9f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_limbs</name>
-    <title>plf::limbs</title>
-    <filename>group__plf__limbs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::limbs</name>
-      <anchorfile>group__plf__limbs.html</anchorfile>
-      <anchor>ga080143aa1301bf15ff108be49cc07efa</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_limbs_v</name>
-    <title>plf::limbs_v</title>
-    <filename>group__plf__limbs__v.html</filename>
-    <member kind="variable">
-      <type>constexpr unsigned int</type>
-      <name>plf::limbs_v</name>
-      <anchorfile>group__plf__limbs__v.html</anchorfile>
-      <anchor>gab3b2cf411221199f5e5260e91384e515</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_lo</name>
-    <title>plf::lo</title>
-    <filename>group__plf__lo.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::lo</name>
-      <anchorfile>group__plf__lo.html</anchorfile>
-      <anchor>ga986719f5a39d352e01286ab52b9a54ff</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_log</name>
-    <title>plf::log</title>
-    <filename>group__plf__log.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::log</name>
-      <anchorfile>group__plf__log.html</anchorfile>
-      <anchor>ga39d37d0f777a93ba32640c56565e2710</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_log10</name>
-    <title>plf::log10</title>
-    <filename>group__plf__log10.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::log10</name>
-      <anchorfile>group__plf__log10.html</anchorfile>
-      <anchor>gaae901ccc06c7a5efa0242e5fcd654bd4</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_log1p</name>
-    <title>plf::log1p</title>
-    <filename>group__plf__log1p.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::log1p</name>
-      <anchorfile>group__plf__log1p.html</anchorfile>
-      <anchor>ga94a26247473867f18517eb7d654b9f5a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_log2</name>
-    <title>plf::log2</title>
-    <filename>group__plf__log2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::log2</name>
-      <anchorfile>group__plf__log2.html</anchorfile>
-      <anchor>ga74fe53ba9509c1894684a4fe92865d07</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_log_10</name>
-    <title>plf::log_10</title>
-    <filename>group__plf__log__10.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::log_10</name>
-      <anchorfile>group__plf__log__10.html</anchorfile>
-      <anchor>ga7d0a5181eb3193505a5be468ade48d62</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_log_2</name>
-    <title>plf::log_2</title>
-    <filename>group__plf__log__2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::log_2</name>
-      <anchorfile>group__plf__log__2.html</anchorfile>
-      <anchor>gab076b85673ceedd01180cae08b3b984e</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_log_abs</name>
-    <title>plf::log_abs</title>
-    <filename>group__plf__log__abs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::log_abs</name>
-      <anchorfile>group__plf__log__abs.html</anchorfile>
-      <anchor>ga74e89d74258edc3ffa690b970ce0519d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_logeps</name>
-    <title>plf::logeps</title>
-    <filename>group__plf__logeps.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::logeps</name>
-      <anchorfile>group__plf__logeps.html</anchorfile>
-      <anchor>gad27792bcc40b8ac1693bacbd95570d68</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_logspace_add</name>
-    <title>plf::logspace_add</title>
-    <filename>group__plf__logspace__add.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::logspace_add</name>
-      <anchorfile>group__plf__logspace__add.html</anchorfile>
-      <anchor>ga0a1e0bab561000aa41ed2f5142cb9c37</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_logspace_sub</name>
-    <title>plf::logspace_sub</title>
-    <filename>group__plf__logspace__sub.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::logspace_sub</name>
-      <anchorfile>group__plf__logspace__sub.html</anchorfile>
-      <anchor>gac6e8817a750645f722883e1b8f7d319d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_lower_limbs</name>
-    <title>plf::lower_limbs</title>
-    <filename>group__plf__lower__limbs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::lower_limbs</name>
-      <anchorfile>group__plf__lower__limbs.html</anchorfile>
-      <anchor>ga95a39628608d24f57a1489871005b695</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_lpnorm</name>
-    <title>plf::lpnorm</title>
-    <filename>group__plf__lpnorm.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::lpnorm</name>
-      <anchorfile>group__plf__lpnorm.html</anchorfile>
-      <anchor>ga0b35ba464177d39b675aebaae393d1e6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_mantissa</name>
-    <title>plf::mantissa</title>
-    <filename>group__plf__mantissa.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::mantissa</name>
-      <anchorfile>group__plf__mantissa.html</anchorfile>
-      <anchor>ga592c5eb0fdeb82b41dd07a2ddc48dd6e</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_max</name>
-    <title>plf::max</title>
-    <filename>group__plf__max.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::max</name>
-      <anchorfile>group__plf__max.html</anchorfile>
-      <anchor>ga1d6b7e84a59f51f3fdeab89704ce3bb1</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxabs</name>
-    <title>plf::maxabs</title>
-    <filename>group__plf__maxabs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxabs</name>
-      <anchorfile>group__plf__maxabs.html</anchorfile>
-      <anchor>ga943ef8abb2c09066d89722a3ea69c78c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxexponent</name>
-    <title>plf::maxexponent</title>
-    <filename>group__plf__maxexponent.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxexponent</name>
-      <anchorfile>group__plf__maxexponent.html</anchorfile>
-      <anchor>ga2657732c3d32e5f7ebf52928cc7e77d2</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxexponentm1</name>
-    <title>plf::maxexponentm1</title>
-    <filename>group__plf__maxexponentm1.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxexponentm1</name>
-      <anchorfile>group__plf__maxexponentm1.html</anchorfile>
-      <anchor>ga9a853f802e2e8048694dadfbf66109b3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxexponentp1</name>
-    <title>plf::maxexponentp1</title>
-    <filename>group__plf__maxexponentp1.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxexponentp1</name>
-      <anchorfile>group__plf__maxexponentp1.html</anchorfile>
-      <anchor>ga41487618f4587a15ff32960dd2f94945</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxflint</name>
-    <title>plf::maxflint</title>
-    <filename>group__plf__maxflint.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxflint</name>
-      <anchorfile>group__plf__maxflint.html</anchorfile>
-      <anchor>gae321346f90402e1b5dc7875054e49a83</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxlog</name>
-    <title>plf::maxlog</title>
-    <filename>group__plf__maxlog.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxlog</name>
-      <anchorfile>group__plf__maxlog.html</anchorfile>
-      <anchor>gaa7847ac49cf7e5db7ff5ecdd7edd9268</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxlog2</name>
-    <title>plf::maxlog2</title>
-    <filename>group__plf__maxlog2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxlog2</name>
-      <anchorfile>group__plf__maxlog2.html</anchorfile>
-      <anchor>ga64fcae751fc85c4ea13187127deb5ab7</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_maxmag</name>
-    <title>plf::maxmag</title>
-    <filename>group__plf__maxmag.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::maxmag</name>
-      <anchorfile>group__plf__maxmag.html</anchorfile>
-      <anchor>gaee2e0eb2ad65678b921da8c2b4de631e</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_mhalf</name>
-    <title>plf::mhalf</title>
-    <filename>group__plf__mhalf.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::mhalf</name>
-      <anchorfile>group__plf__mhalf.html</anchorfile>
-      <anchor>gacf3b52a44982c70d2b2b7a11531beee3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_min</name>
-    <title>plf::min</title>
-    <filename>group__plf__min.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::min</name>
-      <anchorfile>group__plf__min.html</anchorfile>
-      <anchor>gaf2ecab0082e8fa1007d5ea49c9fa1a87</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_minabs</name>
-    <title>plf::minabs</title>
-    <filename>group__plf__minabs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::minabs</name>
-      <anchorfile>group__plf__minabs.html</anchorfile>
-      <anchor>gaa190c10bef44628e4701ff2fcd6728a0</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_mindenormal</name>
-    <title>plf::mindenormal</title>
-    <filename>group__plf__mindenormal.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::mindenormal</name>
-      <anchorfile>group__plf__mindenormal.html</anchorfile>
-      <anchor>ga0a3e5881bfb4a0de7977621996c339a9</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_minexponent</name>
-    <title>plf::minexponent</title>
-    <filename>group__plf__minexponent.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::minexponent</name>
-      <anchorfile>group__plf__minexponent.html</anchorfile>
-      <anchor>ga4647ba96a04ee2f05047b93c70509bd9</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_minf</name>
-    <title>plf::minf</title>
-    <filename>group__plf__minf.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::minf</name>
-      <anchorfile>group__plf__minf.html</anchorfile>
-      <anchor>ga53eeee70008790007d0da7e69ad152e5</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_minmag</name>
-    <title>plf::minmag</title>
-    <filename>group__plf__minmag.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::minmag</name>
-      <anchorfile>group__plf__minmag.html</anchorfile>
-      <anchor>ga3edebc887d62d202367258c76f7a1a7f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_minmax</name>
-    <title>plf::minmax</title>
-    <filename>group__plf__minmax.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::minmax</name>
-      <anchorfile>group__plf__minmax.html</anchorfile>
-      <anchor>ga830c684d59f4722059bef14bb7f92da2</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_minus</name>
-    <title>plf::minus</title>
-    <filename>group__plf__minus.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::minus</name>
-      <anchorfile>group__plf__minus.html</anchorfile>
-      <anchor>gae33d4d1bd5488f7aed156cd106f4ce74</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_modf</name>
-    <title>plf::modf</title>
-    <filename>group__plf__modf.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::modf</name>
-      <anchorfile>group__plf__modf.html</anchorfile>
-      <anchor>gaf07ed2a608fc290c474c9baaa296fc76</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_mone</name>
-    <title>plf::mone</title>
-    <filename>group__plf__mone.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::mone</name>
-      <anchorfile>group__plf__mone.html</anchorfile>
-      <anchor>gafd51d660d060685287a61ceb9a0619c5</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_mul</name>
-    <title>plf::mul</title>
-    <filename>group__plf__mul.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::mul</name>
-      <anchorfile>group__plf__mul.html</anchorfile>
-      <anchor>ga856a221cd309873711b978ce55df4635</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_mul_pi</name>
-    <title>plf::mul_pi</title>
-    <filename>group__plf__mul__pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::mul_pi</name>
-      <anchorfile>group__plf__mul__pi.html</anchorfile>
-      <anchor>gab8f950f821aa3dda14dc737d30564599</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_mzero</name>
-    <title>plf::mzero</title>
-    <filename>group__plf__mzero.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::mzero</name>
-      <anchorfile>group__plf__mzero.html</anchorfile>
-      <anchor>ga889a98f4b2269954d9c5326e07ffdd9f</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_nan</name>
-    <title>plf::nan</title>
-    <filename>group__plf__nan.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::nan</name>
-      <anchorfile>group__plf__nan.html</anchorfile>
-      <anchor>gab815a9e20ea8d0c215108a23413f0347</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_nbmantissabits</name>
-    <title>plf::nbmantissabits</title>
-    <filename>group__plf__nbmantissabits.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::nbmantissabits</name>
-      <anchorfile>group__plf__nbmantissabits.html</anchorfile>
-      <anchor>ga353f26b1179c82267a8066987951a553</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_nearest</name>
-    <title>plf::nearest</title>
-    <filename>group__plf__nearest.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::nearest</name>
-      <anchorfile>group__plf__nearest.html</anchorfile>
-      <anchor>ga1c1e5e03fa7f21ea1a74311813762197</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_negabsmax</name>
-    <title>plf::negabsmax</title>
-    <filename>group__plf__negabsmax.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::negabsmax</name>
-      <anchorfile>group__plf__negabsmax.html</anchorfile>
-      <anchor>ga54e69f527759113beefec446c9c8f7de</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_negabsmin</name>
-    <title>plf::negabsmin</title>
-    <filename>group__plf__negabsmin.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::negabsmin</name>
-      <anchorfile>group__plf__negabsmin.html</anchorfile>
-      <anchor>ga519b13d3f054b319b6ef5e59eb029a47</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_negate</name>
-    <title>plf::negate</title>
-    <filename>group__plf__negate.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::negate</name>
-      <anchorfile>group__plf__negate.html</anchorfile>
-      <anchor>ga0b77fce5aa260a3629bed972eee3ba39</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_negatenz</name>
-    <title>plf::negatenz</title>
-    <filename>group__plf__negatenz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::negatenz</name>
-      <anchorfile>group__plf__negatenz.html</anchorfile>
-      <anchor>gacb0784fa93d2122cec99faf7a9760daa</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_negmaxabs</name>
-    <title>plf::negmaxabs</title>
-    <filename>group__plf__negmaxabs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::negmaxabs</name>
-      <anchorfile>group__plf__negmaxabs.html</anchorfile>
-      <anchor>ga0ddb4ae3b0954209eca0c7257d166dbc</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_negminabs</name>
-    <title>plf::negminabs</title>
-    <filename>group__plf__negminabs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::negminabs</name>
-      <anchorfile>group__plf__negminabs.html</anchorfile>
-      <anchor>gace9b23e8f34fdc09478d8901078f1bb6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_neville</name>
-    <title>plf::neville</title>
-    <filename>group__plf__neville.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::neville</name>
-      <anchorfile>group__plf__neville.html</anchorfile>
-      <anchor>gada98330f63111f37aa310dcb450fb2aa</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_next</name>
-    <title>plf::next</title>
-    <filename>group__plf__next.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::next</name>
-      <anchorfile>group__plf__next.html</anchorfile>
-      <anchor>ga60c7f280243a468485f42421a2c06739</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_nextafter</name>
-    <title>plf::nextafter</title>
-    <filename>group__plf__nextafter.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::nextafter</name>
-      <anchorfile>group__plf__nextafter.html</anchorfile>
-      <anchor>ga09f396a43b0cf65385e8a586a2b410e9</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_nextint</name>
-    <title>plf::nextint</title>
-    <filename>group__plf__nextint.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::nextint</name>
-      <anchorfile>group__plf__nextint.html</anchorfile>
-      <anchor>gaf1c232d7bc7f81fc1a42edb3c7b7cd88</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_nthroot</name>
-    <title>plf::nthroot</title>
-    <filename>group__plf__nthroot.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::nthroot</name>
-      <anchorfile>group__plf__nthroot.html</anchorfile>
-      <anchor>ga51f47a92f62d391bf10c55c304a691da</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_one</name>
-    <title>plf::one</title>
-    <filename>group__plf__one.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::one</name>
-      <anchorfile>group__plf__one.html</anchorfile>
-      <anchor>gaf4a21d2a045aedd47efa31fcc8be1fcf</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_oneminus</name>
-    <title>plf::oneminus</title>
-    <filename>group__plf__oneminus.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::oneminus</name>
-      <anchorfile>group__plf__oneminus.html</anchorfile>
-      <anchor>gaffe46da86ea6a171bb1de5203b24334a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_oneo_180</name>
-    <title>plf::oneo_180</title>
-    <filename>group__plf__oneo__180.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::oneo_180</name>
-      <anchorfile>group__plf__oneo__180.html</anchorfile>
-      <anchor>gaa48483e2def333b32d0921c7622caa11</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_oneosqrteps</name>
-    <title>plf::oneosqrteps</title>
-    <filename>group__plf__oneosqrteps.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::oneosqrteps</name>
-      <anchorfile>group__plf__oneosqrteps.html</anchorfile>
-      <anchor>gaf37d435e94d94585ba4b0848c520316b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pi</name>
-    <title>plf::pi</title>
-    <filename>group__plf__pi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pi</name>
-      <anchorfile>group__plf__pi.html</anchorfile>
-      <anchor>gab9b05ae205213ff9eb38c22b9f777eb4</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pio_2</name>
-    <title>plf::pio_2</title>
-    <filename>group__plf__pio__2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pio_2</name>
-      <anchorfile>group__plf__pio__2.html</anchorfile>
-      <anchor>ga4f050d319a737624f6fda3edc2f10d64</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pio_3</name>
-    <title>plf::pio_3</title>
-    <filename>group__plf__pio__3.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pio_3</name>
-      <anchorfile>group__plf__pio__3.html</anchorfile>
-      <anchor>ga6474fff2fbfd3debcb1e6c08bc6b8e70</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pio_4</name>
-    <title>plf::pio_4</title>
-    <filename>group__plf__pio__4.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pio_4</name>
-      <anchorfile>group__plf__pio__4.html</anchorfile>
-      <anchor>ga2833089ea102010508589ab0a7c62ae5</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pio_6</name>
-    <title>plf::pio_6</title>
-    <filename>group__plf__pio__6.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pio_6</name>
-      <anchorfile>group__plf__pio__6.html</anchorfile>
-      <anchor>ga3a5657d9a62ca57b93cff8f720aae898</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_poly</name>
-    <title>plf::poly</title>
-    <filename>group__plf__poly.html</filename>
-    <member kind="function">
-      <type>polyfloat_implementation_defined</type>
-      <name>plf::poly</name>
-      <anchorfile>group__plf__poly.html</anchorfile>
-      <anchor>gaec982eb40240c1e1fb984b4c99263fcc</anchor>
-      <arglist>(Ts... xs) noexcept</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pow</name>
-    <title>plf::pow</title>
-    <filename>group__plf__pow.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pow</name>
-      <anchorfile>group__plf__pow.html</anchorfile>
-      <anchor>ga2ac39d06d5a669c537c5aef7e888ea47</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pow1p</name>
-    <title>plf::pow1p</title>
-    <filename>group__plf__pow1p.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pow1p</name>
-      <anchorfile>group__plf__pow1p.html</anchorfile>
-      <anchor>gac514868a7f61ecfeedf6a22db91aa304</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pow_abs</name>
-    <title>plf::pow_abs</title>
-    <filename>group__plf__pow__abs.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pow_abs</name>
-      <anchorfile>group__plf__pow__abs.html</anchorfile>
-      <anchor>gae9f28b8422733a3ec084b057c4963b8d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_powm1</name>
-    <title>plf::powm1</title>
-    <filename>group__plf__powm1.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::powm1</name>
-      <anchorfile>group__plf__powm1.html</anchorfile>
-      <anchor>ga81c3266b93996cf7e50e86c058c69674</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_pown</name>
-    <title>plf::pown</title>
-    <filename>group__plf__pown.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::pown</name>
-      <anchorfile>group__plf__pown.html</anchorfile>
-      <anchor>ga3309e6018e6235033a2877c0d9eece8c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_prev</name>
-    <title>plf::prev</title>
-    <filename>group__plf__prev.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::prev</name>
-      <anchorfile>group__plf__prev.html</anchorfile>
-      <anchor>ga3e945bcc637ae4a744f512275949fe82</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_prevint</name>
-    <title>plf::prevint</title>
-    <filename>group__plf__prevint.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::prevint</name>
-      <anchorfile>group__plf__prevint.html</anchorfile>
-      <anchor>ga4bf8537407a460e745d9df6f37fac5f7</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_quadrant</name>
-    <title>plf::quadrant</title>
-    <filename>group__plf__quadrant.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::quadrant</name>
-      <anchorfile>group__plf__quadrant.html</anchorfile>
-      <anchor>ga01ac2266639f9cb05ad11ced1a4e0619</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_rad2deg</name>
-    <title>plf::rad2deg</title>
-    <filename>group__plf__rad2deg.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::rad2deg</name>
-      <anchorfile>group__plf__rad2deg.html</anchorfile>
-      <anchor>gade6dc8cc08c7e513fa33b5c461d449a6</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_radindeg</name>
-    <title>plf::radindeg</title>
-    <filename>group__plf__radindeg.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::radindeg</name>
-      <anchorfile>group__plf__radindeg.html</anchorfile>
-      <anchor>ga9296f6efaa1e2f591284ffe5c46e0b11</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_radinpi</name>
-    <title>plf::radinpi</title>
-    <filename>group__plf__radinpi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::radinpi</name>
-      <anchorfile>group__plf__radinpi.html</anchorfile>
-      <anchor>ga7c6799944109d3ef28d44e8c65d46ccf</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_rat</name>
-    <title>plf::rat</title>
-    <filename>group__plf__rat.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::rat</name>
-      <anchorfile>group__plf__rat.html</anchorfile>
-      <anchor>gae7854c4bf7224d75816c16d3141b868c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_rec</name>
-    <title>plf::rec</title>
-    <filename>group__plf__rec.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::rec</name>
-      <anchorfile>group__plf__rec.html</anchorfile>
-      <anchor>ga38ee18ae42971becb7275f6596ada180</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_reldist</name>
-    <title>plf::reldist</title>
-    <filename>group__plf__reldist.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::reldist</name>
-      <anchorfile>group__plf__reldist.html</anchorfile>
-      <anchor>ga46f13916d7af01b5f6c1f880d13e2ed4</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_rem</name>
-    <title>plf::rem</title>
-    <filename>group__plf__rem.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::rem</name>
-      <anchorfile>group__plf__rem.html</anchorfile>
-      <anchor>gaba27d496c09e7ef0892b23806956a840</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_remainder</name>
-    <title>plf::remainder</title>
-    <filename>group__plf__remainder.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::remainder</name>
-      <anchorfile>group__plf__remainder.html</anchorfile>
-      <anchor>ga501d3d6d436d40d647f290fce53b5bf9</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_reverse_horner</name>
-    <title>plf::reverse_horner</title>
-    <filename>group__plf__reverse__horner.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::reverse_horner</name>
-      <anchorfile>group__plf__reverse__horner.html</anchorfile>
-      <anchor>gaec0903d03ecaa41fc2f06bd4d9598fbe</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_round</name>
-    <title>plf::round</title>
-    <filename>group__plf__round.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::round</name>
-      <anchorfile>group__plf__round.html</anchorfile>
-      <anchor>ga94fa0cf071f9760d3b0ba4d9c3b86170</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_roundscale</name>
-    <title>plf::roundscale</title>
-    <filename>group__plf__roundscale.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::roundscale</name>
-      <anchorfile>group__plf__roundscale.html</anchorfile>
-      <anchor>ga7e269986153d615f074a5497e163999a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_rsqrt</name>
-    <title>plf::rsqrt</title>
-    <filename>group__plf__rsqrt.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::rsqrt</name>
-      <anchorfile>group__plf__rsqrt.html</anchorfile>
-      <anchor>ga6b68af3438bb67d5a0ac3634a01fd610</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_rsqrtpi</name>
-    <title>plf::rsqrtpi</title>
-    <filename>group__plf__rsqrtpi.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::rsqrtpi</name>
-      <anchorfile>group__plf__rsqrtpi.html</anchorfile>
-      <anchor>ga9deb3e9bd65abbf24df97f1cc4c43e43</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sec</name>
-    <title>plf::sec</title>
-    <filename>group__plf__sec.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sec</name>
-      <anchorfile>group__plf__sec.html</anchorfile>
-      <anchor>ga7df98fd9e56c73c6cfc8ab445879d514</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sech</name>
-    <title>plf::sech</title>
-    <filename>group__plf__sech.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sech</name>
-      <anchorfile>group__plf__sech.html</anchorfile>
-      <anchor>ga682c42c12657647392743320cfde271a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_separator</name>
-    <title>plf::separator</title>
-    <filename>group__plf__separator.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::separator</name>
-      <anchorfile>group__plf__separator.html</anchorfile>
-      <anchor>ga9a96b98b82224fbc30934b00faca9876</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sigmoid</name>
-    <title>plf::sigmoid</title>
-    <filename>group__plf__sigmoid.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sigmoid</name>
-      <anchorfile>group__plf__sigmoid.html</anchorfile>
-      <anchor>gab9a23ada2593afbfcb3adc93c5be697a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sign</name>
-    <title>plf::sign</title>
-    <filename>group__plf__sign.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sign</name>
-      <anchorfile>group__plf__sign.html</anchorfile>
-      <anchor>ga71f110b670810f9e0e3ee1b5745a37a8</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sign_alternate</name>
-    <title>plf::sign_alternate</title>
-    <filename>group__plf__sign__alternate.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sign_alternate</name>
-      <anchorfile>group__plf__sign__alternate.html</anchorfile>
-      <anchor>ga564e4bc99fc8f5704fae107a5f83e847</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_signnz</name>
-    <title>plf::signnz</title>
-    <filename>group__plf__signnz.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::signnz</name>
-      <anchorfile>group__plf__signnz.html</anchorfile>
-      <anchor>gaa1b1663acb0eb4bbc16fd9beb3dff197</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sin</name>
-    <title>plf::sin</title>
-    <filename>group__plf__sin.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sin</name>
-      <anchorfile>group__plf__sin.html</anchorfile>
-      <anchor>gaf5e77c3acf98245222c45029d7ad486d</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sinc</name>
-    <title>plf::sinc</title>
-    <filename>group__plf__sinc.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sinc</name>
-      <anchorfile>group__plf__sinc.html</anchorfile>
-      <anchor>gaf483ad7b861bf6d4966000ac0dfe1bc2</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sincos</name>
-    <title>plf::sincos</title>
-    <filename>group__plf__sincos.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sincos</name>
-      <anchorfile>group__plf__sincos.html</anchorfile>
-      <anchor>gae73a40c7a5d33fd5e75dc8fda06ecbc7</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sinh</name>
-    <title>plf::sinh</title>
-    <filename>group__plf__sinh.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sinh</name>
-      <anchorfile>group__plf__sinh.html</anchorfile>
-      <anchor>gab98365d8cb868ac99d97f9d0297fedfa</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sinhcosh</name>
-    <title>plf::sinhcosh</title>
-    <filename>group__plf__sinhcosh.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sinhcosh</name>
-      <anchorfile>group__plf__sinhcosh.html</anchorfile>
-      <anchor>ga02d2b89a953909ef1283cb5847c2054a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_smallestposval</name>
-    <title>plf::smallestposval</title>
-    <filename>group__plf__smallestposval.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::smallestposval</name>
-      <anchorfile>group__plf__smallestposval.html</anchorfile>
-      <anchor>ga1089f4e0a6091f3da50a5c7655ec3643</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sqr</name>
-    <title>plf::sqr</title>
-    <filename>group__plf__sqr.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sqr</name>
-      <anchorfile>group__plf__sqr.html</anchorfile>
-      <anchor>gac72a278d06c43be14dce2cfbd8e67bdf</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sqrt</name>
-    <title>plf::sqrt</title>
-    <filename>group__plf__sqrt.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sqrt</name>
-      <anchorfile>group__plf__sqrt.html</anchorfile>
-      <anchor>gab25eb1782219136d8368a2a090bcac77</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sqrt_2</name>
-    <title>plf::sqrt_2</title>
-    <filename>group__plf__sqrt__2.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sqrt_2</name>
-      <anchorfile>group__plf__sqrt__2.html</anchorfile>
-      <anchor>ga4242d1daac24e1aa6e29ce62d230d171</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sqrteps</name>
-    <title>plf::sqrteps</title>
-    <filename>group__plf__sqrteps.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sqrteps</name>
-      <anchorfile>group__plf__sqrteps.html</anchorfile>
-      <anchor>ga193389bdf9378b4f1ab19e1ed49a52a0</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sqrtvalmax</name>
-    <title>plf::sqrtvalmax</title>
-    <filename>group__plf__sqrtvalmax.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sqrtvalmax</name>
-      <anchorfile>group__plf__sqrtvalmax.html</anchorfile>
-      <anchor>ga5b01112179d17efdb5be43518c0e0669</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sub</name>
-    <title>plf::sub</title>
-    <filename>group__plf__sub.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sub</name>
-      <anchorfile>group__plf__sub.html</anchorfile>
-      <anchor>ga9d647eeb7803da2f5dc1d1c646e22799</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sum_of_prod</name>
-    <title>plf::sum_of_prod</title>
-    <filename>group__plf__sum__of__prod.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sum_of_prod</name>
-      <anchorfile>group__plf__sum__of__prod.html</anchorfile>
-      <anchor>ga00467d77659f76768d9798485cbbd3cf</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_sum_of_squares</name>
-    <title>plf::sum_of_squares</title>
-    <filename>group__plf__sum__of__squares.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::sum_of_squares</name>
-      <anchorfile>group__plf__sum__of__squares.html</anchorfile>
-      <anchor>ga2dd0aca7295af7318c56063bd90f0730</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_tan</name>
-    <title>plf::tan</title>
-    <filename>group__plf__tan.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::tan</name>
-      <anchorfile>group__plf__tan.html</anchorfile>
-      <anchor>ga20c0ba81f757e6afeaf8489e4a7b9099</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_tanh</name>
-    <title>plf::tanh</title>
-    <filename>group__plf__tanh.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::tanh</name>
-      <anchorfile>group__plf__tanh.html</anchorfile>
-      <anchor>ga5e44e8b5b54edaf7a95210528073e01b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_three_add</name>
-    <title>plf::three_add</title>
-    <filename>group__plf__three__add.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::three_add</name>
-      <anchorfile>group__plf__three__add.html</anchorfile>
-      <anchor>gad714fdd7a5f3a2cfcab70658cb520cd1</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_three_fma</name>
-    <title>plf::three_fma</title>
-    <filename>group__plf__three__fma.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::three_fma</name>
-      <anchorfile>group__plf__three__fma.html</anchorfile>
-      <anchor>gabda6529346e0ae007b7709fabfe7cb59</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_three_pio_4</name>
-    <title>plf::three_pio_4</title>
-    <filename>group__plf__three__pio__4.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::three_pio_4</name>
-      <anchorfile>group__plf__three__pio__4.html</anchorfile>
-      <anchor>gae924ebd3b979c867f7a19b8b4d4ae57b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_true_</name>
-    <title>plf::true_</title>
-    <filename>group__plf__true__.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::true_</name>
-      <anchorfile>group__plf__true__.html</anchorfile>
-      <anchor>gaabbb0f3a84e8a2ba1985df3145369fd1</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_trunc</name>
-    <title>plf::trunc</title>
-    <filename>group__plf__trunc.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::trunc</name>
-      <anchorfile>group__plf__trunc.html</anchorfile>
-      <anchor>ga9aa5715fd56663843e5d34d9e3904338</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_two_add</name>
-    <title>plf::two_add</title>
-    <filename>group__plf__two__add.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::two_add</name>
-      <anchorfile>group__plf__two__add.html</anchorfile>
-      <anchor>ga4f331a5f0e10706ede78c9ac753d6ef4</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_two_div_approx</name>
-    <title>plf::two_div_approx</title>
-    <filename>group__plf__two__div__approx.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::two_div_approx</name>
-      <anchorfile>group__plf__two__div__approx.html</anchorfile>
-      <anchor>gab1a360af3bf67971c24e0b8c94ff4c1c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_two_fma_approx</name>
-    <title>plf::two_fma_approx</title>
-    <filename>group__plf__two__fma__approx.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::two_fma_approx</name>
-      <anchorfile>group__plf__two__fma__approx.html</anchorfile>
-      <anchor>gae79e44f7a860ba7c33be885213090df1</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_two_prod</name>
-    <title>plf::two_prod</title>
-    <filename>group__plf__two__prod.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::two_prod</name>
-      <anchorfile>group__plf__two__prod.html</anchorfile>
-      <anchor>gae8d597dabc4dc057e3110c0a89afe8f3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_two_split</name>
-    <title>plf::two_split</title>
-    <filename>group__plf__two__split.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::two_split</name>
-      <anchorfile>group__plf__two__split.html</anchorfile>
-      <anchor>ga9086f4afc7e04d20a2a3bf8212dc677a</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_ulp</name>
-    <title>plf::ulp</title>
-    <filename>group__plf__ulp.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::ulp</name>
-      <anchorfile>group__plf__ulp.html</anchorfile>
-      <anchor>ga74d8d2b14e149dc9b687e324a7392700</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_ulpdist</name>
-    <title>plf::ulpdist</title>
-    <filename>group__plf__ulpdist.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::ulpdist</name>
-      <anchorfile>group__plf__ulpdist.html</anchorfile>
-      <anchor>ga5bd18a9ff38290ea3898b40b5a212395</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_valmax</name>
-    <title>plf::valmax</title>
-    <filename>group__plf__valmax.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::valmax</name>
-      <anchorfile>group__plf__valmax.html</anchorfile>
-      <anchor>ga107149eec536df23c4386d025b854ecf</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_valmin</name>
-    <title>plf::valmin</title>
-    <filename>group__plf__valmin.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::valmin</name>
-      <anchorfile>group__plf__valmin.html</anchorfile>
-      <anchor>gafce94c0fcb7990527f77886c832f2d7b</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_variance</name>
-    <title>plf::variance</title>
-    <filename>group__plf__variance.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::variance</name>
-      <anchorfile>group__plf__variance.html</anchorfile>
-      <anchor>ga0b8af824ea99e25f0aafc7e5756d97d3</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="group">
-    <name>plf_zero</name>
-    <title>plf::zero</title>
-    <filename>group__plf__zero.html</filename>
-    <member kind="variable">
-      <type>constexpr auto</type>
-      <name>plf::zero</name>
-      <anchorfile>group__plf__zero.html</anchorfile>
-      <anchor>ga38643f62dcff61e8bb2ad34ea18ce943</anchor>
+    <name>plf_constants</name>
+    <title>Constants</title>
+    <filename>group__plf__constants.html</filename>
+    <subgroup>plf_effective_mantissa_bits</subgroup>
+    <subgroup>plf_eps</subgroup>
+    <subgroup>plf_inf</subgroup>
+    <subgroup>plf_inveps</subgroup>
+    <subgroup>plf_logeps</subgroup>
+    <subgroup>plf_maxflint</subgroup>
+    <subgroup>plf_minf</subgroup>
+    <subgroup>plf_nan</subgroup>
+    <subgroup>plf_nbmantissabits</subgroup>
+    <subgroup>plf_oneosqrteps</subgroup>
+    <subgroup>plf_sqrt_2</subgroup>
+    <subgroup>plf_sqrteps</subgroup>
+    <subgroup>plf_sqrtvalmax</subgroup>
+    <subgroup>plf_valmax</subgroup>
+    <subgroup>plf_valmin</subgroup>
+    <subgroup>plf_allbits</subgroup>
+    <subgroup>plf_bitincrement</subgroup>
+    <subgroup>plf_half</subgroup>
+    <subgroup>plf_maxexponent</subgroup>
+    <subgroup>plf_maxexponentm1</subgroup>
+    <subgroup>plf_maxexponentp1</subgroup>
+    <subgroup>plf_mhalf</subgroup>
+    <subgroup>plf_mindenormal</subgroup>
+    <subgroup>plf_minexponent</subgroup>
+    <subgroup>plf_mone</subgroup>
+    <subgroup>plf_mzero</subgroup>
+    <subgroup>plf_one</subgroup>
+    <subgroup>plf_smallestposval</subgroup>
+    <subgroup>plf_false_</subgroup>
+    <subgroup>plf_true_</subgroup>
+    <subgroup>plf_zero</subgroup>
+    <subgroup>plf_catalan</subgroup>
+    <subgroup>plf_cbrt_pi</subgroup>
+    <subgroup>plf_cos_1</subgroup>
+    <subgroup>plf_cosh_1</subgroup>
+    <subgroup>plf_egamma</subgroup>
+    <subgroup>plf_euler</subgroup>
+    <subgroup>plf_exp_pi</subgroup>
+    <subgroup>plf_four_minus_pi</subgroup>
+    <subgroup>plf_four_pio_3</subgroup>
+    <subgroup>plf_inv_2pi</subgroup>
+    <subgroup>plf_inv_e</subgroup>
+    <subgroup>plf_inv_pi</subgroup>
+    <subgroup>plf_invcbrt_pi</subgroup>
+    <subgroup>plf_invlog_10</subgroup>
+    <subgroup>plf_invlog_2</subgroup>
+    <subgroup>plf_log_10</subgroup>
+    <subgroup>plf_log_2</subgroup>
+    <subgroup>plf_maxlog</subgroup>
+    <subgroup>plf_maxlog2</subgroup>
+    <subgroup>plf_oneo_180</subgroup>
+    <subgroup>plf_pi</subgroup>
+    <subgroup>plf_pio_2</subgroup>
+    <subgroup>plf_pio_3</subgroup>
+    <subgroup>plf_pio_4</subgroup>
+    <subgroup>plf_pio_6</subgroup>
+    <subgroup>plf_rad2deg</subgroup>
+    <subgroup>plf_rsqrtpi</subgroup>
+    <subgroup>plf_three_pio_4</subgroup>
+  </compound>
+  <compound kind="group">
+    <name>plf_configuration</name>
+    <title>Configuration</title>
+    <filename>group__plf__configuration.html</filename>
+    <subgroup>plf_version</subgroup>
+    <subgroup>plf_codename</subgroup>
+    <class kind="struct">plf::version_type</class>
+  </compound>
+  <compound kind="group">
+    <name>plf_version</name>
+    <title>version</title>
+    <filename>group__plf__version.html</filename>
+    <member kind="variable">
+      <type>constexpr version_type</type>
+      <name>plf::version</name>
+      <anchorfile>group__plf__version.html</anchorfile>
+      <anchor>ga388fa63f6639fe9a92973535f548a719</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>plf_codename</name>
+    <title>codename</title>
+    <filename>group__plf__codename.html</filename>
+    <member kind="variable">
+      <type>constexpr char const  *</type>
+      <name>plf::codename</name>
+      <anchorfile>group__plf__codename.html</anchorfile>
+      <anchor>gaa289ee8afda44499a68bcedc1310cf48</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -6093,45 +6182,35 @@
   </compound>
   <compound kind="page">
     <name>setup</name>
-    <title>Setup</title>
+    <title>Installation</title>
     <filename>setup.html</filename>
-    <docanchor file="setup.html" title="Requirements">setup-requirements</docanchor>
-    <docanchor file="setup.html" title="With a git clone">setup-source</docanchor>
-    <docanchor file="setup.html" title="With FetchContent">setup-fetchcontent</docanchor>
-    <docanchor file="setup.html" title="With CPM">setup-cpm</docanchor>
+    <docanchor file="setup.html" title="/__w/polyfloat/polyfloat/doc/setup.md">md__2____w_2polyfloat_2polyfloat_2doc_2setup</docanchor>
+    <docanchor file="setup.html" title="CPM">setup-cpm</docanchor>
+    <docanchor file="setup.html" title="FetchContent">setup-fetchcontent</docanchor>
+    <docanchor file="setup.html" title="Git clone">setup-git-clone</docanchor>
     <docanchor file="setup.html" title="First program">setup-first</docanchor>
   </compound>
   <compound kind="page">
-    <name>tutorial-basics</name>
-    <title>POLYFLOAT numbers</title>
-    <filename>tutorial-basics.html</filename>
-    <docanchor file="tutorial-basics.html" title="Precision">tutorial-precision</docanchor>
-    <docanchor file="tutorial-basics.html" title="Normalization">tutorial-normalization</docanchor>
-    <docanchor file="tutorial-basics.html" title="Infinities and NaN">tutorial-infinities</docanchor>
-    <docanchor file="tutorial-basics.html" title="Denormal values">tutorial-denormals</docanchor>
-  </compound>
-  <compound kind="page">
-    <name>tutorial-api</name>
-    <title>Basic API</title>
-    <filename>tutorial-api.html</filename>
-    <docanchor file="tutorial-api.html" title="Digits">tutorial-digits</docanchor>
-  </compound>
-  <compound kind="page">
-    <name>tutorial-simd</name>
-    <title>SIMD support</title>
-    <filename>tutorial-simd.html</filename>
-  </compound>
-  <compound kind="page">
-    <name>biblio</name>
+    <name>bibliography</name>
     <title>Bibliography</title>
-    <filename>biblio.html</filename>
-    <docanchor file="biblio.html" title="/__w/polyfloat/polyfloat/doc/biblio.md">md__2____w_2polyfloat_2polyfloat_2doc_2biblio</docanchor>
+    <filename>bibliography.html</filename>
+    <docanchor file="bibliography.html" title="/__w/polyfloat/polyfloat/doc/bibliography.md">md__2____w_2polyfloat_2polyfloat_2doc_2bibliography</docanchor>
+    <docanchor file="bibliography.html" title="Floating-point expansions">bibliography-expansions</docanchor>
+    <docanchor file="bibliography.html">bibliography-hida</docanchor>
+    <docanchor file="bibliography.html">bibliography-joldes</docanchor>
+    <docanchor file="bibliography.html">bibliography-hoeven</docanchor>
+    <docanchor file="bibliography.html">bibliography-zhang-sc</docanchor>
+    <docanchor file="bibliography.html">bibliography-zhang-thesis</docanchor>
+    <docanchor file="bibliography.html" title="Floating-point arithmetic">bibliography-arithmetic</docanchor>
+    <docanchor file="bibliography.html">bibliography-muller</docanchor>
+    <docanchor file="bibliography.html">bibliography-boldo</docanchor>
+    <docanchor file="bibliography.html">bibliography-graillat</docanchor>
   </compound>
   <compound kind="page">
-    <name>building</name>
-    <title>Building for Testing</title>
-    <filename>building.html</filename>
-    <docanchor file="building.html" title="/__w/polyfloat/polyfloat/doc/building.md">md__2____w_2polyfloat_2polyfloat_2doc_2building</docanchor>
+    <name>contributing</name>
+    <title>Contributing</title>
+    <filename>contributing.html</filename>
+    <docanchor file="contributing.html" title="/__w/polyfloat/polyfloat/doc/contributing.md">md__2____w_2polyfloat_2polyfloat_2doc_2contributing</docanchor>
   </compound>
   <compound kind="page">
     <name>implementation_precisions</name>
@@ -6144,10 +6223,45 @@
     <title>License</title>
     <filename>license.html</filename>
     <docanchor file="license.html" title="/__w/polyfloat/polyfloat/doc/license.md">md__2____w_2polyfloat_2polyfloat_2doc_2license</docanchor>
+    <docanchor file="license.html" title="Files of other projects">license-other-projects</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>testing</name>
+    <title>Testing POLYFLOAT</title>
+    <filename>testing.html</filename>
+    <docanchor file="testing.html" title="/__w/polyfloat/polyfloat/doc/testing.md">md__2____w_2polyfloat_2polyfloat_2doc_2testing</docanchor>
+    <docanchor file="testing.html" title="Running the tests">testing-run</docanchor>
+    <docanchor file="testing.html" title="Presets">testing-presets</docanchor>
+    <docanchor file="testing.html" title="CMake options">testing-options</docanchor>
+    <docanchor file="testing.html" title="Documentation">testing-documentation</docanchor>
+    <docanchor file="testing.html" title="Test layout">testing-layout</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>tutorial-basics</name>
+    <title>POLYFLOAT numbers</title>
+    <filename>tutorial-basics.html</filename>
+    <docanchor file="tutorial-basics.html" title="/__w/polyfloat/polyfloat/doc/tutorial/01-basics.md">md__2____w_2polyfloat_2polyfloat_2doc_2tutorial_201-basics</docanchor>
+    <docanchor file="tutorial-basics.html" title="Precision">tutorial-precision</docanchor>
+    <docanchor file="tutorial-basics.html" title="Normalization">tutorial-normalization</docanchor>
+    <docanchor file="tutorial-basics.html" title="Infinities and NaN">tutorial-infinities</docanchor>
+    <docanchor file="tutorial-basics.html" title="Denormal values">tutorial-denormals</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>tutorial-api</name>
+    <title>Basic API</title>
+    <filename>tutorial-api.html</filename>
+    <docanchor file="tutorial-api.html" title="/__w/polyfloat/polyfloat/doc/tutorial/02-api.md">md__2____w_2polyfloat_2polyfloat_2doc_2tutorial_202-api</docanchor>
+    <docanchor file="tutorial-api.html" title="Digits">tutorial-digits</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>tutorial-simd</name>
+    <title>SIMD support</title>
+    <filename>tutorial-simd.html</filename>
+    <docanchor file="tutorial-simd.html" title="/__w/polyfloat/polyfloat/doc/tutorial/03-simd.md">md__2____w_2polyfloat_2polyfloat_2doc_2tutorial_203-simd</docanchor>
   </compound>
   <compound kind="page">
     <name>index</name>
-    <title>SIMD-Aware Extended Precision Floating-Point</title>
+    <title>Introduction</title>
     <filename>index.html</filename>
   </compound>
 </tagfile>

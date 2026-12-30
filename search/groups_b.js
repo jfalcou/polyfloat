@@ -1,3 +1,27 @@
 var searchData=
 [
+  ['mantissa_1',['mantissa',['../group__plf__mantissa.html',1,'']]],
+  ['max_3',['max',['../group__plf__max.html',1,'']]],
+  ['maxabs_4',['maxabs',['../group__plf__maxabs.html',1,'']]],
+  ['maxexponent_5',['maxexponent',['../group__plf__maxexponent.html',1,'']]],
+  ['maxexponentm1_6',['maxexponentm1',['../group__plf__maxexponentm1.html',1,'']]],
+  ['maxexponentp1_7',['maxexponentp1',['../group__plf__maxexponentp1.html',1,'']]],
+  ['maxflint_8',['maxflint',['../group__plf__maxflint.html',1,'']]],
+  ['maxlog_9',['maxlog',['../group__plf__maxlog.html',1,'']]],
+  ['maxlog2_10',['maxlog2',['../group__plf__maxlog2.html',1,'']]],
+  ['maxmag_11',['maxmag',['../group__plf__maxmag.html',1,'']]],
+  ['mhalf_13',['mhalf',['../group__plf__mhalf.html',1,'']]],
+  ['min_14',['min',['../group__plf__min.html',1,'']]],
+  ['minabs_15',['minabs',['../group__plf__minabs.html',1,'']]],
+  ['mindenormal_16',['mindenormal',['../group__plf__mindenormal.html',1,'']]],
+  ['minexponent_17',['minexponent',['../group__plf__minexponent.html',1,'']]],
+  ['minf_18',['minf',['../group__plf__minf.html',1,'']]],
+  ['minmag_19',['minmag',['../group__plf__minmag.html',1,'']]],
+  ['minmax_20',['minmax',['../group__plf__minmax.html',1,'']]],
+  ['minus_21',['minus',['../group__plf__minus.html',1,'']]],
+  ['modf_22',['modf',['../group__plf__modf.html',1,'']]],
+  ['mone_23',['mone',['../group__plf__mone.html',1,'']]],
+  ['mul_24',['mul',['../group__plf__mul.html',1,'']]],
+  ['mul_5fpi_25',['mul_pi',['../group__plf__mul__pi.html',1,'']]],
+  ['mzero_27',['mzero',['../group__plf__mzero.html',1,'']]]
 ];

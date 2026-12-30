@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
@@ -20,7 +27,8 @@
 <meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
-<title>polyfloat: plf::polyfloat&lt; Type, N &gt; Class Template Reference</title>
+<title>polyfloat: polyfloat&lt; Type, N &gt; Class Template Reference</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,13 +37,18 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -44,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -58,20 +73,24 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/polyfloat" class="github-corner" title="View source on GitHub" target="_blank">
-    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
-    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
-<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <div id="titlearea">
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -135,11 +154,9 @@ $(function(){initNavTree('structplf_1_1polyfloat.html','','structplf_1_1polyfloa
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="structplf_1_1polyfloat-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">plf::polyfloat&lt; Type, N &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__types.html">Types</a></div></div></div>
+  <div class="headertitle"><div class="title">polyfloat&lt; Type, N &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__plf__types.html">Types</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p><code>#include &lt;polyfloat/types/polyfloat.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__scalar__value.html">eve::floating_scalar_value</a> Type, unsigned int N&gt;<br />
 requires (N &gt; 1 &amp;&amp; N &lt;= polyfloat_implementation_defined)<br />
@@ -147,39 +164,39 @@ class plf::polyfloat&lt; Type, N &gt;</div><p>Floating-point expansion of <span 
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a4558dc4dc790dc3684bef57028fcdde3" id="r_a4558dc4dc790dc3684bef57028fcdde3"><td class="memItemLeft"><a id="a4558dc4dc790dc3684bef57028fcdde3" name="a4558dc4dc790dc3684bef57028fcdde3"></a>
+<tr class="memitem:ab5192f1da40a664fa46e2cf1756d9c7d" id="r_ab5192f1da40a664fa46e2cf1756d9c7d"><td class="memItemLeft"><a id="ab5192f1da40a664fa46e2cf1756d9c7d" name="ab5192f1da40a664fa46e2cf1756d9c7d"></a>
 POLYFLOAT_ABI auto &amp;&#160;</td><td class="memItemRight"><b>operator++</b> () noexcept</td></tr>
-<tr class="memdesc:a4558dc4dc790dc3684bef57028fcdde3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-incrementation operator. <br /></td></tr>
-<tr class="memitem:a4c60104ca223728c67e3c3ac88e9135e" id="r_a4c60104ca223728c67e3c3ac88e9135e"><td class="memItemLeft"><a id="a4c60104ca223728c67e3c3ac88e9135e" name="a4c60104ca223728c67e3c3ac88e9135e"></a>
+<tr class="memdesc:ab5192f1da40a664fa46e2cf1756d9c7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-incrementation operator. <br /></td></tr>
+<tr class="memitem:a8ac5979dd2b1c68087f769fb4b282c9c" id="r_a8ac5979dd2b1c68087f769fb4b282c9c"><td class="memItemLeft"><a id="a8ac5979dd2b1c68087f769fb4b282c9c" name="a8ac5979dd2b1c68087f769fb4b282c9c"></a>
 POLYFLOAT_ABI auto&#160;</td><td class="memItemRight"><b>operator++</b> (int) noexcept</td></tr>
-<tr class="memdesc:a4c60104ca223728c67e3c3ac88e9135e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-incrementation operator. <br /></td></tr>
-<tr class="memitem:a2e7da6d138a6b1e5d628fc5feed306f6" id="r_a2e7da6d138a6b1e5d628fc5feed306f6"><td class="memItemLeft"><a id="a2e7da6d138a6b1e5d628fc5feed306f6" name="a2e7da6d138a6b1e5d628fc5feed306f6"></a>
+<tr class="memdesc:a8ac5979dd2b1c68087f769fb4b282c9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-incrementation operator. <br /></td></tr>
+<tr class="memitem:a2d3c5d5f621f36613e70206c61dbfcf4" id="r_a2d3c5d5f621f36613e70206c61dbfcf4"><td class="memItemLeft"><a id="a2d3c5d5f621f36613e70206c61dbfcf4" name="a2d3c5d5f621f36613e70206c61dbfcf4"></a>
 POLYFLOAT_ABI auto &amp;&#160;</td><td class="memItemRight"><b>operator--</b> () noexcept</td></tr>
-<tr class="memdesc:a2e7da6d138a6b1e5d628fc5feed306f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-decrementation operator. <br /></td></tr>
-<tr class="memitem:ae0eb00c7c2f02edb1c0d92ffe849c7b1" id="r_ae0eb00c7c2f02edb1c0d92ffe849c7b1"><td class="memItemLeft"><a id="ae0eb00c7c2f02edb1c0d92ffe849c7b1" name="ae0eb00c7c2f02edb1c0d92ffe849c7b1"></a>
+<tr class="memdesc:a2d3c5d5f621f36613e70206c61dbfcf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-decrementation operator. <br /></td></tr>
+<tr class="memitem:ae6543c72ef9013de2263fc421bee5bd5" id="r_ae6543c72ef9013de2263fc421bee5bd5"><td class="memItemLeft"><a id="ae6543c72ef9013de2263fc421bee5bd5" name="ae6543c72ef9013de2263fc421bee5bd5"></a>
 POLYFLOAT_ABI auto&#160;</td><td class="memItemRight"><b>operator--</b> (int) noexcept</td></tr>
-<tr class="memdesc:ae0eb00c7c2f02edb1c0d92ffe849c7b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-decrementation operator. <br /></td></tr>
-<tr class="memitem:a4f0c0eccaaaa165c4d7e889912fe4214" id="r_a4f0c0eccaaaa165c4d7e889912fe4214"><td class="memTemplParams" colspan="2"><a id="a4f0c0eccaaaa165c4d7e889912fe4214" name="a4f0c0eccaaaa165c4d7e889912fe4214"></a>
+<tr class="memdesc:ae6543c72ef9013de2263fc421bee5bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-decrementation operator. <br /></td></tr>
+<tr class="memitem:a7ccd5ca98c43c5efc13ab372cfb07505" id="r_a7ccd5ca98c43c5efc13ab372cfb07505"><td class="memTemplParams" colspan="2"><a id="a7ccd5ca98c43c5efc13ab372cfb07505" name="a7ccd5ca98c43c5efc13ab372cfb07505"></a>
 template&lt;concepts::polyfloat T&gt; <br />
 requires (T::static_dimension &lt; N)</td></tr>
-<tr class="memitem:a4f0c0eccaaaa165c4d7e889912fe4214 template"><td class="memItemLeft">constexpr <a class="el" href="#a5c166e3458fabf448a2b10c43725a3bb">polyfloat</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (T const &amp;a) noexcept</td></tr>
-<tr class="memdesc:a4f0c0eccaaaa165c4d7e889912fe4214"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assign a smaller Poly-Float to another. <br /></td></tr>
-<tr class="memitem:a5c166e3458fabf448a2b10c43725a3bb" id="r_a5c166e3458fabf448a2b10c43725a3bb"><td class="memItemLeft"><a id="a5c166e3458fabf448a2b10c43725a3bb" name="a5c166e3458fabf448a2b10c43725a3bb"></a>
+<tr class="memitem:a7ccd5ca98c43c5efc13ab372cfb07505 template"><td class="memItemLeft">constexpr <a class="el" href="#a25d3e293699cf0920f74ba7b74fe5d36">polyfloat</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (T const &amp;a) noexcept</td></tr>
+<tr class="memdesc:a7ccd5ca98c43c5efc13ab372cfb07505"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assign a smaller Poly-Float to another. <br /></td></tr>
+<tr class="memitem:a25d3e293699cf0920f74ba7b74fe5d36" id="r_a25d3e293699cf0920f74ba7b74fe5d36"><td class="memItemLeft"><a id="a25d3e293699cf0920f74ba7b74fe5d36" name="a25d3e293699cf0920f74ba7b74fe5d36"></a>
 constexpr&#160;</td><td class="memItemRight"><b>polyfloat</b> () noexcept</td></tr>
-<tr class="memdesc:a5c166e3458fabf448a2b10c43725a3bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs zero, every part zero. <br /></td></tr>
-<tr class="memitem:aeb2f8de40a9c426bbf0b1427b6223821" id="r_aeb2f8de40a9c426bbf0b1427b6223821"><td class="memItemLeft"><a id="aeb2f8de40a9c426bbf0b1427b6223821" name="aeb2f8de40a9c426bbf0b1427b6223821"></a>
+<tr class="memdesc:a25d3e293699cf0920f74ba7b74fe5d36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs zero, every part zero. <br /></td></tr>
+<tr class="memitem:affd6aabb22dded0fff613275c6071510" id="r_affd6aabb22dded0fff613275c6071510"><td class="memItemLeft"><a id="affd6aabb22dded0fff613275c6071510" name="affd6aabb22dded0fff613275c6071510"></a>
 constexpr&#160;</td><td class="memItemRight"><b>polyfloat</b> (eve::sized_product_type&lt; N &gt; auto const &amp;vs)</td></tr>
-<tr class="memdesc:aeb2f8de40a9c426bbf0b1427b6223821"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value from a product type of <span class="tt">N</span> parts, taken as they are, without normalization. <br /></td></tr>
-<tr class="memitem:a1d09ab160ac18d2406ef85f99c06febf" id="r_a1d09ab160ac18d2406ef85f99c06febf"><td class="memTemplParams" colspan="2"><a id="a1d09ab160ac18d2406ef85f99c06febf" name="a1d09ab160ac18d2406ef85f99c06febf"></a>
+<tr class="memdesc:affd6aabb22dded0fff613275c6071510"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value from a product type of <span class="tt">N</span> parts, taken as they are, without normalization. <br /></td></tr>
+<tr class="memitem:a0f246442695ca9703562afb4e2af4d48" id="r_a0f246442695ca9703562afb4e2af4d48"><td class="memTemplParams" colspan="2"><a id="a0f246442695ca9703562afb4e2af4d48" name="a0f246442695ca9703562afb4e2af4d48"></a>
 template&lt;unsigned int M&gt; <br />
 requires (N &gt; 1)</td></tr>
-<tr class="memitem:a1d09ab160ac18d2406ef85f99c06febf template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>polyfloat</b> (polyfloat&lt; Type, M &gt; const &amp;a) noexcept</td></tr>
-<tr class="memdesc:a1d09ab160ac18d2406ef85f99c06febf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value from a polyfloat of the same base type and of limbs count 2 to <span class="tt">N</span>, the missing parts zero. <br /></td></tr>
-<tr class="memitem:a71231e7f8fd9722a59f7da8866342845" id="r_a71231e7f8fd9722a59f7da8866342845"><td class="memTemplParams" colspan="2">template&lt;std::convertible_to&lt; Type &gt;... Ts&gt; </td></tr>
-<tr class="memitem:a71231e7f8fd9722a59f7da8866342845 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a71231e7f8fd9722a59f7da8866342845">polyfloat</a> (Ts... vs) noexcept</td></tr>
-<tr class="memitem:a9daf3b86eca68c8191af6022d577d99e" id="r_a9daf3b86eca68c8191af6022d577d99e"><td class="memItemLeft"><a id="a9daf3b86eca68c8191af6022d577d99e" name="a9daf3b86eca68c8191af6022d577d99e"></a>
+<tr class="memitem:a0f246442695ca9703562afb4e2af4d48 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>polyfloat</b> (polyfloat&lt; Type, M &gt; const &amp;a) noexcept</td></tr>
+<tr class="memdesc:a0f246442695ca9703562afb4e2af4d48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value from a polyfloat of the same base type and of limb count 2 to <span class="tt">N</span>, the missing parts zero. <br /></td></tr>
+<tr class="memitem:a2e666342da5facd807506e7a1d0d9fa6" id="r_a2e666342da5facd807506e7a1d0d9fa6"><td class="memTemplParams" colspan="2">template&lt;std::convertible_to&lt; Type &gt;... Ts&gt; </td></tr>
+<tr class="memitem:a2e666342da5facd807506e7a1d0d9fa6 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a2e666342da5facd807506e7a1d0d9fa6">polyfloat</a> (Ts... vs) noexcept</td></tr>
+<tr class="memitem:afd93079147c851133f6eb73b18e8e1b5" id="r_afd93079147c851133f6eb73b18e8e1b5"><td class="memItemLeft"><a id="afd93079147c851133f6eb73b18e8e1b5" name="afd93079147c851133f6eb73b18e8e1b5"></a>
 constexpr&#160;</td><td class="memItemRight"><b>polyfloat</b> (Type v) noexcept</td></tr>
-<tr class="memdesc:a9daf3b86eca68c8191af6022d577d99e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value from a real of the base type, in the high part, the other parts zero. <br /></td></tr>
+<tr class="memdesc:afd93079147c851133f6eb73b18e8e1b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value from a real of the base type, in the high part, the other parts zero. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
 Related Symbols</h2></td></tr>
@@ -217,15 +234,15 @@ template&lt;concepts::polyfloat Z&gt; </td></tr>
 <tr id="related-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Binary Operators + - == !=</div></td></tr>
 <tr class="memitem:a8dc21090f71e4797c23d3d4239557026" id="r_a8dc21090f71e4797c23d3d4239557026"><td class="memTemplParams" colspan="2"><a id="a8dc21090f71e4797c23d3d4239557026" name="a8dc21090f71e4797c23d3d4239557026"></a>
 template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
-<tr class="memitem:a8dc21090f71e4797c23d3d4239557026 template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator+</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
+<tr class="memitem:a8dc21090f71e4797c23d3d4239557026 template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#ga5749b8c69861ff87f1db0d1b0ecae24a">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator+</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:a8dc21090f71e4797c23d3d4239557026"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sum of two poly float values. <br /></td></tr>
 <tr class="memitem:a665bbd4d727132496baa7e4a19e00ba5" id="r_a665bbd4d727132496baa7e4a19e00ba5"><td class="memTemplParams" colspan="2"><a id="a665bbd4d727132496baa7e4a19e00ba5" name="a665bbd4d727132496baa7e4a19e00ba5"></a>
 template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
-<tr class="memitem:a665bbd4d727132496baa7e4a19e00ba5 template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator-</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
+<tr class="memitem:a665bbd4d727132496baa7e4a19e00ba5 template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#ga5749b8c69861ff87f1db0d1b0ecae24a">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator-</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:a665bbd4d727132496baa7e4a19e00ba5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the difference of two poly float values. <br /></td></tr>
 <tr class="memitem:ac8720871310050866ed9dbef62bc4908" id="r_ac8720871310050866ed9dbef62bc4908"><td class="memTemplParams" colspan="2"><a id="ac8720871310050866ed9dbef62bc4908" name="ac8720871310050866ed9dbef62bc4908"></a>
 template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
-<tr class="memitem:ac8720871310050866ed9dbef62bc4908 template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator*</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
+<tr class="memitem:ac8720871310050866ed9dbef62bc4908 template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#ga5749b8c69861ff87f1db0d1b0ecae24a">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator*</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:ac8720871310050866ed9dbef62bc4908"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the product of two poly float values. <br /></td></tr>
 <tr class="memitem:a561363de989d2101775d8b85655ea08e" id="r_a561363de989d2101775d8b85655ea08e"><td class="memTemplParams" colspan="2"><a id="a561363de989d2101775d8b85655ea08e" name="a561363de989d2101775d8b85655ea08e"></a>
 template&lt;concepts::polyfloat_like T1, concepts::polyfloat_like T2&gt; </td></tr>
@@ -238,21 +255,21 @@ template&lt;concepts::polyfloat_like T1, concepts::polyfloat_like T2&gt; </td></
 <tr id="related-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Binary Operator /</div></td></tr>
 <tr class="memitem:a99e34a798da1443432b03f9e5e6f9b6e" id="r_a99e34a798da1443432b03f9e5e6f9b6e"><td class="memTemplParams" colspan="2"><a id="a99e34a798da1443432b03f9e5e6f9b6e" name="a99e34a798da1443432b03f9e5e6f9b6e"></a>
 template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T1, <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a> T2&gt; </td></tr>
-<tr class="memitem:a99e34a798da1443432b03f9e5e6f9b6e template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#gabb544245c689b7e0ea2f9f6e8feb8594">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator/</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
+<tr class="memitem:a99e34a798da1443432b03f9e5e6f9b6e template"><td class="memItemLeft"><a class="el" href="group__plf__as__polyfloat__t.html#ga5749b8c69861ff87f1db0d1b0ecae24a">as_polyfloat_t</a>&lt; T1, T2 &gt;&#160;</td><td class="memItemRight"><b>operator/</b> (T1 const &amp;a, T2 const &amp;b) noexcept</td></tr>
 <tr class="memdesc:a99e34a798da1443432b03f9e5e6f9b6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the ratio of two poly float values. <br /></td></tr>
 <tr id="related-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Deduction Guides</div></td></tr>
 <tr class="memitem:a5bc8d3714e201b591e64a8901fdeb667" id="r_a5bc8d3714e201b591e64a8901fdeb667"><td class="memTemplParams" colspan="2"><a id="a5bc8d3714e201b591e64a8901fdeb667" name="a5bc8d3714e201b591e64a8901fdeb667"></a>
 template&lt;typename T0, std::convertible_to&lt; T0 &gt;... Ts&gt; </td></tr>
 <tr class="memitem:a5bc8d3714e201b591e64a8901fdeb667 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><b>polyfloat</b> (T0) -&gt; polyfloat&lt; T0, 2u &gt;</td></tr>
-<tr class="memdesc:a5bc8d3714e201b591e64a8901fdeb667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduces limbs count 2 from one value. <br /></td></tr>
+<tr class="memdesc:a5bc8d3714e201b591e64a8901fdeb667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduces limb count 2 from one value. <br /></td></tr>
 <tr class="memitem:acb02165730e7ed765fdde7603c186597" id="r_acb02165730e7ed765fdde7603c186597"><td class="memTemplParams" colspan="2"><a id="acb02165730e7ed765fdde7603c186597" name="acb02165730e7ed765fdde7603c186597"></a>
 template&lt;typename T0, std::convertible_to&lt; T0 &gt;... Ts&gt; </td></tr>
 <tr class="memitem:acb02165730e7ed765fdde7603c186597 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><b>polyfloat</b> (T0, Ts...) -&gt; polyfloat&lt; T0, 1+sizeof...(Ts)&gt;</td></tr>
 <tr class="memdesc:acb02165730e7ed765fdde7603c186597"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deduces the limb count from the number of values, two or three. <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a71231e7f8fd9722a59f7da8866342845" name="a71231e7f8fd9722a59f7da8866342845"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71231e7f8fd9722a59f7da8866342845">&#9670;&#160;</a></span>polyfloat()</h2>
+<a id="a2e666342da5facd807506e7a1d0d9fa6" name="a2e666342da5facd807506e7a1d0d9fa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e666342da5facd807506e7a1d0d9fa6">&#9670;&#160;</a></span>polyfloat()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -265,7 +282,7 @@ template&lt;std::convertible_to&lt; Type &gt;... Ts&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structplf_1_1polyfloat.html">plf::polyfloat</a>&lt; Type, N &gt;::polyfloat </td>
+          <td class="memname">polyfloat </td>
           <td>(</td>
           <td class="paramtype">Ts...</td>          <td class="paramname"><span class="paramname"><em>vs</em></span></td><td>)</td>
           <td></td>
@@ -345,6 +362,10 @@ template&lt;<a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1f
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

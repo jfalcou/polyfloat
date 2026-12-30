@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
@@ -20,7 +27,8 @@
 <meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
-<title>polyfloat: SIMD-Aware Extended Precision Floating-Point</title>
+<title>polyfloat: Introduction</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,13 +37,18 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -44,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -58,20 +73,24 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/polyfloat" class="github-corner" title="View source on GitHub" target="_blank">
-    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
-    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
-<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <div id="titlearea">
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -132,49 +151,32 @@ $(function(){initNavTree('index.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">SIMD-Aware Extended Precision Floating-Point </div></div>
+  <div class="headertitle"><div class="title">Introduction </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><b>POLYFLOAT</b> is a C++20 library of floating-point expansions. An expansion is the unevaluated sum of two or three parts, or limbs, of one base type. The base type is <span class="tt">float</span> or <span class="tt">double</span>, and the expansion has two or three times its <a class="el" href="implementation_precisions.html" title="Precision">mantissa bits</a>, within the same exponent range. About two hundred arithmetic and elementary functions apply to expansions, and each one accepts a scalar or a SIMD register.</p>
-<dl class="section warning"><dt>Warning</dt><dd>The library is a work in progress, and <a class="el" href="group__plf__erf.html#ga067627879055d1f895e3a88f130f7f4d">plf::erf</a> and <a class="el" href="group__plf__erfc.html#ga563e27594955243fbabe57398545a92f">plf::erfc</a> are the only special functions implemented so far.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<div class="textblock"><p><b>POLYFLOAT</b> is a C++20 library of floating-point expansions. An expansion is the unevaluated sum of two or three parts of one base type, <span class="tt">float</span> or <span class="tt">double</span>. A part is also called a limb. An expansion has two or three times the <a class="el" href="implementation_precisions.html" title="Precision">mantissa bits</a> of its base type, and the same exponent range. About two hundred arithmetic and elementary functions apply to expansions, and each one accepts a scalar or a SIMD register.</p>
+<dl class="section warning"><dt>Warning</dt><dd>The library is a work in progress, and <a class="el" href="group__plf__erf.html#ga71f06b2370c6296715647b615e5f0bb8">plf::erf</a> and <a class="el" href="group__plf__erfc.html#gadd82738acd7fc62e206d472c5aa38c4a">plf::erfc</a> are the only special functions implemented so far.</dd></dl>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Features</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
-Precision</h2>
-<p><a class="el" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a> builds a <a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a> value from two or three numbers, and <a class="el" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a> from a string. The functions have the names of their <a href="https://jfalcou.github.io/eve/">EVE</a> counterparts, in namespace <span class="tt"><a class="el" href="namespaceplf.html" title="Main POLYFLOAT namespace.">plf</a></span>.</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// z1 is 2 + eps/2 rounded to double, which is 2. z2 and z3 are 2 + eps/2 exactly.</span></div>
-<div class="line">  <span class="keyword">auto</span> half_eps = <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>()) / 2;</div>
-<div class="line">  <span class="keyword">auto</span> z1 = 2.0 + half_eps;</div>
-<div class="line">  <span class="keyword">auto</span> z2 = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(2.0, half_eps);</div>
-<div class="line">  <span class="keyword">auto</span> z3 =</div>
-<div class="line">    <a class="code hl_variable" href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 3&gt;</a>&gt;(), <span class="stringliteral">&quot;2.00000000000000011102230246251565404236316680908203125&quot;</span>);</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;z1       = &quot;</span> &lt;&lt; z1 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;z2       = &quot;</span> &lt;&lt; z2 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(49) &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;sqrt(z1) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;sqrt(z2) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; std::setprecision(49) &lt;&lt; <span class="stringliteral">&quot;sqrt(z3) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(z3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef">plf::noshowlimbs</a> &lt;&lt; std::hexfloat &lt;&lt; <span class="stringliteral">&quot;z3       = &quot;</span> &lt;&lt; z3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__eve__core__constants_html_ga3a08ea3bf1e679ed4ef0576ddffff08a"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a></div><div class="ttdeci">constexpr auto eps</div></div>
-<div class="ttc" id="agroup__plf__from__string_html_gacc79fcee7ef221fd2d596192be90f0f3"><div class="ttname"><a href="group__plf__from__string.html#gacc79fcee7ef221fd2d596192be90f0f3">plf::from_string</a></div><div class="ttdeci">constexpr auto from_string</div><div class="ttdef"><b>Definition</b> from_string.hpp:129</div></div>
-<div class="ttc" id="agroup__plf__poly_html_gaec982eb40240c1e1fb984b4c99263fcc"><div class="ttname"><a href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:127</div></div>
-<div class="ttc" id="agroup__plf__sqrt_html_gab25eb1782219136d8368a2a090bcac77"><div class="ttname"><a href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a></div><div class="ttdeci">constexpr auto sqrt</div><div class="ttdef"><b>Definition</b> sqrt.hpp:67</div></div>
-<div class="ttc" id="astructeve_1_1as_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a></div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html"><div class="ttname"><a href="structplf_1_1polyfloat.html">plf::polyfloat</a></div><div class="ttdoc">Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...</div><div class="ttdef"><b>Definition</b> polyfloat.hpp:33</div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a40e9c58046a0c6a6ea89a42f8af9fb20"><div class="ttname"><a href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::polyfloat::showlimbs</a></div><div class="ttdeci">std::ios_base &amp; showlimbs(std::ios_base &amp;s)</div><div class="ttdef"><b>Definition</b> io.hpp:86</div></div>
-<div class="ttc" id="astructplf_1_1polyfloat_html_a55b8881e4ff8b3c6e7f7d14a1d8fa1ef"><div class="ttname"><a href="structplf_1_1polyfloat.html#a55b8881e4ff8b3c6e7f7d14a1d8fa1ef">plf::polyfloat::noshowlimbs</a></div><div class="ttdeci">std::ios_base &amp; noshowlimbs(std::ios_base &amp;s)</div><div class="ttdoc">Makes the stream show a polyfloat as one number, the default.</div><div class="ttdef"><b>Definition</b> io.hpp:93</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
-Mixed limbs count</h2>
-<p>An operation accepts polyfloat values of different limbs counts over one base type, and a scalar of that base type. The result has the largest limbs count of the operands, and the parts that an operand lacks are taken as zero.</p>
+<ul>
+<li><b>Precision</b>: <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, N&gt;</span> has <span class="tt">N</span> times the <a class="el" href="implementation_precisions.html" title="Precision">precision</a> of <span class="tt">T</span>, from 48 bits for two <span class="tt">float</span> to 159 bits for three <span class="tt">double</span>.</li>
+<li><b>Functions</b>: the arithmetic and elementary functions have the names of their <a href="https://jfalcou.github.io/eve/">EVE</a> counterparts, in the namespace <span class="tt"><a class="el" href="namespaceplf.html" title="Main POLYFLOAT namespace.">plf</a></span>.</li>
+<li><b>SIMD registers</b>: a function accepts an <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></span> where it accepts a scalar.</li>
+<li><b>Mixed limb counts</b>: an operation on operands of different limb counts returns a value of the largest one, and the missing parts are zero.</li>
+<li><b>Construction</b>: <a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a> builds a value from the sum of two or three numbers, and <a class="el" href="group__plf__from__string.html#ga753aa63450e45d7c595cbfbffdd53abd">plf::from_string</a> from a string.</li>
+<li><b>Constants</b>: <a class="el" href="group__plf__pi.html#ga95ed8d1f751904d69454dbb31f1f247d">plf::pi</a> and the other mathematical constants are given at the precision of each type.</li>
+<li><b>Options</b>: an option between brackets, as in <span class="tt"><a class="el" href="group__plf__cos.html#ga6a0d72cc3507122a28059aa385c27807">plf::cos</a>[plf::radpi](x)</span>, selects another behavior of a function:<ul>
+<li><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__decorators.html#gaf3483e5e000367c812b507ed46399367" title="pedantic">pedantic</a> and <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__decorators.html#gab99e44220c7f6c31754e4fbadec3403a" title="raw">raw</a>: EVE options, which leave the result of most functions unchanged.</li>
+<li><span class="tt">plf::radpi</span>: angles in multiples of \(\pi\) instead of radians.</li>
+</ul>
+</li>
+<li><b>Concepts</b>: <a class="el" href="conceptplf_1_1concepts_1_1real.html" title="A polyfloat_like of limb count one, a scalar integer or a floating-point scalar or register.">plf::concepts::real</a>, <a class="el" href="conceptplf_1_1concepts_1_1polyfloat.html" title="A polyfloat_like of limb count 2 or more, which excludes the reals.">plf::concepts::polyfloat</a>, and <a class="el" href="conceptplf_1_1concepts_1_1polyfloat__like.html" title="Any value a POLYFLOAT function accepts: a scalar integer, a floating-point scalar or register,...">plf::concepts::polyfloat_like</a> constrain a template to the base types, the expansions, or both.</li>
+<li><b>Single include</b>: the header <span class="tt">&lt;polyfloat/polyfloat.hpp&gt;</span> declares the whole library, and the CMake target <span class="tt">polyfloat::polyfloat</span> sets the include path, the C++20 standard, and the EVE dependency.</li>
+<li><b>Version</b>: <a class="el" href="group__plf__version.html#ga388fa63f6639fe9a92973535f548a719">plf::version</a> gives the major and minor version numbers, and <a class="el" href="group__plf__codename.html#gaa289ee8afda44499a68bcedc1310cf48">plf::codename</a> the release name.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+Example</h1>
+<p>The operators <span class="tt">+</span> and <span class="tt">*</span> accept a <span class="tt">double</span> and values of two and three parts together:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -183,70 +185,81 @@ Mixed limbs count</h2>
 <div class="line">  <span class="comment">// 1 + 1e-20 rounds to 1 in double. y keeps the double nearest 1e-20 as a part,</span></div>
 <div class="line">  <span class="comment">// and z keeps the doubles nearest 1e-20 and 1e-40.</span></div>
 <div class="line">  <span class="keywordtype">double</span> x = 0.5;</div>
-<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1.0e-20);</div>
-<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(1.0, 1.0e-20, 1.0e-40);</div>
+<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-20);</div>
+<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-20, 1.0e-40);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> r = x + y * z;</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> &lt;&lt; <span class="stringliteral">&quot;x + y * z   = &quot;</span> &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;limbs count = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__limbs__v.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a>&lt;<span class="keyword">decltype</span>(r)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;limb count  = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__limbs__v.html#ga511187972c62d67d592da00e816a99ee">plf::limbs_v</a>&lt;<span class="keyword">decltype</span>(r)&gt; &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;r / 3       = &quot;</span> &lt;&lt; r / 3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__plf__limbs__v_html_gab3b2cf411221199f5e5260e91384e515"><div class="ttname"><a href="group__plf__limbs__v.html#gab3b2cf411221199f5e5260e91384e515">plf::limbs_v</a></div><div class="ttdeci">constexpr unsigned int limbs_v</div><div class="ttdef"><b>Definition</b> traits.hpp:81</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
-SIMD registers</h2>
-<p>The same functions apply to an <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></span> of values.</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="comment">// Lane i of x is -1 + i.</span></div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__plf__poly.html#gaec982eb40240c1e1fb984b4c99263fcc">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -1.0 + i; }), 0.0);</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size    = &quot;</span> &lt;&lt; x.size() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x       = &quot;</span> &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x * x   = &quot;</span> &lt;&lt; x * x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sqrt(x) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>(x) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;sum     = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__reduction.html#gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37">eve::reduce</a>(x, <a class="code hl_variable" href="group__plf__add.html#ga4d1ed930ff0fa7d990dddb01882515e6">plf::add</a>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="agroup__eve__core__reduction_html_gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37"><div class="ttname"><a href="https://jfalcou.github.io/eve/group__eve__core__reduction.html#gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37">eve::reduce</a></div><div class="ttdeci">constexpr auto reduce</div></div>
-<div class="ttc" id="agroup__plf__add_html_ga4d1ed930ff0fa7d990dddb01882515e6"><div class="ttname"><a href="group__plf__add.html#ga4d1ed930ff0fa7d990dddb01882515e6">plf::add</a></div><div class="ttdeci">constexpr auto add</div><div class="ttdef"><b>Definition</b> add.hpp:78</div></div>
-<div class="ttc" id="astructeve_1_1wide_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
-Options</h2>
-<p>An option is given between brackets, as in <span class="tt"><a class="el" href="group__plf__sqrt.html#gab25eb1782219136d8368a2a090bcac77">plf::sqrt</a>[plf::pedantic](x)</span>. The options of EVE, such as <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__decorators.html#gaf3483e5e000367c812b507ed46399367">eve::pedantic</a> and <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__decorators.html#gab99e44220c7f6c31754e4fbadec3403a">eve::raw</a>, have the same names in namespace <span class="tt"><a class="el" href="namespaceplf.html" title="Main POLYFLOAT namespace.">plf</a></span>. Most functions give the same result with these two options and without them.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
-Half-turns</h2>
-<p>With the option <span class="tt">plf::radpi</span>, as in <span class="tt"><a class="el" href="group__plf__cos.html#ga305ef58bb0ca0c9ba8819663f74e70a3">plf::cos</a>[plf::radpi](x)</span>, the functions on angles take and return multiples of \(\pi\) instead of radians, so half a turn is the exact value 1.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
-Types</h1>
-<p>A value of type <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, N&gt;</span> has <span class="tt">N</span> parts of the base type <span class="tt">T</span>.</p>
-<dl class="section warning"><dt>Warning</dt><dd>A register of polyfloat values is <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, N&gt;&gt;</span>. The type <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;<a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;T&gt;, N&gt;</span> does not compile.</dd></dl>
-<p>Three concepts classify the operands:</p>
-<ul>
-<li><a class="el" href="conceptplf_1_1concepts_1_1real.html" title="A polyfloat_like of limbs count one, a scalar integer or a floating-point scalar or register.">plf::concepts::real</a> holds for the integers, <span class="tt">float</span>, <span class="tt">double</span>, and the registers of <span class="tt">float</span> and <span class="tt">double</span>.</li>
-<li><a class="el" href="conceptplf_1_1concepts_1_1polyfloat.html" title="A polyfloat_like of limbs count 2 or more, which excludes the reals.">plf::concepts::polyfloat</a> holds for the polyfloat types and their registers.</li>
-<li><a class="el" href="conceptplf_1_1concepts_1_1polyfloat__like.html" title="Any value a POLYFLOAT function accepts: a scalar integer, a floating-point scalar or register,...">plf::concepts::polyfloat_like</a> holds for all of them.</li>
-</ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
-References</h1>
-<p>The representation and the algorithms come from these <a class="el" href="biblio.html" title="Bibliography">works</a>:</p>
-<ul>
-<li>the QD library of Hida, Li, and Bailey,</li>
-<li>the arithmetic of Joldes, Marty, Muller, and Popescu on expansions of any length,</li>
-<li>the branch-free arithmetic of Zhang and Aiken,</li>
-<li>the error-free transformations of the Handbook of Floating-Point Arithmetic,</li>
-<li>the algorithms of Graillat and Muller for the correctly rounded sum of three numbers.</li>
-</ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+Installation</h1>
+<p>With <a href="https://github.com/cpm-cmake/CPM.cmake">CPM.cmake</a>:</p>
+<div data-language="cmake"></div><div class="fragment"><div class="line">CPMAddPackage(NAME polyfloat GIT_REPOSITORY &quot;https://github.com/jfalcou/polyfloat.git&quot; GIT_TAG main)</div>
+<div class="line">add_executable(my_app main.cpp)</div>
+<div class="line">target_link_libraries(my_app PRIVATE polyfloat::polyfloat)</div>
+</div><!-- fragment --><p><b>POLYFLOAT</b> can also be fetched by <a class="el" href="setup.html#setup-fetchcontent" title="FetchContent">FetchContent</a> or <a class="el" href="setup.html#setup-git-clone" title="Git clone">cloned with Git</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Supported Compilers</h1>
+<p><b>POLYFLOAT</b> compiles as C++20 with one of these compilers:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Compiler  </th><th class="markdownTableHeadNone">Minimum version  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GCC  </td><td class="markdownTableBodyNone">13  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Clang  </td><td class="markdownTableBodyNone">16  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Apple Clang  </td><td class="markdownTableBodyNone">macOS 15 default  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Documentation</h1>
+<p>Every <b>POLYFLOAT</b> entity is in the namespace <a class="el" href="namespaceplf.html" title="plf">plf</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+Building and Testing</h1>
+<div data-language="sh"></div><div class="fragment"><div class="line">cmake --preset gcc</div>
+<div class="line">cmake --build --preset gcc</div>
+<div class="line">ctest --preset gcc</div>
+</div><!-- fragment --><p>The build takes <a class="el" href="testing.html#testing-options" title="CMake options">CMake options</a>, such as <span class="tt">POLYFLOAT_ENABLE_SANITIZERS</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+Contributing</h1>
+<p>Bug reports and feature requests are filed as <a href="https://github.com/jfalcou/polyfloat/issues">issues</a>. Changes are submitted as pull requests, under the rules of the <a class="el" href="contributing.html" title="Contributing">contribution guide</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 License</h1>
-<p><b>POLYFLOAT</b> is distributed under the <a class="el" href="license.html" title="License">Boost Software License 1.0</a>. </p>
-</div></div><!-- PageDoc -->
+<p><b>POLYFLOAT</b> is distributed under the <a href="https://opensource.org/licenses/BSL-1.0">Boost Software License, Version 1.0</a>:</p>
+<div class="fragment"><div class="line">Boost Software License - Version 1.0 - August 17th, 2003</div>
+<div class="line"> </div>
+<div class="line">Copyright : POLYFLOAT Project Contributors</div>
+<div class="line"> </div>
+<div class="line">Permission is hereby granted, free of charge, to any person or organization obtaining a copy of</div>
+<div class="line">the software and accompanying documentation covered by this license (the &quot;Software&quot;) to use,</div>
+<div class="line">reproduce, display, distribute, execute, and transmit the Software, and to prepare derivative</div>
+<div class="line">works of the Software, and to permit third-parties to whom the Software is furnished to do so,</div>
+<div class="line">all subject to the following:</div>
+<div class="line"> </div>
+<div class="line">The copyright notices in the Software and this entire statement, including the above license</div>
+<div class="line">grant, this restriction and the following disclaimer, must be included in all copies of the</div>
+<div class="line">Software, in whole or in part, and all derivative works of the Software, unless such copies or</div>
+<div class="line">derivative works are solely in the form of machine-executable object code generated by a source</div>
+<div class="line">language processor.</div>
+<div class="line"> </div>
+<div class="line">THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING</div>
+<div class="line">BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE</div>
+<div class="line">AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE</div>
+<div class="line">SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,</div>
+<div class="line">ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE</div>
+<div class="line">SOFTWARE.</div>
+</div><!-- fragment --> </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

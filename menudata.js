@@ -25,22 +25,19 @@
 var menudata={children:[
 {text:"Main Page",url:"index.html"},
 {text:"Getting Started",url:"setup.html",children:[
-{text:"Setup",url:"setup.html"},
+{text:"Installation",url:"setup.html"},
 {text:"POLYFLOAT numbers",url:"tutorial-basics.html"},
 {text:"Basic API",url:"tutorial-api.html"},
 {text:"SIMD support",url:"tutorial-simd.html"}]},
-{text:"Reference Documentation",url:"group__types.html",children:[
-{text:"Types",url:"group__types.html"},
-{text:"Core functions",url:"group__core.html"},
-{text:"Elementary functions",url:"group__math.html"},
-{text:"Constants",url:"group__constants.html"},
-{text:"Error-free transformations",url:"group__core__accuracy.html"},
-{text:"Polynomial evaluation",url:"group__functions.html"},
-{text:"Traits",url:"group__traits.html"},
-{text:"Concept List",url:"concepts.html"}]},
-{text:"Informations",url:"implementation_precisions.html",children:[
+{text:"Reference API",url:"group__plf__types.html",children:[
+{text:"User Documentation",url:"topics.html"},
+{text:"Concepts",url:"concepts.html"}]},
+{text:"Developer Documentation",url:"testing.html",children:[
+{text:"Testing POLYFLOAT",url:"testing.html"},
+{text:"Contributing",url:"contributing.html"}]},
+{text:"Rationale",url:"implementation_precisions.html",children:[
 {text:"Precision",url:"implementation_precisions.html"},
-{text:"Bibliography",url:"biblio.html"},
-{text:"Building for Testing",url:"building.html"},
+{text:"Bibliography",url:"bibliography.html"}]},
+{text:"Informations",url:"changelog.html",children:[
 {text:"Changelog",url:"changelog.html"},
 {text:"License",url:"license.html"}]}]}

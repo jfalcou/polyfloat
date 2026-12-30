@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['half_20turns_0',['Half-turns',['../index.html#autotoc_md23',1,'']]],
+  ['hackathons_0',['Courses and hackathons',['../contributing.html#autotoc_md8',1,'']]],
 ];

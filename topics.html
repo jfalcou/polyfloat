@@ -1,0 +1,469 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<meta name="description" content="Flexible multiprecision types" />
+<link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
+<meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
+<meta property="og:description" content="Flexible multiprecision types" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/polyfloat/" />
+<meta property="og:image" content="https://jfalcou.github.io/polyfloat/card.png" />
+<meta property="og:site_name" content="POLYFLOAT Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="POLYFLOAT - Floats That Add Up" />
+<meta name="twitter:description" content="Flexible multiprecision types" />
+<meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
+<title>polyfloat: User Documentation</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<a href="https://github.com/jfalcou/polyfloat" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('topics.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">User Documentation</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock">Here is a list of all topics with brief descriptions:</div><div class="directory">
+<div class="levels">[detail level <span onclick="javascript:dynsection.toggleLevel(1);">1</span><span onclick="javascript:dynsection.toggleLevel(2);">2</span><span onclick="javascript:dynsection.toggleLevel(3);">3</span>]</div><table class="directory">
+<tr id="row_0_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_0_" class="arrow" onclick="dynsection.toggleFolder('0_')"><span class="arrowhead opened"></span></span><a class="el" href="group__plf__types.html" target="_self">Types</a></td><td class="desc">Floating-point expansions of two and three limbs over <span class="tt">float</span> and <span class="tt">double</span> </td></tr>
+<tr id="row_0_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__poly.html" target="_self">poly</a></td><td class="desc">Builds a normalized floating-point expansion from the sum of 2 or 3 values </td></tr>
+<tr id="row_1_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_1_" class="arrow" onclick="dynsection.toggleFolder('1_')"><span class="arrowhead opened"></span></span><a class="el" href="group__plf__traits.html" target="_self">Traits</a></td><td class="desc">Traits of the <b>POLYFLOAT</b> types, and base classes of the callable objects </td></tr>
+<tr id="row_1_0_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__limbs__v.html" target="_self">limbs_v</a></td><td class="desc">Computes the limb count of a type </td></tr>
+<tr id="row_1_1_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__as__component__type__t.html" target="_self">as_component_type_t</a></td><td class="desc">Computes the base type of a polyfloat type </td></tr>
+<tr id="row_1_2_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__as__polyfloat__n__t.html" target="_self">as_polyfloat_n_t</a></td><td class="desc">Computes the polyfloat type of a given limb count from a series of types </td></tr>
+<tr id="row_1_3_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__as__polyfloat__t.html" target="_self">as_polyfloat_t</a></td><td class="desc">Computes the common type of a series of real and polyfloat types </td></tr>
+<tr id="row_2_" class="odd"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_2_" class="arrow" onclick="dynsection.toggleFolder('2_')"><span class="arrowhead opened"></span></span><a class="el" href="group__plf__functions.html" target="_self">Functions</a></td><td class="desc">Functions on the <b>POLYFLOAT</b> types and on their SIMD registers </td></tr>
+<tr id="row_2_0_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_2_0_" class="arrow" onclick="dynsection.toggleFolder('2_0_')"><span class="arrowhead closed"></span></span><a class="el" href="group__plf__core.html" target="_self">Core functions</a></td><td class="desc">Arithmetic, rounding, comparison, and classification of <b>POLYFLOAT</b> values </td></tr>
+<tr id="row_2_0_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__separator.html" target="_self">separator</a></td><td class="desc">Option of <a class="el" href="group__plf__from__string.html#ga753aa63450e45d7c595cbfbffdd53abd">plf::from_string</a> that names the character allowed between two digits, <span class="tt">'</span> by default and <span class="tt">'\0'</span> for none </td></tr>
+<tr id="row_2_0_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__abs.html" target="_self">abs</a></td><td class="desc">Return the absolute value </td></tr>
+<tr id="row_2_0_2_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__absmax.html" target="_self">absmax</a></td><td class="desc">Return the absolute value of the maximum of the parameters </td></tr>
+<tr id="row_2_0_3_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__absmin.html" target="_self">absmin</a></td><td class="desc">Return the absolute value of the minimum of the parameters </td></tr>
+<tr id="row_2_0_4_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__add.html" target="_self">add</a></td><td class="desc">Return the sum of the parameters </td></tr>
+<tr id="row_2_0_5_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__agm.html" target="_self">agm</a></td><td class="desc">Return the arithmetic-geometric mean </td></tr>
+<tr id="row_2_0_6_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__average.html" target="_self">average</a></td><td class="desc">Return the mean value </td></tr>
+<tr id="row_2_0_7_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__ceil.html" target="_self">ceil</a></td><td class="desc">Return the smallest integral value not less than the value </td></tr>
+<tr id="row_2_0_8_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__chi.html" target="_self">chi</a></td><td class="desc">Indicatrix of the interval \([lo, hi[\) or of the set for which the invocable returns true </td></tr>
+<tr id="row_2_0_9_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__clamp.html" target="_self">clamp</a></td><td class="desc">Clamp the value between two bounds </td></tr>
+<tr id="row_2_0_10_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__convert.html" target="_self">convert</a></td><td class="desc">Convert a value to a target type </td></tr>
+<tr id="row_2_0_11_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__copysign.html" target="_self">copysign</a></td><td class="desc">Return the first parameter with the sign of the second </td></tr>
+<tr id="row_2_0_12_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cosine__similarity.html" target="_self">cosine_similarity</a></td><td class="desc">Return the cosine similarity \(u \cdot v / (|u|\,|v|)\) of the vector \(u\) of the first half of the parameters and the vector \(v\) of the second half </td></tr>
+<tr id="row_2_0_13_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__covariance.html" target="_self">covariance</a></td><td class="desc">Return the covariance of the vector of the first half of the parameters and the vector of the second half </td></tr>
+<tr id="row_2_0_14_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cumfun.html" target="_self">cumfun</a></td><td class="desc">Computes the running results of a function of two arguments over its arguments </td></tr>
+<tr id="row_2_0_15_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cumprod.html" target="_self">cumprod</a></td><td class="desc">Computes the running products of its arguments </td></tr>
+<tr id="row_2_0_16_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cumsum.html" target="_self">cumsum</a></td><td class="desc">Computes the running sums of its arguments </td></tr>
+<tr id="row_2_0_17_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__dec.html" target="_self">dec</a></td><td class="desc">Return the value minus one </td></tr>
+<tr id="row_2_0_18_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__diff.html" target="_self">diff</a></td><td class="desc">Computes the adjacent differences of its arguments, of order <span class="tt">N</span> </td></tr>
+<tr id="row_2_0_19_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__dist.html" target="_self">dist</a></td><td class="desc">Return the distance \(|x - y|\) </td></tr>
+<tr id="row_2_0_20_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__div.html" target="_self">div</a></td><td class="desc">Return the ratio of the values </td></tr>
+<tr id="row_2_0_21_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__dot.html" target="_self">dot</a></td><td class="desc">Return the dot product of the vector of the first half of parameters by the vector of the second half </td></tr>
+<tr id="row_2_0_22_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__epsilon.html" target="_self">epsilon</a></td><td class="desc">Return the distance from the absolute value of the parameter to the next representable value </td></tr>
+<tr id="row_2_0_23_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__exp2n.html" target="_self">exp2n</a></td><td class="desc">Return \(2^n\) where n is flint or integral </td></tr>
+<tr id="row_2_0_24_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__exponent.html" target="_self">exponent</a></td><td class="desc">Computes the unbiased IEEE exponent of the high part of a value </td></tr>
+<tr id="row_2_0_25_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__fam.html" target="_self">fam</a></td><td class="desc">Return the fused add multiply \(x + y z\) </td></tr>
+<tr id="row_2_0_26_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__floor.html" target="_self">floor</a></td><td class="desc">Return the floor value </td></tr>
+<tr id="row_2_0_27_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__fma.html" target="_self">fma</a></td><td class="desc">Return the fused multiply add of the parameters </td></tr>
+<tr id="row_2_0_28_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__fmod.html" target="_self">fmod</a></td><td class="desc">Return \(x - n y\), where \(n\) is \(x/y\) rounded toward zero, as <span class="tt">std::fmod</span> </td></tr>
+<tr id="row_2_0_29_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__fms.html" target="_self">fms</a></td><td class="desc">Return the fused multiply subtract \(x y - z\) </td></tr>
+<tr id="row_2_0_30_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__fnma.html" target="_self">fnma</a></td><td class="desc">Return the fused negated multiply add \(-x y + z\) </td></tr>
+<tr id="row_2_0_31_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__fnms.html" target="_self">fnms</a></td><td class="desc">Return the fused negated multiply subtract \(-x y - z\) </td></tr>
+<tr id="row_2_0_32_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__frac.html" target="_self">frac</a></td><td class="desc">Return the fractional part of the value </td></tr>
+<tr id="row_2_0_33_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__frexp.html" target="_self">frexp</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> computing pair of mantissa and exponent of a polyfloat value, </td></tr>
+<tr id="row_2_0_34_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__from__string.html" target="_self">from_string</a></td><td class="desc">Converts a string to a polyfloat value or to a real, each part rounded to nearest in turn </td></tr>
+<tr id="row_2_0_35_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__fsm.html" target="_self">fsm</a></td><td class="desc">Return the fused subtract multiply \(-x + y z\) </td></tr>
+<tr id="row_2_0_36_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__heaviside.html" target="_self">heaviside</a></td><td class="desc">Return 1 or 0 according to strict positiveness of the input value </td></tr>
+<tr id="row_2_0_37_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__hypot.html" target="_self">hypot</a></td><td class="desc">Return the square root of the sum of the squares of the parameters </td></tr>
+<tr id="row_2_0_38_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__if__else.html" target="_self">if_else</a></td><td class="desc">Select a value between two arguments based on a logical mask </td></tr>
+<tr id="row_2_0_39_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__inc.html" target="_self">inc</a></td><td class="desc">Return the value plus one </td></tr>
+<tr id="row_2_0_40_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__bit__equal.html" target="_self">is_bit_equal</a></td><td class="desc">Returns a logical true if and only if the element bits are all equal </td></tr>
+<tr id="row_2_0_41_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__denormal.html" target="_self">is_denormal</a></td><td class="desc">Returns a logical true if and only if the element value is a denormal floating value </td></tr>
+<tr id="row_2_0_42_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__eqmz.html" target="_self">is_eqmz</a></td><td class="desc">Test the parameter for equality to negative zero </td></tr>
+<tr id="row_2_0_43_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__eqpz.html" target="_self">is_eqpz</a></td><td class="desc">Test the parameter for equality to positive zero </td></tr>
+<tr id="row_2_0_44_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__equal.html" target="_self">is_equal</a></td><td class="desc">Test the parameters for equality </td></tr>
+<tr id="row_2_0_45_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__eqz.html" target="_self">is_eqz</a></td><td class="desc">Test the parameter for equality to zero </td></tr>
+<tr id="row_2_0_46_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__even.html" target="_self">is_even</a></td><td class="desc">Returns a logical true if and only if the element value is a floating value representing an even integer </td></tr>
+<tr id="row_2_0_47_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__finite.html" target="_self">is_finite</a></td><td class="desc">Test the parameter finiteness </td></tr>
+<tr id="row_2_0_48_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__flint.html" target="_self">is_flint</a></td><td class="desc">Returns a logical true if and only if the element value is a floating value representing an integer </td></tr>
+<tr id="row_2_0_49_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__gez.html" target="_self">is_gez</a></td><td class="desc">Test the parameter for greater or equal to zero </td></tr>
+<tr id="row_2_0_50_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__greater.html" target="_self">is_greater</a></td><td class="desc">Return true if z1 &gt; z2 </td></tr>
+<tr id="row_2_0_51_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__greater__equal.html" target="_self">is_greater_equal</a></td><td class="desc">Return true if z1 &gt;= z2 </td></tr>
+<tr id="row_2_0_52_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__gtz.html" target="_self">is_gtz</a></td><td class="desc">Test the parameter for greater than zero </td></tr>
+<tr id="row_2_0_53_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__infinite.html" target="_self">is_infinite</a></td><td class="desc">Test the parameter for being infinite </td></tr>
+<tr id="row_2_0_54_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__less.html" target="_self">is_less</a></td><td class="desc">Return true if z1 &lt; z2 </td></tr>
+<tr id="row_2_0_55_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__less__equal.html" target="_self">is_less_equal</a></td><td class="desc">Return true if z1 &lt;= z2 </td></tr>
+<tr id="row_2_0_56_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__lessgreater.html" target="_self">is_lessgreater</a></td><td class="desc">Return a logical true if and only if the values are ordered and differ </td></tr>
+<tr id="row_2_0_57_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__lez.html" target="_self">is_lez</a></td><td class="desc">Test the parameter for less or equal to zero </td></tr>
+<tr id="row_2_0_58_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__ltz.html" target="_self">is_ltz</a></td><td class="desc">Test the parameter for less than zero </td></tr>
+<tr id="row_2_0_59_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__minf.html" target="_self">is_minf</a></td><td class="desc">Test the parameter equal \(-\infty\) </td></tr>
+<tr id="row_2_0_60_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__nan.html" target="_self">is_nan</a></td><td class="desc">Returns a logical true if the element is a Nan </td></tr>
+<tr id="row_2_0_61_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__negative.html" target="_self">is_negative</a></td><td class="desc">Returns a logical true if and only if the element has its sign bit set </td></tr>
+<tr id="row_2_0_62_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__nemz.html" target="_self">is_nemz</a></td><td class="desc">Test the parameter for not equality to negative zero </td></tr>
+<tr id="row_2_0_63_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__nepz.html" target="_self">is_nepz</a></td><td class="desc">Test the parameter for not equality to positive zero </td></tr>
+<tr id="row_2_0_64_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__nez.html" target="_self">is_nez</a></td><td class="desc">Test the parameter for not equal to zero </td></tr>
+<tr id="row_2_0_65_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__ngez.html" target="_self">is_ngez</a></td><td class="desc">Test the parameter for not greater or equal to zero </td></tr>
+<tr id="row_2_0_66_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__ngtz.html" target="_self">is_ngtz</a></td><td class="desc">Test the parameter for not greater than zero </td></tr>
+<tr id="row_2_0_67_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__nlez.html" target="_self">is_nlez</a></td><td class="desc">Test the parameter for not less or equal to zero </td></tr>
+<tr id="row_2_0_68_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__nltz.html" target="_self">is_nltz</a></td><td class="desc">Test the parameter for not less than zero </td></tr>
+<tr id="row_2_0_69_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__normalized.html" target="_self">is_normalized</a></td><td class="desc">Returns a logical true if and only if two successive parts \(x\) and \(y\) of the value satisfy \(x + y = x\) in the base type, two NaN comparing equal </td></tr>
+<tr id="row_2_0_70_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__denormal.html" target="_self">is_not_denormal</a></td><td class="desc">Returns a logical true if and only if the element value is not a denormal value </td></tr>
+<tr id="row_2_0_71_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__equal.html" target="_self">is_not_equal</a></td><td class="desc">Test the parameters for inequality </td></tr>
+<tr id="row_2_0_72_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__finite.html" target="_self">is_not_finite</a></td><td class="desc">Test the parameter for being infinite or NaN </td></tr>
+<tr id="row_2_0_73_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__flint.html" target="_self">is_not_flint</a></td><td class="desc">Returns a logical true if and only if the element value is not a floating value representing an integer </td></tr>
+<tr id="row_2_0_74_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__greater.html" target="_self">is_not_greater</a></td><td class="desc">Return true iff !(z1 &gt; z2) </td></tr>
+<tr id="row_2_0_75_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__greater__equal.html" target="_self">is_not_greater_equal</a></td><td class="desc">Return true iff !(z1 &gt;= z2) </td></tr>
+<tr id="row_2_0_76_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__infinite.html" target="_self">is_not_infinite</a></td><td class="desc">Test the parameter for being not infinite </td></tr>
+<tr id="row_2_0_77_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__less.html" target="_self">is_not_less</a></td><td class="desc">Return true iff !(z1 &lt; z2) </td></tr>
+<tr id="row_2_0_78_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__less__equal.html" target="_self">is_not_less_equal</a></td><td class="desc">Return true iff !(z1 &lt;= z2) </td></tr>
+<tr id="row_2_0_79_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__not__nan.html" target="_self">is_not_nan</a></td><td class="desc">Returns a logical true if and only if the element is not a Nan </td></tr>
+<tr id="row_2_0_80_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__odd.html" target="_self">is_odd</a></td><td class="desc">Returns a logical true if and only if the element value is a floating value representing an odd integer </td></tr>
+<tr id="row_2_0_81_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__ordered.html" target="_self">is_ordered</a></td><td class="desc">Return a logical true if and only if no parameter is NaN </td></tr>
+<tr id="row_2_0_82_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__pinf.html" target="_self">is_pinf</a></td><td class="desc">Test the parameter equal \(\infty\) </td></tr>
+<tr id="row_2_0_83_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__positive.html" target="_self">is_positive</a></td><td class="desc">Returns a logical true if and only if the element has its sign bit unset </td></tr>
+<tr id="row_2_0_84_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__pow2.html" target="_self">is_pow2</a></td><td class="desc">Test the parameter for equality to a power of 2 </td></tr>
+<tr id="row_2_0_85_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__unit.html" target="_self">is_unit</a></td><td class="desc">Test the parameter for equality to \(\pm1\) </td></tr>
+<tr id="row_2_0_86_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__is__unordered.html" target="_self">is_unordered</a></td><td class="desc">Return a logical true if and only if at least one parameter is NaN </td></tr>
+<tr id="row_2_0_87_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__ldexp.html" target="_self">ldexp</a></td><td class="desc">Computes \(\textstyle x 2^n\) </td></tr>
+<tr id="row_2_0_88_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__lentz__a.html" target="_self">lentz_a</a></td><td class="desc">Implement the Lentz scheme to evaluate a continued fraction with no leading term: \(\displaystyle \frac{a_0}{b_0+\frac{a_1}{b_1+\frac{a_2}{b_2+\cdots}}}\) </td></tr>
+<tr id="row_2_0_89_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__lentz__b.html" target="_self">lentz_b</a></td><td class="desc">Implement the Lentz scheme to evaluate a continued fraction with no leading term: \(\displaystyle \frac{a_0}{b_0+\frac{a_1}{b_1+\frac{a_2}{b_2+\cdots}}}\) </td></tr>
+<tr id="row_2_0_90_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__lerp.html" target="_self">lerp</a></td><td class="desc">Return the linear interpolation \(x + t(y - x)\) </td></tr>
+<tr id="row_2_0_91_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__mantissa.html" target="_self">mantissa</a></td><td class="desc">Computes the IEEE mantissa of the floating value </td></tr>
+<tr id="row_2_0_92_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__max.html" target="_self">max</a></td><td class="desc">Return the maximum value </td></tr>
+<tr id="row_2_0_93_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxabs.html" target="_self">maxabs</a></td><td class="desc">Return the maximum of the absolute values </td></tr>
+<tr id="row_2_0_94_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxmag.html" target="_self">maxmag</a></td><td class="desc">Return the value having the maximum of the absolute values </td></tr>
+<tr id="row_2_0_95_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__min.html" target="_self">min</a></td><td class="desc">Return the minimum value </td></tr>
+<tr id="row_2_0_96_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__minabs.html" target="_self">minabs</a></td><td class="desc">Return the minimum of the absolute values </td></tr>
+<tr id="row_2_0_97_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__minmag.html" target="_self">minmag</a></td><td class="desc">Return the value having the minimum of the absolute values </td></tr>
+<tr id="row_2_0_98_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__minmax.html" target="_self">minmax</a></td><td class="desc">Return the minimum and maximum values </td></tr>
+<tr id="row_2_0_99_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__minus.html" target="_self">minus</a></td><td class="desc">Return the opposite value </td></tr>
+<tr id="row_2_0_100_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__modf.html" target="_self">modf</a></td><td class="desc">Returns the fractional and truncated parts of the value </td></tr>
+<tr id="row_2_0_101_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__mul.html" target="_self">mul</a></td><td class="desc">Return the product of the values </td></tr>
+<tr id="row_2_0_102_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__nearest.html" target="_self">nearest</a></td><td class="desc">Return the nearest integral value </td></tr>
+<tr id="row_2_0_103_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__negabsmax.html" target="_self">negabsmax</a></td><td class="desc">Return the opposite of the absolute value of the maximum of the parameters </td></tr>
+<tr id="row_2_0_104_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__negabsmin.html" target="_self">negabsmin</a></td><td class="desc">Return the opposite of the absolute value of the minimum of the parameters </td></tr>
+<tr id="row_2_0_105_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__negate.html" target="_self">negate</a></td><td class="desc">Return the first parameter multiplied by the sign of the second </td></tr>
+<tr id="row_2_0_106_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__negatenz.html" target="_self">negatenz</a></td><td class="desc">Return the first parameter multiplied by the never zero sign of the second </td></tr>
+<tr id="row_2_0_107_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__negmaxabs.html" target="_self">negmaxabs</a></td><td class="desc">Return the negated maximum of the absolute values </td></tr>
+<tr id="row_2_0_108_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__negminabs.html" target="_self">negminabs</a></td><td class="desc">Return the negated minimum of the absolute values </td></tr>
+<tr id="row_2_0_109_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__next.html" target="_self">next</a></td><td class="desc">Return the next representable value </td></tr>
+<tr id="row_2_0_110_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__nextafter.html" target="_self">nextafter</a></td><td class="desc">Return the next representable value after <span class="tt">x</span> in the direction of <span class="tt">y</span> </td></tr>
+<tr id="row_2_0_111_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__nextint.html" target="_self">nextint</a></td><td class="desc">Returns the least flint strictly greater than the input </td></tr>
+<tr id="row_2_0_112_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__oneminus.html" target="_self">oneminus</a></td><td class="desc">Return one minus the value </td></tr>
+<tr id="row_2_0_113_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__hi.html" target="_self">hi</a></td><td class="desc">Returns the high part of a value, its first part, the largest in magnitude when the value is normalized and not a NaN </td></tr>
+<tr id="row_2_0_114_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__lo.html" target="_self">lo</a></td><td class="desc">Returns the low part of a value, zero for a real and otherwise its last part, the smallest in magnitude when the value is normalized and not a NaN </td></tr>
+<tr id="row_2_0_115_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__lower__limbs.html" target="_self">lower_limbs</a></td><td class="desc">Returns the lower limbs of a value, its parts below the high part, as an array </td></tr>
+<tr id="row_2_0_116_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__limbs.html" target="_self">limbs</a></td><td class="desc">Returns the limbs of a value, as its high part and an array of its other parts </td></tr>
+<tr id="row_2_0_117_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pown.html" target="_self">pown</a></td><td class="desc">Return the integral power \(x^n\) </td></tr>
+<tr id="row_2_0_118_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__prev.html" target="_self">prev</a></td><td class="desc">Return the previous representable value </td></tr>
+<tr id="row_2_0_119_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__prevint.html" target="_self">prevint</a></td><td class="desc">Returns the greatest flint strictly less than the input </td></tr>
+<tr id="row_2_0_120_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__quadrant.html" target="_self">quadrant</a></td><td class="desc">Return the integral part of the value modulo 4 </td></tr>
+<tr id="row_2_0_121_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__rat.html" target="_self">rat</a></td><td class="desc">Return a rational approximation of the value, as a numerator and a denominator </td></tr>
+<tr id="row_2_0_122_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__rec.html" target="_self">rec</a></td><td class="desc">Return the inverse \(1/x\) </td></tr>
+<tr id="row_2_0_123_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__reldist.html" target="_self">reldist</a></td><td class="desc">Return the relative distance value </td></tr>
+<tr id="row_2_0_124_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__rem.html" target="_self">rem</a></td><td class="desc">Return \(x - n y\), where \(n\) is \(x/y\) rounded toward zero, or as the option rounds it </td></tr>
+<tr id="row_2_0_125_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__remainder.html" target="_self">remainder</a></td><td class="desc">Return \(x - n y\), where \(n\) is \(x/y\) rounded to the nearest integer, as <span class="tt">std::remainder</span> </td></tr>
+<tr id="row_2_0_126_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__round.html" target="_self">round</a></td><td class="desc">Rounds a value, to nearest unless an option says otherwise </td></tr>
+<tr id="row_2_0_127_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__roundscale.html" target="_self">roundscale</a></td><td class="desc">Return the value rounded to \(n\) binary digits after the point, \(2^{-n}\mathrm{round}(2^n x)\) </td></tr>
+<tr id="row_2_0_128_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__rsqrt.html" target="_self">rsqrt</a></td><td class="desc">Return the inverse square root value </td></tr>
+<tr id="row_2_0_129_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sign.html" target="_self">sign</a></td><td class="desc">Return the sign value </td></tr>
+<tr id="row_2_0_130_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sign__alternate.html" target="_self">sign_alternate</a></td><td class="desc">Return \((-1)^n\) </td></tr>
+<tr id="row_2_0_131_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__signnz.html" target="_self">signnz</a></td><td class="desc">Return the never zero sign value </td></tr>
+<tr id="row_2_0_132_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sqr.html" target="_self">sqr</a></td><td class="desc">Return the square value </td></tr>
+<tr id="row_2_0_133_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sqrt.html" target="_self">sqrt</a></td><td class="desc">Return the square root value </td></tr>
+<tr id="row_2_0_134_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sub.html" target="_self">sub</a></td><td class="desc">Return the difference of the values </td></tr>
+<tr id="row_2_0_135_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sum__of__prod.html" target="_self">sum_of_prod</a></td><td class="desc">Returns <span class="tt">a*b+c*d</span> </td></tr>
+<tr id="row_2_0_136_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sum__of__squares.html" target="_self">sum_of_squares</a></td><td class="desc">Return the sum of squares of the vector components </td></tr>
+<tr id="row_2_0_137_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__trunc.html" target="_self">trunc</a></td><td class="desc">Return the truncated toward zero value </td></tr>
+<tr id="row_2_0_138_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__ulp.html" target="_self">ulp</a></td><td class="desc">Return the effective unit in the last place of the value </td></tr>
+<tr id="row_2_0_139_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__ulpdist.html" target="_self">ulpdist</a></td><td class="desc">Return the distance between the values in effective units in the last place </td></tr>
+<tr id="row_2_0_140_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__variance.html" target="_self">variance</a></td><td class="desc">Return the variance of the parameters </td></tr>
+<tr id="row_2_0_141_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__get.html" target="_self">get</a></td><td class="desc">Extracts the <span class="tt">I</span>th part of a value </td></tr>
+<tr id="row_2_1_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_2_1_" class="arrow" onclick="dynsection.toggleFolder('2_1_')"><span class="arrowhead closed"></span></span><a class="el" href="group__plf__math.html" target="_self">Elementary functions</a></td><td class="desc">Exponentials, logarithms, powers, and the circular and hyperbolic functions and their inverses </td></tr>
+<tr id="row_2_1_0_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__acos.html" target="_self">acos</a></td><td class="desc">Return the arc cosine value </td></tr>
+<tr id="row_2_1_1_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__acosh.html" target="_self">acosh</a></td><td class="desc">Return the inverse hyperbolic cosine value </td></tr>
+<tr id="row_2_1_2_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__acoth.html" target="_self">acoth</a></td><td class="desc">Return the inverse hyperbolic cotangent value </td></tr>
+<tr id="row_2_1_3_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__acsc.html" target="_self">acsc</a></td><td class="desc">Return the arc cosecant value </td></tr>
+<tr id="row_2_1_4_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__acsch.html" target="_self">acsch</a></td><td class="desc">Return the inverse hyperbolic cosecant value </td></tr>
+<tr id="row_2_1_5_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__agd.html" target="_self">agd</a></td><td class="desc">Return the inverse Gudermannian function, \(2\,\mathrm{atanh}(\tan(x/2))\) </td></tr>
+<tr id="row_2_1_6_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__arg.html" target="_self">arg</a></td><td class="desc">Return the phase angle, in radians </td></tr>
+<tr id="row_2_1_7_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__asec.html" target="_self">asec</a></td><td class="desc">Return the arc secant value </td></tr>
+<tr id="row_2_1_8_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__asech.html" target="_self">asech</a></td><td class="desc">Return the inverse hyperbolic secant value </td></tr>
+<tr id="row_2_1_9_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__asin.html" target="_self">asin</a></td><td class="desc">Return the arcsine value </td></tr>
+<tr id="row_2_1_10_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__asinh.html" target="_self">asinh</a></td><td class="desc">Return the inverse hyperbolic sine value </td></tr>
+<tr id="row_2_1_11_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__atan.html" target="_self">atan</a></td><td class="desc">Return the arctangent value </td></tr>
+<tr id="row_2_1_12_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__atan2.html" target="_self">atan2</a></td><td class="desc">Return the arctangent of \(y/x\), in the quadrant of the point \((x, y)\) </td></tr>
+<tr id="row_2_1_13_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__atanh.html" target="_self">atanh</a></td><td class="desc">Return the inverse hyperbolic tangent value </td></tr>
+<tr id="row_2_1_14_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cbrt.html" target="_self">cbrt</a></td><td class="desc">Return the cube root </td></tr>
+<tr id="row_2_1_15_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cos.html" target="_self">cos</a></td><td class="desc">Return the cosine value </td></tr>
+<tr id="row_2_1_16_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cosh.html" target="_self">cosh</a></td><td class="desc">Return the hyperbolic cosine value </td></tr>
+<tr id="row_2_1_17_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cot.html" target="_self">cot</a></td><td class="desc">Return the cotangent value </td></tr>
+<tr id="row_2_1_18_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__coth.html" target="_self">coth</a></td><td class="desc">Return the hyperbolic cotangent value </td></tr>
+<tr id="row_2_1_19_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__csc.html" target="_self">csc</a></td><td class="desc">Return the cosecant value </td></tr>
+<tr id="row_2_1_20_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__csch.html" target="_self">csch</a></td><td class="desc">Return the hyperbolic cosecant value </td></tr>
+<tr id="row_2_1_21_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__div__180.html" target="_self">div_180</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing the product of the input by \(1/180\) </td></tr>
+<tr id="row_2_1_22_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__exp.html" target="_self">exp</a></td><td class="desc">Return the exponential value </td></tr>
+<tr id="row_2_1_23_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__exp10.html" target="_self">exp10</a></td><td class="desc">Return \(10^x\) </td></tr>
+<tr id="row_2_1_24_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__exp2.html" target="_self">exp2</a></td><td class="desc">Return \(2^x\) </td></tr>
+<tr id="row_2_1_25_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__expm1.html" target="_self">expm1</a></td><td class="desc">Return the exponential minus one </td></tr>
+<tr id="row_2_1_26_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__gd.html" target="_self">gd</a></td><td class="desc">Return the Gudermannian function, \(\int_0^x \frac1{\cosh t}\, dt\) </td></tr>
+<tr id="row_2_1_27_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__geommean.html" target="_self">geommean</a></td><td class="desc">Callable object computing the geometric mean of the inputs \(\left(\prod_{i = 1}^n z_i\right)^{\frac1n}\) </td></tr>
+<tr id="row_2_1_28_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__harmmean.html" target="_self">harmmean</a></td><td class="desc">Callable object computing the harmonic mean of the inputs. \( \frac{n}{\sum \frac1{z_i}} \) </td></tr>
+<tr id="row_2_1_29_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__kolmmean.html" target="_self">kolmmean</a></td><td class="desc">Computes \(g\left(\frac1n \sum f(x_i)\right)\), the Kolmogorov-Nagumo-de Finetti mean when \(g\) is the inverse of \(f\) </td></tr>
+<tr id="row_2_1_30_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__log.html" target="_self">log</a></td><td class="desc">Return the natural logarithm value </td></tr>
+<tr id="row_2_1_31_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__log10.html" target="_self">log10</a></td><td class="desc">Return the base 10 logarithm value </td></tr>
+<tr id="row_2_1_32_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__log1p.html" target="_self">log1p</a></td><td class="desc">Return the natural logarithm value of one plus the argument </td></tr>
+<tr id="row_2_1_33_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__log2.html" target="_self">log2</a></td><td class="desc">Return the base 2 logarithm value </td></tr>
+<tr id="row_2_1_34_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__log__abs.html" target="_self">log_abs</a></td><td class="desc">Return the natural logarithm of the absolute value </td></tr>
+<tr id="row_2_1_35_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__logspace__add.html" target="_self">logspace_add</a></td><td class="desc">Computes \(\log\left(\sum_{i = 0}^n e^{x_i}\right)\) from the logarithms \(x_i\) </td></tr>
+<tr id="row_2_1_36_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__logspace__sub.html" target="_self">logspace_sub</a></td><td class="desc">Computes \(\log\left(e^{x_0} - \sum_{i = 1}^n e^{x_i}\right)\) from the logarithms \(x_i\) </td></tr>
+<tr id="row_2_1_37_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__lpnorm.html" target="_self">lpnorm</a></td><td class="desc">Object computing the lpnorm operation \( \left(\sum_{i = 0}^n  |x_i|^p\right)^{\frac1p} \) </td></tr>
+<tr id="row_2_1_38_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__mul__pi.html" target="_self">mul_pi</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing accurately the product of the input by \(\pi\) </td></tr>
+<tr id="row_2_1_39_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__nthroot.html" target="_self">nthroot</a></td><td class="desc">Return the nth root: \(x^{1/n}\) </td></tr>
+<tr id="row_2_1_40_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pow.html" target="_self">pow</a></td><td class="desc">Return \(x^y\) </td></tr>
+<tr id="row_2_1_41_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pow1p.html" target="_self">pow1p</a></td><td class="desc">Return \((1+x)^y\) </td></tr>
+<tr id="row_2_1_42_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pow__abs.html" target="_self">pow_abs</a></td><td class="desc">Return \(|x|^y\) </td></tr>
+<tr id="row_2_1_43_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__powm1.html" target="_self">powm1</a></td><td class="desc">Return \(x^y-1\) </td></tr>
+<tr id="row_2_1_44_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__radindeg.html" target="_self">radindeg</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object multiplying the input by \(180/\pi\) </td></tr>
+<tr id="row_2_1_45_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__radinpi.html" target="_self">radinpi</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object multiplying the input by \(1/\pi\) </td></tr>
+<tr id="row_2_1_46_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sec.html" target="_self">sec</a></td><td class="desc">Return the secant value </td></tr>
+<tr id="row_2_1_47_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sech.html" target="_self">sech</a></td><td class="desc">Return the hyperbolic secant value </td></tr>
+<tr id="row_2_1_48_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sigmoid.html" target="_self">sigmoid</a></td><td class="desc">Return the logistic sigmoid \(1/(1 + e^{-x})\) </td></tr>
+<tr id="row_2_1_49_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sin.html" target="_self">sin</a></td><td class="desc">Return the sine value </td></tr>
+<tr id="row_2_1_50_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sinc.html" target="_self">sinc</a></td><td class="desc">Return the sine cardinal \(\sin(x)/x\) </td></tr>
+<tr id="row_2_1_51_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sincos.html" target="_self">sincos</a></td><td class="desc">Return the sine and cosine values </td></tr>
+<tr id="row_2_1_52_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sinh.html" target="_self">sinh</a></td><td class="desc">Return the hyperbolic sine value </td></tr>
+<tr id="row_2_1_53_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sinhcosh.html" target="_self">sinhcosh</a></td><td class="desc">Return the hyperbolic sine and cosine values </td></tr>
+<tr id="row_2_1_54_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__tan.html" target="_self">tan</a></td><td class="desc">Return the tangent value </td></tr>
+<tr id="row_2_1_55_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__tanh.html" target="_self">tanh</a></td><td class="desc">Return the hyperbolic tangent value </td></tr>
+<tr id="row_2_2_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_2_2_" class="arrow" onclick="dynsection.toggleFolder('2_2_')"><span class="arrowhead closed"></span></span><a class="el" href="group__plf__special.html" target="_self">Special functions</a></td><td class="desc">The error function and its complement </td></tr>
+<tr id="row_2_2_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__erf.html" target="_self">erf</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing the error function:  \( \displaystyle
+\mbox{erf}(x)=\frac{2}{\sqrt\pi}\int_0^{x} e^{-t^2}\mbox{d}t\) </td></tr>
+<tr id="row_2_2_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__erfc.html" target="_self">erfc</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1elementwise__callable.html" title="POLYFLOAT counterpart of eve::elementwise_callable.">elementwise_callable</a></span> object computing the complementary error function:  \( \displaystyle
+  \mbox{erfc}(x)=\frac{2}{\sqrt\pi}\int_x^{\infty} e^{-t^2}\mbox{d}t\) </td></tr>
+<tr id="row_2_3_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_2_3_" class="arrow" onclick="dynsection.toggleFolder('2_3_')"><span class="arrowhead closed"></span></span><a class="el" href="group__plf__core__accuracy.html" target="_self">Error-free transformations</a></td><td class="desc">Arithmetic operations that also return their rounding error, and value splitting </td></tr>
+<tr id="row_2_3_0_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__dekker__prod.html" target="_self">dekker_prod</a></td><td class="desc">Computes the pair of the rounded product of two values and its rounding error, without an fma </td></tr>
+<tr id="row_2_3_1_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__three__add.html" target="_self">three_add</a></td><td class="desc">Computes the triple of the rounded sum of three values and its two error terms </td></tr>
+<tr id="row_2_3_2_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__three__fma.html" target="_self">three_fma</a></td><td class="desc">Computes the triple of the rounded fma of three values and its two error terms </td></tr>
+<tr id="row_2_3_3_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__two__add.html" target="_self">two_add</a></td><td class="desc">Computes the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> pair of the rounded sum of two values and its rounding error </td></tr>
+<tr id="row_2_3_4_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__two__div__approx.html" target="_self">two_div_approx</a></td><td class="desc">Computes the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> pair of the rounded quotient of two values and an approximation of its rounding error </td></tr>
+<tr id="row_2_3_5_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__two__fma__approx.html" target="_self">two_fma_approx</a></td><td class="desc">Computes the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> pair of the rounded fma of three values and an approximation of its rounding error </td></tr>
+<tr id="row_2_3_6_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__two__prod.html" target="_self">two_prod</a></td><td class="desc">Computes the <a class="elRef" href="https://jfalcou.github.io/eve/glossary_semantic.html#glossary_elementwise" title="Element-wise Operations">elementwise</a> pair of the rounded product of two values and its rounding error, with an fma </td></tr>
+<tr id="row_2_3_7_" class="even" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__two__split.html" target="_self">two_split</a></td><td class="desc">Computes the pair of the high and low parts of a value, by splitting its significand </td></tr>
+<tr id="row_2_4_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_2_4_" class="arrow" onclick="dynsection.toggleFolder('2_4_')"><span class="arrowhead closed"></span></span><a class="el" href="group__plf__polynomials.html" target="_self">Polynomial evaluation</a></td><td class="desc">Evaluation and interpolation of polynomials with <b>POLYFLOAT</b> coefficients </td></tr>
+<tr id="row_2_4_0_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__horner.html" target="_self">horner</a></td><td class="desc">Implement the horner scheme to evaluate polynomials with coefficients in decreasing power order </td></tr>
+<tr id="row_2_4_1_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__neville.html" target="_self">neville</a></td><td class="desc"><span class="tt"><a class="el" href="structplf_1_1callable.html" title="POLYFLOAT counterpart of eve::callable.">callable</a></span> computing the value of the interpolation polynomial \(p\) of degree n, satisfying: \(p(x_i) = y_i\) for \(i = 0..n\) </td></tr>
+<tr id="row_2_4_2_" class="odd" style="display:none;"><td class="entry"><span style="width:48px;display:inline-block;">&#160;</span><a class="el" href="group__plf__reverse__horner.html" target="_self">reverse_horner</a></td><td class="desc">Implement the Horner scheme to evaluate polynomials with coefficients in increasing power order </td></tr>
+<tr id="row_3_" class="odd"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_3_" class="arrow" onclick="dynsection.toggleFolder('3_')"><span class="arrowhead opened"></span></span><a class="el" href="group__plf__constants.html" target="_self">Constants</a></td><td class="desc">Constants of every <b>POLYFLOAT</b> type, from the limits of the representation to the mathematical constants </td></tr>
+<tr id="row_3_0_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__effective__mantissa__bits.html" target="_self">effective_mantissa_bits</a></td><td class="desc">Number of mantissa bits of the type, the implicit bit of each part included </td></tr>
+<tr id="row_3_1_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__eps.html" target="_self">eps</a></td><td class="desc">Relative precision of the type </td></tr>
+<tr id="row_3_2_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__inf.html" target="_self">inf</a></td><td class="desc">Return the infinite value </td></tr>
+<tr id="row_3_3_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__inveps.html" target="_self">inveps</a></td><td class="desc">Return the inverse of the eps value </td></tr>
+<tr id="row_3_4_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__logeps.html" target="_self">logeps</a></td><td class="desc">Natural logarithm of <a class="el" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a> </td></tr>
+<tr id="row_3_5_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxflint.html" target="_self">maxflint</a></td><td class="desc">Return the integer beyond which not every integer is representable in the type </td></tr>
+<tr id="row_3_6_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__minf.html" target="_self">minf</a></td><td class="desc">Return the minus infinity value </td></tr>
+<tr id="row_3_7_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__nan.html" target="_self">nan</a></td><td class="desc">Quiet NaN </td></tr>
+<tr id="row_3_8_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__nbmantissabits.html" target="_self">nbmantissabits</a></td><td class="desc">Return the number of stored mantissa bits of the type, the implicit bit of each part excluded </td></tr>
+<tr id="row_3_9_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__oneosqrteps.html" target="_self">oneosqrteps</a></td><td class="desc">Return the inverse of sqrteps value </td></tr>
+<tr id="row_3_10_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sqrt__2.html" target="_self">sqrt_2</a></td><td class="desc">Return the sqrt of 2 </td></tr>
+<tr id="row_3_11_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sqrteps.html" target="_self">sqrteps</a></td><td class="desc">Square root of <a class="el" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a> </td></tr>
+<tr id="row_3_12_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__sqrtvalmax.html" target="_self">sqrtvalmax</a></td><td class="desc">Return the sqrt of the maximal representable value </td></tr>
+<tr id="row_3_13_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__valmax.html" target="_self">valmax</a></td><td class="desc">Largest finite value of the type </td></tr>
+<tr id="row_3_14_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__valmin.html" target="_self">valmin</a></td><td class="desc">Lowest finite value of the type, the opposite of <a class="el" href="group__plf__valmax.html#ga89cd402b142412707148b65bf0c49bfe">plf::valmax</a> </td></tr>
+<tr id="row_3_15_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__allbits.html" target="_self">allbits</a></td><td class="desc">Every bit set in the high part, the pattern of a quiet NaN, and the other parts zero, for the requested polyfloat type </td></tr>
+<tr id="row_3_16_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__bitincrement.html" target="_self">bitincrement</a></td><td class="desc">Value whose high part has only its lowest bit set and whose other parts are zero, for the requested polyfloat type, equal to <a class="el" href="group__plf__mindenormal.html#gaa5a4f44d6e65c26076debbdd3c5d808e">plf::mindenormal</a> </td></tr>
+<tr id="row_3_17_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__half.html" target="_self">half</a></td><td class="desc">One half, for the requested polyfloat type </td></tr>
+<tr id="row_3_18_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxexponent.html" target="_self">maxexponent</a></td><td class="desc">Largest exponent of a finite value of the base type, for the requested polyfloat type </td></tr>
+<tr id="row_3_19_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxexponentm1.html" target="_self">maxexponentm1</a></td><td class="desc">Plf::maxexponent minus one, for the requested polyfloat type </td></tr>
+<tr id="row_3_20_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxexponentp1.html" target="_self">maxexponentp1</a></td><td class="desc">Plf::maxexponent plus one, for the requested polyfloat type </td></tr>
+<tr id="row_3_21_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__mhalf.html" target="_self">mhalf</a></td><td class="desc">Minus one half, for the requested polyfloat type </td></tr>
+<tr id="row_3_22_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__mindenormal.html" target="_self">mindenormal</a></td><td class="desc">Smallest positive denormal of the base type in the high part, the other parts zero, for the requested polyfloat type </td></tr>
+<tr id="row_3_23_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__minexponent.html" target="_self">minexponent</a></td><td class="desc">Smallest exponent of a normal value of the base type, for the requested polyfloat type </td></tr>
+<tr id="row_3_24_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__mone.html" target="_self">mone</a></td><td class="desc">Minus one, for the requested polyfloat type </td></tr>
+<tr id="row_3_25_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__mzero.html" target="_self">mzero</a></td><td class="desc">Negative zero, for the requested polyfloat type </td></tr>
+<tr id="row_3_26_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__one.html" target="_self">one</a></td><td class="desc">One, for the requested polyfloat type </td></tr>
+<tr id="row_3_27_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__smallestposval.html" target="_self">smallestposval</a></td><td class="desc">Smallest positive normal value, for the requested polyfloat type </td></tr>
+<tr id="row_3_28_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__false__.html" target="_self">false_</a></td><td class="desc">False logical value, for the requested polyfloat type </td></tr>
+<tr id="row_3_29_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__true__.html" target="_self">true_</a></td><td class="desc">True logical value, for the requested polyfloat type </td></tr>
+<tr id="row_3_30_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__zero.html" target="_self">zero</a></td><td class="desc">Zero, for the requested polyfloat type </td></tr>
+<tr id="row_3_31_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__catalan.html" target="_self">catalan</a></td><td class="desc">Return Catalan's constant \(G\) </td></tr>
+<tr id="row_3_32_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cbrt__pi.html" target="_self">cbrt_pi</a></td><td class="desc">Return \(\sqrt[3]\pi\) </td></tr>
+<tr id="row_3_33_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cos__1.html" target="_self">cos_1</a></td><td class="desc">Return \(\cos 1\) </td></tr>
+<tr id="row_3_34_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__cosh__1.html" target="_self">cosh_1</a></td><td class="desc">Return \(\cosh 1\) </td></tr>
+<tr id="row_3_35_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__egamma.html" target="_self">egamma</a></td><td class="desc">Euler-Mascheroni constant, \(\gamma = \lim_{n\to\infty}\left(\sum_{k = 1}^n \frac1k - \log n\right)\) </td></tr>
+<tr id="row_3_36_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__euler.html" target="_self">euler</a></td><td class="desc">Return the <a class="el" href="group__plf__exp.html#ga830794a99df589e464957c59461dbb5a">exp(1)</a> value </td></tr>
+<tr id="row_3_37_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__exp__pi.html" target="_self">exp_pi</a></td><td class="desc">Return \(e^\pi\) </td></tr>
+<tr id="row_3_38_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__four__minus__pi.html" target="_self">four_minus_pi</a></td><td class="desc">Return \(4 - \pi\) </td></tr>
+<tr id="row_3_39_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__four__pio__3.html" target="_self">four_pio_3</a></td><td class="desc">Return \(4\pi/3\) </td></tr>
+<tr id="row_3_40_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__inv__2pi.html" target="_self">inv_2pi</a></td><td class="desc">Return \(1/(2\pi)\) </td></tr>
+<tr id="row_3_41_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__inv__e.html" target="_self">inv_e</a></td><td class="desc">Return \(1/e\) </td></tr>
+<tr id="row_3_42_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__inv__pi.html" target="_self">inv_pi</a></td><td class="desc">Return \(1/\pi\) </td></tr>
+<tr id="row_3_43_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__invcbrt__pi.html" target="_self">invcbrt_pi</a></td><td class="desc">Return \(1/\sqrt[3]\pi\) </td></tr>
+<tr id="row_3_44_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__invlog__10.html" target="_self">invlog_10</a></td><td class="desc">Return the inverse of \(\log 10\) </td></tr>
+<tr id="row_3_45_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__invlog__2.html" target="_self">invlog_2</a></td><td class="desc">Return the <a class="el" href="group__plf__log.html#ga8fc79cddaf2800cdfe9092121697bc84">log(2)</a> inverse value </td></tr>
+<tr id="row_3_46_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__log__10.html" target="_self">log_10</a></td><td class="desc">Return the <a class="el" href="group__plf__log.html#ga8fc79cddaf2800cdfe9092121697bc84">log(10)</a> value </td></tr>
+<tr id="row_3_47_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__log__2.html" target="_self">log_2</a></td><td class="desc">Return the <a class="el" href="group__plf__log.html#ga8fc79cddaf2800cdfe9092121697bc84">log(2)</a> value </td></tr>
+<tr id="row_3_48_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxlog.html" target="_self">maxlog</a></td><td class="desc">Return the largest value whose exponential is finite </td></tr>
+<tr id="row_3_49_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__maxlog2.html" target="_self">maxlog2</a></td><td class="desc">Return the largest value whose base 2 exponential is finite </td></tr>
+<tr id="row_3_50_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__oneo__180.html" target="_self">oneo_180</a></td><td class="desc">Return \(1/180\) </td></tr>
+<tr id="row_3_51_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pi.html" target="_self">pi</a></td><td class="desc">Return \(\pi\) </td></tr>
+<tr id="row_3_52_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pio__2.html" target="_self">pio_2</a></td><td class="desc">Return \(\pi/2\) </td></tr>
+<tr id="row_3_53_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pio__3.html" target="_self">pio_3</a></td><td class="desc">Return \(\pi/3\) </td></tr>
+<tr id="row_3_54_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pio__4.html" target="_self">pio_4</a></td><td class="desc">Return \(\pi/4\) </td></tr>
+<tr id="row_3_55_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__pio__6.html" target="_self">pio_6</a></td><td class="desc">Return \(\pi/6\) </td></tr>
+<tr id="row_3_56_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__rad2deg.html" target="_self">rad2deg</a></td><td class="desc">Return \(180/\pi\), the number of degrees in a radian </td></tr>
+<tr id="row_3_57_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__rsqrtpi.html" target="_self">rsqrtpi</a></td><td class="desc">Return \(1/\sqrt\pi\) </td></tr>
+<tr id="row_3_58_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__three__pio__4.html" target="_self">three_pio_4</a></td><td class="desc">Return \(3\pi/4\) </td></tr>
+<tr id="row_4_" class="odd"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_4_" class="arrow" onclick="dynsection.toggleFolder('4_')"><span class="arrowhead opened"></span></span><a class="el" href="group__plf__configuration.html" target="_self">Configuration</a></td><td class="desc">Values that describe the library build </td></tr>
+<tr id="row_4_0_" class="even"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__version.html" target="_self">version</a></td><td class="desc">The library's major and minor version numbers </td></tr>
+<tr id="row_4_1_" class="odd"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="group__plf__codename.html" target="_self">codename</a></td><td class="desc">The library release name </td></tr>
+</table>
+</div><!-- directory -->
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

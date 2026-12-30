@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['callable_0',['callable',['../structplf_1_1callable.html',1,'plf::callable&lt; Func, Eve, OptionsValues, Options &gt;']]],
+  ['callable_0',['callable',['../structplf_1_1callable.html',1,'callable&lt; Func, Eve, OptionsValues, Options &gt;']]],
   ['callable_3c_20agm_5ft_2c_20eve_3a_3aagm_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_20_3e_1',['callable&lt; agm_t, eve::agm_t, Options, raw_option, pedantic_option &gt;',['../structplf_1_1callable.html',1,'plf']]],
   ['callable_3c_20frexp_5ft_2c_20eve_3a_3afrexp_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_20_3e_6',['callable&lt; frexp_t, eve::frexp_t, Options, raw_option, pedantic_option &gt;',['../structplf_1_1callable.html',1,'plf']]],
   ['callable_3c_20is_5fbit_5fequal_5ft_2c_20eve_3a_3ais_5fbit_5fequal_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_2c_20numeric_5foption_20_3e_11',['callable&lt; is_bit_equal_t, eve::is_bit_equal_t, Options, raw_option, pedantic_option, numeric_option &gt;',['../structplf_1_1callable.html',1,'plf']]],
@@ -13,7 +13,7 @@ var searchData=
   ['callable_3c_20rsqrt_5ft_2c_20eve_3a_3arsqrt_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_20_3e_32',['callable&lt; rsqrt_t, eve::rsqrt_t, Options, raw_option, pedantic_option &gt;',['../structplf_1_1callable.html',1,'plf']]],
   ['callable_3c_20sqr_5ft_2c_20eve_3a_3asqr_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_20_3e_34',['callable&lt; sqr_t, eve::sqr_t, Options, raw_option, pedantic_option &gt;',['../structplf_1_1callable.html',1,'plf']]],
   ['callable_3c_20sum_5fof_5fsquares_5ft_2c_20eve_3a_3asum_5fof_5fsquares_5ft_2c_20options_2c_20kahan_5foption_2c_20raw_5foption_2c_20pedantic_5foption_20_3e_36',['callable&lt; sum_of_squares_t, eve::sum_of_squares_t, Options, kahan_option, raw_option, pedantic_option &gt;',['../structplf_1_1callable.html',1,'plf']]],
-  ['constant_5fcallable_42',['constant_callable',['../structplf_1_1constant__callable.html',1,'plf::constant_callable&lt; Func, Eve, OptionsValues, Options &gt;']]],
+  ['constant_5fcallable_42',['constant_callable',['../structplf_1_1constant__callable.html',1,'constant_callable&lt; Func, Eve, OptionsValues, Options &gt;']]],
   ['constant_5fcallable_3c_20catalan_5ft_2c_20eve_3a_3acatalan_5ft_2c_20options_2c_20lower_5foption_2c_20upper_5foption_20_3e_43',['constant_callable&lt; catalan_t, eve::catalan_t, Options, lower_option, upper_option &gt;',['../structplf_1_1constant__callable.html',1,'plf']]],
   ['constant_5fcallable_3c_20cbrt_5fpi_5ft_2c_20eve_3a_3acbrt_5fpi_5ft_2c_20options_2c_20lower_5foption_2c_20upper_5foption_20_3e_44',['constant_callable&lt; cbrt_pi_t, eve::cbrt_pi_t, Options, lower_option, upper_option &gt;',['../structplf_1_1constant__callable.html',1,'plf']]],
   ['constant_5fcallable_3c_20cos_5f1_5ft_2c_20eve_3a_3acos_5f1_5ft_2c_20options_2c_20lower_5foption_2c_20upper_5foption_20_3e_45',['constant_callable&lt; cos_1_t, eve::cos_1_t, Options, lower_option, upper_option &gt;',['../structplf_1_1constant__callable.html',1,'plf']]],

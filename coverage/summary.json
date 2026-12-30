@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1334,
-    "branch_percent": 80.4,
-    "branch_total": 1660,
+    "branch_covered": 1327,
+    "branch_percent": 80.3,
+    "branch_total": 1653,
     "files": [
         {
             "branch_covered": 0,
@@ -26,18 +26,6 @@
             "line_covered": 6,
             "line_percent": 100.0,
             "line_total": 6
-        },
-        {
-            "branch_covered": 7,
-            "branch_percent": 100.0,
-            "branch_total": 7,
-            "filename": "include/polyfloat/details/converters.hpp",
-            "function_covered": 8,
-            "function_percent": 100.0,
-            "function_total": 8,
-            "line_covered": 29,
-            "line_percent": 100.0,
-            "line_total": 29
         },
         {
             "branch_covered": 84,
@@ -476,12 +464,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/convert.hpp",
-            "function_covered": 144,
+            "function_covered": 413,
             "function_percent": 100.0,
-            "function_total": 144,
-            "line_covered": 16,
+            "function_total": 413,
+            "line_covered": 73,
             "line_percent": 100.0,
-            "line_total": 16
+            "line_total": 73
         },
         {
             "branch_covered": 0,
@@ -836,9 +824,9 @@
             "branch_percent": 100.0,
             "branch_total": 128,
             "filename": "include/polyfloat/module/core/if_else.hpp",
-            "function_covered": 428,
+            "function_covered": 423,
             "function_percent": 100.0,
-            "function_total": 428,
+            "function_total": 423,
             "line_covered": 16,
             "line_percent": 100.0,
             "line_total": 16
@@ -1088,9 +1076,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/is_minf.hpp",
-            "function_covered": 22,
-            "function_percent": 78.6,
-            "function_total": 28,
+            "function_covered": 15,
+            "function_percent": 62.5,
+            "function_total": 24,
             "line_covered": 5,
             "line_percent": 100.0,
             "line_total": 5
@@ -1100,9 +1088,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/is_nan.hpp",
-            "function_covered": 16,
+            "function_covered": 15,
             "function_percent": 100.0,
-            "function_total": 16,
+            "function_total": 15,
             "line_covered": 2,
             "line_percent": 100.0,
             "line_total": 2
@@ -1364,9 +1352,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/module/core/is_pinf.hpp",
-            "function_covered": 46,
-            "function_percent": 100.0,
-            "function_total": 46,
+            "function_covered": 42,
+            "function_percent": 93.3,
+            "function_total": 45,
             "line_covered": 5,
             "line_percent": 100.0,
             "line_total": 5
@@ -2111,9 +2099,9 @@
             "function_covered": 30,
             "function_percent": 100.0,
             "function_total": 30,
-            "line_covered": 7,
+            "line_covered": 8,
             "line_percent": 100.0,
-            "line_total": 7
+            "line_total": 8
         },
         {
             "branch_covered": 0,
@@ -2807,9 +2795,9 @@
             "function_covered": 40,
             "function_percent": 100.0,
             "function_total": 40,
-            "line_covered": 10,
+            "line_covered": 11,
             "line_percent": 100.0,
-            "line_total": 10
+            "line_total": 11
         },
         {
             "branch_covered": 0,
@@ -2819,9 +2807,9 @@
             "function_covered": 84,
             "function_percent": 100.0,
             "function_total": 84,
-            "line_covered": 36,
+            "line_covered": 37,
             "line_percent": 100.0,
-            "line_total": 36
+            "line_total": 37
         },
         {
             "branch_covered": 0,
@@ -3260,9 +3248,9 @@
             "branch_percent": 98.1,
             "branch_total": 54,
             "filename": "include/polyfloat/types/ops1.hpp",
-            "function_covered": 371,
+            "function_covered": 375,
             "function_percent": 98.9,
-            "function_total": 375,
+            "function_total": 379,
             "line_covered": 40,
             "line_percent": 100.0,
             "line_total": 40
@@ -3284,9 +3272,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/polyfloat/types/poly.hpp",
-            "function_covered": 47,
+            "function_covered": 45,
             "function_percent": 100.0,
-            "function_total": 47,
+            "function_total": 45,
             "line_covered": 9,
             "line_percent": 100.0,
             "line_total": 9
@@ -3316,12 +3304,12 @@
             "line_total": 1
         }
     ],
-    "function_covered": 14117,
+    "function_covered": 14363,
     "function_percent": 97.7,
-    "function_total": 14449,
+    "function_total": 14701,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 3163,
+    "line_covered": 3194,
     "line_percent": 98.9,
-    "line_total": 3197,
+    "line_total": 3228,
     "root": "../../.."
 }

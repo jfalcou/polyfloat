@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['elementwise_5fcallable_1',['elementwise_callable',['../structplf_1_1elementwise__callable.html',1,'plf::elementwise_callable&lt; Func, Eve, OptionsValues, Options &gt;']]],
+  ['elementwise_5fcallable_1',['elementwise_callable',['../structplf_1_1elementwise__callable.html',1,'elementwise_callable&lt; Func, Eve, OptionsValues, Options &gt;']]],
   ['elementwise_5fcallable_3c_20abs_5ft_2c_20eve_3a_3aabs_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_20_3e_2',['elementwise_callable&lt; abs_t, eve::abs_t, Options, raw_option, pedantic_option &gt;',['../structplf_1_1elementwise__callable.html',1,'plf']]],
   ['elementwise_5fcallable_3c_20acos_5ft_2c_20eve_3a_3aacos_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_2c_20eve_3a_3arad_5foption_2c_20eve_3a_3aradpi_5foption_2c_20eve_3a_3adeg_5foption_20_3e_3',['elementwise_callable&lt; acos_t, eve::acos_t, Options, raw_option, pedantic_option, eve::rad_option, eve::radpi_option, eve::deg_option &gt;',['../structplf_1_1elementwise__callable.html',1,'plf']]],
   ['elementwise_5fcallable_3c_20acosh_5ft_2c_20eve_3a_3aacosh_5ft_2c_20options_2c_20raw_5foption_2c_20pedantic_5foption_20_3e_4',['elementwise_callable&lt; acosh_t, eve::acosh_t, Options, raw_option, pedantic_option &gt;',['../structplf_1_1elementwise__callable.html',1,'plf']]],

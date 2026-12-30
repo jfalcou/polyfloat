@@ -1,3 +1,22 @@
 var searchData=
 [
+  ['ldexp_1',['ldexp',['../group__plf__ldexp.html',1,'']]],
+  ['lentz_5fa_2',['lentz_a',['../group__plf__lentz__a.html',1,'']]],
+  ['lentz_5fb_3',['lentz_b',['../group__plf__lentz__b.html',1,'']]],
+  ['lerp_4',['lerp',['../group__plf__lerp.html',1,'']]],
+  ['limbs_5',['limbs',['../group__plf__limbs.html',1,'']]],
+  ['limbs_5fv_6',['limbs_v',['../group__plf__limbs__v.html',1,'']]],
+  ['lo_7',['lo',['../group__plf__lo.html',1,'']]],
+  ['log_8',['log',['../group__plf__log.html',1,'']]],
+  ['log10_9',['log10',['../group__plf__log10.html',1,'']]],
+  ['log1p_10',['log1p',['../group__plf__log1p.html',1,'']]],
+  ['log2_11',['log2',['../group__plf__log2.html',1,'']]],
+  ['log_5f10_12',['log_10',['../group__plf__log__10.html',1,'']]],
+  ['log_5f2_13',['log_2',['../group__plf__log__2.html',1,'']]],
+  ['log_5fabs_14',['log_abs',['../group__plf__log__abs.html',1,'']]],
+  ['logeps_16',['logeps',['../group__plf__logeps.html',1,'']]],
+  ['logspace_5fadd_18',['logspace_add',['../group__plf__logspace__add.html',1,'']]],
+  ['logspace_5fsub_19',['logspace_sub',['../group__plf__logspace__sub.html',1,'']]],
+  ['lower_5flimbs_21',['lower_limbs',['../group__plf__lower__limbs.html',1,'']]],
+  ['lpnorm_22',['lpnorm',['../group__plf__lpnorm.html',1,'']]]
 ];

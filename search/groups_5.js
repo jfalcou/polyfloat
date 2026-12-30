@@ -1,5 +1,20 @@
 var searchData=
 [
-  ['free_20transformations_4',['Error-free transformations',['../group__core__accuracy.html',1,'']]],
-  ['functions_7',['functions',['../group__core.html',1,'Core functions'],['../group__math.html',1,'Elementary functions'],['../group__special.html',1,'Special functions']]],
+  ['false_5f_0',['false_',['../group__plf__false__.html',1,'']]],
+  ['fam_1',['fam',['../group__plf__fam.html',1,'']]],
+  ['floor_3',['floor',['../group__plf__floor.html',1,'']]],
+  ['fma_4',['fma',['../group__plf__fma.html',1,'']]],
+  ['fmod_5',['fmod',['../group__plf__fmod.html',1,'']]],
+  ['fms_6',['fms',['../group__plf__fms.html',1,'']]],
+  ['fnma_7',['fnma',['../group__plf__fnma.html',1,'']]],
+  ['fnms_8',['fnms',['../group__plf__fnms.html',1,'']]],
+  ['four_5fminus_5fpi_11',['four_minus_pi',['../group__plf__four__minus__pi.html',1,'']]],
+  ['four_5fpio_5f3_12',['four_pio_3',['../group__plf__four__pio__3.html',1,'']]],
+  ['frac_13',['frac',['../group__plf__frac.html',1,'']]],
+  ['free_20transformations_15',['Error-free transformations',['../group__plf__core__accuracy.html',1,'']]],
+  ['frexp_16',['frexp',['../group__plf__frexp.html',1,'']]],
+  ['from_5fstring_17',['from_string',['../group__plf__from__string.html',1,'']]],
+  ['fsm_18',['fsm',['../group__plf__fsm.html',1,'']]],
+  ['functions_20',['Functions',['../group__plf__functions.html',1,'Functions']]],
+  ['functions_21',['functions',['../group__plf__core.html',1,'Core functions'],['../group__plf__math.html',1,'Elementary functions'],['../group__plf__special.html',1,'Special functions']]],
 ];

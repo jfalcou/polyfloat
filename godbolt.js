@@ -1,8 +1,9 @@
-//==================================================================================================
-//  Copacabana - Common CMake Package Tools
-//  Copyright : Copacabana Project Contributors
+//======================================================================================================================
+//  SPDX-FileCopyrightText: Copacabana Project Contributors
 //  SPDX-License-Identifier: BSL-1.0
-//==================================================================================================
+//======================================================================================================================
+// SPDX-FileCopyrightText: 2022 - 2025 jothepro
+// SPDX-License-Identifier: MIT
 const godboltTabFix = document.createElement("style");
 godboltTabFix.innerHTML = `
   .tabbed,
@@ -168,6 +169,10 @@ class SendToGodbolt extends HTMLElement {
 
       const fragments = document.getElementsByClassName("fragment");
       for (const fragment of fragments) {
+        const textContent = fragmentSource(fragment);
+
+        if (!textContent.includes("main(")) continue;
+
         let wrapper = fragment.parentNode;
 
         if (!wrapper.classList.contains("doxygen-awesome-fragment-wrapper")) {
@@ -183,43 +188,39 @@ class SendToGodbolt extends HTMLElement {
 
         wrapper.appendChild(godboltBtn);
 
-        const textContent = fragmentSource(fragment);
+        let data = {
+          "source": textContent,
+          "compiler": SendToGodbolt.compiler,
+          "options": {
+            "userArguments": SendToGodbolt.option,
+            "compilerOptions": { "executorRequest": true },
+            "filters": { "execute": true },
+            "libraries": SendToGodbolt.getLibs()
+          },
+          "lang": "c++",
+          "allowStoreCodeDebug": true
+        };
 
-        if (textContent.includes("main(")) {
-          let data = {
-            "source": textContent,
-            "compiler": SendToGodbolt.compiler,
-            "options": {
-              "userArguments": SendToGodbolt.option,
-              "compilerOptions": { "executorRequest": true },
-              "filters": { "execute": true },
-              "libraries": SendToGodbolt.getLibs()
-            },
-            "lang": "c++",
-            "allowStoreCodeDebug": true
-          };
+        postCE(SendToGodbolt.compiler, data).then((out) => {
+          if(!out) return;
+          const [display, error] = out;
+          const output = document.createElement("dl");
 
-          postCE(SendToGodbolt.compiler, data).then((out) => {
-            if(!out) return;
-            const [display, error] = out;
-            const output = document.createElement("dl");
+          if (display && display.length != 0) {
+            output.className = "section success";
+            output.innerHTML = display;
+          } else {
+            output.className = "section compiler";
+            output.innerHTML = error || "Compilation failed with unknown error.";
+          }
 
-            if (display && display.length != 0) {
-              output.className = "section success";
-              output.innerHTML = display;
-            } else {
-              output.className = "section compiler";
-              output.innerHTML = error || "Compilation failed with unknown error.";
-            }
+          const block = document.createElement("div");
+          block.className = "godbolt-output-block";
+          block.innerHTML = "<b>Output:</b><br/>";
+          block.appendChild(output);
 
-            const block = document.createElement("div");
-            block.className = "godbolt-output-block";
-            block.innerHTML = "<b>Output:</b><br/>";
-            block.appendChild(output);
-
-            wrapper.parentNode.insertBefore(block, wrapper.nextSibling);
-          });
-        }
+          wrapper.parentNode.insertBefore(block, wrapper.nextSibling);
+        });
       }
     });
   }

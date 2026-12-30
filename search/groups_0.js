@@ -1,3 +1,27 @@
 var searchData=
 [
+  ['abs_0',['abs',['../group__plf__abs.html',1,'']]],
+  ['absmax_1',['absmax',['../group__plf__absmax.html',1,'']]],
+  ['absmin_2',['absmin',['../group__plf__absmin.html',1,'']]],
+  ['acos_4',['acos',['../group__plf__acos.html',1,'']]],
+  ['acosh_5',['acosh',['../group__plf__acosh.html',1,'']]],
+  ['acoth_6',['acoth',['../group__plf__acoth.html',1,'']]],
+  ['acsc_7',['acsc',['../group__plf__acsc.html',1,'']]],
+  ['acsch_8',['acsch',['../group__plf__acsch.html',1,'']]],
+  ['add_9',['add',['../group__plf__add.html',1,'']]],
+  ['agd_11',['agd',['../group__plf__agd.html',1,'']]],
+  ['agm_12',['agm',['../group__plf__agm.html',1,'']]],
+  ['allbits_17',['allbits',['../group__plf__allbits.html',1,'']]],
+  ['arg_22',['arg',['../group__plf__arg.html',1,'']]],
+  ['as_5fcomponent_5ftype_5ft_24',['as_component_type_t',['../group__plf__as__component__type__t.html',1,'']]],
+  ['as_5fpolyfloat_5fn_5ft_25',['as_polyfloat_n_t',['../group__plf__as__polyfloat__n__t.html',1,'']]],
+  ['as_5fpolyfloat_5ft_26',['as_polyfloat_t',['../group__plf__as__polyfloat__t.html',1,'']]],
+  ['asec_27',['asec',['../group__plf__asec.html',1,'']]],
+  ['asech_28',['asech',['../group__plf__asech.html',1,'']]],
+  ['asin_29',['asin',['../group__plf__asin.html',1,'']]],
+  ['asinh_30',['asinh',['../group__plf__asinh.html',1,'']]],
+  ['atan_31',['atan',['../group__plf__atan.html',1,'']]],
+  ['atan2_32',['atan2',['../group__plf__atan2.html',1,'']]],
+  ['atanh_33',['atanh',['../group__plf__atanh.html',1,'']]],
+  ['average_34',['average',['../group__plf__average.html',1,'']]]
 ];

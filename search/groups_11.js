@@ -1,3 +1,25 @@
 var searchData=
 [
+  ['sec_0',['sec',['../group__plf__sec.html',1,'']]],
+  ['sech_1',['sech',['../group__plf__sech.html',1,'']]],
+  ['separator_2',['separator',['../group__plf__separator.html',1,'']]],
+  ['sigmoid_4',['sigmoid',['../group__plf__sigmoid.html',1,'']]],
+  ['sign_5',['sign',['../group__plf__sign.html',1,'']]],
+  ['sign_5falternate_6',['sign_alternate',['../group__plf__sign__alternate.html',1,'']]],
+  ['signnz_7',['signnz',['../group__plf__signnz.html',1,'']]],
+  ['sin_11',['sin',['../group__plf__sin.html',1,'']]],
+  ['sinc_12',['sinc',['../group__plf__sinc.html',1,'']]],
+  ['sincos_13',['sincos',['../group__plf__sincos.html',1,'']]],
+  ['sinh_15',['sinh',['../group__plf__sinh.html',1,'']]],
+  ['sinhcosh_16',['sinhcosh',['../group__plf__sinhcosh.html',1,'']]],
+  ['smallestposval_17',['smallestposval',['../group__plf__smallestposval.html',1,'']]],
+  ['special_20functions_19',['Special functions',['../group__plf__special.html',1,'Special functions']]],
+  ['sqr_21',['sqr',['../group__plf__sqr.html',1,'']]],
+  ['sqrt_22',['sqrt',['../group__plf__sqrt.html',1,'']]],
+  ['sqrt_5f2_23',['sqrt_2',['../group__plf__sqrt__2.html',1,'']]],
+  ['sqrteps_24',['sqrteps',['../group__plf__sqrteps.html',1,'']]],
+  ['sqrtvalmax_25',['sqrtvalmax',['../group__plf__sqrtvalmax.html',1,'']]],
+  ['sub_27',['sub',['../group__plf__sub.html',1,'']]],
+  ['sum_5fof_5fprod_28',['sum_of_prod',['../group__plf__sum__of__prod.html',1,'']]],
+  ['sum_5fof_5fsquares_29',['sum_of_squares',['../group__plf__sum__of__squares.html',1,'']]]
 ];

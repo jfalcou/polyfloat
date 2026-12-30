@@ -1,8 +1,9 @@
 var searchData=
 [
   ['basic_20api_5',['Basic API',['../tutorial-api.html',1,'']]],
-  ['bibliography_18',['Bibliography',['../biblio.html',1,'']]],
-  ['bitincrement_43',['bitincrement',['../group__plf__bitincrement.html#ga8fa056d215485ffdb11c9e151f307df0',1,'plf::bitincrement']]],
-  ['building_20for_20testing_54',['Building for Testing',['../building.html',1,'Building for Testing']]],
-  ['building_20the_20documentation_55',['Building the documentation',['../building.html#autotoc_md32',1,'']]],
+  ['bibliography_18',['Bibliography',['../bibliography.html',1,'']]],
+  ['bitincrement_43',['bitincrement',['../group__plf__bitincrement.html#gaaaad06a762f6c033654c75ecadd143dd',1,'plf::bitincrement'],['../group__plf__bitincrement.html',1,'bitincrement']]],
+  ['breaking_20changes_51',['Breaking Changes',['../changelog.html#autotoc_md1',1,'']]],
+  ['building_20and_20testing_55',['Building and Testing',['../index.html#autotoc_md20',1,'']]],
+  ['building_20and_20testing_56',['Building and testing',['../contributing.html#autotoc_md9',1,'']]],
 ];

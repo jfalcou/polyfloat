@@ -1,7 +1,7 @@
 var concepts =
 [
     [ "plf", "namespaceplf.html", [
-      [ "concepts", null, [
+      [ "concepts", "namespaceplf_1_1concepts.html", [
         [ "doublereal_like", "conceptplf_1_1concepts_1_1doublereal__like.html", null ],
         [ "polyfloat", "conceptplf_1_1concepts_1_1polyfloat.html", null ],
         [ "polyfloat_like", "conceptplf_1_1concepts_1_1polyfloat__like.html", null ],

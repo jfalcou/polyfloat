@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML header for doxygen 1.16.1-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -6,9 +10,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!--
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <meta name="description" content="Flexible multiprecision types" />
 <link rel="canonical" href="https://jfalcou.github.io/polyfloat/" />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <meta property="og:title" content="POLYFLOAT - Floats That Add Up" />
 <meta property="og:description" content="Flexible multiprecision types" />
 <meta property="og:type" content="website" />
@@ -21,6 +28,7 @@
 <meta name="twitter:description" content="Flexible multiprecision types" />
 <meta name="twitter:image" content="https://jfalcou.github.io/polyfloat/card.png" />
 <title>polyfloat: POLYFLOAT numbers</title>
+<link rel="icon" href="logo.svg" type="image/x-icon" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -29,13 +37,18 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
   DoxygenAwesomeTabs.init()
+  DoxygenAwesomeDarkModeToggle.init()
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -44,13 +57,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  extensions: ["tex2jax.js"],
-  jax: ["input/TeX","output/HTML-CSS"],
-});
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
 </script>
-<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -58,20 +73,24 @@ MathJax.Hub.Config({
 <link href="color.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <a href="https://github.com/jfalcou/polyfloat" class="github-corner" title="View source on GitHub" target="_blank">
-    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
-    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
-<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+    <svg viewBox="0 0 72 72" width="40" height="40" style="position: absolute; top: 0; right: 0; z-index: 99;" aria-hidden="true">
+        <path d="M0 0H72V72Z"></path>
+        <text transform="translate(48 24) rotate(45)" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="central">GitHub</text>
+    </svg></a>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
 <div id="titlearea">
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">polyfloat<span id="projectnumber">&#160;v0.1.0</span>
    </div>
-   <div id="projectbrief">Floats That Add Up</div>
   </td>
  </tr>
  </tbody>
@@ -135,68 +154,40 @@ $(function(){initNavTree('tutorial-basics.html','',''); });
   <div class="headertitle"><div class="title">POLYFLOAT numbers </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="toc"><h3>Table of Contents</h3>
-<ul>
-  <li class="level1">
-    <a href="#autotoc_md0">Properties </a>
-    <ul>
-      <li class="level2">
-        <a href="#tutorial-precision">Precision </a>
-      </li>
-      <li class="level2">
-        <a href="#autotoc_md1">Range </a>
-      </li>
-      <li class="level2">
-        <a href="#tutorial-normalization">Normalization </a>
-      </li>
-    </ul>
-  </li>
-  <li class="level1">
-    <a href="#autotoc_md2">Special values </a>
-    <ul>
-      <li class="level2">
-        <a href="#tutorial-infinities">Infinities and NaN </a>
-      </li>
-      <li class="level2">
-        <a href="#tutorial-denormals">Denormal values </a>
-      </li>
-    </ul>
-  </li>
-</ul>
-</div>
-<div class="textblock"><p>A floating-point expansion represents a number as an unevaluated sum of floating-point numbers called parts, or limbs. The expansion is nonoverlapping when the lowest nonzero bit of each nonzero part lies above the highest nonzero bit of the next nonzero part. The parts of a normalized <b>POLYFLOAT</b> value satisfy a stronger condition, defined under <a class="el" href="#tutorial-normalization" title="Normalization">Normalization</a>.</p>
-<p><b>POLYFLOAT</b> stores an expansion of two parts in a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 2&gt;</span>, and an expansion of three parts in a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 3&gt;</span>. The base type <span class="tt">T</span> is <span class="tt">float</span> or <span class="tt">double</span>. The limbs count of a type is its number of parts. The limbs count of <span class="tt">float</span> or <span class="tt">double</span> is 1.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+<div class="textblock"><p><a class="anchor" id="md__2____w_2polyfloat_2polyfloat_2doc_2tutorial_201-basics"></a></p>
+<p>A floating-point expansion represents a number as an unevaluated sum of floating-point numbers called parts, or limbs. The expansion is nonoverlapping when the lowest nonzero bit of each nonzero part lies above the highest nonzero bit of the next nonzero part. The parts of a normalized <b>POLYFLOAT</b> value satisfy a stronger condition, defined under <a class="el" href="#tutorial-normalization" title="Normalization">Normalization</a>.</p>
+<p><b>POLYFLOAT</b> stores an expansion of two parts in a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 2&gt;</span>, and an expansion of three parts in a <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;T, 3&gt;</span>. The base type <span class="tt">T</span> is <span class="tt">float</span> or <span class="tt">double</span>. The limb count of a type is its number of parts. The limb count of <span class="tt">float</span> or <span class="tt">double</span> is 1.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Properties</h1>
 <p>Five constants give the precision and the range of a base type:</p>
 <ul>
-<li><a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a>: the precision \(p\), the number of bits of its significand.</li>
-<li><a class="el" href="group__plf__minexponent.html#ga4647ba96a04ee2f05047b93c70509bd9">plf::minexponent</a>: \(e_{min}\), the exponent of its smallest positive normal value.</li>
-<li><a class="el" href="group__plf__maxexponent.html#ga2657732c3d32e5f7ebf52928cc7e77d2">plf::maxexponent</a>: the exponent of its largest finite value.</li>
-<li><a class="el" href="group__plf__smallestposval.html#ga1089f4e0a6091f3da50a5c7655ec3643">plf::smallestposval</a>: its smallest positive normal value, \(2^{e_{min}}\).</li>
-<li><a class="el" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a>: its smallest positive denormal, \(2^{e_{min} - p + 1}\).</li>
+<li><a class="el" href="group__plf__effective__mantissa__bits.html#gaf28fb063f600fb96f2b5c22d91e05a3e">plf::effective_mantissa_bits</a>: the precision \(p\), the number of bits of its significand.</li>
+<li><a class="el" href="group__plf__minexponent.html#ga28d2a025b1a992086d63ac5aceeb0948">plf::minexponent</a>: \(e_{min}\), the exponent of its smallest positive normal value.</li>
+<li><a class="el" href="group__plf__maxexponent.html#ga94719bd4030530ea7c879081e9af52ea">plf::maxexponent</a>: the exponent of its largest finite value.</li>
+<li><a class="el" href="group__plf__smallestposval.html#ga1e2053aacdd01ef701e289e4d042fc91">plf::smallestposval</a>: its smallest positive normal value, \(2^{e_{min}}\).</li>
+<li><a class="el" href="group__plf__mindenormal.html#gaa5a4f44d6e65c26076debbdd3c5d808e">plf::mindenormal</a>: its smallest positive denormal, \(2^{e_{min} - p + 1}\).</li>
 </ul>
 <table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
 <tr class="markdownTableHead">
 <th>Base type</th><th><code>double</code></th><th><code>float</code></th></tr>
 <tr>
-<td><a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a></td><td>53</td><td>24</td></tr>
+<td><a class="el" href="group__plf__effective__mantissa__bits.html#gaf28fb063f600fb96f2b5c22d91e05a3e">plf::effective_mantissa_bits</a></td><td>53</td><td>24</td></tr>
 <tr>
-<td><a class="el" href="group__plf__minexponent.html#ga4647ba96a04ee2f05047b93c70509bd9">plf::minexponent</a></td><td>&minus;1022</td><td>&minus;126</td></tr>
+<td><a class="el" href="group__plf__minexponent.html#ga28d2a025b1a992086d63ac5aceeb0948">plf::minexponent</a></td><td>&minus;1022</td><td>&minus;126</td></tr>
 <tr>
-<td><a class="el" href="group__plf__maxexponent.html#ga2657732c3d32e5f7ebf52928cc7e77d2">plf::maxexponent</a></td><td>1023</td><td>127</td></tr>
+<td><a class="el" href="group__plf__maxexponent.html#ga94719bd4030530ea7c879081e9af52ea">plf::maxexponent</a></td><td>1023</td><td>127</td></tr>
 <tr>
-<td><a class="el" href="group__plf__smallestposval.html#ga1089f4e0a6091f3da50a5c7655ec3643">plf::smallestposval</a></td><td style="white-space: nowrap">2<sup>&minus;1022</sup> &asymp;&#160;2.2&#160;&times;&#160;10<sup>&minus;308</sup> </td><td style="white-space: nowrap">2<sup>&minus;126</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;38</sup> </td></tr>
+<td><a class="el" href="group__plf__smallestposval.html#ga1e2053aacdd01ef701e289e4d042fc91">plf::smallestposval</a></td><td style="white-space: nowrap">2<sup>&minus;1022</sup> &asymp;&#160;2.2&#160;&times;&#160;10<sup>&minus;308</sup> </td><td style="white-space: nowrap">2<sup>&minus;126</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;38</sup> </td></tr>
 <tr>
-<td><a class="el" href="group__plf__mindenormal.html#ga0a3e5881bfb4a0de7977621996c339a9">plf::mindenormal</a></td><td style="white-space: nowrap">2<sup>&minus;1074</sup> &asymp;&#160;4.9&#160;&times;&#160;10<sup>&minus;324</sup> </td><td style="white-space: nowrap">2<sup>&minus;149</sup> &asymp;&#160;1.4&#160;&times;&#160;10<sup>&minus;45</sup> </td></tr>
+<td><a class="el" href="group__plf__mindenormal.html#gaa5a4f44d6e65c26076debbdd3c5d808e">plf::mindenormal</a></td><td style="white-space: nowrap">2<sup>&minus;1074</sup> &asymp;&#160;4.9&#160;&times;&#160;10<sup>&minus;324</sup> </td><td style="white-space: nowrap">2<sup>&minus;149</sup> &asymp;&#160;1.4&#160;&times;&#160;10<sup>&minus;45</sup> </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="tutorial-precision"></a>
 Precision</h2>
 <p>For a type of \(N\) parts:</p>
 <ul>
 <li><b>Precision</b>: \(Np\) bits.<ul>
-<li><a class="el" href="group__plf__effective__mantissa__bits.html#gac4277864eeceb38de7a3e18e4f329337">plf::effective_mantissa_bits</a> returns \(Np\).</li>
-<li><a class="el" href="group__plf__nbmantissabits.html#ga353f26b1179c82267a8066987951a553">plf::nbmantissabits</a> returns \(N(p - 1)\), the number of bits stored in the parts. The leading bit of a normal part is implicit.</li>
+<li><a class="el" href="group__plf__effective__mantissa__bits.html#gaf28fb063f600fb96f2b5c22d91e05a3e">plf::effective_mantissa_bits</a> returns \(Np\).</li>
+<li><a class="el" href="group__plf__nbmantissabits.html#ga798a5b4377f7e33d9ad1e2b597e69501">plf::nbmantissabits</a> returns \(N(p - 1)\), the number of bits stored in the parts. The leading bit of a normal part is implicit.</li>
 </ul>
 </li>
 <li><b>Decimal digits</b>: \(Np \log_{10} 2\), the precision expressed as a number of decimal digits. A computed result can have fewer correct digits.</li>
@@ -205,15 +196,15 @@ Precision</h2>
 <li>Two values can need more digits than <span class="tt">max_digits10</span> to print differently, since the bits of a value can span more than \(Np\) positions.</li>
 </ul>
 </li>
-<li><b><a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a></b>: \(u^N = 2^{-Np}\) for a type of two or three parts, where \(u = 2^{-p}\) is the unit roundoff of the base type.<ul>
+<li><b><a class="el" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a></b>: \(u^N = 2^{-Np}\) for a type of two or three parts, where \(u = 2^{-p}\) is the unit roundoff of the base type.<ul>
 <li>This value is half the epsilon \(2^{1 - Np}\) of a binary format of \(Np\) bits.</li>
-<li>For <span class="tt">float</span> and <span class="tt">double</span>, <a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a> is the machine epsilon \(2u = 2^{1 - p}\). Relative to the precision of the type, a tolerance of \(k\) times <a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a> is therefore twice as strict for a type of two or three parts.</li>
+<li>For <span class="tt">float</span> and <span class="tt">double</span>, <a class="el" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a> is the machine epsilon \(2u = 2^{1 - p}\). Relative to the precision of the type, a tolerance of \(k\) times <a class="el" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a> is therefore twice as strict for a type of two or three parts.</li>
 </ul>
 </li>
 </ul>
 <table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
 <tr class="markdownTableHead">
-<th style="width: 16em">Type</th><th style="width: 4.5em">Precision</th><th style="width: 7em">Decimal digits</th><th style="width: 6.5em">max_digits10</th><th style="width: 9em"><a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a></th></tr>
+<th style="width: 16em">Type</th><th style="width: 4.5em">Precision</th><th style="width: 7em">Decimal digits</th><th style="width: 6.5em">max_digits10</th><th style="width: 9em"><a class="el" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a></th></tr>
 <tr>
 <td><code>double</code></td><td>53</td><td>15.95</td><td>17</td><td style="white-space: nowrap">2<sup>&minus;52</sup> &asymp;&#160;2.2&#160;&times;&#160;10<sup>&minus;16</sup> </td></tr>
 <tr>
@@ -223,7 +214,7 @@ Precision</h2>
 </table>
 <table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
 <tr class="markdownTableHead">
-<th style="width: 16em">Type</th><th style="width: 4.5em">Precision</th><th style="width: 7em">Decimal digits</th><th style="width: 6.5em">max_digits10</th><th style="width: 9em"><a class="el" href="group__plf__eps.html#gacd69b768b1e3278712c5dd2b3cd7b58c">plf::eps</a></th></tr>
+<th style="width: 16em">Type</th><th style="width: 4.5em">Precision</th><th style="width: 7em">Decimal digits</th><th style="width: 6.5em">max_digits10</th><th style="width: 9em"><a class="el" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a></th></tr>
 <tr>
 <td><code>float</code></td><td>24</td><td>7.22</td><td>9</td><td style="white-space: nowrap">2<sup>&minus;23</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;7</sup> </td></tr>
 <tr>
@@ -231,23 +222,23 @@ Precision</h2>
 <tr>
 <td><code><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;float, 3&gt;</code></td><td>72</td><td>21.67</td><td>23</td><td style="white-space: nowrap">2<sup>&minus;72</sup> &asymp;&#160;2.1&#160;&times;&#160;10<sup>&minus;22</sup> </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Range</h2>
 <p>For a type of \(N\) parts:</p>
 <ul>
 <li><b>Smallest positive value</b>: \(2^{e_{min} - p + 1}\) for every \(N\), as for the base type.</li>
-<li><b>Smallest positive normal value</b>: \(2^{e_{min}}\) for every \(N\), as for the base type, which <a class="el" href="group__plf__smallestposval.html#ga1089f4e0a6091f3da50a5c7655ec3643">plf::smallestposval</a> returns.</li>
+<li><b>Smallest positive normal value</b>: \(2^{e_{min}}\) for every \(N\), as for the base type. <a class="el" href="group__plf__smallestposval.html#ga1e2053aacdd01ef701e289e4d042fc91">plf::smallestposval</a> returns it.</li>
 <li><b>Smallest magnitude at full precision</b>: \(2^{e_{min} + (N - 1)p}\), from which the type represents every number of \(Np\) significant bits. The last bit in a number with \(Np\) significant bits lies \(Np - 1\) positions under the leading bit, and no bit in a part has a weight under \(2^{e_{min} - p + 1}\). This magnitude therefore increases with \(N\).</li>
-<li><b><a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></b>: the largest finite value of the type. With \(v\) the largest finite value of the base type, the parts of <a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a> are:<ul>
+<li><b><a class="el" href="group__plf__valmax.html#ga89cd402b142412707148b65bf0c49bfe">plf::valmax</a></b>: the largest finite value of the type. With \(v\) the largest finite value of the base type, the parts of <a class="el" href="group__plf__valmax.html#ga89cd402b142412707148b65bf0c49bfe">plf::valmax</a> are:<ul>
 <li>\(v\) and \(2^{-p-1}v\) for a type of two parts,</li>
 <li>\(v\), \(2^{-p-1}v\), and \(2^{-2p-2}v\) for a type of three parts.</li>
 </ul>
 </li>
-<li><b><a class="el" href="group__plf__valmin.html#gafce94c0fcb7990527f77886c832f2d7b">plf::valmin</a></b>: the negation of <a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a>.</li>
+<li><b><a class="el" href="group__plf__valmin.html#ga073261e02513edf481c36c31984458aa">plf::valmin</a></b>: the negation of <a class="el" href="group__plf__valmax.html#ga89cd402b142412707148b65bf0c49bfe">plf::valmax</a>.</li>
 </ul>
 <table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
 <tr class="markdownTableHead">
-<th style="width: 16em">Type</th><th style="width: 14.6em">Smallest positive normal value</th><th style="width: 18.1em"><a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></th></tr>
+<th style="width: 16em">Type</th><th style="width: 14.6em">Smallest magnitude at full precision</th><th style="width: 18.1em"><a class="el" href="group__plf__valmax.html#ga89cd402b142412707148b65bf0c49bfe">plf::valmax</a></th></tr>
 <tr>
 <td><code>double</code></td><td style="white-space: nowrap">2<sup>&minus;1022</sup> &asymp;&#160;2.2&#160;&times;&#160;10<sup>&minus;308</sup> </td><td style="white-space: nowrap">2<sup>1024</sup> &minus; 2<sup>971</sup> &asymp;&#160;1.8&#160;&times;&#160;10<sup>308</sup> </td></tr>
 <tr>
@@ -257,7 +248,7 @@ Range</h2>
 </table>
 <table class="markdownTable" style="display: table; margin: 0 auto; font-size: 95%">
 <tr class="markdownTableHead">
-<th style="width: 16em">Type</th><th style="width: 14.6em">Smallest positive normal value</th><th style="width: 18.1em"><a class="el" href="group__plf__valmax.html#ga107149eec536df23c4386d025b854ecf">plf::valmax</a></th></tr>
+<th style="width: 16em">Type</th><th style="width: 14.6em">Smallest magnitude at full precision</th><th style="width: 18.1em"><a class="el" href="group__plf__valmax.html#ga89cd402b142412707148b65bf0c49bfe">plf::valmax</a></th></tr>
 <tr>
 <td><code>float</code></td><td style="white-space: nowrap">2<sup>&minus;126</sup> &asymp;&#160;1.2&#160;&times;&#160;10<sup>&minus;38</sup> </td><td style="white-space: nowrap">2<sup>128</sup> &minus; 2<sup>104</sup> &asymp;&#160;3.4&#160;&times;&#160;10<sup>38</sup> </td></tr>
 <tr>
@@ -283,14 +274,14 @@ Normalization</h2>
 <p class="formulaDsp">
 \[ \mathrm{RN}(1 + 0.5) = 1.5 \ne 1. \]
 </p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 Special values</h1>
 <h2 class="doxsection"><a class="anchor" id="tutorial-infinities"></a>
 Infinities and NaN</h2>
 <p>The infinities and quiet NaNs are <b>POLYFLOAT</b> values whose high part is the special value and whose other parts are zero. The arithmetic on the infinities follows IEEE 754.</p>
 <h2 class="doxsection"><a class="anchor" id="tutorial-denormals"></a>
 Denormal values</h2>
-<p>A <b>POLYFLOAT</b> value is denormal when its high part is denormal, which <a class="el" href="group__plf__is__denormal.html#ga3b8438957e33ee0ee5b3ab2508aa72ac">plf::is_denormal</a> tests. The other parts of a normalized denormal value are zero.</p>
+<p>A <b>POLYFLOAT</b> value is denormal when its high part is denormal, which <a class="el" href="group__plf__is__denormal.html#gac5775b1aee6298d784ec591b24b52537">plf::is_denormal</a> tests. The other parts of a normalized denormal value are zero.</p>
 <p>The second part and the third part of a normal value are denormal or zero when the magnitude of the high part falls under these bounds:</p>
 <ul>
 <li>\(2^{e_{min} + p}\) for the second part,</li>
@@ -301,12 +292,16 @@ Denormal values</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="setup.html" title="Setup">Setup</a>  </td><td class="markdownTableBodyRight"><a class="el" href="tutorial-api.html" title="Basic API">Basic API</a>  </td></tr>
+<td class="markdownTableBodyLeft"><a class="el" href="setup.html" title="Installation">Installation</a>  </td><td class="markdownTableBodyRight"><a class="el" href="tutorial-api.html" title="Basic API">Basic API</a>  </td></tr>
 </table>
 </div><div class="section_buttons"></div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

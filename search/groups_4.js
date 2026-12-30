@@ -1,6 +1,20 @@
 var searchData=
 [
-  ['elementary_20functions_0',['Elementary functions',['../group__math.html',1,'']]],
-  ['error_20free_20transformations_2',['Error-free transformations',['../group__core__accuracy.html',1,'']]],
-  ['evaluation_3',['Polynomial evaluation',['../group__functions.html',1,'']]],
+  ['effective_5fmantissa_5fbits_0',['effective_mantissa_bits',['../group__plf__effective__mantissa__bits.html',1,'']]],
+  ['egamma_1',['egamma',['../group__plf__egamma.html',1,'']]],
+  ['elementary_20functions_2',['Elementary functions',['../group__plf__math.html',1,'']]],
+  ['eps_4',['eps',['../group__plf__eps.html',1,'']]],
+  ['epsilon_5',['epsilon',['../group__plf__epsilon.html',1,'']]],
+  ['erf_6',['erf',['../group__plf__erf.html',1,'']]],
+  ['erfc_7',['erfc',['../group__plf__erfc.html',1,'']]],
+  ['error_20free_20transformations_8',['Error-free transformations',['../group__plf__core__accuracy.html',1,'']]],
+  ['euler_9',['euler',['../group__plf__euler.html',1,'']]],
+  ['evaluation_10',['Polynomial evaluation',['../group__plf__polynomials.html',1,'']]],
+  ['exp_14',['exp',['../group__plf__exp.html',1,'']]],
+  ['exp10_15',['exp10',['../group__plf__exp10.html',1,'']]],
+  ['exp2_16',['exp2',['../group__plf__exp2.html',1,'']]],
+  ['exp2n_17',['exp2n',['../group__plf__exp2n.html',1,'']]],
+  ['exp_5fpi_18',['exp_pi',['../group__plf__exp__pi.html',1,'']]],
+  ['expm1_21',['expm1',['../group__plf__expm1.html',1,'']]],
+  ['exponent_22',['exponent',['../group__plf__exponent.html',1,'']]],
 ];
