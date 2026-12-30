@@ -92,20 +92,16 @@ namespace plf::_
       using dd_t = plf::as_polyfloat_n_t<2, c_t>;
       dd_t zd(get<0>(z), get<1>(z)), md(get<0>(m), get<1>(m));
       dd_t yd = log1p_newton(zd, md, dd_t(s)); // about 105 bits for double
-      if constexpr (L > plf::limbs_v<dd_t>)
+      if constexpr (L == 3)
       {
-        if constexpr (L == 3)
-        {
-          Z yd3(get<0>(yd), get<1>(yd), zero(eve::as<c_t>()));
-          return log1p_newton(z, m, yd3); // full precision
-        }
-        else
-        {
-          Z yd4(get<0>(yd), get<1>(yd), zero(eve::as<c_t>()), zero(eve::as<c_t>()));
-          return log1p_newton(z, m, yd4); // full precision
-        }
+        Z yd3(get<0>(yd), get<1>(yd), zero(eve::as<c_t>()));
+        return log1p_newton(z, m, yd3); // full precision
       }
-      else return log1p_newton(z, m, yd);
+      else if constexpr (L == 4)
+      {
+        Z yd4(get<0>(yd), get<1>(yd), zero(eve::as<c_t>()), zero(eve::as<c_t>()));
+        return log1p_newton(z, m, yd4); // full precision
+      }
     }
   }
 
