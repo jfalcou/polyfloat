@@ -32,7 +32,7 @@ TTS_CASE_WITH("Check cosh ",
     TTS_IEEE_EQUAL(cosh(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_EQUAL(cosh(minf), inf);
-    for (pv_t i = 0; i < 1; i += pv_t(0.01))
+    for (pv_t i = 0; i < 70; i += pv_t(1.0))
     {
       TTS_ULP_EQUAL(plf::cosh(i), tts::mpfr_exec(mcosh, i), 1.0) << "i " << i << "\n";
     }
@@ -51,9 +51,10 @@ TTS_CASE_WITH("Check cosh ",
     TTS_IEEE_EQUAL(cosh(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
     TTS_EQUAL(cosh(minf), inf);
-    for (pv_t i = 0; i < 1; i += pv_t(0.01))
+    for (pv_t i = 0; i < 70; i += pv_t(1.0))
     {
       TTS_ULP_EQUAL(plf::cosh(i), tts::mpfr_exec(mcosh, i), 1.0) << "i " << i << "\n";
+      TTS_ULP_EQUAL(plf::cosh[eve::pedantic](i), tts::mpfr_exec(mcosh, i), 1.0) << "i " << i << "\n";
     }
     {
       using pv_t = plf::polyfloat<T, 4>;
@@ -69,7 +70,7 @@ TTS_CASE_WITH("Check cosh ",
       TTS_IEEE_EQUAL(cosh(nan), nan);
       pv_t minf(plf::minf(eve::as<pv_t>()));
       TTS_EQUAL(cosh(minf), inf);
-      for (pv_t i = 0; i < 1; i += pv_t(0.01))
+      for (pv_t i = 0; i < 70; i += pv_t(1.0))
       {
         TTS_ULP_EQUAL(plf::cosh(i), tts::mpfr_exec(mcosh, i), 2.0) << "i " << i << "\n";
       }

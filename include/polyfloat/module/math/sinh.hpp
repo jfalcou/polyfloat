@@ -72,23 +72,36 @@ namespace plf::_
   template<typename T, eve::callable_options O> constexpr auto sinh_(POLYFLOAT_DELAY(), O const& o, T a0) noexcept
   {
     using u_t = eve::underlying_type_t<T>;
-    auto inf = is_not_finite(a0);
-    auto x = plf::abs(a0);
-    auto h = plf::if_else(is_gtz(a0), one(eve::as<u_t>()), mone);
-    auto t = plf::exp[eve::pedantic](x) - 1; //plf::expm1(x);
-    auto inct = plf::inc(t);
-    auto u = t / inct;
-    auto z = fnma(t, u, t);
-    auto s = h * plf::average(z, t);
+    if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
+    {
+      return narrow(sinh(enlarge(a0)));
+    }
+    else if constexpr (std::same_as<u_t, double>)
+    {
+      auto inf = is_not_finite(a0);
+      auto x = plf::abs(a0);
+      auto h = plf::if_else(is_gtz(a0), one(eve::as<u_t>()), mone);
+      auto t = plf::exp[eve::pedantic](x) - 1; //plf::expm1(x);
+      auto inct = plf::inc(t);
+      auto u = t / inct;
+      auto z = fnma(t, u, t);
+      auto s = h * plf::average(z, t);
 
-    s = if_else(is_eqz(a0), a0, s);
-    auto test = x < maxlog(as<T>()) || inf;
-    if (eve::all(test)) return if_else(inf, a0, s);
-    auto w = exp[eve::pedantic][o](x * half(eve::as<u_t>()));
-    t = half(eve::as<u_t>()) * w;
-    t *= w;
+      s = if_else(is_eqz(a0), a0, s);
+      auto test = x < maxlog(as<T>()) || inf;
+      if (eve::all(test)) return if_else(inf, a0, s);
+      auto w = exp[eve::pedantic][o](x * half(eve::as<u_t>()));
+      t = half(eve::as<u_t>()) * w;
+      t *= w;
 
-    s = if_else(test, s, t * h);
-    return if_else(inf, a0, s);
+      s = if_else(test, s, t * h);
+      return if_else(inf, a0, s);
+    }
+    else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
+    {
+      if constexpr (plf::limbs_v<T> == 4) return _::convd2f4(plf::sinh[o](_::convf4d2(a0)));
+      else if constexpr (plf::limbs_v<T> == 3) return _::convd2f3(plf::sinh[o](_::convf3d2(a0)));
+      else if constexpr (plf::limbs_v<T> == 2) return _::convd1f2(plf::sinh[o](_::convf2d1(a0)));
+    }
   }
 }

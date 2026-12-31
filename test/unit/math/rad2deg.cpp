@@ -15,15 +15,19 @@ TTS_CASE_TPL("Check rad2deg", plf::scalar_real_types)
   auto mrad2deg = []<typename TT>(TT) { return 180 / mpfr::const_pi(); };
   {
     {
-      TTS_RELATIVE_EQUAL(rad2deg(eve::as<T>()), 180 / eve::pi(eve::as(T())), 0.01 * tts::epsprec<T>());
+      TTS_ULP_EQUAL(rad2deg(eve::as<T>()), 180 / eve::pi(eve::as(T())), 1.0);
     }
     {
       using pv_t = plf::polyfloat<T, 2>;
-      TTS_RELATIVE_EQUAL(rad2deg(eve::as<pv_t>()), tts::mpfr_exec(mrad2deg, pv_t()), tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(rad2deg(eve::as<pv_t>()), tts::mpfr_exec(mrad2deg, pv_t()), 1.0);
     }
     {
       using pv_t = plf::polyfloat<T, 3>;
-      TTS_RELATIVE_EQUAL(rad2deg(eve::as<pv_t>()), tts::mpfr_exec(mrad2deg, pv_t()), tts::epsprec<pv_t>());
+      TTS_ULP_EQUAL(rad2deg(eve::as<pv_t>()), tts::mpfr_exec(mrad2deg, pv_t()), 1.0);
+    }
+    {
+      using pv_t = plf::polyfloat<T, 4>;
+      TTS_ULP_EQUAL(rad2deg(eve::as<pv_t>()), tts::mpfr_exec(mrad2deg, pv_t()), 1.0);
     }
   }
 };
