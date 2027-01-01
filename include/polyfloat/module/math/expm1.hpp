@@ -189,9 +189,9 @@ namespace plf::_
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {
         if constexpr (plf::limbs_v<T> >= 3)
-          return plf::convert(plf::exp10(_::convert_down<plf::polyfloat<double, 2>>(xx)),
+          return plf::convert(plf::expm1(_::convert_down<plf::polyfloat<double, 2>>(xx)),
                               eve::as<eve::element_type_t<T>>());
-        else return plf::convert(plf::exp10(_::convert_down<double>(xx)), eve::as<eve::element_type_t<T>>());
+        else return plf::convert(plf::expm1(_::convert_down<double>(xx)), eve::as<eve::element_type_t<T>>());
       }
     }
   }

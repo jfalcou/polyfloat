@@ -183,6 +183,9 @@ namespace plf::_
         r = if_else(nan, xx, r);
         return r;
       }
+      else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2 == 4))
+      {
+      }
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {
         if constexpr (plf::limbs_v<T> >= 3)
