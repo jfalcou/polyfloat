@@ -229,15 +229,15 @@ namespace plf
     {
       using parts_t = std::array<as_component_type_t<Z>, limbs_v<Z>>;
 
-      if constexpr (limbs_v<Z> == 0) return parts_t{};
-      else return kumi::apply([](auto const&, auto const&... l) { return parts_t{l...}; }, z);
+      if constexpr (limbs_v<Z> == 1) return parts_t{z};
+      else return kumi::apply([](auto const&... l) { return parts_t{l...}; }, z);
     }
   };
 
   //====================================================================================================================
-  //! @defgroup plf_lower_limbs plf::lower_limbs
-  //! @ingroup core
-  //! @brief Returns the the limbs of a value as an array.
+  //! @defgroup plf_a_limbs a_limbs
+  //! @ingroup plf_core
+  //! @brief Returns the limbs of a value as an array.
   //! @{
   //!   @var a_limbs
   //!
@@ -263,9 +263,9 @@ namespace plf
   //!
   //!   **Return value**
   //!
-  //!   A [std::array](https://en.cppreference.com/w/cpp/container/array) of all the parts of `v`,  from
-  //!   the hi part to the low part. Each part is of the base type of
-  //!   `v`, or a register of it when `v` is a register. The parts are copies, and changing one leaves `v` unchanged.
+  //!   A [std::array](https://en.cppreference.com/w/cpp/container/array) of all the parts of `v`, from the
+  //!   high part to the low part. Each part is of the base type of `v`, or a register of it when `v` is a register. The
+  //!   parts are copies, and changing one leaves `v` unchanged.
   //!
   //!  @groupheader{Example}
   //!
