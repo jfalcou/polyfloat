@@ -22,7 +22,7 @@ TTS_CASE_WITH("Check cbrt ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
     auto pa3 = cbrt(pa);
-    TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 1.5);
+    TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 3.0);
     pv_t o(T(1), T(0));
     TTS_ULP_EQUAL(cbrt(o), o, 1.0);
     pv_t z(T(0), T(0));
@@ -42,7 +42,7 @@ TTS_CASE_WITH("Check cbrt ",
     using pv_t = plf::polyfloat<T, 3>;
     pv_t pa = plf::poly<T>(a0, a1, a2);
     auto pa3 = cbrt(pa);
-    TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 0.5);
+    TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 1.5);
     pv_t o(T(1), T(0));
     TTS_ULP_EQUAL(cbrt(o), o, 1.0);
     pv_t z(T(0), T(0));

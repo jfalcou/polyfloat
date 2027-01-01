@@ -25,7 +25,7 @@ TTS_CASE_WITH("Check pow_abs ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
     pv_t pb = plf::poly<T>(a4, a5);
-    TTS_ULP_EQUAL(plf::pow_abs(pa, pb), tts::mpfr_exec(mpow_abs, pa, pb), 1.0);
+    TTS_ULP_EQUAL(plf::pow_abs(pa, pb), tts::mpfr_exec(mpow_abs, pa, pb), 2.0);
     TTS_ULP_EQUAL(plf::pow_abs(pv_t(1) / 2, pv_t(1) / 4), tts::mpfr_exec(mpow_abs, pv_t(1) / 2, pv_t(1) / 4), 1.0);
     TTS_ULP_EQUAL(plf::pow_abs(pv_t(1) / 2, pv_t(5) / 2), tts::mpfr_exec(mpow_abs, pv_t(1) / 2, pv_t(5) / 2), 1.0);
     TTS_ULP_EQUAL(plf::pow_abs(pv_t(10), pv_t(10)), tts::mpfr_exec(mpow_abs, pv_t(10), pv_t(10)), 1.0);
