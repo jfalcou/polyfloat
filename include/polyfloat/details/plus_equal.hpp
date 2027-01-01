@@ -15,6 +15,14 @@
 
 namespace plf::_
 {
+
+  template<typename T> POLYFLOAT_ABI T fix_zero_add(T r, T x, T y) // after r = x + y
+  {
+    auto neg = eve::logical_and(plf::is_negative(x), plf::is_negative(y)); // -0 + -0
+    auto zero = eve::if_else(neg, eve::mzero(eve::as(hi(r))), eve::zero(eve::as(hi(r))));
+    return plf::if_else(eve::is_eqz(hi(r)), T(zero), r); // T(z) = (z, +0, ...)
+  }
+
   template<typename T1, typename T2>
   POLYFLOAT_ABI T1& plus_equal(T1& self, T2 other) noexcept
   requires(limbs_v<T1> == 2u) && (limbs_v<T2> == 1u)
