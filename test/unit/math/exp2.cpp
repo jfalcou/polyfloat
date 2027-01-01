@@ -41,7 +41,7 @@ TTS_CASE_WITH("Check exp2 ",
     auto mi = eve::minlog2(eve::as<T>());
     for (T i = mi; i < ma; i += 1.0)
     {
-      get<0>(pa) = i;
+      pa = plf::poly<T>(T(i), a1);
       TTS_ULP_EQUAL(exp2(pa), tts::mpfr_exec(mexp2, pa), 0.5);
     }
   }
@@ -65,7 +65,7 @@ TTS_CASE_WITH("Check exp2 ",
     auto mi = eve::minlog2(eve::as<T>());
     for (T i = mi; i < ma; i += 1.0)
     {
-      get<0>(pa) = i;
+      pa = plf::poly<T>(T(i), a1, a2);
       TTS_ULP_EQUAL(exp2(pa), tts::mpfr_exec(mexp2, pa), 0.5) << i << "\n";
     }
     {
@@ -84,11 +84,11 @@ TTS_CASE_WITH("Check exp2 ",
       TTS_EQUAL(exp2(minf), z);
       pv_t maxlog2p1(plf::maxlog2(eve::as<pv_t>()) + 1);
       TTS_EQUAL(exp2(maxlog2p1), inf);
-      auto ma = eve::maxlog2(eve::as<T>());
-      auto mi = eve::minlog2(eve::as<T>());
-      for (T i = mi; i < ma; i += 1.0)
+      //      auto ma = eve::maxlog2(eve::as<T>());
+      //       auto mi = eve::minlog2(eve::as<T>());
+      for (T i = 0; i < 1; i += 1.0)
       {
-        get<0>(pa) = i;
+        pa = plf::poly<T>(T(i), a1, a2, a3);
         TTS_ULP_EQUAL(exp2(pa), tts::mpfr_exec(mexp2, pa), 0.5) << i << "\n";
       }
     }

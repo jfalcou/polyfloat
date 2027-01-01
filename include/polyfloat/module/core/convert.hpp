@@ -108,7 +108,7 @@ namespace plf::_
 
   template<typename R, typename B> constexpr R keep_special(B const& h, R const& r) noexcept
   {
-    auto const special = eve::is_not_finite(h) || eve::is_eqz(h);
+    auto const special = eve::is_not_finite(h) || (eve::is_eqz(h) && eve::is_eqz(hi(r)));
     if constexpr (limbs_v<R> == 1) return eve::if_else(special, h, r);
     else
       return kumi::apply(

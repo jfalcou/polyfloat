@@ -201,3 +201,10 @@ TTS_CASE("The comparison operators round an integer operand to the base type")
   TTS_EXPECT_NOT(x < n);
   TTS_EXPECT_NOT(n > x);
 };
+
+TTS_CASE_TPL("plf::convert keeps the low parts of a value whose high part is zero", d2, d3, d4)
+<typename T>(tts::type<T>)
+{
+  check_convert(f2(0.0f, 0x1p-70f), T(0x1p-70));
+  check_convert(f2(-0.0f, 0x1p-70f), T(0x1p-70));
+};
