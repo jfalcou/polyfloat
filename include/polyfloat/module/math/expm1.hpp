@@ -10,7 +10,6 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/types/narrow_enlarge.hpp>
-#include <polyfloat/details/converters.hpp>
 #include <type_traits>
 
 namespace plf
@@ -26,8 +25,8 @@ namespace plf
     POLYFLOAT_CALLABLE_OBJECT(expm1_t, expm1_);
   };
   //======================================================================================================================
-  //! @defgroup plf_expm1 plf::expm1
-  //! @ingroup math
+  //! @defgroup plf_expm1 expm1
+  //! @ingroup plf_math
   //! @brief return exp(x) - 1, accurate for small x.
   //! @{
   //!   @var expm1
@@ -185,10 +184,6 @@ namespace plf::_
         r = if_else(out_of_range, if_else(negative, T(-1), plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
-      }
-      else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> == 4))
-      {
-        return convd2f4(plf::expm1(convf4d2(xx)));
       }
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {

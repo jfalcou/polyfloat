@@ -83,17 +83,5 @@ TTS_CASE_WITH("Check sinh ",
     {
       TTS_ULP_EQUAL(plf::sinh(i), tts::mpfr_exec(msinh, i), 2.0) << "i " << i << "\n";
     }
-    std::cout << plf::showlimbs << std::hexfloat;
-    //     std::cout << plf::_::convd2f4(plf::poly<double>(-0.0, 0.0)) << std::endl;
-    //     std::cout << plf::_::convd2f4(plf::poly<double>( 0.0, 0.0)) << std::endl;
-    //     std::cout << plf::showlimbs << std::hexfloat << plf::_::convd2f3(plf::poly<double>(-0.0, 0.0)) << std::endl;
-    //     std::cout << plf::_::convd2f3(plf::poly<double>( 0.0, 0.0)) << std::endl;
-    //     std::cout << plf::showlimbs << std::hexfloat << plf::_::convd1f2(-0.0) << std::endl;
-    //     std::cout << plf::_::convd1f2(0.0) << std::endl;
-    std::cout << plf::poly<float>(-0.0f, -0.0f) << std::endl;
-    std::cout << plf::_::convf2d1(plf::poly<float>(-0.0f, -0.0f)) << std::endl;
-    //     std::cout << -z << std::endl;
-    //     std::cout << -(-z) << std::endl;
-    //     std::cout<< eve::convert(-0.0f, eve::as<double>())<< std::endl;
   }
 };

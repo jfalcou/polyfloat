@@ -11,7 +11,6 @@
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/types/narrow_enlarge.hpp>
 #include <type_traits>
-#include <polyfloat/details/converters.hpp>
 
 namespace plf
 {
@@ -122,7 +121,7 @@ namespace plf::_
     }
   }
 
-  template<typename T, eve::callable_options O> constexpr auto exp_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto exp_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
   {
     if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
     {
@@ -183,10 +182,6 @@ namespace plf::_
         r = if_else(out_of_range, if_else(negative, eve::zero, plf::inf(eve::as<T>())), r);
         r = if_else(nan, xx, r);
         return r;
-      }
-      else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> == 4))
-      {
-        return convd2f4(plf::exp(convf4d2(xx)));
       }
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {

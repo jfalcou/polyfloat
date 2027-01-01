@@ -104,21 +104,10 @@ namespace plf::_
     }
     else
     {
-      if constexpr (plf::limbs_v<T> == 4)
-      {
-        auto [s, c] = plf::sinhcosh[o](_::convf4d2(a0));
-        return eve::zip(_::convd2f4(s), _::convd2f4(c));
-      }
-      else if constexpr (plf::limbs_v<T> == 3)
-      {
-        auto [s, c] = plf::sinhcosh[o](_::convf3d2(a0));
-        return eve::zip(_::convd2f3(s), _::convd2f3(c));
-      }
-      else if constexpr (plf::limbs_v<T> == 2)
-      {
-        auto [s, c] = plf::sinhcosh[o](_::convf2d1(a0));
-        return eve::zip(_::convd1f2(s), _::convd1f2(c));
-      }
+      using down_t = std::conditional_t<(plf::limbs_v<T> >= 3), plf::polyfloat<double, 2>, double>;
+      eve::as<eve::element_type_t<T>> const target{};
+      auto [s, c] = plf::sinhcosh[o](_::convert_down<down_t>(a0));
+      return eve::zip(plf::convert(s, target), plf::convert(c, target));
     }
 
     // using elt_t = eve::element_type_t<T>;
