@@ -13,14 +13,17 @@ namespace
 {
   using f2 = plf::polyfloat<float, 2>;
   using f3 = plf::polyfloat<float, 3>;
+  using f4 = plf::polyfloat<float, 4>;
   using d2 = plf::polyfloat<double, 2>;
   using d3 = plf::polyfloat<double, 3>;
+  using d4 = plf::polyfloat<double, 4>;
 
   template<typename T> void check_limbs(T const& r, T const& e)
   {
     TTS_IEEE_EQUAL(plf::hi(r), plf::hi(e));
     if constexpr (plf::limbs_v<T> >= 2) TTS_IEEE_EQUAL(get<1>(r), get<1>(e));
-    if constexpr (plf::limbs_v<T> == 3) TTS_IEEE_EQUAL(get<2>(r), get<2>(e));
+    if constexpr (plf::limbs_v<T> >= 3) TTS_IEEE_EQUAL(get<2>(r), get<2>(e));
+    if constexpr (plf::limbs_v<T> == 4) TTS_IEEE_EQUAL(get<3>(r), get<3>(e));
   }
 
   template<typename T> void check_convert(auto const& x, T const& e)
@@ -98,6 +101,17 @@ TTS_CASE_TPL("plf::convert sets the last parts to zero for a target type with mo
   check_convert(pv2(T(1), u), pv3(T(1), u, T(0)));
 };
 
+TTS_CASE("plf::convert computes every part of a four-part target type")
+{
+  f4 const x(1.0f, 0x1p-30f, 0x1p-60f, 0x1p-90f);
+  d2 const y(1.0 + 0x1p-30, 0x1p-60 + 0x1p-90);
+  check_convert(y, x);
+  check_convert(d4(get<0>(y), get<1>(y), 0.0, 0.0), x);
+  check_convert(x, d4(get<0>(y), get<1>(y), 0.0, 0.0));
+  check_convert(f2(1.0f, 0x1p-30f), f4(1.0f, 0x1p-30f, 0.0f, 0.0f));
+  check_convert((std::int64_t(1) << 60) + 1, f4(0x1p60f, 1.0f, 0.0f, 0.0f));
+};
+
 TTS_CASE("plf::convert does not compile for a target type with fewer parts")
 {
   auto const refuse = []<typename T, typename U>(T x, eve::as<U> target) {
@@ -132,6 +146,23 @@ TTS_CASE_TPL("plf::convert keeps a zero, infinite, or NaN high part and sets the
   };
   all(1.0f);
   all(1.0);
+};
+
+TTS_CASE_TPL("plf::convert keeps the sign of a zero", f2, f3, f4, d2, d3, d4)
+<typename T>(tts::type<T>)
+{
+  auto const negative = []<typename X>(X x) {
+    TTS_EXPECT(eve::all(eve::is_negative(plf::hi(plf::convert(x, eve::as<T>())))));
+    TTS_EXPECT(eve::all(eve::is_negative(plf::hi(plf::convert(eve::wide<X, 4>(x), eve::as<T>())))));
+  };
+  auto const all = [&]<typename V>(V zero) {
+    negative(zero);
+    negative(plf::polyfloat<V, 2>(zero));
+    if constexpr (plf::limbs_v<T> >= 3) negative(plf::polyfloat<V, 3>(zero));
+    if constexpr (plf::limbs_v<T> == 4) negative(plf::polyfloat<V, 4>(zero));
+  };
+  all(-0.0f);
+  all(-0.0);
 };
 
 TTS_CASE_TPL("plf::convert returns an infinity past the largest value of the target type", f2, f3)
