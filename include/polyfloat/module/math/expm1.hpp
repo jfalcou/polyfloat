@@ -58,7 +58,7 @@ namespace plf
   //!  @groupheader{Example}
   //!
   //!  @godbolt_todo{doc/math/expm1.cpp,snippet}
- //======================================================================================================================
+  //======================================================================================================================
 
   inline constexpr auto expm1 = eve::functor<expm1_t>;
   //======================================================================================================================
@@ -196,11 +196,3 @@ namespace plf::_
     }
   }
 }
-
-// Points à vérifier
-
-//     Branche float : elle suppose que plf::expm1 d-F¢un double (cas limbs_v == 1, via convf2d1) est d-Aéfini et précis près de zéro, comme plf::exp dans votre fichier. Sinon, la version df (2 limbes de float) est à écrire séparément.
-//     Cas ldexp pour k = 1024 : même précaution que dans exp. Avec x près de maxlog, inc(f) < 1, donc le résultat reste fini, à condition que ldexp sépare l-F¢exposant. Votre exp le suppose d-Aéjà.
-//     Zéro signé : -0 est renvoyé tel quel grâce au test tiny.
-//     Régime délicat : x $B":(B (0,35 ; 1,1) perd environ 3 bits dans le modèle. Si c-F¢est trop pour votre usage, on peut -Aélargir la zone k = 0 à |x| < 0,5 avec une réduction plus petite ou un carré de plus, au prix d-F¢un peu plus de calcul.-A
-//     Non compilé, non mesuré : seules les constantes et les paramètres ont été validés en Python. Comparez à MPFR sur des x aléatoires, en particulier autour de ±0,3466 (changement de k), pour |x| < 2^-100, et près de ±709.
