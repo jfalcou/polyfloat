@@ -1,7 +1,7 @@
+//======================================================================================================================
 /*
- POLYFLOAT - Extended precision floating points
- Copyright : POLYFLOAT Contributors & Maintainers
- SPDX-License-Identifier: BSL-1.0
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
 #pragma once
@@ -48,6 +48,8 @@ namespace plf::_
     auto [h, l] = a;
     auto dh = eve::convert(h, eve::as<double>());
     auto dl = eve::convert(l, eve::as<double>());
+    std::cout << "h " << h << " l " << l << " h+l" << h + l << std::endl;
+    std::cout << "dh " << dh << " dl " << dl << " dh+dl" << dh + dl << std::endl;
     return dh + dl;
   }
 
@@ -94,7 +96,7 @@ namespace plf::_
 
     auto f2 = eve::convert(w, eve::as<float>());
     auto z = w - eve::convert(f2, eve::as<double>()); // exact
-    auto f3 = eve::convert(z + e2, eve::as<float>()); // seule étape inexacte
+    auto f3 = eve::convert(z + e2, eve::as<float>()); // seule etape inexacte
 
     auto r = plf::poly(f0, f1, f2, f3);
     r = if_else(is_pinf(a), plf::inf(eve::as(r)),

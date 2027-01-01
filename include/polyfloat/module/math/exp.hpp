@@ -11,6 +11,7 @@
 #include <polyfloat/types/traits.hpp>
 #include <polyfloat/types/narrow_enlarge.hpp>
 #include <type_traits>
+#include <polyfloat/details/converters.hpp>
 
 namespace plf
 {
@@ -183,8 +184,9 @@ namespace plf::_
         r = if_else(nan, xx, r);
         return r;
       }
-      else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2 == 4))
+      else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> == 4))
       {
+        return convd2f4(plf::exp(convf4d2(xx)));
       }
       else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
       {
