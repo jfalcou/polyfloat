@@ -66,7 +66,7 @@ TTS_CASE_WITH("Check exp2 ",
     for (T i = mi; i < ma; i += 1.0)
     {
       get<0>(pa) = i;
-      TTS_ULP_EQUAL(exp2(pa), tts::mpfr_exec(mexp2, pa), 0.5);
+      TTS_ULP_EQUAL(exp2(pa), tts::mpfr_exec(mexp2, pa), 0.5) << i << "\n";
     }
     {
       using pv_t = plf::polyfloat<T, 4>;
@@ -89,7 +89,7 @@ TTS_CASE_WITH("Check exp2 ",
       for (T i = mi; i < ma; i += 1.0)
       {
         get<0>(pa) = i;
-        TTS_ULP_EQUAL(exp2(pa), tts::mpfr_exec(mexp2, pa), 0.5);
+        TTS_ULP_EQUAL(exp2(pa), tts::mpfr_exec(mexp2, pa), 0.5) << i << "\n";
       }
     }
   }

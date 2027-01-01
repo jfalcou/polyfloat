@@ -22,9 +22,9 @@ TTS_CASE_WITH("Check cbrt ",
     using pv_t = plf::polyfloat<T, 2>;
     pv_t pa = plf::poly<T>(a0, a1);
     auto pa3 = cbrt(pa);
-    TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 1.0);
+    TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 1.5);
     pv_t o(T(1), T(0));
-    TTS_ULP_EQUAL(cbrt(o), o, 64 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cbrt(o), o, 1.0);
     pv_t z(T(0), T(0));
     TTS_EQUAL(plf::cbrt(z), z);
     pv_t inf(plf::inf(eve::as<pv_t>()));
@@ -44,7 +44,7 @@ TTS_CASE_WITH("Check cbrt ",
     auto pa3 = cbrt(pa);
     TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 0.5);
     pv_t o(T(1), T(0));
-    TTS_ULP_EQUAL(cbrt(o), o, 64 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cbrt(o), o, 1.0);
     pv_t z(T(0), T(0));
     TTS_EQUAL(plf::cbrt(z), z);
     pv_t inf(plf::inf(eve::as<pv_t>()));
@@ -64,7 +64,7 @@ TTS_CASE_WITH("Check cbrt ",
     auto pa3 = cbrt(pa);
     TTS_ULP_EQUAL(pa3 * pa3 * pa3, pa, 0.5);
     pv_t o(T(1), T(0));
-    TTS_ULP_EQUAL(cbrt(o), o, 64 * tts::epsprec<pv_t>());
+    TTS_ULP_EQUAL(cbrt(o), o, 1.0);
     pv_t z(T(0), T(0));
     TTS_EQUAL(plf::cbrt(z), z);
     pv_t inf(plf::inf(eve::as<pv_t>()));

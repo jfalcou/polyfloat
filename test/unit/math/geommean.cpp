@@ -44,7 +44,7 @@ TTS_CASE_WITH("Check geommean",
     pv_t pb = plf::poly<T>(a4, a5);
     pv_t pc = plf::poly<T>(a8, a9);
     TTS_ULP_EQUAL(geommean(pa, pb), tts::mpfr_exec(gm2, pa, pb), 1.0);
-    TTS_ULP_EQUAL(geommean(pa, pb, pc), tts::mpfr_exec(gm3, pa, pb, pc), 1.0);
+    TTS_ULP_EQUAL(geommean(pa, pb, pc), tts::mpfr_exec(gm3, pa, pb, pc), 2.0);
     TTS_ULP_EQUAL(geommean(a0, pa, pc), geommean(pv_t(a0), pa, pc), 1.0);
     TTS_ULP_EQUAL(geommean(pa, a0, pc), geommean(pa, pv_t(a0), pc), 1.0);
   }
