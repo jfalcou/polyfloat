@@ -1,3 +1,9 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: POLYFLOAT Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
 #include <eve/wide.hpp>
 #include <eve/module/math.hpp>
 #include <iostream>
@@ -39,9 +45,12 @@ template<typename Z> Z my_ceil(Z x)
     add = eve::if_else(first, ci, add);
     done = done || frac;
   }
-  Z r = [&]<std::size_t... I>(std::index_sequence<I...>) { return Z(d[I]...); }(std::make_index_sequence<N>{});
+  Z r = [&]<std::size_t... I>(std::index_sequence<I...>) {
+    return Z(d[I]...);
+  }(std::make_index_sequence<N>{});
 
-  if (eve::any(done)) plf::_::plus_equal(r, add); // skip when every limb is an integer in all lanes
+  if (eve::any(done))
+    plf::_::plus_equal(r, add); // skip when every limb is an integer in all lanes
   return r;
 }
 

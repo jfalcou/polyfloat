@@ -21,7 +21,8 @@ int main()
             << '\n';
 
   auto q = plf::poly(1.0, 0x1p-60, 0x1p-60, 0x1p-60);
-  std::cout << "four parts: " << get<0>(q) << " " << get<1>(q) << " " << get<2>(q) << " " << get<3>(q) << '\n';
+  std::cout << "four parts: " << get<0>(q) << " " << get<1>(q) << " " << get<2>(q)
+            << " " << get<3>(q) << '\n';
 
   // The base type is float, and 0.1 is rounded to it
   auto f = plf::poly<float>(0.1, 0);
