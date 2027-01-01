@@ -80,7 +80,7 @@ TTS_CASE_WITH("Check asinh ",
     TTS_EQUAL(asinh(inf), inf);
     TTS_IEEE_EQUAL(asinh(nan), nan);
     pv_t minf(plf::minf(eve::as<pv_t>()));
-    TTS_IEEE_EQUAL(asinh(minf), nan);
+    TTS_IEEE_EQUAL(asinh(minf), minf);
     for (pv_t i = 0; i < 5; i += pv_t(0.01))
     {
       TTS_ULP_EQUAL(plf::asinh(i), tts::mpfr_exec(masinh, i), 1.0) << "i " << i << "\n";
