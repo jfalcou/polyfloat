@@ -41,6 +41,12 @@ TTS_CASE_WITH("Check sinhcosh ",
     auto [spminf, cpminf] = sinhcosh(minf);
     TTS_EQUAL(spminf, minf);
     TTS_EQUAL(cpminf, inf);
+    for (pv_t i = 0; i < 70; i += pv_t(1.0))
+    {
+      auto [s, c] = plf::sinhcosh(i);
+      TTS_ULP_EQUAL(s, tts::mpfr_exec(msinh, i), 2.0) << "i " << i << "\n";
+      TTS_ULP_EQUAL(c, tts::mpfr_exec(mcosh, i), 2.0) << "i " << i << "\n";
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 3>;
@@ -64,6 +70,12 @@ TTS_CASE_WITH("Check sinhcosh ",
     auto [spminf, cpminf] = sinhcosh(minf);
     TTS_EQUAL(spminf, minf);
     TTS_EQUAL(cpminf, inf);
+    for (pv_t i = 0; i < 70; i += pv_t(1.0))
+    {
+      auto [s, c] = plf::sinhcosh(i);
+      TTS_ULP_EQUAL(s, tts::mpfr_exec(msinh, i), 2.0) << "i " << i << "\n";
+      TTS_ULP_EQUAL(c, tts::mpfr_exec(mcosh, i), 2.0) << "i " << i << "\n";
+    }
   }
   {
     using pv_t = plf::polyfloat<T, 4>;
@@ -87,5 +99,11 @@ TTS_CASE_WITH("Check sinhcosh ",
     auto [spminf, cpminf] = sinhcosh(minf);
     TTS_EQUAL(spminf, minf);
     TTS_EQUAL(cpminf, inf);
+    for (pv_t i = 0; i < 70; i += pv_t(1.0))
+    {
+      auto [s, c] = plf::sinhcosh(i);
+      TTS_ULP_EQUAL(s, tts::mpfr_exec(msinh, i), 2.0) << "i " << i << "\n";
+      TTS_ULP_EQUAL(c, tts::mpfr_exec(mcosh, i), 2.0) << "i " << i << "\n";
+    }
   }
 };

@@ -69,39 +69,55 @@ namespace plf
 namespace plf::_
 {
 
-  template<typename T, eve::callable_options O> constexpr auto sinh_(POLYFLOAT_DELAY(), O const& o, T a0) noexcept
+  template<typename T, eve::callable_options O> constexpr auto sinh_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
     using u_t = eve::underlying_type_t<T>;
     if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
     {
-      return narrow(sinh(enlarge(a0)));
+      return narrow(sinh(enlarge(xx)));
     }
     else if constexpr (std::same_as<u_t, double>)
     {
-      auto inf = is_not_finite(a0);
-      auto x = plf::abs(a0);
-      auto h = plf::if_else(is_gtz(a0), one(eve::as<u_t>()), mone);
-      auto t = plf::exp[eve::pedantic](x) - 1; //plf::expm1(x);
-      auto inct = plf::inc(t);
-      auto u = t / inct;
-      auto z = fnma(t, u, t);
-      auto s = h * plf::average(z, t);
+      using u_t = eve::underlying_type_t<T>;
+      constexpr int P = plf::limbs_v<T> * (eve::nbmantissabits(eve::as<u_t>()) + 1);
+      u_t const small_thr = eve::ldexp(u_t(1), -(P / 4));
+      u_t const large_thr = u_t(0.34657359027997264 * (P + 2));
+      u_t const maxlg = plf::maxlog(eve::as<u_t>());
+      u_t const maxcosh = maxlg + eve::log_2(eve::as<u_t>()); // cosh overflows beyond
 
-      s = if_else(is_eqz(a0), a0, s);
-      auto test = x < maxlog(as<T>()) || inf;
-      if (eve::all(test)) return if_else(inf, a0, s);
-      auto w = exp[eve::pedantic][o](x * half(eve::as<u_t>()));
-      t = half(eve::as<u_t>()) * w;
-      t *= w;
+      auto nan = plf::is_nan(xx);
+      auto ax = plf::abs(xx);
+      auto h = hi(ax);
+      auto ovf = eve::logical_andnot(h > maxcosh, nan); // includes +-inf
+      ax = plf::if_else(ovf || nan, T(1), ax);          // keep dead lanes harmless
 
-      s = if_else(test, s, t * h);
-      return if_else(inf, a0, s);
+      auto small_f = [](auto x) { return x; };
+      auto medium_f = [](auto x) {
+        T t = plf::expm1(x);
+        return (t + t * plf::rec(1 + t)) * u_t(0.5);
+      };
+      auto large_f = [](auto x) { return plf::exp(x) * u_t(0.5); };
+      auto huge_f = [](auto x) {
+        T y = plf::exp(x * u_t(0.5));
+        return (y * u_t(0.5)) * y;
+      };
+
+      T r = plf::nan(eve::as<T>());
+      auto notdone = eve::true_(eve::as(h));
+      notdone = plf::next_interval(small_f, notdone, h < small_thr, r, ax);
+      notdone = plf::next_interval(medium_f, notdone, h < large_thr, r, ax);
+      notdone = plf::next_interval(large_f, notdone, h < maxlg, r, ax);
+      plf::last_interval(huge_f, notdone, r, ax);
+
+      r = plf::if_else(ovf, plf::inf(eve::as<T>()), r);
+      r = plf::if_else(nan, xx, r);
+      return plf::copysign(r, xx);
     }
     else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
     {
-      if constexpr (plf::limbs_v<T> == 4) return _::convd2f4(plf::sinh[o](_::convf4d2(a0)));
-      else if constexpr (plf::limbs_v<T> == 3) return _::convd2f3(plf::sinh[o](_::convf3d2(a0)));
-      else if constexpr (plf::limbs_v<T> == 2) return _::convd1f2(plf::sinh[o](_::convf2d1(a0)));
+      if constexpr (plf::limbs_v<T> == 4) return _::convd2f4(plf::sinh[o](_::convf4d2(xx)));
+      else if constexpr (plf::limbs_v<T> == 3) return _::convd2f3(plf::sinh[o](_::convf3d2(xx)));
+      else if constexpr (plf::limbs_v<T> == 2) return _::convd1f2(plf::sinh[o](_::convf2d1(xx)));
     }
   }
 }
