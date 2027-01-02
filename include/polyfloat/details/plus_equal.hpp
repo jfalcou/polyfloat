@@ -23,7 +23,7 @@ namespace plf::_
     if (eve::any(z)) // zero sums are rare: one test per call
     {
       auto nz = eve::is_negative(xhi) && eve::is_negative(yhi);
-      a = eve::if_else(nz, eve::mzero(eve::as(a)), a);
+      a = eve::if_else(nz, eve::mzero, a);
     }
   }
 
