@@ -88,7 +88,7 @@ namespace plf
       }
       else
       {
-        auto e0 = if_else(plf::is_not_finite(r0), zero(eve::as(a)), plf::_::inner_fma(a, b, -r0));
+        auto e0 = if_else(plf::is_not_finite(r0), zero, plf::_::inner_fma(a, b, -r0));
         return eve::zip(r0, e0);
       }
     }

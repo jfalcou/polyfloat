@@ -103,8 +103,8 @@ namespace plf::_
         auto [fn, xr, dxr] = pio_2_reduce(plf::abs(a0));
         auto x = plf::abs(a0);
         auto r = plf::_::sin_finalize(a0, fn, xr, dxr) / a0;
-        r = plf::if_else(plf::is_infinite(x), eve::zero(as(x)), r);
-        return plf::if_else(x < plf::eps(eve::as<elt_t>()), plf::one(eve::as(a0)), r);
+        r = plf::if_else(plf::is_infinite(x), zero, r);
+        return plf::if_else(x < plf::eps(eve::as<elt_t>()), plf::one, r);
       }
       else
       {
@@ -116,8 +116,8 @@ namespace plf::_
         else
         {
           auto r = sin[big](a0) / a0;
-          r = if_else(plf::is_infinite(x), zero(eve::as(x)), r);
-          return plf::if_else(x < plf::eps(eve::as<elt_t>()), plf::one(eve::as(a0)), r);
+          r = if_else(plf::is_infinite(x), zero, r);
+          return plf::if_else(x < plf::eps(eve::as<elt_t>()), one, r);
         }
       }
     }

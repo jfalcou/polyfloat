@@ -81,7 +81,7 @@ namespace plf::_
     auto y = cvt(b);
 
     auto iseqzx = plf::is_eqz(x);
-    auto ylt0 = y < plf::zero(as(y));
+    auto ylt0 = plf::is_ltz(y);
     auto ax = plf::abs(x);
     auto ax_is1 = plf::is_unit(ax);
     auto const largelimit = (sizeof(u_t) == 4 ? 31 : 63);

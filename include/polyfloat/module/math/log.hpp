@@ -89,17 +89,18 @@ namespace plf::_
     else
     {
       using c_t = as_component_type_t<Z>;
+      auto ze = plf::zero(eve::as<c_t>());
       using dd_t = plf::as_polyfloat_n_t<2, c_t>;
       dd_t zd(get<0>(z), get<1>(z)), md(get<0>(m), get<1>(m));
       dd_t yd = log1p_newton(zd, md, dd_t(s)); // about 105 bits for double
       if constexpr (L == 3)
       {
-        Z yd3(get<0>(yd), get<1>(yd), zero(eve::as<c_t>()));
+        Z yd3(get<0>(yd), get<1>(yd), ze);
         return log1p_newton(z, m, yd3); // full precision
       }
       else if constexpr (L == 4)
       {
-        Z yd4(get<0>(yd), get<1>(yd), zero(eve::as<c_t>()), zero(eve::as<c_t>()));
+        Z yd4(get<0>(yd), get<1>(yd), ze, ze);
         return log1p_newton(z, m, yd4); // full precision
       }
     }

@@ -121,9 +121,9 @@ namespace plf::_
     {
       if (eve::any(test))
       {
-        n = plf::if_else(plf::is_pinf(n), N(eve::maxexponentp1(eve::as<u_t>())),
-                         plf::if_else(plf::is_minf(n), N(-eve::maxexponentp1(eve::as<u_t>())),
-                                      plf::if_else(nann, plf::zero(eve::as(n)), n)));
+        n = plf::if_else(
+          plf::is_pinf(n), N(eve::maxexponentp1(eve::as<u_t>())),
+          plf::if_else(plf::is_minf(n), N(-eve::maxexponentp1(eve::as<u_t>())), plf::if_else(nann, eve::zero, n)));
       }
     }
     auto in = eve::convert(plf::hi(n), eve::as<i_t>());
