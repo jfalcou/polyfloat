@@ -188,14 +188,14 @@ TTS_EXPECT(plf::is_eqpz(z + mz));
   TTS_EXPECT(plf::is_eqpz(z + z));
   TTS_EXPECT(plf::is_eqpz(z + mz));
 }
-//   {
-//     using d4_t = plf::polyfloat<T, 4>;
-//     auto z = plf::zero(eve::as<d4_t>());
-//     auto mz= plf::mzero(eve::as<d4_t>());
-//     TTS_EXPECT(plf::is_eqmz(mz+mz));
-//     TTS_EXPECT(plf::is_eqpz(mz+z));
-//     TTS_EXPECT(plf::is_eqpz(z+z));
-//     TTS_EXPECT(plf::is_eqpz(z+mz));
-//   }
+{
+  using d4_t = plf::polyfloat<T, 4>;
+  auto z = plf::zero(eve::as<d4_t>());
+  auto mz = plf::mzero(eve::as<d4_t>());
+  TTS_EXPECT(plf::is_eqmz(mz + mz));
+  TTS_EXPECT(plf::is_eqpz(mz + z));
+  TTS_EXPECT(plf::is_eqpz(z + z));
+  TTS_EXPECT(plf::is_eqpz(z + mz));
+}
 }
 ;
