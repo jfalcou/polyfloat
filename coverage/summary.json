@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1331,
+    "branch_covered": 1335,
     "branch_percent": 76.6,
-    "branch_total": 1738,
+    "branch_total": 1742,
     "files": [
         {
             "branch_covered": 0,
@@ -148,28 +148,28 @@
             "line_total": 2
         },
         {
-            "branch_covered": 9,
-            "branch_percent": 50.0,
-            "branch_total": 18,
+            "branch_covered": 11,
+            "branch_percent": 55.0,
+            "branch_total": 20,
             "filename": "include/polyfloat/details/mul_equal.hpp",
+            "function_covered": 90,
+            "function_percent": 100.0,
+            "function_total": 90,
+            "line_covered": 255,
+            "line_percent": 100.0,
+            "line_total": 255
+        },
+        {
+            "branch_covered": 11,
+            "branch_percent": 55.0,
+            "branch_total": 20,
+            "filename": "include/polyfloat/details/plus_equal.hpp",
             "function_covered": 60,
             "function_percent": 100.0,
             "function_total": 60,
-            "line_covered": 240,
+            "line_covered": 223,
             "line_percent": 100.0,
-            "line_total": 240
-        },
-        {
-            "branch_covered": 9,
-            "branch_percent": 50.0,
-            "branch_total": 18,
-            "filename": "include/polyfloat/details/plus_equal.hpp",
-            "function_covered": 52,
-            "function_percent": 100.0,
-            "function_total": 52,
-            "line_covered": 208,
-            "line_percent": 100.0,
-            "line_total": 208
+            "line_total": 223
         },
         {
             "branch_covered": 0,
@@ -3304,12 +3304,12 @@
             "line_total": 1
         }
     ],
-    "function_covered": 16566,
+    "function_covered": 16604,
     "function_percent": 98.0,
-    "function_total": 16900,
+    "function_total": 16938,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 3767,
+    "line_covered": 3797,
     "line_percent": 99.3,
-    "line_total": 3795,
+    "line_total": 3825,
     "root": "../../.."
 }
