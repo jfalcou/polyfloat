@@ -24,8 +24,8 @@ namespace plf::_
     if (eve::any(z)) // rare: one test per call
     {
       auto neg = eve::logical_xor(eve::is_negative(x0), eve::is_negative(y0));
-      a = eve::if_else(z, eve::if_else(neg, eve::mzero(eve::as(a)), eve::zero(eve::as(a))), a);
-      ((tails = eve::if_else(z, eve::zero(eve::as(tails)), tails)), ...);
+      a = eve::if_else(z, eve::if_else(neg, eve::mzero(eve::as(a)), eve::zero), a);
+      ((tails = eve::if_else(z, eve::zero, tails)), ...);
     }
   }
 
