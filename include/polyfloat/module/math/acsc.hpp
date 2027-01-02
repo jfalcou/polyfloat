@@ -88,6 +88,6 @@ namespace plf::_
     };
     auto r = plf::asin[o](plf::rec(a0));
     if (eve::none(a0 < 1.01)) return r;
-    else return plf::if_else(a0 < 1.01, near_one(a0), r);
+    else return plf::if_else(plf::abs(a0) < 1, nan(eve::as(a0)), plf::if_else(a0 < 1.01, near_one(a0), r));
   }
 }
