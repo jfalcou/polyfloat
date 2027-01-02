@@ -20,7 +20,7 @@ namespace plf::_
   POLYFLOAT_ABI constexpr void fix_zero_sum(A& a, X const& xhi, Y const& yhi) noexcept
   {
     auto z = eve::is_eqz(a);
-    if (eve::any(z))         // zero sums are rare: one test per call
+    if (eve::any(z)) // zero sums are rare: one test per call
     {
       auto nz = eve::is_negative(xhi) && eve::is_negative(yhi);
       a = eve::if_else(nz, eve::mzero(eve::as(a)), a);
