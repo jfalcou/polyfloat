@@ -16,12 +16,12 @@
 namespace plf::_
 {
   // After the last gate of a multiplication: a zero result takes the sign xor of the operands
-                                             // and canonical (+0) tail limbs. Call it with the leading limbs of both operands.
+  // and canonical (+0) tail limbs. Call it with the leading limbs of both operands.
   template<typename X, typename Y, typename A, typename... Ts>
   POLYFLOAT_ABI constexpr void fix_zero_mul(X const& x0, Y const& y0, A& a, Ts&... tails) noexcept
   {
     auto z = eve::is_eqz(a);
-    if (eve::any(z))   // rare: one test per call
+    if (eve::any(z)) // rare: one test per call
     {
       auto neg = eve::logical_xor(eve::is_negative(x0), eve::is_negative(y0));
       a = eve::if_else(z, eve::if_else(neg, eve::mzero(eve::as(a)), eve::zero(eve::as(a))), a);
@@ -29,7 +29,7 @@ namespace plf::_
     }
   }
 
-// ------------------------------------------------------------------ 2 limbs
+  // ------------------------------------------------------------------ 2 limbs
   template<typename T1, typename T2>
   POLYFLOAT_ABI T1& mul_equal(T1& self, T2 other) noexcept
   requires(limbs_v<T1> == 2u) && (limbs_v<T2> == 1u)
@@ -63,7 +63,7 @@ namespace plf::_
     return self;
   }
 
-// ------------------------------------------------------------------ 3 limbs
+  // ------------------------------------------------------------------ 3 limbs
   template<typename T1, typename T2>
   POLYFLOAT_ABI T1& mul_equal(T1& self, T2 other) noexcept
   requires(limbs_v<T1> == 3u) && (limbs_v<T2> == 1u)
@@ -149,7 +149,7 @@ namespace plf::_
     return self;
   }
 
-// ------------------------------------------------------------------ 4 limbs
+  // ------------------------------------------------------------------ 4 limbs
   template<typename T1, typename T2>
   POLYFLOAT_ABI T1& mul_equal(T1& self, T2 other) noexcept
   requires(limbs_v<T1> == 4u) && (limbs_v<T2> == 1u)
