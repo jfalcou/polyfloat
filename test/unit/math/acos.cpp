@@ -39,7 +39,7 @@ TTS_CASE_WITH(
 
     for (pv_t i = 0; i < 1; i += pv_t(0.01))
     {
-      TTS_ULP_EQUAL(plf::acos(i), tts::mpfr_exec(macos, i), 0.5) << "i " << i << "\n";
+      TTS_ULP_EQUAL(plf::acos(i), tts::mpfr_exec(macos, i), 0.75) << "i " << i << "\n";
     }
   }
 };

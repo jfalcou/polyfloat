@@ -73,3 +73,33 @@ TTS_CASE_WITH("Check mul two params",
     }
   }
 };
+
+TTS_CASE_TPL("Check mul zero sign", plf::scalar_real_types)
+<typename T>(tts::type<T>){{using d2_t = plf::polyfloat<T, 2>;
+auto z = plf::zero(eve::as<d2_t>());
+auto mz = plf::mzero(eve::as<d2_t>());
+TTS_EXPECT(plf::is_eqpz(mz* mz));
+TTS_EXPECT(plf::is_eqmz(mz* z));
+TTS_EXPECT(plf::is_eqpz(z* z));
+TTS_EXPECT(plf::is_eqmz(z* mz));
+}
+{
+  using d3_t = plf::polyfloat<T, 3>;
+  auto z = plf::zero(eve::as<d3_t>());
+  auto mz = plf::mzero(eve::as<d3_t>());
+  TTS_EXPECT(plf::is_eqpz(mz * mz));
+  TTS_EXPECT(plf::is_eqmz(mz * z));
+  TTS_EXPECT(plf::is_eqpz(z * z));
+  TTS_EXPECT(plf::is_eqmz(z * mz));
+}
+//   {
+//     using d4_t = plf::polyfloat<T, 4>;
+//     auto z = plf::zero(eve::as<d4_t>());
+//     auto mz= plf::mzero(eve::as<d4_t>());
+//     TTS_EXPECT(plf::is_eqpz(mz*mz));
+//     TTS_EXPECT(plf::is_eqmz(mz*z));
+//     TTS_EXPECT(plf::is_eqpz(z*z));
+//     TTS_EXPECT(plf::is_eqmz(z*mz));
+//   }
+}
+;
