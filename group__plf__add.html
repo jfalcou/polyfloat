@@ -192,7 +192,7 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="aconceptplf_1_1concepts_1_1polyfloat__like_html"><div class="ttname"><a href="conceptplf_1_1concepts_1_1polyfloat__like.html">plf::concepts::polyfloat_like</a></div><div class="ttdoc">Any value a POLYFLOAT function accepts: a scalar integer, a floating-point scalar or register,...</div><div class="ttdef"><b>Definition</b> concepts.hpp:28</div></div>
 <div class="ttc" id="agroup__plf__add_html_ga11a08597070348ed6aa1403ab0c518f4"><div class="ttname"><a href="#ga11a08597070348ed6aa1403ab0c518f4">plf::add</a></div><div class="ttdeci">constexpr auto add</div><div class="ttdef"><b>Definition</b> add.hpp:77</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">z1</span>, <span class="tt">zs...</span>: Values to process.</li>
@@ -211,9 +211,9 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga11a08597070348ed6aa1403ab0c518f4">plf::add</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.3, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-10, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, 1.0e-10, 1.0e-300);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>

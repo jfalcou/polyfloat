@@ -191,7 +191,7 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaaa59386fc554eba55db0c3ff577f4742">is_nan</a>(T z) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__is__nan_html_gaaa59386fc554eba55db0c3ff577f4742"><div class="ttname"><a href="#gaaa59386fc554eba55db0c3ff577f4742">plf::is_nan</a></div><div class="ttdeci">constexpr auto is_nan</div><div class="ttdef"><b>Definition</b> is_nan.hpp:63</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">z</span>: Value to process.</li>
@@ -208,10 +208,10 @@ Variables</h2></td></tr>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaaa59386fc554eba55db0c3ff577f4742">plf::is_nan</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga34b67924fa53bec83dfc96b51bd8fe56">eve::nan</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>());</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(f, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(0.0, f);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0.0, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> d = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(f, f, f);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(f, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(0.0, f);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> d = plf::poly(f, f, f);</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
@@ -224,8 +224,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_nan(c) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#gaa9f5fcd9c22232d6bef49e308c6df357">is_nan</a>(c) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_nan(d) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#gaa9f5fcd9c22232d6bef49e308c6df357">is_nan</a>(d) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b, <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(0.0, 0.0));</div>
-<div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c, <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(0.0, 0.0, 0.0));</div>
+<div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b, plf::poly(0.0, 0.0));</div>
+<div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c, plf::poly(0.0, 0.0, 0.0));</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wb          &quot;</span> &lt;&lt; wb &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wc          &quot;</span> &lt;&lt; wc &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_nan(wb) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#gaa9f5fcd9c22232d6bef49e308c6df357">is_nan</a>(wb) &lt;&lt; std::endl;</div>

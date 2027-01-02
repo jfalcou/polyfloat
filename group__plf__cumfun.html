@@ -195,7 +195,7 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="aconceptplf_1_1concepts_1_1polyfloat__like_html"><div class="ttname"><a href="conceptplf_1_1concepts_1_1polyfloat__like.html">plf::concepts::polyfloat_like</a></div><div class="ttdoc">Any value a POLYFLOAT function accepts: a scalar integer, a floating-point scalar or register,...</div><div class="ttdef"><b>Definition</b> concepts.hpp:28</div></div>
 <div class="ttc" id="agroup__plf__cumfun_html_gaa32d1be98ab3530d499a45d9e1d94dcd"><div class="ttname"><a href="#gaa32d1be98ab3530d499a45d9e1d94dcd">plf::cumfun</a></div><div class="ttdeci">constexpr auto cumfun</div><div class="ttdef"><b>Definition</b> cumfun.hpp:85</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">f</span>: a function of <b>POLYFLOAT</b> that has a neutral element: <a class="el" href="group__plf__add.html#ga11a08597070348ed6aa1403ab0c518f4">plf::add</a>, <a class="el" href="group__plf__mul.html#gaeddec11aea969142b392ddeb31d0acd2">plf::mul</a>, <a class="el" href="group__plf__min.html#gaf10ea2fee24c0a780758f67721bb5bfa">plf::min</a>, <a class="el" href="group__plf__max.html#ga9fb8718f43756efef3953635f34fd67e">plf::max</a>, <a class="el" href="group__plf__minabs.html#gaef94c443befb66027059c9efe222b930">plf::minabs</a>, <a class="el" href="group__plf__maxabs.html#ga048ec56a090bd3a7ff49a08aa1cc78c9">plf::maxabs</a>, <a class="el" href="group__plf__minmag.html#ga7f6d3054ed71a4dbf067b0c95fb0e926">plf::minmag</a>, <a class="el" href="group__plf__maxmag.html#gaa572864efc406669a897dce935ed614f">plf::maxmag</a>, <a class="el" href="group__plf__negminabs.html#ga0c40f941f17d43ec172bd5237b5b3050">plf::negminabs</a>, or <a class="el" href="group__plf__hypot.html#gae1b5af5821563bde389afc0790e91c35">plf::hypot</a>.</li>
@@ -218,9 +218,9 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaa32d1be98ab3530d499a45d9e1d94dcd">plf::cumfun</a>;</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="group__plf__max.html#ga9fb8718f43756efef3953635f34fd67e">plf::max</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.3, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-10, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, 1.0e-10, 1.0e-300);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>

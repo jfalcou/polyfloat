@@ -470,10 +470,17 @@
     </member>
     <member kind="function">
       <type>polyfloat_implementation_defined</type>
-      <name>poly</name>
+      <name>poly_old</name>
       <anchorfile>group__plf__poly.html</anchorfile>
-      <anchor>ga04e9e37c15b453a6bd6b2eea782ffe1f</anchor>
+      <anchor>ga104c857547a8bf9a3c2a2530c6a4304e</anchor>
       <arglist>(Ts... xs) noexcept</arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>a_limbs</name>
+      <anchorfile>group__plf__a__limbs.html</anchorfile>
+      <anchor>ga39f0781732a6cfc46fe185314880ac79</anchor>
+      <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr auto</type>
@@ -4317,6 +4324,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>plf_a_limbs</name>
+    <title>a_limbs</title>
+    <filename>group__plf__a__limbs.html</filename>
+    <member kind="variable">
+      <type>constexpr auto</type>
+      <name>plf::a_limbs</name>
+      <anchorfile>group__plf__a__limbs.html</anchorfile>
+      <anchor>ga39f0781732a6cfc46fe185314880ac79</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>plf_pown</name>
     <title>pown</title>
     <filename>group__plf__pown.html</filename>
@@ -5738,9 +5757,9 @@
     <filename>group__plf__poly.html</filename>
     <member kind="function">
       <type>polyfloat_implementation_defined</type>
-      <name>plf::poly</name>
+      <name>plf::poly_old</name>
       <anchorfile>group__plf__poly.html</anchorfile>
-      <anchor>ga04e9e37c15b453a6bd6b2eea782ffe1f</anchor>
+      <anchor>ga104c857547a8bf9a3c2a2530c6a4304e</anchor>
       <arglist>(Ts... xs) noexcept</arglist>
     </member>
   </compound>
@@ -5963,6 +5982,7 @@
     <subgroup>plf_lo</subgroup>
     <subgroup>plf_lower_limbs</subgroup>
     <subgroup>plf_limbs</subgroup>
+    <subgroup>plf_a_limbs</subgroup>
     <subgroup>plf_pown</subgroup>
     <subgroup>plf_prev</subgroup>
     <subgroup>plf_prevint</subgroup>

@@ -191,7 +191,7 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T1, concepts::poly<span class="keywordtype">float</span>_like T2&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga11054a99af1dab2b1b42153b8108e46e">is_less</a>(T1 z1, T2 z2) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__is__less_html_ga11054a99af1dab2b1b42153b8108e46e"><div class="ttname"><a href="#ga11054a99af1dab2b1b42153b8108e46e">plf::is_less</a></div><div class="ttdeci">constexpr auto is_less</div><div class="ttdef"><b>Definition</b> is_less.hpp:64</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">z</span>: Value to process.</li>
@@ -208,14 +208,16 @@ Variables</h2></td></tr>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga11054a99af1dab2b1b42153b8108e46e">plf::is_less</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.3, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, -1.0e-300, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> d = plf::poly(1.0, 1.0e-300, 0.0, 0.0);</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48) &lt;&lt; std::hexfloat;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c  &quot;</span> &lt;&lt; c &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d  &quot;</span> &lt;&lt; d &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(f, f) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(f, f) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(a, a) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(a, a) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(b, b) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(b, b) &lt;&lt; std::endl;</div>
@@ -226,6 +228,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(f, a) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(f, a) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(a, b) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(a, b) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(b, c) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(b, c) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(a, d) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(a, d) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_less(c, d) &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga7dd417908ae322f8f3ef9a16779ee63f">is_less</a>(c, d) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b);</div>
 <div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c);</div>

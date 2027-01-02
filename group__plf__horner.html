@@ -205,7 +205,7 @@ Variables</h2></td></tr>
 <div class="ttc" id="aconcepteve_1_1logical__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1logical__value.html">eve::logical_value</a></div></div>
 <div class="ttc" id="aconcepteve_1_1value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a></div></div>
 <div class="ttc" id="agroup__plf__horner_html_ga22902dd5a944ad563a7d601d8c006558"><div class="ttname"><a href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a></div><div class="ttdeci">constexpr auto horner</div><div class="ttdef"><b>Definition</b> horner.hpp:113</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html" title="floating_value">evaluation point floating value</a> arguments.</li>
@@ -242,14 +242,14 @@ Variables</h2></td></tr>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
-<div class="line">  <span class="keyword">auto</span> xd = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(-0.3, 0.5, 0.0, 2.0), 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(-2.0, 10.5, -4.0, 0.1), 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> xd = plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(-0.3, 0.5, 0.0, 2.0), 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(-2.0, 10.5, -4.0, 0.1), 0.0);</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double, 4&gt;</a>(0.2), 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> x = plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double, 4&gt;</a>(0.2), 0.0);</div>
 <div class="line">  kumi::tuple&lt;float, float, float, float&gt; v{1, -2, 3, -4};</div>
-<div class="line">  <span class="keyword">auto</span> wv = kumi::tuple{<a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(1.5, 1.0, 2.0, 3.0), 0.0),</div>
-<div class="line">                        <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(4.0, 5.0, 6.0, 7.0), 0.0),</div>
-<div class="line">                        <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(8.0, 9.0, 10.0, 11.0), 0.0)};</div>
+<div class="line">  <span class="keyword">auto</span> wv = kumi::tuple{plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(1.5, 1.0, 2.0, 3.0), 0.0),</div>
+<div class="line">                        plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(4.0, 5.0, 6.0, 7.0), 0.0),</div>
+<div class="line">                        plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(8.0, 9.0, 10.0, 11.0), 0.0)};</div>
 <div class="line">  <span class="keyword">auto</span> t = kumi::tuple{1.5f, 4.0f, 8.0f};</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;---- simd&quot;</span> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
@@ -279,25 +279,25 @@ Variables</h2></td></tr>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; horner(1.0f, eve::coefficients(t))       = &quot;</span></div>
 <div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a>(1.0f, eve::coefficients(t)) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> dx = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0f, 1.0e-30f);</div>
-<div class="line">  <span class="keyword">auto</span> tx = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0f, 1.0e-30f, 0.0f);</div>
-<div class="line">  <span class="keyword">auto</span> xs = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(2.0, 1.0e-30, 1.0e-54);</div>
+<div class="line">  <span class="keyword">auto</span> dx = plf::poly(1.0f, 1.0e-30f);</div>
+<div class="line">  <span class="keyword">auto</span> tx = plf::poly(1.0f, 1.0e-30f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> xs = plf::poly(2.0, 1.0e-30, 1.0e-54);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;---- scalar&quot;</span> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;&lt;- xs                          = &quot;</span> &lt;&lt; xs &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;&lt;- dx                          = &quot;</span> &lt;&lt; dx &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;&lt;- tx                          = &quot;</span> &lt;&lt; tx &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; horner(xs, 1.5, 2.0, 4.0)   = &quot;</span></div>
-<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a>(xs, <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.5, 1.0e-18, 1.0e-40),</div>
-<div class="line">                           <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(2.0, 0.0, 0.0), 4.0)</div>
+<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a>(xs, plf::poly(1.5, 1.0e-18, 1.0e-40),</div>
+<div class="line">                           plf::poly(2.0, 0.0, 0.0), 4.0)</div>
 <div class="line">            &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; horner(xs, 1.5, 2.0, 4.0)   = &quot;</span></div>
-<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a>[eve::kahan](xs, <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.5, 1.0e-18, 1.0e-40),</div>
-<div class="line">                                       <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(2.0, 0.0, 0.0), 4.0)</div>
+<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a>[eve::kahan](xs, plf::poly(1.5, 1.0e-18, 1.0e-40),</div>
+<div class="line">                                       plf::poly(2.0, 0.0, 0.0), 4.0)</div>
 <div class="line">            &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; horner(xs, kumi::tuple{1.5, 2.0, 4.0}) = &quot;</span></div>
 <div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a>(</div>
-<div class="line">                 xs, eve::coefficients(kumi::tuple{<a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.5, 1.0e-18, 1.0e-40),</div>
-<div class="line">                                                   <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(2.0, 0.0, 0.0), 4.0}))</div>
+<div class="line">                 xs, eve::coefficients(kumi::tuple{plf::poly(1.5, 1.0e-18, 1.0e-40),</div>
+<div class="line">                                                   plf::poly(2.0, 0.0, 0.0), 4.0}))</div>
 <div class="line">            &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
 <div class="line">            &lt;&lt; <span class="stringliteral">&quot;-&gt; horner(dx, 1.0f, 2.0f, 3.0f)           = &quot;</span></div>
 <div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga22902dd5a944ad563a7d601d8c006558">plf::horner</a>(dx, 1.0f, 2.0f, 3.0f) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>

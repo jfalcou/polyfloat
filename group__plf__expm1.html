@@ -157,7 +157,7 @@ $(function(){initNavTree('group__plf__expm1.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>return the exponential minus one. </p>
+<div class="textblock"><p>return <a class="el" href="group__plf__exp.html#ga830794a99df589e464957c59461dbb5a">exp(x)</a> - 1, accurate for small x. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -191,59 +191,16 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga1100cfcd1ad7c5c3b7acf1c74e633bbf">expm1</a>(T z) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__expm1_html_ga1100cfcd1ad7c5c3b7acf1c74e633bbf"><div class="ttname"><a href="#ga1100cfcd1ad7c5c3b7acf1c74e633bbf">plf::expm1</a></div><div class="ttdeci">constexpr auto expm1</div><div class="ttdef"><b>Definition</b> expm1.hpp:62</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">z</span>: Value to process.</li>
 </ul>
 <p><b>Return value</b></p>
-<p>Returns \(e^z - 1\).</p>
+<p>Returns <a class="el" href="group__plf__exp.html#ga830794a99df589e464957c59461dbb5a">exp(z)</a> - 1, with a small relative error even when z is close to zero.</p>
 <h2 class="groupheader">Example </h2>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga1100cfcd1ad7c5c3b7acf1c74e633bbf">plf::expm1</a>;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> xf = 1.5f;</div>
-<div class="line">  <span class="keyword">auto</span> xd = 1.5;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> xd2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xd, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> xd3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xd, 0.0, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> xf2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xf, 0.0f);</div>
-<div class="line">  <span class="keyword">auto</span> xf3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xf, 0.0f, 0.0f);</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;xf &quot;</span> &lt;&lt; xf &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;xd &quot;</span> &lt;&lt; xd &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(xd) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(xd) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(xd2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(xd2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(xd3) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(xd3) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(xf) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(xf) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(xf2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(xf2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(xf3) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(xf3) &lt;&lt; std::endl;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> wxf = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;float, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -0.5f + i; });</div>
-<div class="line">  <span class="keyword">auto</span> wxd = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide&lt;double, 4&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -0.5 + i; });</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf &quot;</span> &lt;&lt; wxf &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd &quot;</span> &lt;&lt; wxd &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(wxf) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(wxf) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(wxd) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(wxd) &lt;&lt; std::endl;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> wxf2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(wxf, 0.0f);</div>
-<div class="line">  <span class="keyword">auto</span> wxd2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(wxd, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> wxd3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(wxd, 0.0, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> wxf3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(wxf, 0.0f, 0.0f);</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxf2 = &quot;</span> &lt;&lt; wxf2 &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;wxd2 = &quot;</span> &lt;&lt; wxd2 &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(wxf2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(wxf2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(wxd2) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(wxd2) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(wxd3) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(wxd3) &lt;&lt; std::endl;</div>
-<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;expm1(wxf3) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__math__exp.html#gaea2fcee0502a2daf2431462972b30001">expm1</a>(wxf3) &lt;&lt; std::endl;</div>
-<div class="line">};</div>
-</div><!-- fragment --> 
+<dl class="section attention"><dt>Attention</dt><dd>An example for this function is still to be written, as <span class="tt">doc/math/expm1.cpp,snippet</span>. </dd></dl>
+
 </div>
 </div>
 </div><!-- contents -->

@@ -192,7 +192,7 @@ Registers of floating-point values</h1>
 <div class="line">}</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
 Registers of POLYFLOAT values</h1>
-<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;&gt;</span> is a register of <b>POLYFLOAT</b> values, with as many lanes as <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;</span>. <a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a> builds one from registers of <span class="tt">double</span>, or from a register and numbers. A function, a value, and one value per lane are also valid arguments of its constructor, but not a pointer.</p>
+<p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;&gt;</span> is a register of <b>POLYFLOAT</b> values, with as many lanes as <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>&lt;double&gt;</span>. plf::poly builds one from registers of <span class="tt">double</span>, or from a register and numbers. A function, a value, and one value per lane are also valid arguments of its constructor, but not a pointer.</p>
 <p><span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__reduction.html#gaa1ec7a1068d9a82ce9b7bb9d1f9d7f37">eve::reduce(x, plf::add)</a></span> adds the lanes of a register:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
@@ -200,7 +200,7 @@ Registers of POLYFLOAT values</h1>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// Lane i of x is -1 + i.</span></div>
-<div class="line">  <span class="keyword">auto</span> x = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -1.0 + i; }), 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> x = plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a>([](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> -1.0 + i; }), 0.0);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;size    = &quot;</span> &lt;&lt; x.size() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;x       = &quot;</span> &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
@@ -224,16 +224,16 @@ Generic code</h1>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">auto</span> x1 = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> x2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(x1, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> x3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(x1, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> x2 = plf::poly(x1, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> x3 = plf::poly(x1, 0.0, 0.0);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;f(x1) = &quot;</span> &lt;&lt; f(x1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;f(x2) = &quot;</span> &lt;&lt; f(x2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(49) &lt;&lt; <span class="stringliteral">&quot;f(x3) = &quot;</span> &lt;&lt; f(x3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double&gt;</a> w1 = [](<span class="keyword">auto</span> i, <span class="keyword">auto</span>) { <span class="keywordflow">return</span> 1.0 + i; };</div>
-<div class="line">  <span class="keyword">auto</span> w2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(w1, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> w3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(w1, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> w2 = plf::poly(w1, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> w3 = plf::poly(w1, 0.0, 0.0);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(17) &lt;&lt; <span class="stringliteral">&quot;f(w1) = &quot;</span> &lt;&lt; f(w1) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(33) &lt;&lt; <span class="stringliteral">&quot;f(w2) = &quot;</span> &lt;&lt; f(w2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>

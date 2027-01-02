@@ -161,12 +161,12 @@ $(function(){initNavTree('group__plf__poly.html','',''); });
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga04e9e37c15b453a6bd6b2eea782ffe1f" id="r_ga04e9e37c15b453a6bd6b2eea782ffe1f"><td class="memTemplParams" colspan="2">template&lt;typename T = void, typename... Ts&gt; </td></tr>
-<tr class="memitem:ga04e9e37c15b453a6bd6b2eea782ffe1f template"><td class="memItemLeft">polyfloat_implementation_defined&#160;</td><td class="memItemRight"><a class="el" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">poly</a> (Ts... xs) noexcept</td></tr>
+<tr class="memitem:ga104c857547a8bf9a3c2a2530c6a4304e" id="r_ga104c857547a8bf9a3c2a2530c6a4304e"><td class="memTemplParams" colspan="2">template&lt;typename T = void, typename... Ts&gt; </td></tr>
+<tr class="memitem:ga104c857547a8bf9a3c2a2530c6a4304e template"><td class="memItemLeft">polyfloat_implementation_defined&#160;</td><td class="memItemRight"><a class="el" href="#ga104c857547a8bf9a3c2a2530c6a4304e">poly_old</a> (Ts... xs) noexcept</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga04e9e37c15b453a6bd6b2eea782ffe1f" name="ga04e9e37c15b453a6bd6b2eea782ffe1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">&#9670;&#160;</a></span>poly()</h2>
+<a id="ga104c857547a8bf9a3c2a2530c6a4304e" name="ga104c857547a8bf9a3c2a2530c6a4304e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga104c857547a8bf9a3c2a2530c6a4304e">&#9670;&#160;</a></span>poly_old()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -177,7 +177,7 @@ template&lt;typename T = void, typename... Ts&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">polyfloat_implementation_defined poly </td>
+          <td class="memname">polyfloat_implementation_defined poly_old </td>
           <td>(</td>
           <td class="paramtype">Ts...</td>          <td class="paramname"><span class="paramname"><em>xs</em></span></td><td>)</td>
           <td></td>
@@ -191,33 +191,32 @@ template&lt;typename T = void, typename... Ts&gt; </div>
 </div><div class="memdoc">
 <p>The limb count of the result is the number of arguments. The arguments are converted to the base type of the result, which is:</p>
 <ul>
-<li><span class="tt">double</span> if an argument is a <span class="tt">double</span>, as in <span class="tt"><a class="el" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0)</span>,</li>
-<li><span class="tt">float</span> if an argument is a <span class="tt">float</span> and none is a <span class="tt">double</span>, as in <span class="tt"><a class="el" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0f, 0)</span>,</li>
+<li><span class="tt">double</span> if an argument is a <span class="tt">double</span>, as in <span class="tt">plf::poly(1.0, 0)</span>,</li>
+<li><span class="tt">float</span> if an argument is a <span class="tt">float</span> and none is a <span class="tt">double</span>, as in <span class="tt">plf::poly(1.0f, 0)</span>,</li>
 <li><span class="tt">double</span> if all the arguments are integers, as in <span class="tt">plf::poly(1, 2)</span>.</li>
 </ul>
 <p>With a register, the base type is the element type of the register, or <span class="tt">double</span> for a register of integers.</p>
-<p><span class="tt"><a class="el" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>&lt;T&gt;(xs...)</span> sets the base type to <span class="tt">T</span>, whatever the arguments.</p>
+<p><span class="tt">plf::poly&lt;T&gt;(xs...)</span> sets the base type to <span class="tt">T</span>, whatever the arguments.</p>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Callable Signatures </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceplf.html">plf</a></div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Ts&gt;</div>
-<div class="line">  <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Ts) &gt;= 2 &amp;&amp; <span class="keyword">sizeof</span>...(Ts) &lt;= 3)</div>
-<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">poly</a>(Ts... xs) <span class="keyword">noexcept</span>;</div>
+<div class="line">  <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Ts) &gt;= 2 &amp;&amp; <span class="keyword">sizeof</span>...(Ts) &lt;= 4)</div>
+<div class="line">  <span class="keyword">auto</span> poly(Ts... xs) <span class="keyword">noexcept</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">template</span>&lt;<a class="code hl_conceptRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a> T, <span class="keyword">typename</span>... Ts&gt;</div>
-<div class="line">  <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Ts) &gt;= 2 &amp;&amp; <span class="keyword">sizeof</span>...(Ts) &lt;= 3)</div>
-<div class="line">  <span class="keyword">auto</span> <a class="code hl_function" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">poly</a>(Ts... xs) <span class="keyword">noexcept</span>;</div>
+<div class="line">  <span class="keyword">requires</span>(<span class="keyword">sizeof</span>...(Ts) &gt;= 2 &amp;&amp; <span class="keyword">sizeof</span>...(Ts) &lt;= 4)</div>
+<div class="line">  <span class="keyword">auto</span> poly(Ts... xs) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="aconcepteve_1_1floating__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a></div></div>
-<div class="ttc" id="agroup__plf__poly_html_ga04e9e37c15b453a6bd6b2eea782ffe1f"><div class="ttname"><a href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a></div><div class="ttdeci">polyfloat_implementation_defined poly(Ts... xs) noexcept</div><div class="ttdef"><b>Definition</b> poly.hpp:126</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Template Parameter</b></p><ul>
 <li><span class="tt">T</span>: base type, or a register of it.</li>
 </ul>
 <p><b>Parameters</b></p><ul>
-<li><span class="tt">xs</span>: 2 or 3 numbers or registers. The registers have the same width, and the same element type when <span class="tt">T</span> is omitted.</li>
+<li><span class="tt">xs</span>: 2 to 4 numbers or registers. The registers have the same width, and the same element type when <span class="tt">T</span> is omitted.</li>
 </ul>
 <p><b>Return value</b></p>
 <p>The sum of the arguments as a normalized <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;E, sizeof...(xs)&gt;</span>, or a register of it, where <span class="tt">E</span> is the base type. With two arguments, the high part is the rounded sum, and the low part its rounding error.</p>
@@ -230,18 +229,22 @@ template&lt;typename T = void, typename... Ts&gt; </div>
 <div class="line">{</div>
 <div class="line">  std::cout &lt;&lt; std::hexfloat;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> p = <a class="code hl_function" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0x1p-60);</div>
+<div class="line">  <span class="keyword">auto</span> p = plf::poly(1.0, 0x1p-60);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;two parts  : &quot;</span> &lt;&lt; get&lt;0&gt;(p) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;1&gt;(p) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> t = <a class="code hl_function" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0x1p-60, 0x1p-60);</div>
+<div class="line">  <span class="keyword">auto</span> t = plf::poly(1.0, 0x1p-60, 0x1p-60);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;three parts: &quot;</span> &lt;&lt; get&lt;0&gt;(t) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;1&gt;(t) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;2&gt;(t)</div>
 <div class="line">            &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> q = plf::poly(1.0, 0x1p-60, 0x1p-60, 0x1p-60);</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;four parts: &quot;</span> &lt;&lt; get&lt;0&gt;(q) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;1&gt;(q) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;2&gt;(q)</div>
+<div class="line">            &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;3&gt;(q) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"> </div>
 <div class="line">  <span class="comment">// The base type is float, and 0.1 is rounded to it</span></div>
-<div class="line">  <span class="keyword">auto</span> f = <a class="code hl_function" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly&lt;float&gt;</a>(0.1, 0);</div>
+<div class="line">  <span class="keyword">auto</span> f = plf::poly&lt;float&gt;(0.1, 0);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;float      : &quot;</span> &lt;&lt; get&lt;0&gt;(f) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;1&gt;(f) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> w = <a class="code hl_function" href="#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double, 2&gt;</a>{1.0, 3.0}, 1);</div>
+<div class="line">  <span class="keyword">auto</span> w = plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide&lt;double, 2&gt;</a>{1.0, 3.0}, 1);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;register   : &quot;</span> &lt;&lt; get&lt;0&gt;(w) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; get&lt;1&gt;(w) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 

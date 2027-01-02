@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2027-01-01 17:19:09</td>
+      <td>2027-01-02 12:13:09</td>
     </tr>
   </table>
 </div>
@@ -726,28 +726,28 @@
       <td class="lineno"><a id="l86" href="#l86">86</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">46</td>
+      <td class="linecount coveredLine">50</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">near_one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l87" href="#l87">87</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">46</td>
+      <td class="linecount coveredLine">50</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lnb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plf</span><span class="o">::</span><span class="n">limbs_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l88" href="#l88">88</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">46</td>
+      <td class="linecount coveredLine">50</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">fl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">u_t</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l89" href="#l89">89</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">46</td>
+      <td class="linecount coveredLine">50</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lnb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="n">fl</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">lnb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="n">fl</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">11</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">24</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="n">fl</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">36</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -761,14 +761,14 @@
       <td class="lineno"><a id="l91" href="#l91">91</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">46</td>
+      <td class="linecount coveredLine">50</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">auto</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plf</span><span class="o">::</span><span class="n">oneminus</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u_t</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span><span class="w"> </span><span class="c1">// exact for x in [0.5, 1]</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l92" href="#l92">92</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">46</td>
+      <td class="linecount coveredLine">50</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">auto</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plf</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">z</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -789,7 +789,7 @@
       <td class="lineno"><a id="l95" href="#l95">95</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">44</td>
+      <td class="linecount coveredLine">48</td>
       <td class="src coveredLine"><span class="w">      </span><span class="n">T</span><span class="w"> </span><span class="nf">p</span><span class="p">(</span><span class="mf">1.0f</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -798,10 +798,10 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">8/8</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 0 taken 352 times.</div>
-          <div class="takenBranch">&check; Branch 1 taken 22 times.</div>
-          <div class="takenBranch">&check; Branch 2 taken 242 times.</div>
-          <div class="takenBranch">&check; Branch 3 taken 22 times.</div>
+          <div class="takenBranch">&check; Branch 0 taken 384 times.</div>
+          <div class="takenBranch">&check; Branch 1 taken 24 times.</div>
+          <div class="takenBranch">&check; Branch 2 taken 264 times.</div>
+          <div class="takenBranch">&check; Branch 3 taken 24 times.</div>
           <div class="takenBranch">&check; Branch 4 taken 16 times.</div>
           <div class="takenBranch">&check; Branch 5 taken 1 times.</div>
           <div class="takenBranch">&check; Branch 6 taken 11 times.</div>
@@ -809,7 +809,7 @@
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">667</td>
+      <td class="linecount coveredLine">725</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="o">--</span><span class="n">k</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -823,7 +823,7 @@
       <td class="lineno"><a id="l98" href="#l98">98</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">621</td>
+      <td class="linecount coveredLine">675</td>
       <td class="src coveredLine"><span class="w">          </span><span class="n">T</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">((</span><span class="n">p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u_t</span><span class="p">((</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">u_t</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)));</span><span class="w"> </span><span class="c1">// integers are exact in u_t</span></td>
     </tr>
     <tr class="source-line">
@@ -839,14 +839,14 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">4/4</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 4 taken 22 times.</div>
-          <div class="takenBranch">&check; Branch 11 taken 22 times.</div>
+          <div class="takenBranch">&check; Branch 4 taken 24 times.</div>
+          <div class="takenBranch">&check; Branch 11 taken 24 times.</div>
           <div class="takenBranch">&check; Branch 18 taken 1 times.</div>
           <div class="takenBranch">&check; Branch 25 taken 1 times.</div>
         </div>
         </details>
       </td>
-      <td class="linecount coveredLine">46</td>
+      <td class="linecount coveredLine">50</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">plf</span><span class="o">::</span><span class="n">pio_2</span><span class="p">(</span><span class="n">eve</span><span class="o">::</span><span class="n">as</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -939,8 +939,8 @@
         <details class="linebranchDetails">
         <summary class="linebranchSummary">2/2</summary>
         <div class="linebranchContents">
-          <div class="takenBranch">&check; Branch 2 taken 376 times.</div>
-          <div class="takenBranch">&check; Branch 3 taken 46 times.</div>
+          <div class="takenBranch">&check; Branch 2 taken 372 times.</div>
+          <div class="takenBranch">&check; Branch 3 taken 50 times.</div>
         </div>
         </details>
       </td>
@@ -951,7 +951,7 @@
       <td class="lineno"><a id="l114" href="#l114">114</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">92</td>
+      <td class="linecount coveredLine">100</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">else</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">plf</span><span class="o">::</span><span class="n">if_else</span><span class="p">(</span><span class="n">a0</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.9</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">near_one</span><span class="p">(</span><span class="n">a0</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">

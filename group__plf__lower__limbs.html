@@ -193,7 +193,7 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__limbs__v_html_ga511187972c62d67d592da00e816a99ee"><div class="ttname"><a href="group__plf__limbs__v.html#ga511187972c62d67d592da00e816a99ee">plf::limbs_v</a></div><div class="ttdeci">constexpr unsigned int limbs_v</div><div class="ttdef"><b>Definition</b> traits.hpp:80</div></div>
 <div class="ttc" id="agroup__plf__lower__limbs_html_gae57a5cd75b867e83f38532f7f67ac9cd"><div class="ttname"><a href="#gae57a5cd75b867e83f38532f7f67ac9cd">plf::lower_limbs</a></div><div class="ttdeci">constexpr auto lower_limbs</div><div class="ttdef"><b>Definition</b> parts.hpp:168</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">v</span>: Value to process.</li>
@@ -208,8 +208,8 @@ Variables</h2></td></tr>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// The lower limbs of a real, of values of two and three parts, and of a register.</span></div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0x1p-60);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0x1p-60, 0x1p-120);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 0x1p-60);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, 0x1p-60, 0x1p-120);</div>
 <div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> lf = <a class="code hl_variable" href="#gae57a5cd75b867e83f38532f7f67ac9cd">plf::lower_limbs</a>(f);</div>

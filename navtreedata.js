@@ -54,8 +54,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "bibliography.html",
-"group__plf__is__less.html#ga11054a99af1dab2b1b42153b8108e46e",
-"group__plf__separator.html#ga2f8def24731bfe8d3eadd5484d4202a2"
+"group__plf__is__infinite.html#ga7adf5f674ebc92caafbf43cfb66f41a9",
+"group__plf__sech.html#ga4cf49f593da8ff883b29631b06ff2e03"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

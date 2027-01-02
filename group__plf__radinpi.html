@@ -198,7 +198,7 @@ Variables</h2></td></tr>
 <div class="ttc" id="aconcepteve_1_1conditional__expr_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1conditional__expr.html">eve::conditional_expr</a></div></div>
 <div class="ttc" id="aconcepteve_1_1logical__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1logical__value.html">eve::logical_value</a></div></div>
 <div class="ttc" id="agroup__plf__radinpi_html_ga83cbbb10fa6c80d2af00a0c116817716"><div class="ttname"><a href="#ga83cbbb10fa6c80d2af00a0c116817716">plf::radinpi</a></div><div class="ttdeci">constexpr auto radinpi</div><div class="ttdef"><b>Definition</b> radinpi.hpp:69</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html" title="floating_value">floating value</a>.</li>
@@ -220,10 +220,10 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> xf = 1.5f;</div>
 <div class="line">  <span class="keyword">auto</span> xd = 1.5;</div>
-<div class="line">  <span class="keyword">auto</span> xd2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xd, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> xd3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xd, 0.0, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> xf2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xf, 0.0f);</div>
-<div class="line">  <span class="keyword">auto</span> xf3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(xf, 0.0f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> xd2 = plf::poly(xd, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> xd3 = plf::poly(xd, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> xf2 = plf::poly(xf, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> xf3 = plf::poly(xf, 0.0f, 0.0f);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::hexfloat;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;xf &quot;</span> &lt;&lt; xf &lt;&lt; std::endl;</div>

@@ -194,7 +194,7 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">template</span>&lt;auto N&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga8f9a1fe25895526191b7c049a9282ed3">diff</a>(kumi::index_t&lt;N&gt;,eve::non_empty_product_type <span class="keyword">auto</span> <span class="keyword">const</span>&amp; x)  <span class="keyword">noexcept</span>; <span class="comment">// 2</span></div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__diff_html_ga8f9a1fe25895526191b7c049a9282ed3"><div class="ttname"><a href="#ga8f9a1fe25895526191b7c049a9282ed3">plf::diff</a></div><div class="ttdeci">constexpr auto diff</div><div class="ttdef"><b>Definition</b> diff.hpp:108</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">xs...</span>: <a class="el" href="conceptplf_1_1concepts_1_1polyfloat__like.html" title="polyfloat_like">polyfloat like</a> arguments.</li>
@@ -221,7 +221,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; std::setprecision(32);</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga8f9a1fe25895526191b7c049a9282ed3">plf::diff</a>;</div>
 <div class="line">  <span class="keyword">auto</span> a = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 1.0e-300);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;diff(kumi::make_tuple(a, a+1, a+3)) &quot;</span></div>
@@ -233,7 +233,7 @@ Variables</h2></td></tr>
 <div class="line">            &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga057eabc3676fe1e9370bd201a21e97d7">diff</a>(kumi::make_tuple(b, b + 1, b + 3)) &lt;&lt; std::endl;</div>
 <div class="line">  {</div>
 <div class="line">    kumi::tuple tt{</div>
-<div class="line">      <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.5000e-5, 0.0), 2.2500, 3.3750, 5.0625, 7.0, 11.0, 17.0, 25.0};</div>
+<div class="line">      plf::poly(1.5000e-5, 0.0), 2.2500, 3.3750, 5.0625, 7.0, 11.0, 17.0, 25.0};</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot; &lt; - tt                        = &quot;</span> &lt;&lt; tt &lt;&lt; std::endl;</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot; -&gt; diff(index_t&lt;0&gt;, tt)       = &quot;</span></div>
 <div class="line">              &lt;&lt; <a class="code hl_variable" href="#ga8f9a1fe25895526191b7c049a9282ed3">plf::diff</a>(kumi::index_t&lt;0&gt;{}, tt) &lt;&lt; std::endl;</div>

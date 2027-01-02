@@ -190,8 +190,8 @@ Variables</h2></td></tr>
 <div class="line">{</div>
 <div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T1, concepts::poly<span class="keywordtype">float</span>_like T2&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gacaf01dfef9930e400468e99272f63ffe">is_greater</a>(T1 z1, T2 z2) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__plf__is__greater_html_gacaf01dfef9930e400468e99272f63ffe"><div class="ttname"><a href="#gacaf01dfef9930e400468e99272f63ffe">plf::is_greater</a></div><div class="ttdeci">constexpr auto is_greater</div><div class="ttdef"><b>Definition</b> is_greater.hpp:65</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="agroup__plf__is__greater_html_gacaf01dfef9930e400468e99272f63ffe"><div class="ttname"><a href="#gacaf01dfef9930e400468e99272f63ffe">plf::is_greater</a></div><div class="ttdeci">constexpr auto is_greater</div><div class="ttdef"><b>Definition</b> is_greater.hpp:64</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">z</span>: Value to process.</li>
@@ -209,9 +209,10 @@ Variables</h2></td></tr>
 <div class="line">  <span class="comment">// Each pair compares values of the same or of different limb counts.</span></div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gacaf01dfef9930e400468e99272f63ffe">plf::is_greater</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.3, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-10, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, 1.0e-10, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> d = plf::poly(1.0, 1.0e-10, 1.0e-200, 1.0e-300);</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
@@ -227,6 +228,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(f, a) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(f, a) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(a, b) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(a, b) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(b, c) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(b, c) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(d, d) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(d, d) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(d, c) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(d, c) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b);</div>
 <div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c);</div>
@@ -235,6 +238,19 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(wb, wb) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(wb, wb) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(wc, wc) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(wc, wc) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;is_greater(wc, wb) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__predicates.html#ga4506c0d18d8f4bb96a2cc5abaf6a1b5a">is_greater</a>(wc, wb) &lt;&lt; std::endl;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(f&gt; f) = &quot;</span> &lt;&lt; (f &gt; f) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(a&gt; a) = &quot;</span> &lt;&lt; (a &gt; a) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(b&gt; b) = &quot;</span> &lt;&lt; (b &gt; b) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(c&gt; c) = &quot;</span> &lt;&lt; (c &gt; c) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(a&gt; f) = &quot;</span> &lt;&lt; (a &gt; f) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(b&gt; a) = &quot;</span> &lt;&lt; (b &gt; a) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(c&gt; b) = &quot;</span> &lt;&lt; (c &gt; b) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(f&gt; a) = &quot;</span> &lt;&lt; (f &gt; a) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(a&gt; b) = &quot;</span> &lt;&lt; (a &gt; b) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(b&gt; c) = &quot;</span> &lt;&lt; (b &gt; c) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(d&gt; d) = &quot;</span> &lt;&lt; (d &gt; d) &lt;&lt; std::endl;</div>
+<div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;(d&gt; c) = &quot;</span> &lt;&lt; (d &gt; c) &lt;&lt; std::endl;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>

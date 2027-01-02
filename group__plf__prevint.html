@@ -192,7 +192,7 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="aconcepteve_1_1value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1value.html">eve::value</a></div></div>
 <div class="ttc" id="agroup__plf__prevint_html_ga0a7f0ddbe3bc87512524b11afb7a9938"><div class="ttname"><a href="#ga0a7f0ddbe3bc87512524b11afb7a9938">plf::prevint</a></div><div class="ttdeci">constexpr auto prevint</div><div class="ttdef"><b>Definition</b> prevint.hpp:62</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">x</span>: value to process.</li>
@@ -210,15 +210,15 @@ Variables</h2></td></tr>
 <div class="line">  <span class="comment">// A negative non-integer value is added to the usual ones.</span></div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga0a7f0ddbe3bc87512524b11afb7a9938">plf::prevint</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.3, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-10, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, 1.0e-10, 1.0e-300);</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c  &quot;</span> &lt;&lt; c &lt;&lt; std::endl;</div>
-<div class="line">  <span class="keyword">auto</span> d = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(-2.5, 1.0e-20);</div>
+<div class="line">  <span class="keyword">auto</span> d = plf::poly(-2.5, 1.0e-20);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d  &quot;</span> &lt;&lt; d &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;prevint(f) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga3ad43aa378eecf62d5b437b320d45d84">prevint</a>(f) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;prevint(a) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga3ad43aa378eecf62d5b437b320d45d84">prevint</a>(a) &lt;&lt; std::endl;</div>

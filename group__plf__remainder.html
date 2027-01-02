@@ -191,7 +191,7 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T1, concepts::poly<span class="keywordtype">float</span>_like T2&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf6d05f152adc86cb4434617938a56145">remainder</a>(T1 x, T2 y) <span class="keyword">noexcept</span>; <span class="comment">//1</span></div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__remainder_html_gaf6d05f152adc86cb4434617938a56145"><div class="ttname"><a href="#gaf6d05f152adc86cb4434617938a56145">plf::remainder</a></div><div class="ttdeci">constexpr auto remainder</div><div class="ttdef"><b>Definition</b> remainder.hpp:67</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">z1</span>, <span class="tt">z2</span>: Values to process.</li>
@@ -209,9 +209,9 @@ Variables</h2></td></tr>
 <div class="line">  <span class="comment">// The divisor is smaller than the dividend, of the same or of a lower limb count.</span></div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaf6d05f152adc86cb4434617938a56145">plf::remainder</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.3, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-300);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-10, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(1.3, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0, 1.0e-300);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0, 1.0e-10, 1.0e-300);</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
@@ -220,7 +220,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;remainder(a, f) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga9c700f632f4d9140adfa0a52f0582629">remainder</a>(a, f) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;remainder(c, b) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga9c700f632f4d9140adfa0a52f0582629">remainder</a>(c, b) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;remainder(plf::poly(7.5, 0.0), f) = &quot;</span></div>
-<div class="line">            &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga9c700f632f4d9140adfa0a52f0582629">remainder</a>(<a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(7.5, 0.0), f) &lt;&lt; std::endl;</div>
+<div class="line">            &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga9c700f632f4d9140adfa0a52f0582629">remainder</a>(plf::poly(7.5, 0.0), f) &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;remainder(-a, b) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__arithmetic.html#ga9c700f632f4d9140adfa0a52f0582629">remainder</a>(-a, b) &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b);</div>

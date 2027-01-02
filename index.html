@@ -163,7 +163,7 @@ Features</h1>
 <li><b>Functions</b>: the arithmetic and elementary functions have the names of their <a href="https://jfalcou.github.io/eve/">EVE</a> counterparts, in the namespace <span class="tt"><a class="el" href="namespaceplf.html" title="Main POLYFLOAT namespace.">plf</a></span>.</li>
 <li><b>SIMD registers</b>: a function accepts an <span class="tt"><a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a></span> where it accepts a scalar.</li>
 <li><b>Mixed limb counts</b>: an operation on operands of different limb counts returns a value of the largest one, and the missing parts are zero.</li>
-<li><b>Construction</b>: <a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a> builds a value from the sum of two or three numbers, and <a class="el" href="group__plf__from__string.html#ga753aa63450e45d7c595cbfbffdd53abd">plf::from_string</a> from a string.</li>
+<li><b>Construction</b>: plf::poly builds a value from the sum of two or three numbers, and <a class="el" href="group__plf__from__string.html#ga753aa63450e45d7c595cbfbffdd53abd">plf::from_string</a> from a string.</li>
 <li><b>Constants</b>: <a class="el" href="group__plf__pi.html#ga95ed8d1f751904d69454dbb31f1f247d">plf::pi</a> and the other mathematical constants are given at the precision of each type.</li>
 <li><b>Options</b>: an option between brackets, as in <span class="tt"><a class="el" href="group__plf__cos.html#ga6a0d72cc3507122a28059aa385c27807">plf::cos</a>[plf::radpi](x)</span>, selects another behavior of a function:<ul>
 <li><a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__decorators.html#gaf3483e5e000367c812b507ed46399367" title="pedantic">pedantic</a> and <a class="elRef" href="https://jfalcou.github.io/eve/group__eve__core__decorators.html#gab99e44220c7f6c31754e4fbadec3403a" title="raw">raw</a>: EVE options, which leave the result of most functions unchanged.</li>
@@ -185,8 +185,8 @@ Example</h1>
 <div class="line">  <span class="comment">// 1 + 1e-20 rounds to 1 in double. y keeps the double nearest 1e-20 as a part,</span></div>
 <div class="line">  <span class="comment">// and z keeps the doubles nearest 1e-20 and 1e-40.</span></div>
 <div class="line">  <span class="keywordtype">double</span> x = 0.5;</div>
-<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-20);</div>
-<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-20, 1.0e-40);</div>
+<div class="line">  <span class="keyword">auto</span> y = plf::poly(1.0, 1.0e-20);</div>
+<div class="line">  <span class="keyword">auto</span> z = plf::poly(1.0, 1.0e-20, 1.0e-40);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> r = x + y * z;</div>
 <div class="line"> </div>

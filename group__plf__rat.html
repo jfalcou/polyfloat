@@ -193,7 +193,7 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="aconcepteve_1_1floating__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a></div></div>
 <div class="ttc" id="agroup__plf__rat_html_ga9faf9a05bc3a3fb3165f025d137f930d"><div class="ttname"><a href="#ga9faf9a05bc3a3fb3165f025d137f930d">plf::rat</a></div><div class="ttdeci">constexpr auto rat</div><div class="ttdef"><b>Definition</b> rat.hpp:74</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <pre class="fragment">* `x` :  [argument](@ref eve::value).
 * `tol`: [floating value](@ref eve::value). By  default `tol`
@@ -212,8 +212,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga9faf9a05bc3a3fb3165f025d137f930d">plf::rat</a>;</div>
 <div class="line">  <span class="keyword">auto</span> a = 1.23456;</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.23456, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.23456, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.23456, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.23456, 0.0, 0.0);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b  &quot;</span> &lt;&lt; b &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;c  &quot;</span> &lt;&lt; c &lt;&lt; std::endl;</div>
@@ -228,7 +228,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="comment">//   std::cout &lt;&lt; &quot;rat(b) &quot; &lt;&lt; rat(b) &lt;&lt; std::endl;</span></div>
 <div class="line">  <span class="comment">//   std::cout &lt;&lt; &quot;rat(c) &quot;&lt;&lt;  rat(c) &lt;&lt; std::endl;</span></div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> d = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(70.0 / 3.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> d = plf::poly(70.0 / 3.0, 0.0);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> wb = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(b, d);</div>
 <div class="line">  <span class="keyword">auto</span> wc = <a class="code hl_functionRef" href="https://jfalcou.github.io/eve/namespaceeve.html#a0bb3f9282c17f1734e5606a62b6fdb0f">eve::wide</a>(c, c);</div>

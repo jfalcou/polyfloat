@@ -191,7 +191,7 @@ Variables</h2></td></tr>
 <div class="line">   <span class="keyword">template</span>&lt;concepts::poly<span class="keywordtype">float</span>_like T1, concepts::poly<span class="keywordtype">float</span>_like T2&gt; <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaefdf0e932a1bf88a8c0dfd159238be90">ulpdist</a>(T1 z1, T2 z2) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__plf__ulpdist_html_gaefdf0e932a1bf88a8c0dfd159238be90"><div class="ttname"><a href="#gaefdf0e932a1bf88a8c0dfd159238be90">plf::ulpdist</a></div><div class="ttdeci">constexpr auto ulpdist</div><div class="ttdef"><b>Definition</b> ulpdist.hpp:70</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">z1</span>, <span class="tt">z2</span>: values to compare.</li>
@@ -210,11 +210,11 @@ Variables</h2></td></tr>
 <div class="line">  <span class="comment">// The distance from 1 to 1 + eps in ulps, for each type.</span></div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#gaefdf0e932a1bf88a8c0dfd159238be90">plf::ulpdist</a>;</div>
 <div class="line">  <span class="keyword">auto</span> d1 = 1.0;</div>
-<div class="line">  <span class="keyword">auto</span> d2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> d3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> d2 = plf::poly(1.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> d3 = plf::poly(1.0, 0.0, 0.0);</div>
 <div class="line">  <span class="keyword">auto</span> f1 = 1.0f;</div>
-<div class="line">  <span class="keyword">auto</span> f2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0f, 0.0f);</div>
-<div class="line">  <span class="keyword">auto</span> f3 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0f, 0.0f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> f2 = plf::poly(1.0f, 0.0f);</div>
+<div class="line">  <span class="keyword">auto</span> f3 = plf::poly(1.0f, 0.0f, 0.0f);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ulpdist(d1, d1 + eps) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga5b73df953d6c6313eeae28925eb8f19c">ulpdist</a>(d1, d1 + <a class="code hl_variable" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(d1)))</div>
 <div class="line">            &lt;&lt; std::endl;</div>
@@ -229,7 +229,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ulpdist(f3, f3 + eps) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga5b73df953d6c6313eeae28925eb8f19c">ulpdist</a>(f3, f3 + <a class="code hl_variable" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(f3)))</div>
 <div class="line">            &lt;&lt; std::endl;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(1.0, 2.0, 3.0, 4.0), 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1wide.html">eve::wide</a>(1.0, 2.0, 3.0, 4.0), 0.0);</div>
 <div class="line">  <span class="keyword">auto</span> b = a + <a class="code hl_variable" href="group__plf__eps.html#ga47537a81108fa8a58099f523a03d47a5">plf::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>(a));</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;ulpdist(a, b) = &quot;</span> &lt;&lt; <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__internal.html#ga5b73df953d6c6313eeae28925eb8f19c">ulpdist</a>(a, b) &lt;&lt; std::endl;</div>
 <div class="line"> </div>

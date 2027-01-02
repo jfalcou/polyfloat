@@ -117,6 +117,7 @@ var group__plf__core =
     [ "lo", "group__plf__lo.html", "group__plf__lo" ],
     [ "lower_limbs", "group__plf__lower__limbs.html", "group__plf__lower__limbs" ],
     [ "limbs", "group__plf__limbs.html", "group__plf__limbs" ],
+    [ "a_limbs", "group__plf__a__limbs.html", "group__plf__a__limbs" ],
     [ "pown", "group__plf__pown.html", "group__plf__pown" ],
     [ "prev", "group__plf__prev.html", "group__plf__prev" ],
     [ "prevint", "group__plf__prevint.html", "group__plf__prevint" ],

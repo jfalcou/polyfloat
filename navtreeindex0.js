@@ -13,6 +13,8 @@ var NAVTREEINDEX0 =
 "conceptplf_1_1concepts_1_1triplereal__like.html":[2,1,0,0,7],
 "concepts.html":[2,1],
 "contributing.html":[3,1],
+"group__plf__a__limbs.html":[2,0,2,0,117],
+"group__plf__a__limbs.html#ga39f0781732a6cfc46fe185314880ac79":[2,0,2,0,117,0],
 "group__plf__abs.html":[2,0,2,0,1],
 "group__plf__abs.html#ga07f36f89f90af71fe90878cf006bcec1":[2,0,2,0,1,0],
 "group__plf__absmax.html":[2,0,2,0,2],
@@ -186,9 +188,9 @@ var NAVTREEINDEX0 =
 "group__plf__gd.html#gaedc165504fbf2330d3127e471373a81e":[2,0,2,1,26,0],
 "group__plf__geommean.html":[2,0,2,1,27],
 "group__plf__geommean.html#gaf6e86d9e9a4dd9f134f9a8f85330059e":[2,0,2,1,27,0],
-"group__plf__get.html":[2,0,2,0,141],
-"group__plf__get.html#ga0e5798320f54b18b179e55149f9f1f42":[2,0,2,0,141,1],
-"group__plf__get.html#ga75d6c4656dc493fecf74e049928a3fc3":[2,0,2,0,141,0],
+"group__plf__get.html":[2,0,2,0,142],
+"group__plf__get.html#ga0e5798320f54b18b179e55149f9f1f42":[2,0,2,0,142,1],
+"group__plf__get.html#ga75d6c4656dc493fecf74e049928a3fc3":[2,0,2,0,142,0],
 "group__plf__half.html":[2,0,3,17],
 "group__plf__half.html#ga381a5a6fd2695c693c7672980ee6bbcb":[2,0,3,17,0],
 "group__plf__harmmean.html":[2,0,2,1,28],
@@ -247,7 +249,5 @@ var NAVTREEINDEX0 =
 "group__plf__is__greater__equal.html#ga320f3f8f8d71f216fcd70546e8254940":[2,0,2,0,51,0],
 "group__plf__is__gtz.html":[2,0,2,0,52],
 "group__plf__is__gtz.html#ga790b7f0a964f5f5d713270e6dcda4e07":[2,0,2,0,52,0],
-"group__plf__is__infinite.html":[2,0,2,0,53],
-"group__plf__is__infinite.html#ga7adf5f674ebc92caafbf43cfb66f41a9":[2,0,2,0,53,0],
-"group__plf__is__less.html":[2,0,2,0,54]
+"group__plf__is__infinite.html":[2,0,2,0,53]
 };

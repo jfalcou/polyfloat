@@ -193,7 +193,7 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="aconcepteve_1_1floating__value_html"><div class="ttname"><a href="https://jfalcou.github.io/eve/concepteve_1_1floating__value.html">eve::floating_value</a></div></div>
 <div class="ttc" id="agroup__plf__is__odd_html_ga4566da3532c8a06ef2948ef5a8e15264"><div class="ttname"><a href="#ga4566da3532c8a06ef2948ef5a8e15264">plf::is_odd</a></div><div class="ttdeci">constexpr auto is_odd</div><div class="ttdef"><b>Definition</b> is_odd.hpp:63</div></div>
-<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:16</div></div>
+<div class="ttc" id="anamespaceplf_html"><div class="ttname"><a href="namespaceplf.html">plf</a></div><div class="ttdoc">Main POLYFLOAT namespace.</div><div class="ttdef"><b>Definition</b> add_utility.hpp:17</div></div>
 </div><!-- fragment --><p><b>Parameters</b></p>
 <ul>
 <li><span class="tt">x</span>: <a class="elRef" href="https://jfalcou.github.io/eve/concepteve_1_1value.html" title="value">argument</a>.</li>
@@ -212,11 +212,11 @@ Variables</h2></td></tr>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_variable" href="#ga4566da3532c8a06ef2948ef5a8e15264">plf::is_odd</a>;</div>
 <div class="line">  <span class="keyword">auto</span> f = 1000.0;</div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(13.0, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0e30, 2.0);</div>
-<div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0e30, 1.0e15, 1.0);</div>
-<div class="line">  <span class="keyword">auto</span> d = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(100.0, 12.0, 1.0e-10);</div>
-<div class="line">  <span class="keyword">auto</span> e = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(100.0, 12.0);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(13.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(1.0e30, 2.0);</div>
+<div class="line">  <span class="keyword">auto</span> c = plf::poly(1.0e30, 1.0e15, 1.0);</div>
+<div class="line">  <span class="keyword">auto</span> d = plf::poly(100.0, 12.0, 1.0e-10);</div>
+<div class="line">  <span class="keyword">auto</span> e = plf::poly(100.0, 12.0);</div>
 <div class="line">  std::cout &lt;&lt; std::setprecision(48);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;f  &quot;</span> &lt;&lt; f &lt;&lt; std::endl;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a  &quot;</span> &lt;&lt; a &lt;&lt; std::endl;</div>

@@ -161,10 +161,10 @@ $(function(){initNavTree('tutorial-api.html','',''); });
 Construction</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Normalized values</h2>
-<p><a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a> builds a value from the sum of two or three numbers, with as many parts as numbers, as in <span class="tt"><a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1e-20)</span>. The value is always <a class="el" href="tutorial-basics.html#tutorial-normalization" title="Normalization">normalized</a>. The base type is <span class="tt">float</span> if one of the numbers is a <span class="tt">float</span> and none is a <span class="tt">double</span>, and <span class="tt">double</span> otherwise. <span class="tt"><a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>&lt;float&gt;(x, y)</span> selects <span class="tt">float</span>.</p>
+<p>plf::poly builds a value from the sum of two or three numbers, with as many parts as numbers, as in <span class="tt">plf::poly(1.0, 1e-20)</span>. The value is always <a class="el" href="tutorial-basics.html#tutorial-normalization" title="Normalization">normalized</a>. The base type is <span class="tt">float</span> if one of the numbers is a <span class="tt">float</span> and none is a <span class="tt">double</span>, and <span class="tt">double</span> otherwise. <span class="tt">plf::poly&lt;float&gt;(x, y)</span> selects <span class="tt">float</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Constructors</h2>
-<p>The constructors of <a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a> take their arguments as the parts of the value, the high part first, and never <a class="el" href="tutorial-basics.html#tutorial-normalization" title="Normalization">normalize</a> them. Build a value with <a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a> instead.</p>
+<p>The constructors of <a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a> take their arguments as the parts of the value, the high part first, and never <a class="el" href="tutorial-basics.html#tutorial-normalization" title="Normalization">normalize</a> them. Build a value with plf::poly instead.</p>
 <p><a class="el" href="group__plf__is__normalized.html#ga20adf8312f77f4171688e96003627a9d">plf::is_normalized</a> tests whether a value is normalized, and <a class="el" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a> makes the stream print the parts:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
@@ -172,7 +172,7 @@ Constructors</h2>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  <span class="comment">// plf::poly gives the rounded sum and its error, and the constructor keeps the two values as parts.</span></div>
-<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(2.123456e49, 2.4527e51);</div>
+<div class="line">  <span class="keyword">auto</span> z = plf::poly(2.123456e49, 2.4527e51);</div>
 <div class="line">  <span class="keyword">auto</span> c = <a class="code hl_function" href="structplf_1_1polyfloat.html#a5bc8d3714e201b591e64a8901fdeb667">plf::polyfloat&lt;double, 2&gt;</a>(2.123456e49, 2.4527e51);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structplf_1_1polyfloat.html#a40e9c58046a0c6a6ea89a42f8af9fb20">plf::showlimbs</a>;</div>
@@ -196,8 +196,8 @@ Strings</h2>
 Precision of the inputs</h2>
 <p>Printed at 33 digits, the value built for 0.1 in <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span> is:</p>
 <ul>
-<li>0.100000001490116119384765625 from the <span class="tt">float</span>, by <span class="tt"><a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(0.1f, 0.0)</span>,</li>
-<li>0.100000000000000005551115123125783 from the <span class="tt">double</span>, by <span class="tt"><a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(0.1, 0.0)</span>,</li>
+<li>0.100000001490116119384765625 from the <span class="tt">float</span>, by <span class="tt">plf::poly(0.1f, 0.0)</span>,</li>
+<li>0.100000000000000005551115123125783 from the <span class="tt">double</span>, by <span class="tt">plf::poly(0.1, 0.0)</span>,</li>
 <li>0.0999999999999999999999999999999997 from the string <span class="tt">"0.1"</span>, by <a class="el" href="group__plf__from__string.html#ga753aa63450e45d7c595cbfbffdd53abd">plf::from_string</a>.</li>
 </ul>
 <dl class="section warning"><dt>Warning</dt><dd>Do not mix <span class="tt">float</span> and <span class="tt">double</span>. A <span class="tt">float</span> converts exactly to <span class="tt">double</span>, with the rounding error it already has, and a <span class="tt">double</span> is rounded when converted to <span class="tt">float</span>. <a class="el" href="group__plf__convert.html#gad133fab28632aa4a2b374d2168efabce">plf::convert</a> rounds a value to the precision of another type with at least as many parts, as in <span class="tt"><a class="el" href="group__plf__convert.html#gad133fab28632aa4a2b374d2168efabce">plf::convert</a>(x, <a class="elRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;float, 2&gt;&gt;())</span>.</dd></dl>
@@ -225,7 +225,7 @@ Digits</h2>
 <div class="line">  <span class="comment">// z1 is 2 + eps/2 rounded to double, which is 2. z2 and z3 are 2 + eps/2 exactly.</span></div>
 <div class="line">  <span class="keyword">auto</span> half_eps = <a class="code hl_variableRef" href="https://jfalcou.github.io/eve/group__eve__core__constants.html#ga3a08ea3bf1e679ed4ef0576ddffff08a">eve::eps</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as&lt;double&gt;</a>()) / 2;</div>
 <div class="line">  <span class="keyword">auto</span> z1 = 2.0 + half_eps;</div>
-<div class="line">  <span class="keyword">auto</span> z2 = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(2.0, half_eps);</div>
+<div class="line">  <span class="keyword">auto</span> z2 = plf::poly(2.0, half_eps);</div>
 <div class="line">  <span class="keyword">auto</span> z3 =</div>
 <div class="line">    <a class="code hl_variable" href="group__plf__from__string.html#ga753aa63450e45d7c595cbfbffdd53abd">plf::from_string</a>(<a class="code hl_structRef" href="https://jfalcou.github.io/eve/structeve_1_1as.html">eve::as</a>&lt;<a class="code hl_class" href="structplf_1_1polyfloat.html">plf::polyfloat&lt;double, 3&gt;</a>&gt;(),</div>
 <div class="line">                     <span class="stringliteral">&quot;2.00000000000000011102230246251565404236316680908203125&quot;</span>);</div>
@@ -265,7 +265,7 @@ Arithmetic</h1>
 </ul>
 <p>The functions of several arguments, such as <a class="el" href="group__plf__add.html#ga11a08597070348ed6aa1403ab0c518f4">plf::add</a>, follow the same two rules.</p>
 <p>Integer operands are converted to the base type. An integer with more significant bits than the base type (24 or 53) is rounded. <a class="el" href="group__plf__convert.html#gad133fab28632aa4a2b374d2168efabce">plf::convert</a> and <a class="el" href="group__plf__from__string.html#ga753aa63450e45d7c595cbfbffdd53abd">plf::from_string</a> keep the digits of such an integer, the first from the integer itself and the second from a string.</p>
-<p>Expressions of <span class="tt">double</span> values, such as <span class="tt">1.0 / 3</span>, are computed in <span class="tt">double</span> before their result is combined with a <b>POLYFLOAT</b> value. With one operand built first by <a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>, as in <span class="tt"><a class="el" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 0.0) / 3</span>, the division is computed in <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span>:</p>
+<p>Expressions of <span class="tt">double</span> values, such as <span class="tt">1.0 / 3</span>, are computed in <span class="tt">double</span> before their result is combined with a <b>POLYFLOAT</b> value. With one operand built first by plf::poly, as in <span class="tt">plf::poly(1.0, 0.0) / 3</span>, the division is computed in <span class="tt"><a class="el" href="structplf_1_1polyfloat.html" title="Floating-point expansion of N values of type Type, of decreasing magnitude and without overlap once n...">plf::polyfloat</a>&lt;double, 2&gt;</span>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;polyfloat/polyfloat.hpp&gt;</span></div>
 <div class="line"> </div>
@@ -274,8 +274,8 @@ Arithmetic</h1>
 <div class="line">  <span class="comment">// 1 + 1e-20 rounds to 1 in double. y keeps the double nearest 1e-20 as a part,</span></div>
 <div class="line">  <span class="comment">// and z keeps the doubles nearest 1e-20 and 1e-40.</span></div>
 <div class="line">  <span class="keywordtype">double</span> x = 0.5;</div>
-<div class="line">  <span class="keyword">auto</span> y = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-20);</div>
-<div class="line">  <span class="keyword">auto</span> z = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0, 1.0e-20, 1.0e-40);</div>
+<div class="line">  <span class="keyword">auto</span> y = plf::poly(1.0, 1.0e-20);</div>
+<div class="line">  <span class="keyword">auto</span> z = plf::poly(1.0, 1.0e-20, 1.0e-40);</div>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> r = x + y * z;</div>
 <div class="line"> </div>
@@ -331,8 +331,8 @@ Denormal values</h2>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;d3 + d3   = &quot;</span> &lt;&lt; d3 + d3 &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;rec(d3)   = &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__plf__rec.html#ga7b1d6a9049864b2c2377eb2e1b447b25">plf::rec</a>(d3) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">auto</span> a = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(1.0e-20, 0.0, 0.0);</div>
-<div class="line">  <span class="keyword">auto</span> b = <a class="code hl_function" href="group__plf__poly.html#ga04e9e37c15b453a6bd6b2eea782ffe1f">plf::poly</a>(d1, d1, d1);</div>
+<div class="line">  <span class="keyword">auto</span> a = plf::poly(1.0e-20, 0.0, 0.0);</div>
+<div class="line">  <span class="keyword">auto</span> b = plf::poly(d1, d1, d1);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;b         = &quot;</span> &lt;&lt; b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;a / b     = &quot;</span> &lt;&lt; a / b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
