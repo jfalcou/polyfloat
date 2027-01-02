@@ -146,3 +146,29 @@ TTS_CASE_TPL("Check plf::lower_limbs", plf::scalar_real_types)
   TTS_EQUAL(plf::lower_limbs(w3)[0], get<1>(w3));
   TTS_EQUAL(plf::lower_limbs(w3)[1], get<2>(w3));
 };
+
+TTS_CASE_TPL("plf::a_limbs returns the parts from the high part to the low part", plf::scalar_real_types)
+<typename T>(tts::type<T>)
+{
+  using wT = eve::wide<T>;
+  T a = 1.3;
+  T m = eve::eps(eve::as<T>()) / 8;
+  plf::polyfloat<T, 2> p2(T(1), m);
+  plf::polyfloat<T, 3> p3(T(1), m, m * m / 8);
+  eve::wide<plf::polyfloat<T, 3>> w3(p3);
+
+  TTS_EXPR_IS(plf::a_limbs(a), (std::array<T, 1>));
+  TTS_EXPR_IS(plf::a_limbs(p2), (std::array<T, 2>));
+  TTS_EXPR_IS(plf::a_limbs(p3), (std::array<T, 3>));
+  TTS_EXPR_IS(plf::a_limbs(w3), (std::array<wT, 3>));
+
+  TTS_EQUAL(plf::a_limbs(a)[0], a);
+  TTS_EQUAL(plf::a_limbs(p2)[0], get<0>(p2));
+  TTS_EQUAL(plf::a_limbs(p2)[1], get<1>(p2));
+  TTS_EQUAL(plf::a_limbs(p3)[0], get<0>(p3));
+  TTS_EQUAL(plf::a_limbs(p3)[1], get<1>(p3));
+  TTS_EQUAL(plf::a_limbs(p3)[2], get<2>(p3));
+  TTS_EQUAL(plf::a_limbs(w3)[0], get<0>(w3));
+  TTS_EQUAL(plf::a_limbs(w3)[1], get<1>(w3));
+  TTS_EQUAL(plf::a_limbs(w3)[2], get<2>(w3));
+};

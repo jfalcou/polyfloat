@@ -11,6 +11,7 @@
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
 #include <polyfloat/module/math/constants/log_2.hpp>
+#include <polyfloat/module/math/exp.hpp>
 
 namespace plf
 {
@@ -69,19 +70,36 @@ namespace plf
 namespace plf::_
 {
 
-  template<typename T, eve::callable_options O> constexpr auto exp2_(POLYFLOAT_DELAY(), O const&, T xx) noexcept
+  template<typename T, eve::callable_options O> constexpr auto exp2_(POLYFLOAT_DELAY(), O const& o, T xx) noexcept
   {
-    using u_t = eve::underlying_type_t<T>;
-    auto negative = plf::is_ltz(xx);
-    auto nan = plf::is_nan(xx);
-    auto out_of_range = plf::is_greater(plf::abs(xx), plf::maxlog2(eve::as<u_t>()));
-    xx = plf::if_else(out_of_range, inf, xx);
-    auto x = plf::if_else(out_of_range || nan, zero, xx);
-    auto n = plf::hi(nearest(xx));
-    auto xf = (x - n) * plf::log_2(eve::as(xx));
-    auto r = plf::ldexp(plf::exp(xf), n);
-    r = if_else(out_of_range, plf::if_else(negative, eve::zero, plf::inf(eve::as<T>())), r);
-    r = if_else(nan, xx, r);
-    return r;
+    if constexpr (O::contains(eve::pedantic) && limbs_v<T> < plf::max_limbs_v)
+    {
+      return narrow(exp2(enlarge(xx)));
+    }
+    else
+    {
+      using u_t = eve::underlying_type_t<T>;
+      auto negative = plf::is_ltz(xx);
+      auto out_of_range = plf::is_greater(plf::abs(xx), plf::maxlog2(eve::as<u_t>()));
+      xx = plf::if_else(out_of_range, plf::if_else(negative, plf::minf(eve::as(xx)), plf::inf(eve::as(xx))), xx);
+      if constexpr (std::same_as<u_t, double> && (plf::limbs_v<T> >= 2) && (plf::limbs_v<T> <= 4))
+      {
+        auto nan = plf::is_nan(xx);
+        auto x = plf::if_else(out_of_range || nan, zero, xx);
+        auto n = plf::hi(nearest(xx));
+        auto xf = (x - n) * plf::log_2(eve::as(xx));
+        auto r = plf::ldexp(plf::_::exp_reduced(xf), n);
+        r = if_else(out_of_range, plf::if_else(negative, eve::zero, plf::inf(eve::as<T>())), r);
+        r = if_else(nan, xx, r);
+        return r;
+      }
+      else if constexpr (std::same_as<u_t, float> && (plf::limbs_v<T> >= 2))
+      {
+        if constexpr (plf::limbs_v<T> >= 3)
+          return plf::convert(plf::exp2[o](_::convert_down<plf::polyfloat<double, 2>>(xx)),
+                              eve::as<eve::element_type_t<T>>());
+        else return plf::convert(plf::exp2[o](_::convert_down<double>(xx)), eve::as<eve::element_type_t<T>>());
+      }
+    }
   }
 }

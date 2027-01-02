@@ -100,6 +100,13 @@ namespace plf
         auto m = eve::ldexp[o](get<1>(z), -n);
         return kumi::tuple{Z(h, m, l), n};
       }
+      else if constexpr (limbs_v<Z> == 4)
+      {
+        auto l1 = eve::ldexp[o](get<3>(z), -n);
+        auto l = eve::ldexp[o](get<2>(z), -n);
+        auto m = eve::ldexp[o](get<1>(z), -n);
+        return kumi::tuple{Z(h, m, l, l1), n};
+      }
     }
   }
 }

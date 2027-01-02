@@ -21,16 +21,30 @@ namespace plf
 
       if constexpr (plf::limbs_v<T> == 2)
       {
-        if constexpr (std::same_as<u_t, float>) return plf::polyfloat<u_t, 2>(-0x1.fe2804p+4, -0x1.d0f668p-21);
-        else if constexpr (std::same_as<u_t, double>)
-          return plf::polyfloat<u_t, 2>(-0x1.205966f2b4f12p+6, -0x1.6dca0480f5c1ap-48);
+        if constexpr (std::same_as<u_t, eve::float16_t>) // log(2^-20)
+          return T(u_t(-0x1.bb8p+3), u_t(-0x1.d3cp-9));
+        else if constexpr (std::same_as<u_t, float>) // log(2^-48)
+          return T(-0x1.0a2b24p+5f, 0x1.88a91ap-24f);
+        else if constexpr (std::same_as<u_t, double>) // log(2^-106)
+          return T(-0x1.25e4f7b2737fap+6, -0x1.8486612173c69p-50);
       }
       else if constexpr (plf::limbs_v<T> == 3)
       {
-        if constexpr (std::same_as<u_t, float>)
-          return plf::polyfloat<u_t, 3>(-0x1.7e9e04p+5, 0x1.468e62p-21, 0x1.0d2ca6p-46);
-        else if constexpr (std::same_as<u_t, double>)
-          return plf::polyfloat<u_t, 3>(-0x1.b0861a6c0f69cp+6, 0x1.db50f93e8f5d9p-48, 0x1.fc6b4d1af0c52p-102);
+        if constexpr (std::same_as<u_t, eve::float16_t>) // log(2^-30)
+          return T(u_t(-0x1.4ccp+4), u_t(0x1.428p-9), u_t(-0x1.ep-21));
+        else if constexpr (std::same_as<u_t, float>) // log(2^-72)
+          return T(-0x1.8f40b6p+5f, 0x1.267ed2p-23f, 0x1.c7af38p-48f);
+        else if constexpr (std::same_as<u_t, double>) // log(2^-159)
+          return T(-0x1.b8d7738bad3f7p+6, -0x1.2364c8d916d4ep-49, -0x1.f39b6cab8b5a7p-103);
+      }
+      else if constexpr (plf::limbs_v<T> == 4)
+      {
+        if constexpr (std::same_as<u_t, eve::float16_t>) // log(2^-40)
+          return T(u_t(-0x1.bb8p+4), u_t(-0x1.d3cp-8), u_t(0x1.0p-24), u_t(0.0));
+        else if constexpr (std::same_as<u_t, float>) // log(2^-86)
+          return T(-0x1.dce2a0p+5f, -0x1.a80f76p-21f, -0x1.6fdaeap-47f, 0x1.81aaeep-72f);
+        else if constexpr (std::same_as<u_t, double>) // log(2^-212)
+          return T(-0x1.25e4f7b2737fap+7, -0x1.8486612173c69p-49, 0x1.65db6f1b46321p-103, 0x1.2331244935a51p-157);
       }
       else
       {

@@ -33,6 +33,7 @@ TTS_CASE_TPL("Check from_string", plf::scalar_real_types)
 {
   using pv2 = plf::polyfloat<T, 2>;
   using pv3 = plf::polyfloat<T, 3>;
+  using pv4 = plf::polyfloat<T, 4>;
 
   auto r2 = plf::from_string(eve::as<pv2>(), sqrt2_digits);
   auto e2 = plf::sqrt_2(eve::as<pv2>());
@@ -44,6 +45,13 @@ TTS_CASE_TPL("Check from_string", plf::scalar_real_types)
   TTS_EQUAL(get<0>(r3), get<0>(e3));
   TTS_EQUAL(get<1>(r3), get<1>(e3));
   TTS_EQUAL(get<2>(r3), get<2>(e3));
+
+  auto r4 = plf::from_string(eve::as<pv4>(), sqrt2_digits);
+  auto e4 = plf::sqrt_2(eve::as<pv4>());
+  TTS_EQUAL(get<0>(r4), get<0>(e4));
+  TTS_EQUAL(get<1>(r4), get<1>(e4));
+  TTS_EQUAL(get<2>(r4), get<2>(e4));
+  TTS_EQUAL(get<3>(r4), get<3>(e4));
 
   auto tenth = plf::from_string(eve::as<pv2>(), "0.1");
   if constexpr (std::same_as<T, double>)

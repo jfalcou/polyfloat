@@ -17,6 +17,7 @@
 #include <polyfloat/module/core/dec.hpp>
 #include <polyfloat/module/core/if_else.hpp>
 #include <polyfloat/module/core/mantissa.hpp>
+#include <polyfloat/types/narrow_enlarge.hpp>
 
 namespace plf
 {
@@ -94,9 +95,9 @@ namespace plf::_
       Z x1 = x0 * (th - z * (h * eve::sqr(x0)));
       return x1 * (th - z * (h * plf::sqr(x1)));
     }
-    else if constexpr (limbs_v<Z> == 3)
+    else if constexpr (limbs_v<Z> >= 3)
     {
-      auto x0 = eve::rsqrt(plf::hi(z));
+      auto x0 = plf::rsqrt(narrow(z));
       Z x1 = x0 * (th - z * (h * eve::sqr(x0)));
       x1 = x1 * (th - h * plf::sqr(x1) * z);
       return x1 * (th - h * plf::sqr(x1) * z);

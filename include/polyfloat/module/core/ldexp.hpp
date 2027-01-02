@@ -11,6 +11,7 @@
 #include <polyfloat/types/concepts.hpp>
 #include <polyfloat/types/traits.hpp>
 #include <type_traits>
+#include <iostream>
 
 namespace plf
 {
@@ -115,6 +116,17 @@ namespace plf::_
       auto m = eve::ldexp[o](zm, n);
       auto l = eve::ldexp[o](zl, n);
       auto r = plf::poly<decltype(h)>(h, m, l);
+      EVE_ASSERT(eve::all(is_normalized(r)), "output of ldexp is not normalized");
+      return r;
+    }
+    else if constexpr (limbs_v<Z> == 4)
+    {
+      auto [zh, zm, zl, zl1] = z;
+      auto h = eve::ldexp[o](zh, n);
+      auto m = eve::ldexp[o](zm, n);
+      auto l = eve::ldexp[o](zl, n);
+      auto l1 = eve::ldexp[o](zl1, n);
+      auto r = plf::poly<decltype(h)>(h, m, l, l1);
       EVE_ASSERT(eve::all(is_normalized(r)), "output of ldexp is not normalized");
       return r;
     }

@@ -31,6 +31,12 @@ namespace plf
         else if constexpr (std::same_as<u_t, float>) return T(0x1p-72);
         else if constexpr (std::same_as<u_t, double>) return T(0x1p-159);
       }
+      else if constexpr (plf::limbs_v<T> == 4)
+      {
+        if constexpr (std::same_as<u_t, eve::float16_t>) return T(0x1p-40);
+        else if constexpr (std::same_as<u_t, float>) return T(0x1p-86);
+        else if constexpr (std::same_as<u_t, double>) return T(0x1p-212);
+      }
       else
       {
         return eve::eps(eve::as<u_t>());

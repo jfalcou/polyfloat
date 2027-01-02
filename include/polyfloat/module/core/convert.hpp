@@ -91,18 +91,24 @@ namespace plf
 
 namespace plf::_
 {
-  template<typename R, typename X> constexpr R first_limbs(X const& x) noexcept
+  template<std::size_t I, typename X> constexpr auto limb_or_zero(X const& x) noexcept
+  {
+    if constexpr (I < limbs_v<X>) return get<I>(x);
+    else return as_component_type_t<X>(0);
+  }
+
+  template<typename R, typename X> constexpr R resize_limbs(X const& x) noexcept
   {
     if constexpr (limbs_v<R> == 1) return hi(x);
     else
       return [&]<std::size_t... I>(std::index_sequence<I...>) {
-        return R{get<I>(x)...};
+        return R{limb_or_zero<I>(x)...};
       }(std::make_index_sequence<limbs_v<R>>{});
   }
 
   template<typename R, typename B> constexpr R keep_special(B const& h, R const& r) noexcept
   {
-    auto const special = eve::is_not_finite(h) || eve::is_eqz(h);
+    auto const special = eve::is_not_finite(h) || (eve::is_eqz(h) && eve::is_eqz(hi(r)));
     if constexpr (limbs_v<R> == 1) return eve::if_else(special, h, r);
     else
       return kumi::apply(
@@ -113,9 +119,7 @@ namespace plf::_
   template<typename R, typename... Xs> constexpr R widen_limbs(Xs... xs) noexcept
   {
     using b_t = as_component_type_t<R>;
-    auto const x = plf::poly<b_t>(eve::convert(xs, eve::as<eve::element_type_t<b_t>>{})...);
-    if constexpr (limbs_v<R> > sizeof...(Xs)) return R{get<0>(x), get<1>(x), b_t(0)};
-    else return first_limbs<R>(x);
+    return resize_limbs<R>(plf::poly<b_t>(eve::convert(xs, eve::as<eve::element_type_t<b_t>>{})...));
   }
 
   template<typename R, eve::integral_value T> constexpr R convert_integer(T v) noexcept
@@ -169,11 +173,10 @@ namespace plf::_
       return h;
     };
     b_t const h0 = next();
-    b_t const h1 = next();
-    auto const r = [&] {
-      if constexpr (limbs_v<R> == 2) return plf::poly<b_t>(h0, h1);
-      else return plf::poly<b_t>(h0, h1, next());
-    }();
+    auto const r = [&]<std::size_t... I>(std::index_sequence<I...>) {
+      kumi::tuple const lower{(void(I), next())...};
+      return plf::poly<b_t>(h0, get<I>(lower)...);
+    }(std::make_index_sequence<limbs_v<R> - 1>{});
     auto const overflow = eve::is_finite(h0) && eve::is_not_finite(hi(r));
     auto const h = eve::if_else(overflow, eve::copysign(eve::inf(eve::as(h0)), h0), h0);
     return keep_special<R>(h, r);

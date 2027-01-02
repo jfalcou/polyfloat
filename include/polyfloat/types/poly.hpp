@@ -95,11 +95,11 @@ namespace plf
   //!   namespace plf
   //!   {
   //!     template<typename... Ts>
-  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 3)
+  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 4)
   //!     auto poly(Ts... xs) noexcept;
   //!
   //!     template<eve::floating_value T, typename... Ts>
-  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 3)
+  //!     requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= 4)
   //!     auto poly(Ts... xs) noexcept;
   //!   }
   //!   @endcode
@@ -108,7 +108,7 @@ namespace plf
   //!     * `T`: base type, or a register of it.
   //!
   //!   **Parameters**
-  //!     * `xs`: 2 or 3 numbers or registers. The registers have the same width, and the same element type when `T` is
+  //!     * `xs`: 2 to 4 numbers or registers. The registers have the same width, and the same element type when `T` is
   //!       omitted.
   //!
   //!   **Return value**
@@ -123,7 +123,7 @@ namespace plf
   template<typename T = void, typename... Ts>
   requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>> &&
            (_::is_poly_argument_v<Ts, _::poly_base_t<T, Ts...>> && ...))
-  _::poly_result_t<T, Ts...> poly(Ts... xs) noexcept
+  _::poly_result_t<T, Ts...> poly_old(Ts... xs) noexcept
   {
     using b_t = _::poly_base_t<T, Ts...>;
     using r_t = _::poly_result_t<T, Ts...>;
@@ -135,11 +135,48 @@ namespace plf
     auto const build = [](auto const&... p) { return r_t(p...); };
     if constexpr (sizeof...(Ts) == 2)
       return kumi::apply(build, eve::two_add[pedantic](kumi::get<0>(v), kumi::get<1>(v)));
-    else
+    else if constexpr (sizeof...(Ts) == 3)
     {
       auto s = _::a31(kumi::tuple{kumi::get<0>(v), b_t(0), b_t(0)}, kumi::get<1>(v));
       return kumi::apply(build, _::a31(s, kumi::get<2>(v)));
     }
+    else if constexpr (sizeof...(Ts) == 4)
+    {
+      auto s = _::a41<r_t>(xs...);
+      return kumi::apply(build, s);
+    }
+  }
+
+  template<typename T = void, typename... Ts>
+  requires(sizeof...(Ts) >= 2 && sizeof...(Ts) <= _::MAX_N && eve::floating_value<_::poly_base_t<T, Ts...>> &&
+           (_::is_poly_argument_v<Ts, _::poly_base_t<T, Ts...>> && ...))
+  _::poly_result_t<T, Ts...> poly(Ts... xs) noexcept
+  {
+    using b_t = _::poly_base_t<T, Ts...>;
+    using R = _::poly_result_t<T, Ts...>;
+    auto const to_base = []<typename X>(X const& x) {
+      if constexpr (eve::simd_value<X>) return eve::convert(x, eve::as<eve::element_type_t<b_t>>{});
+      else return static_cast<b_t>(x);
+    };
+
+    constexpr std::size_t N = sizeof...(Ts);
+    std::array<b_t, N> x{to_base(xs)...};
+    b_t const total = (to_base(xs) + ...); // only used for inf / nan
+
+    // 1) distillation: N-1 bottom-up passes of TwoSum (exact, no ordering needed)
+    for (std::size_t k = 0; k + 1 < N; ++k)
+      for (std::size_t i = N - 1; i > k; --i) plf::_::twoadd(x[i - 1], x[i], x[i - 1], x[i]);
+
+    // 2) top-down sweeps of TwoSum to make the limbs strictly normalized
+    constexpr std::size_t sweeps = N > 3 ? N - 2 : 1;
+    for (std::size_t s = 0; s < sweeps; ++s)
+      for (std::size_t i = 0; i + 1 < N; ++i) plf::_::twoadd(x[i], x[i + 1], x[i], x[i + 1]);
+
+    auto r = [&]<std::size_t... I>(std::index_sequence<I...>) {
+      return R(to_base(x[I])...);
+    }(std::make_index_sequence<N>{});
+
+    return eve::if_else(eve::is_not_finite(total), R(total), r); // inf / nan: leading limb only, others 0
   }
   //====================================================================================================================
   //! @}

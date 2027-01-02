@@ -38,9 +38,11 @@ int main()
   std::cout << "acosh(wxd) = " << acosh(wxd) << std::endl;
 
   auto wxf2 = plf::poly(wxf, 0.0f);
+  auto wxf3 = plf::poly(wxf, 0.0f, 0.0f);
+  auto wxf4 = plf::poly(wxf, 0.0f, 0.0f, 0.0f);
   auto wxd2 = plf::poly(wxd, 0.0);
   auto wxd3 = plf::poly(wxd, 0.0, 0.0);
-  auto wxf3 = plf::poly(wxf, 0.0f, 0.0f);
+  auto wxd4 = plf::poly(wxd, 0.0, 0.0, 0.0);
 
   std::cout << "wxf2 = " << wxf2 << std::endl;
   std::cout << "wxd2 = " << wxd2 << std::endl;
@@ -48,5 +50,7 @@ int main()
   std::cout << "acosh(wxd2) = " << acosh(wxd2) << std::endl;
   std::cout << "acosh(wxd3) = " << acosh(wxd3) << std::endl;
   std::cout << "acosh(wxf3) = " << acosh(wxf3) << std::endl;
+  std::cout << "acosh(wxd4) = " << acosh(wxd4) << std::endl;
+  std::cout << "acosh(wxf4) = " << acosh(wxf4) << std::endl;
 };
 //! [snippet]

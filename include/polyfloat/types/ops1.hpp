@@ -53,13 +53,16 @@ namespace plf
       return that += b;
     }
   }
+
   //! @brief Returns the difference of two poly float values
   //! @related polyfloat
   template<eve::value T1, eve::value T2>
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   as_polyfloat_t<T1, T2> operator-(T1 const& a, T2 const& b) noexcept
   {
-    return a + (-b);
+    using r_t = as_polyfloat_t<T1, T2>;
+    auto that = r_t(a);
+    return that += -b;
   }
 
   //! @brief Returns the product of two poly float values
@@ -81,42 +84,34 @@ namespace plf
   //! @related polyfloat
   template<concepts::polyfloat_like T1, concepts::polyfloat_like T2> constexpr auto operator==(T1 const& a, T2 b)
   {
-    using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
     if constexpr (limbs_v<T1> > limbs_v<T2>) return b == a;
-    else if constexpr (limbs_v<T1> == 1)
+    else
     {
-      if constexpr (limbs_v<T2> == 1) return r_t(a == b);
-      else if constexpr (limbs_v<T2> >= 2) return r_t(a == get<0>(b)) && eve::is_eqz(get<1>(b));
+      using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
+      auto [ha, llsa] = limbs(a);
+      auto [hb, llsb] = limbs(b);
+      r_t r = ha == hb;
+      for (size_t i = 0; i < llsa.size(); ++i) r = r && llsa[i] == llsb[i];
+      for (size_t i = llsa.size(); i < llsb.size(); ++i) r = r && eve::is_eqz(llsb[i]);
+      return r;
     }
-    else if constexpr (limbs_v<T1> == 2)
-    {
-      if constexpr (limbs_v<T2> == 2) return r_t((get<0>(a) == get<0>(b)) && (get<1>(a) == get<1>(b)));
-      else if constexpr (limbs_v<T2> == 3)
-        return r_t((get<0>(a) == b) && (get<1>(a) == get<1>(b)) && eve::is_eqz(get<2>(b)));
-    }
-    else if constexpr (limbs_v<T1> == 3)
-      return r_t((get<0>(a) == get<0>(b)) && (get<1>(a) == get<1>(b)) && (get<2>(a) == get<2>(b)));
   }
 
   //! @brief Compares two polyfloat_like for inequality
   //! @related polyfloat
   template<concepts::polyfloat_like T1, concepts::polyfloat_like T2> constexpr auto operator!=(T1 const& a, T2 b)
   {
-    using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
     if constexpr (limbs_v<T1> > limbs_v<T2>) return b != a;
-    else if constexpr (limbs_v<T1> == 1) //now limbs_v<T1> <=  limbs_v<T2>
+    else
     {
-      if constexpr (limbs_v<T2> == 1) return r_t(a != b);
-      else if constexpr (limbs_v<T2> >= 2) return r_t(a != get<0>(b)) || eve::is_nez(get<1>(b));
+      using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
+      auto [ha, llsa] = limbs(a);
+      auto [hb, llsb] = limbs(b);
+      r_t r = ha != hb;
+      for (size_t i = 0; i < llsa.size(); ++i) r = r || llsa[i] != llsb[i];
+      for (size_t i = llsa.size(); i < llsb.size(); ++i) r = r || eve::is_nez(llsb[i]);
+      return r;
     }
-    else if constexpr (limbs_v<T1> == 2)
-    {
-      if constexpr (limbs_v<T2> == 2) return r_t((get<0>(a) != get<0>(b)) || (get<1>(a) != get<1>(b)));
-      else if constexpr (limbs_v<T2> == 3)
-        return r_t((get<0>(a) != b) || (get<1>(a) != get<1>(b)) || eve::is_nez(get<2>(b)));
-    }
-    else if constexpr (limbs_v<T1> == 3)
-      return r_t((get<0>(a) != get<0>(b)) || (get<1>(a) != get<1>(b)) || (get<2>(a) != get<2>(b)));
   }
 
   //====================================================================================================================
@@ -132,39 +127,15 @@ namespace plf
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   auto operator<(T1 const& a, T2 const& b) noexcept
   {
-    using r_t = eve::common_logical_t<as_component_type_t<T1>, as_component_type_t<T2>>;
-    using type = as_polyfloat_t<T1, T2>;
-    auto aa{_::convert_operand<eve::element_type_t<type>>(a)};
-    auto bb{_::convert_operand<eve::element_type_t<type>>(b)};
-    if constexpr (limbs_v<type> == 1) return r_t(aa < bb);
-    else if constexpr (limbs_v<type> == 2)
-    {
-      return r_t(get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb)));
-    }
-    else if constexpr (limbs_v<type> == 3)
-    {
-      return r_t((get<0>(aa) < get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) < get<1>(bb))) ||
-                 ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) < get<2>(bb))));
-    }
+    auto d = a + (-b);
+    return eve::is_ltz(plf::hi(d));
   }
 
   template<eve::value T1, eve::value T2>
   requires(concepts::polyfloat<T1> || concepts::polyfloat<T2>)
   eve::as_logical_t<as_polyfloat_t<T1, T2>> operator>(T1 const& a, T2 const& b) noexcept
   {
-    using type = as_polyfloat_t<T1, T2>;
-    auto aa{_::convert_operand<eve::element_type_t<type>>(a)};
-    auto bb{_::convert_operand<eve::element_type_t<type>>(b)};
-    if constexpr (limbs_v<type> == 1) return aa > bb;
-    else if constexpr (limbs_v<type> == 2)
-    {
-      return (get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb)));
-    }
-    else if constexpr (limbs_v<type> == 3)
-    {
-      return ((get<0>(aa) > get<0>(bb)) || ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) > get<1>(bb))) ||
-              ((get<0>(aa) == get<0>(bb)) && (get<1>(aa) == get<1>(bb)) && (get<2>(aa) > get<2>(bb))));
-    }
+    return b < a;
   }
 
   template<eve::value T1, eve::value T2>

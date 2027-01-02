@@ -36,6 +36,15 @@ namespace plf
         else if constexpr (std::same_as<u_t, double>)
           return plf::polyfloat<u_t, 3>(0x1.6c16c16c16c17p-8, -0x1.f49f49f49f49fp-63, -0x1.27d27d27d27d2p-117);
       }
+      else if constexpr (plf::limbs_v<T> == 4)
+      {
+        if constexpr (std::same_as<u_t, float>)
+          return plf::polyfloat<u_t, 4>(0x1.6c16c20000000p-8, -0x1.27d27e0000000p-33, 0x1.b05b060000000p-58,
+                                        -0x1.3e93eap-84);
+        else if constexpr (std::same_as<u_t, double>)
+          return plf::polyfloat<u_t, 4>(0x1.6c16c16c16c17p-8, -0x1.f49f49f49f49fp-63, -0x1.27d27d27d27d2p-117,
+                                        -0x1.f49f49f49f49fp-171);
+      }
     }
 
     template<concepts::polyfloat_like T> POLYFLOAT_ABI constexpr T operator()(as<T> const& v) const
